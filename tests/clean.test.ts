@@ -43,9 +43,11 @@ describe('addresses', () => {
     expect(at('& SCIENCE ST')).toMatchObject({ place: null, lat: null })
   })
 
-  test('a corner keeps the point from the city', () => {
-    const corner = one({ final_address: 'NAPOLEON AVE & S SARATOGA ST' })
-    expect(corner).toMatchObject({ kind: 'intersection', lat: 30.0438, lon: -89.9594 })
+  test('a corner keeps the point from the city, unless it is far enough off to be a house', () => {
+    const at = (longitude: string) => one({ final_address: 'NAPOLEON AVE & S SARATOGA ST', longitude })
+    expect(at('-89.9598')).toMatchObject({ kind: 'intersection', lat: 30.0438, lon: -89.9598 })
+    // 58 meters from both streets, so it is pinned where they meet.
+    expect(at('-89.9594')).toMatchObject({ place: 'Napoleon Ave at S Saratoga St', lon: -89.96 })
   })
 
   test('an exact block or corner needs no map point from the city, but an unknown block does', () => {
@@ -235,9 +237,9 @@ test('a block the owner looked up replaces the city\'s text, and is never a hous
 test('accents do not matter, and a corner looked up by hand never shows the city\'s own point', () => {
   const line = (fullnameabv: string, a: [number, number], b: [number, number]) => ({ fullnameabv, fromleft: '5000', toleft: '', fromright: '', toright: '', the_geom: { coordinates: [[a, b]] } })
   const map = readStreets([line('De Boré Cir', [-90, 30], [-90, 30.001]), line('Lincoln Beach Blvd', [-90.01, 30], [-89.99, 30]), line('Press Dr', [-90, 29.999], [-90, 30.001])])
-  const at = (over: object) => clean([row({ latitude: '30.0007', longitude: '-90.0004', ...over })], map, '2027-01-31')[0]!
+  const at = (over: object) => clean([row({ latitude: '30.0002', longitude: '-90.0002', ...over })], map, '2027-01-31')[0]!
   expect(at({ final_address: '5012 DE BORE CIR' }).place).toBe('5000 block of De Boré Cir')
-  expect(at({ final_address: 'HAYNE BLVD & PRESS DR' }).lat).toBe(30.0007)
+  expect(at({ final_address: 'HAYNE BLVD & PRESS DR' }).lat).toBe(30.0002)
   expect(at({ service_request: '2024-1077876', final_address: 'PAT EXAMPLE' })).toMatchObject({ place: 'Lincoln Beach Blvd at Press Dr', lat: 30, lon: -90 })
 })
 

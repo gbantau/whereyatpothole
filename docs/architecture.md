@@ -97,10 +97,10 @@ It also holds the counts the next run compares against: rows by status and by di
 
 Rounding a house's coordinates can put the pin on the wrong street, because Uptown blocks are about 100 meters long. So we never publish or round the house's own point.
 
-- **Corners** keep the city's coordinates when the address is exactly a corner. When we work the corner out from the map point (see [data.md](data.md)), the pin is where the two streets cross.
+- **Corners** keep the city's coordinates when the address is exactly a corner and the point is within 30 meters of both streets. When we work the corner out from the map point (see [data.md](data.md)), the pin is where the two streets cross.
 - **Blocks** use the middle of that street piece in the city's own street file (see [data.md](data.md)). Nothing is sent anywhere, and there is nothing to save between runs.
 - If the file has no such block near the report, the pin is the middle of the closest stretch of that street, up to 300 meters away. Do not fall back to the house. On December 25, 2026, only 8 published reports with a street had no pin, and 5 of those name just a street.
-- A corner more than 300 meters from either street is pinned where the streets cross. If they no longer meet, because part of one was renamed, it goes on the closest stretch of the other.
+- A corner more than 30 meters from either street is pinned where the streets cross. If they no longer meet, because part of one was renamed, it goes on the closest stretch of the other.
 - When the text gives an exact block and the city's point is far away, the pin goes on the block the text names. On December 25, 2026 that was 21 reports, and many share a point the city seems to use as a default.
 - Hold the update if under 90% of rows have a map point.
 
@@ -109,9 +109,9 @@ Rounding a house's coordinates can put the pin on the wrong street, because Upto
 1. Run at 11:17 UTC, early morning in New Orleans, and again at 19:17 UTC in case GitHub skipped the first. The odd minute is because GitHub delays jobs most at the top of the hour. Both do the same checks. If the city's numbers haven't changed, the second saves nothing new.
 2. Fetch, clean and check in memory. Print counts only, never rows. Catch errors and print our own message: Node's own "not valid JSON" error quotes the data.
 3. Commit clean files to the `data` branch. Git history then becomes the record of what changed.
-4. Run everything, the data steps included, with the code at the `live` tag, not `main`. Otherwise an unapproved change to the cleaning rules could publish a name overnight. Until the first release there is no tag, so use `main` and don't deploy.
+4. Run everything, the data steps included, with the code at the `live` tag, not `main`. Otherwise an unapproved change to the cleaning rules could publish a name overnight. Until the first release there is no tag, so use `main` and don't deploy. If the tag points at anything not on `main`, stop.
    Until the three secrets in [security.md](security.md) are set, the deploy is skipped with a note and nothing fails.
-5. Deploy, load the live site and confirm its `checkedAt` is today. Only then signal the heartbeat. A release deploys the last saved data, checks the live site shows that data's date, and leaves the heartbeat to the daily run.
+5. Deploy, load the live site and confirm its `checkedAt` is today. Only then signal the heartbeat. A release starts this same job, so new code never goes out with data the old code cleaned. The site is built in a separate step, away from the Cloudflare key.
 6. If any step fails, open a GitHub issue, unless the job already has one open, and leave the live site alone. An issue somebody else opens with the same title does not count.
 
 Only one deploy runs at a time, so a daily run and a release cannot overwrite each other. The limit goes on the deploy, not on the wait for approval, or a waiting release would block the daily job. GitHub keeps only one run waiting, so check that no daily run is in progress before releasing.

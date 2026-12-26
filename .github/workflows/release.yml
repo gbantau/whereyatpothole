@@ -28,5 +28,5 @@ jobs:
           else
             gh api --silent "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/tags/live -f sha="$GITHUB_SHA"
           fi
-      - name: Deploy it with the last saved data
-        run: gh workflow run daily.yml -R "$GITHUB_REPOSITORY" --ref main -f deploy_only=true
+      - name: Fetch today's data and deploy both
+        run: gh workflow run daily.yml -R "$GITHUB_REPOSITORY" --ref main

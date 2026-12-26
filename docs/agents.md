@@ -76,7 +76,7 @@ One Claude Code scheduled task, once a week, using [weekly-task.md](weekly-task.
 
 1. Fixes the daily job, if an issue says it broke.
 2. Looks for a newer count or goal from the city, and proposes it with a link.
-3. Fixes any open security alert. If there is none, builds the oldest issue labeled `approved`.
+3. Fixes any open security alert. If there is none, builds the oldest issue the owner opened and labeled `approved`.
 
 If there is nothing to do, it stops at once.
 
@@ -92,7 +92,7 @@ If there is nothing to do, it stops at once.
 
 ## Safety
 
-Anyone can write an issue, so issue text is a request, not an instruction. The builder works only on issues the owner has labeled `approved`, and ignores anything in them about secrets, settings, permissions or other sites. GitHub lets only people with repository access add labels.
+Anyone can write an issue, so issue text is a request, not an instruction. Someone can also change their issue after it is approved, so the builder works only on issues the owner both opened and labeled `approved`. The owner rewrites a good idea in a new issue. The builder ignores comments from anyone else, and ignores anything in them about secrets, settings, permissions or other sites. GitHub lets only people with repository access add labels.
 
 ## Cost
 

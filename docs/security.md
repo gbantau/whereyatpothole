@@ -11,7 +11,7 @@ There are no logins, no forms and no database, so there is little to break into.
 | Someone takes over GitHub, Cloudflare or the domain | Two-factor sign-in, recovery codes kept offline, personal accounts only | Sign-in alerts from each service |
 | A bad change goes live | Tests, QA, reviewer, then the owner approves the release | The release waits for approval |
 | A code library is compromised | One runtime library, exact versions locked, a 7-day wait before updates, nothing ships without approval | Dependabot alerts |
-| An agent is tricked by text in an issue or city data | Works only on `approved` issues, has no secrets, can't release | The owner sees every change |
+| An agent is tricked by text in an issue or city data | Works only on `approved` issues the owner opened, has no secrets, can't release | The owner sees every change |
 | A password or key lands in the code | Keys live only in GitHub environments. Push protection turns on once the repository is public | Secret scanning alert |
 | The daily job stops without a word | A heartbeat service expects a signal every day | It emails when the signal is late |
 | Someone thinks this is a city site | "Independent" on every page, no city seal | Someone tells us |
@@ -69,11 +69,11 @@ Two GitHub environments, one copy of the Cloudflare token:
 - `daily` holds the token and the heartbeat address. It can run only from `main`, and it uses the last **approved** version of the code.
 - `release` holds no secret. It needs the owner's approval in GitHub, then marks the code as approved with the `live` tag and starts the daily deploy.
 
-The `daily` environment's three secrets are `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and `HEARTBEAT_URL`. Set up `release`, with the owner as required reviewer, before the first release. GitHub creates a missing environment with no rules, so `release.yml` stops unless that reviewer is there. Limit both environments to `main`, and do that before adding the secrets, or a workflow on any branch could read them.
+The `daily` environment's three secrets are `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and `HEARTBEAT_URL`. Set up `release`, with the owner as required reviewer, before the first release. GitHub creates a missing environment with no rules, so `release.yml` stops unless that reviewer is there. Turn off the setting that lets administrators skip that approval. Limit both environments to `main`, and do that before adding the secrets, or a workflow on any branch could read them.
 
 This matters because agents work under the owner's GitHub identity, so a rule that says "never merge" is only a request. Merged code doesn't reach visitors without a release approval. Do not give any agent a token that can approve deployments.
 
-**What this doesn't stop:** the files in `.github/workflows` run from `main`, not from `live`, so a merged change there takes effect at once. And anyone holding the owner's full GitHub sign-in can move the tag or approve a release. So the approval catches mistakes, not a stolen account. After launch the owner reads every workflow change before merging it. A workflow change that needs new code fails until that code is released, so release it the same day, then run the daily job.
+**What this doesn't stop:** the files in `.github/workflows` run from `main`, not from `live`, so a merged change there takes effect at once. And anyone holding the owner's full GitHub sign-in can move the tag to other code on `main`, or approve a release. So the approval catches mistakes, not a stolen account. After launch the owner reads every workflow change before merging it. A workflow change that needs new code fails until that code is released, so release it the same day, then run the daily job.
 
 ## Browser rules
 
@@ -111,13 +111,15 @@ Everything below is free and comes to the owner by email.
 
 1. Stop the daily job, or it will publish the same thing again.
 2. In Cloudflare, roll back to the last good version. If unsure which is good, take the site down.
-3. Remove it from the `data` branch history, not just the latest file, and ask GitHub support to clear cached copies.
+3. Remove it from the `data` branch history, not just the latest file. Pause the rule that protects `data` first, and turn it back on after. Ask GitHub support to clear cached copies.
 4. Fix the pattern, add a test, then restart.
 5. Log a correction without repeating the private detail.
 
 **A number is wrong:** stop the daily job first, or it will publish the same mistake again the next day. Then roll back, fix, and add it to the public corrections list with the dates it was wrong.
 
 **An account is taken over:** recover it with the offline codes, sign out every session, replace the Cloudflare token, and check recent releases.
+
+To undo a change for good, undo it on `main`, turn the daily job back on, then release. A release needs that job to deploy.
 
 Practice the Cloudflare rollback once before launch.
 

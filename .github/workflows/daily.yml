@@ -10,9 +10,6 @@ on:
       reason:
         description: Why the change is real. This becomes public
         type: string
-      deploy_only:
-        description: Deploy the last saved data without fetching. A release does this
-        type: boolean
 permissions: {}
 concurrency:
   group: daily
@@ -30,10 +27,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           live=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/live" --jq '.[] | select(.ref == "refs/tags/live") | .object.sha')
-          echo "live=$live" >> "$GITHUB_OUTPUT"
+          # Moving the tag must not be a way around a pull request and its tests.
+          case "${live:+$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$live" --jq .status)}" in
+            ''|identical|behind) echo "live=$live" >> "$GITHUB_OUTPUT" ;;
+            *) echo 'The live tag is not on main'; exit 1 ;;
+          esac
   data:
     needs: code
-    if: ${{ !inputs.deploy_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -59,10 +59,31 @@ jobs:
           git add reports.json history.json summary.json
           git diff --cached --quiet || git commit -qm "City data checked $(TZ=America/Chicago date +%F)"
           git push -q origin HEAD:data
-  deploy:
+  # Built away from the Cloudflare key, so a bad build tool can't read it.
+  build:
     needs: [code, data]
-    # Only released code is deployed, and never after a held update.
-    if: ${{ !cancelled() && needs.code.outputs.live && (needs.data.result == 'success' || inputs.deploy_only) }}
+    if: needs.code.outputs.live # only released code is deployed, and never after a held update
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, ref: '${{ needs.code.outputs.live }}' }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, ref: data, path: saved }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 26, package-manager-cache: false }
+      # Only the three data files are copied, so nothing else from that branch is published.
+      - run: |
+          npm ci --ignore-scripts
+          mkdir -p public/data
+          cp saved/reports.json saved/history.json saved/summary.json public/data/
+          npx --no-install vite build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: dist, path: dist, if-no-files-found: error, retention-days: 1 }
+  deploy:
+    needs: [code, build]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: daily
@@ -79,20 +100,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.keys.outputs.ready == 'true'
         with: { persist-credentials: false, ref: '${{ needs.code.outputs.live }}' }
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: steps.keys.outputs.ready == 'true'
-        with: { persist-credentials: false, ref: data, path: saved }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.keys.outputs.ready == 'true'
         with: { node-version: 26, package-manager-cache: false }
-      - name: Build
+      - run: npm ci --ignore-scripts
         if: steps.keys.outputs.ready == 'true'
-        # Only the three data files are copied, so nothing else from that branch is published.
-        run: |
-          npm ci --ignore-scripts
-          mkdir -p public/data
-          cp saved/reports.json saved/history.json saved/summary.json public/data/
-          npx --no-install vite build
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: steps.keys.outputs.ready == 'true'
+        with: { name: dist, path: dist }
       - name: Deploy
         if: steps.keys.outputs.ready == 'true'
         env:
@@ -102,11 +117,9 @@ jobs:
         run: npx --no-install wrangler deploy
       - name: Check the live site shows this data
         if: steps.keys.outputs.ready == 'true'
-        env:
-          DEPLOY_ONLY: ${{ inputs.deploy_only }}
         run: |
-          want=$(jq -r .checkedAt public/data/summary.json)
-          [ "$DEPLOY_ONLY" = true ] || [ "$want" = "$(TZ=America/Chicago date +%F)" ]
+          want=$(jq -r .checkedAt dist/data/summary.json)
+          [ "$want" = "$(TZ=America/Chicago date +%F)" ]
           url=$(jq -r 'select(.type == "deploy").targets[0] | split(" ")[0] | if startswith("https://") then . else "https://" + . end' "$RUNNER_TEMP/deploy.ndjson")
           for try in 1 2 3 4 5 6 7 8 9 10; do
             got=$(curl -fsS --max-time 20 "$url/data/summary.json?run=$GITHUB_RUN_ID-$try" | jq -r .checkedAt) || got=
@@ -116,12 +129,12 @@ jobs:
           echo "The live site does not show the data checked $want"
           exit 1
       - name: Signal the heartbeat
-        if: steps.keys.outputs.ready == 'true' && !inputs.deploy_only
+        if: steps.keys.outputs.ready == 'true'
         env:
           HEARTBEAT_URL: ${{ secrets.HEARTBEAT_URL }}
         run: curl -fsS --max-time 20 --retry 3 -o /dev/null "$HEARTBEAT_URL"
   report:
-    needs: [code, data, deploy]
+    needs: [code, data, build, deploy]
     # A job that runs out of time counts as cancelled, not failed.
     if: ${{ always() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
     runs-on: ubuntu-latest

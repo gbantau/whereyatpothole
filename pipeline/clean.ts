@@ -204,8 +204,8 @@ function locate(address: string | undefined, own: Point | null, streets: Streets
   // A street renamed in part may no longer reach the corner.
   const nearest = () => own && (real.map((name) => blockPin(NaN, name, own, streets)).find(Boolean) ?? null)
   if (parts.length === 2 && real.length === 2) {
-    // An address looked up by hand may have the city's point at a house, so it never uses it.
-    const near = cityText && own && real.every((name) => lines(name).some((line) => metersTo(line, own) <= 300))
+    // The city's point is used only right at the corner. Farther off, or for an address looked up by hand, it can be someone's house.
+    const near = cityText && own && real.every((name) => lines(name).some((line) => metersTo(line, own) <= 30))
     const point = near ? own : crossing(lines(real[0]!), lines(real[1]!)) ?? nearest()
     return { place: real.map((name) => names.get(name)!).sort().join(' at '), kind: 'intersection' as const, point }
   }

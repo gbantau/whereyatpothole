@@ -52,7 +52,7 @@ When something is unclear, the builder picks the simplest choice that fits the s
 | 2026-12-25 | Search knows a few everyday spellings: 1st, MLK, Gen DeGaulle, and a pasted full address | QA found "No reports here" for streets that had reports |
 | 2026-12-25 | A combined report says a spot is fixed only if a fix closed after it was filed. A spot with newer reports than its last closing shows "Combined" instead | QA found fixes from a year earlier being claimed for new reports |
 | 2026-12-25 | Area pages keep each spot's real age and report count, and say these include older reports | Days open counts from the oldest open report |
-| 2026-12-25 | Owner approved the new design and the order: docs, PR 12 fixes, step 5 checks, then the design. The owner's page and visit counts wait until after launch | |
+| 2026-12-25 | Owner approved the new design and the order: docs, fixes, step 5 checks, then the design. The owner's page and visit counts wait until after launch | |
 | 2026-12-25 | Owner: the name has no comma, "Where Y'at Pothole?" | |
 | 2026-12-25 | Owner: count places, not reports. Reports show in one spot, on Scoreboard | Ten reports about one hole is one pothole |
 | 2026-12-25 | Owner: the front page has a map. This replaces "the front page has none" | |
@@ -126,3 +126,5 @@ When something is unclear, the builder picks the simplest choice that fits the s
 | 2026-12-26 | The search speed test allows 3 seconds once the front page is ready, and 5 if its map is still drawing. Before, it was 3 for both | One run took 3.3 seconds in Safari's engine on GitHub's busy machine. In our timings there, a search during map drawing took up to 2.3 seconds, and 1.6 without it |
 | 2026-12-26 | Owner: the table of every report is for admins only, so it is not part of the site. It was at `/reports` in the test copy for part of the day, and was never public | It is for checking the data, not for visitors |
 | 2026-12-26 | Owner: the public project starts as a clean copy of the code and saved data. The first repository stays private | Its old issues and pull requests can't be deleted, and they were working notes |
+| 2026-12-26 | Before going public, two outside reviews led to four changes. A corner's pin uses the city's point only within 30 meters of both streets, not 300. The site is built away from the Cloudflare key. The `live` tag must be on `main`. A release fetches fresh data, so it waits if the city's data is down | A point farther off can be someone's house (20 of 2,417 corner pins moved, and none was lost). The rest close ways to steal the key or skip review |
+| 2026-12-26 | Only collaborators can open pull requests, and approved work comes only from issues the owner opened | Strangers can still suggest things in an issue, but can't put code or changed text in front of an agent |
