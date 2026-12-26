@@ -255,7 +255,7 @@ function toReport(row: Row, streets: Streets, today: string, toWaterBoard: Set<s
     ...(updated >= created && updated <= today && { updated }),
     // 311 names Public Works even on reports it sent on. Only Public Works' own list says when that was to the water board.
     ...(open && row.responsible_agency === 'Department of Public Works' && { agency: 'Public Works' }),
-    ...(label === 'Referred to External Agency' && toWaterBoard.has(row.service_request!.split('-')[1]!) && { agency: 'Sewerage & Water Board' }),
+    ...(!open && label === 'Referred to External Agency' && toWaterBoard.has(row.service_request!.split('-')[1]!) && { agency: 'Sewerage & Water Board' }),
   }
 }
 

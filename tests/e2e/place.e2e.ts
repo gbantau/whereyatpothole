@@ -142,6 +142,12 @@ test('reports dated 2019 never claim a number of days or a month', async ({ page
   await expect(page.locator('main')).not.toContainText(/\d days|May/)
 })
 
+test('a report dated 2019 but sent on later counts from the day it was sent', async ({ page }) => {
+  await at(page, [{ id: '2019-900009', status: 'sent_elsewhere', detail: 'Referred to External Agency', created: '2019-05-01', closed: '2026-12-13' }])
+  await page.goto(CANAL)
+  await expect(page.getByRole('img', { name: '10 days with another agency' })).toBeVisible()
+})
+
 test('no word or date is split when text is at 200%', async ({ page }) => {
   await page.goto('/spot/100-block-of-n-hennessey-st')
   await page.getByText('Other ways to push').click()

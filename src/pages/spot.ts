@@ -62,12 +62,13 @@ function tracker(lead: Report, asOf: string, summary: Summary, project: Project)
   const [open, sent] = [status === 'open', status === 'sent_elsewhere']
   const days = age((sent && closed) || created, asOf)
   const who = agency ? words.track.with[agency] : !sent ? words.track.waiting : detail === OWNER ? words.track.withOwner : words.track.withOther
-  const label = isAncient(lead) ? `${words.spot.since2019}, ${who}` : `${daysWord(days)} ${who}`
+  const ancient = isAncient(lead) && !(sent && closed)
+  const label = ancient ? `${words.spot.since2019}, ${who}` : `${daysWord(days)} ${who}`
   const stop = (kind: string, name: string, note: string) => el('li', {}, dot(kind), el('strong', {}, name), el('span', {}, note))
   const step = nextStep(lead, days, project)
   return el('div', { class: 'card track' },
-    (open || sent) && el('div', { class: 'tally', role: 'img', 'aria-label': isAncient(lead) ? label : `${number(days)} ${label}` },
-      !isAncient(lead) && tiles(number(days)), el('strong', {}, label)),
+    (open || sent) && el('div', { class: 'tally', role: 'img', 'aria-label': ancient ? label : `${number(days)} ${label}` },
+      !ancient && tiles(number(days)), el('strong', {}, label)),
     el('ol', {},
       stop('done', words.track.reported, madeOn(lead)),
       stop(open ? ageKind(days) : closedKind(status), detail, updated ? fill(words.track.updated, { month: month(updated) }) : closed ? month(closed) : ''),

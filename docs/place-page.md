@@ -30,7 +30,7 @@ Someone who reported a pothole, or keeps dodging one. They want to know where it
 
 - The oldest open report. With none open, the newest closing.
 - Someone who looks up a 311 number sees that report, if it is open or was sent to another agency. Otherwise one line says what happened to theirs and whether anything here is still open, and the tracker follows the place.
-- If another report here is still open, or was sent on, one line says so.
+- If an open report leads and another was sent on, one line says so, and the other way around.
 - If a report from before 2023 leads, one line says our totals start in 2023, because its wait can be longer than the one on the map.
 
 ## The next step
@@ -80,7 +80,7 @@ It shows as "usually 9 months", or "usually over a year" past 365 days or when h
 | Public Works' list is down | "days with another agency", and the button to ask 311 who |
 | No council district | No usual wait, and after a year the button calls 311 |
 | An open report the city gives to no agency, or another one | "days waiting" |
-| Reports dated 2019 | "Since 2019 or earlier, with Public Works", and no number of days |
+| Reports dated 2019 | "Since 2019 or earlier, with Public Works", and no number of days. One that was sent on later counts from that day |
 | Map doesn't load | Everything else still works |
 
 ## Phone numbers

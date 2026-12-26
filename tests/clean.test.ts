@@ -293,6 +293,7 @@ test('names who has a report only when the city says so', () => {
   // 311 still names Public Works on a report it sent on, so that is never repeated.
   expect(agency(sent)).toBe('Sewerage & Water Board')
   expect(agency({ ...sent, service_request: '2026-1000002' })).toBeUndefined()
+  expect(agency({ ...sent, request_status: 'Pending' })).toBe('Public Works')
   for (const status of ['Resolved', 'Referred to Property Owner']) expect(agency({ ...sent, status })).toBeUndefined()
 })
 
