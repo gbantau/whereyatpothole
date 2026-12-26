@@ -20,7 +20,7 @@ function credited(index: number) {
 }
 
 /** A question that opens to its answer. */
-export const fold = (title: string, ...answer: Node[]) => el('details', {}, el('summary', {}, title), ...answer)
+export const fold = (title: string, ...answer: (Node | false)[]) => el('details', {}, el('summary', {}, title), ...answer)
 
 const paragraph = (text: string) => el('p', {}, text)
 

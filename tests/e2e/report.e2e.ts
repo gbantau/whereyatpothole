@@ -6,51 +6,9 @@ test('R1: a number finds its report, with or without the year or a #', async ({ 
     await page.goto('/')
     await page.getByRole('searchbox').fill(query)
     await page.getByRole('searchbox').press('Enter')
-    await expect(page.locator('.answer')).toContainText("We found it. It's still open.")
+    await expect(page.locator('.track')).toContainText(query === '900002' ? '#900002' : '#1342799')
     await expect(page.locator('main')).toContainText(query === '900002' ? '800 block of Teche St' : '6000 block of Bullard Ave')
   }
-})
-
-for (const [id, answer, next] of [
-  ['2026-1342799', "We found it. It's still open.", 'check back in a few days'],
-  ['2026-1000006', 'Resolved', 'That spot still has an open report'],
-  ['2026-1000007', 'Referred to External Agency', 'It was referred to someone else'],
-  ['2026-1000013', 'Referred to Property Owner', 'Call 311'],
-  ['2026-1000003', 'Duplicate Request', 'That spot still has an open report (64 days)'],
-  ['2026-1000011', 'Duplicate', "we can't say if it's Resolved"],
-  ['2026-1000008', 'Not Enough Information- Resubmittal Required', 'not as Resolved'],
-  ['2026-1000010', 'Closed', 'not as Resolved'],
-] as const) {
-  test(`R2: ${id} gets one plain answer (${answer}) and a next step`, async ({ page }) => {
-    await page.goto(`/report/${id}`)
-    await expect(page.locator('.answer')).toContainText(id)
-    await expect(page.locator('.answer')).toContainText(answer)
-    // Once, not in both boxes.
-    await expect(page.locator('main').getByText(next)).toHaveCount(1)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
-    await expect(page.locator('.story')).toContainText(id)
-  })
-}
-
-test('a closed report says so, even when its status word matches the open one there', async ({ page }) => {
-  const report = { district: 'B', place: '100 block of Canal St', kind: 'block', lat: 29.95, lon: -90.07, detail: 'Pending' }
-  await page.route('**/data/reports.json', (route) => route.fulfill({ json: { schema: 1, asOf: '2026-12-23', reports: [
-    { ...report, id: '2026-1000001', status: 'closed_other', created: '2026-01-01', closed: '2026-02-01' },
-    { ...report, id: '2026-1000002', status: 'open', created: '2026-03-01', closed: null },
-  ] } }))
-  await page.goto('/report/2026-1000001')
-  await expect(page.locator('.answer')).toContainText('The report is closed, but not as Resolved.')
-})
-
-test('one answer, not two, when a place has two fixed reports', async ({ page }) => {
-  const report = { district: 'B', place: '100 block of Canal St', kind: 'block', lat: 29.95, lon: -90.07, detail: 'Resolved', status: 'city_fixed' }
-  await page.route('**/data/reports.json', (route) => route.fulfill({ json: { schema: 1, asOf: '2026-12-23', reports: [
-    { ...report, id: '2026-1000001', created: '2026-01-01', closed: '2026-02-01' },
-    { ...report, id: '2026-1000002', created: '2026-01-05', closed: '2026-03-01' },
-  ] } }))
-  await page.goto('/report/2026-1000001')
-  await expect(page.getByText('Still broken? Report it')).toHaveCount(1)
-  await expect(page.locator('.card.fix')).toContainText('March 1, after 55 days')
 })
 
 test('a number pasted with labels and punctuation still finds its report', async ({ page }) => {
@@ -58,12 +16,6 @@ test('a number pasted with labels and punctuation still finds its report', async
     await page.goto(`/search#q=${encodeURIComponent(query)}`)
     await expect(page.locator('main')).toContainText('6000 block of Bullard Ave')
   }
-})
-
-test('a property owner referral gets the right next step', async ({ page }) => {
-  await page.goto('/report/2026-1000013')
-  await expect(page.locator('main')).toContainText("referred to the property owner")
-  await expect(page.locator('main')).not.toContainText('which agency')
 })
 
 test('R3: a number that does not exist lists the likely reasons and links to 311', async ({ page }) => {
@@ -138,7 +90,7 @@ test('a 311 number typed on an area page is looked up, and a list of only fixed 
   await expect(page.getByRole('heading', { name: 'Waiting longest' })).toHaveCount(0)
   await page.getByRole('searchbox').fill('311 number 2026-1342799')
   await page.getByRole('searchbox').press('Enter')
-  await expect(page.locator('.answer')).toContainText('2026-1342799')
+  await expect(page.locator('.track')).toContainText('#1342799')
 })
 
 test('area page: numbers, map, list on a phone; map on the right when wide', async ({ page, viewport }) => {

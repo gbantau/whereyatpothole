@@ -44,14 +44,16 @@ Written before the build, so "done" is decided before anyone is tempted to call 
 | P7 | Any street page | A street map centered on that spot, with dots that match the data and use the list's colors |
 | P8 | Any area page | A street map with every place the page counts, and none from another district |
 | P9 | Tap a pin | The place, how long it has been open, and its status |
-| P10 | Street and area pages at 390px and 1280px | Street page on a phone: wait, map, story. Area page on a phone: numbers, map, list. Wide: map on the right, filling the window. The map shows before any scrolling, even at 813 by 597 |
+| P10 | Street and area pages at 390px and 1280px | Street page on a phone: tracker, folds, map. Area page on a phone: numbers, map, list. Wide: map on the right, filling the window. The map shows before any scrolling, even at 813 by 597 |
 | P11 | A report with no location | In the list, marked "not on the map" |
 | P12 | Home, before any data arrives | Search is there and works. The map loads last |
 | P5 | Map blocked | The page says so, and the list still does the job |
-| P6 | A spot with one open and one fixed report | Shows both. Days open is from the oldest open one |
+| P6 | A spot with one open and one fixed report | Leads with the oldest open one, and lists both when unfolded |
+| P13 | Each situation in the next-step table of [place-page.md](place-page.md) | Who has it, three stops and that one step |
+| P14 | Public Works' list is down | The update goes on. Pages say "another agency" |
 | **Find my report** | | |
 | R1 | `2026-1342799`, `1342799`, `#2026-1342799` | The same report. Six-digit numbers work too |
-| R2 | One request for each status | One plain answer and a next step, on its street page |
+| R2 | One request for each status | Its status and one next step, on its street page |
 | R3 | A number that doesn't exist | Likely reasons, and a link to 311 |
 | **Score** | | |
 | S1 | 675, 1,500 and 1,800 in a week | Behind, met, and 300 over |

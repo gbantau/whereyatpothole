@@ -70,9 +70,9 @@ The site never changes a number to please or to criticize anyone.
 1. Opens the site and sees one search box and a “Near me” button first.
 2. Types a street, taps “Near me”, taps a dot on the map or picks one of five areas.
 3. Sees every matching place, with how long it has waited.
-4. Taps one to see its whole story.
+4. Taps one to see where it stands, who has it and what to do next.
 
-Every place's page also links to the city's map of planned street work. If a place our totals count as waiting is on a city street project that has dates, the page also shows the project's name, phase and dates in the city's own words. It says the dates are for the whole project and may not include this pothole. Projects with no dates, plans whose end has passed, and completed projects are left out. See "Street projects" in [data.md](data.md).
+Every waiting place's page also links to the city's map of planned street work. If a place our totals count as waiting is on a city street project that has dates, the page also shows the project's name, phase and dates in the city's own words. It says the dates are for the whole project and may not include this pothole. Projects with no dates, plans whose end has passed, and completed projects are left out. See "Street projects" in [data.md](data.md).
 
 *If it goes wrong:* a street with no reports says “No reports here” and offers the report button. A misspelled street suggests close matches.
 
@@ -94,7 +94,7 @@ Every place's page also links to the city's map of planned street work. If a pla
 
 **4. Report a new pothole (anyone)**
 
-1. Taps “Report a pothole”, which is at the top of every page.
+1. Taps “Report a pothole”, which is at the top of every page but a place's. There, the next step or "Send a photo" goes to the same form.
 2. Goes to the city’s 311 form in a new tab and gets a request number there.
 
 *If the 311 form is down,* people can call 311 or 504-539-3266. The number is on every page that can't find or load a report.
@@ -113,17 +113,17 @@ The [layout mock-up](https://claude.ai/artifact/2gz68vr1jZcunZZ27q9ok3) shows ev
 
 ### Every page
 
-- The top bar stays in view: the name in street tiles, Map, Scoreboard, Why? and a "Report a pothole" button. On a phone, the cone alone is the way home.
+- The top bar stays in view: the name in street tiles, Map, Scoreboard, Why? and a "Report a pothole" button. A place's page hides that button, because its next step covers it. On a phone, the cone alone is the way home.
 - **Pages with a map share one layout.** Wide: the details are a panel on the left, and the map fills the rest of the window and stays put. Phone: the answer first, then the map, then the list. By keyboard, the list always comes before the map's own buttons.
 - Links to other sites open a new tab, show ↗ and say so to screen readers.
-- The bottom line gives the date of the 311 data and says the site is not connected to the city.
+- The bottom line links to the city's 311 data, gives its date and says the site is not connected to the city.
 
 ### Which reports count
 
 The owner chose this on December 26, 2026. The map, "Near me", the area pages, Scoreboard and the front page's 311 numbers count reports made from January 1, 2023 on, however they were closed. The city's lookup site opened every 2023 report we tried and none from before.
 
 - Older reports are left out of those numbers. Scoreboard says how many are still open, and how many were resolved since the goal began.
-- Search and each place's own page keep them. A place's page says when it has reports the totals leave out. Its wait still counts from the oldest open report, so it can be longer than the map's.
+- Search and each place's own page keep them. A place's page says so when an older report leads it. Its wait counts from the oldest open report, so it can be longer than the map's.
 
 ### Home
 
@@ -144,13 +144,11 @@ Blue and gray places, and places resolved more than a year ago, show in search a
 
 ### Street page
 
-The place, how many days it has waited, and "The story so far": every report there, oldest first, with its status now, the date the city closed it, the date it was reported and its 311 number. The dot's color matches the status. A report from 2023 on links to its own page on the city's 311 site, which has the city's notes. If an earlier report was closed and a neighbor reported it again, the count starts at the new report and says "since it was reported again". The map is centered on the place, which is ringed.
-
-A place with nothing open says the city's own status, such as "Resolved" with the date and how long it took, or "Referred to External Agency". Both offer the report button or 311's phone number.
+Works like tracking a package: how many days, who has it, three stops (reported, now, next) and one next step. The other reports here, the street project and other ways to push are folded. The full design is in [place-page.md](place-page.md). The map is centered on the place, which is ringed.
 
 A report that names only a street counts as one location with others on that street that name no block.
 
-**Looking up a 311 number** opens the same page with one plain answer on top: still open, or the city's own closing status, or "We don't see that one yet" with the likely reasons. A combined report says whether that place still has an open report.
+**Looking up a 311 number** opens the same page. If that report is closed, one line gives the city's own status and says whether anything here is still open. A number we don't have gets "We don't see that one yet" with the likely reasons.
 
 Reports dated 2019 look like older records that were all given one date. The site says "since 2019 or earlier" for them.
 
@@ -205,7 +203,7 @@ The rule for every failure is the same: show the last good data, say how old it 
 | Report has no map point | Counts, and appears in the list, marked "Not on the map" |
 | Report has no place we can name | Can be looked up by its number, but is in no count of locations |
 | Location is outside the city | Left off the map and logged for review |
-| Marked resolved but still broken | Offers the report button |
+| Marked resolved but still broken | Offers "Still a hole? Report it again" |
 | Reopened request | Returns to open and keeps its original report date |
 | Map fails to load | The list is already on the page. The map's space says it couldn't load |
 | Our own data file fails to load | Says so, offers "Try again", and shows no numbers |
@@ -247,7 +245,7 @@ Letters are Outfit. Tiles are Barlow Semi Condensed. Both are hosted on our site
 - Every report lookup ends in one plain answer.
 - The five areas get the same space. Areas are not ranked.
 - If “Near me” is refused, the site asks for a street instead.
-- A street page lists every report there, so a fixed or referred one is never hidden behind an open one.
+- A street page lists every report there, one tap away, and says when another was referred.
 - Reports on the same block can be different potholes, and the page says so.
 - Search accepts a request number with or without the year, spaces or a # sign. Older numbers have six digits after the year.
 

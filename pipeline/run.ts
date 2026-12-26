@@ -1,7 +1,7 @@
 // The daily job: fetch, clean, check, write. It prints counts and our own messages, never city text.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { addDays, isCounted, today } from '../src/data.ts'
-import { FIELDS, PROJECT_FIELDS, cityPoint, clean, isKnownLabel, readStreets, type ProjectRow, type Report, type Row, type StreetRow } from './clean.ts'
+import { FIELDS, PROJECT_FIELDS, cityPoint, clean, isKnownLabel, readStreets, reportNumbers, type ProjectRow, type Report, type Row, type StreetRow } from './clean.ts'
 import { toProjects } from './projects.ts'
 import { oddChanges, published, summarize, type Summary } from './summarize.ts'
 
@@ -23,6 +23,20 @@ export async function fetchRows<T>(what: string, dataset: string, select: string
   return rows
 }
 
+/** Public Works' own list says which reports it sent to the water board. Only their numbers are asked for. Its notes name staff.
+ *  Extra detail, so losing it doesn't stop the update. */
+async function sentToWaterBoard() {
+  const url = new URL('https://maps.nola.gov/server/rest/services/OpenGov/OpenGov_Requests/MapServer/0/query')
+  url.search = new URLSearchParams({
+    where: "ResponseNotes LIKE '%Referred to SWB%'", outFields: 'RequestID_311', orderByFields: 'OBJECTID DESC', returnGeometry: 'false', f: 'json',
+  }).toString()
+  const reply = await fetch(url, { signal: AbortSignal.timeout(30_000) }).then((response) => response.json()).catch(() => null)
+  const numbers = reportNumbers(Array.isArray(reply?.features) ? reply.features : [])
+  console.log(numbers.size ? `Sent to the water board: ${numbers.size} numbers` : "Warning: no usable list of what went to the water board")
+  if (reply?.exceededTransferLimit) console.log('Warning: the water board list is cut off, so its oldest are missing')
+  return numbers
+}
+
 /** A second look at the output, so a mistake in clean.ts can't publish a name. */
 export function assertNothingPrivate(reports: Report[], names: Set<string>) {
   const safe = ({ place }: Report) => {
@@ -39,15 +53,12 @@ async function update(folder: string, today: string, acceptReason: string) {
     'Street file', 'fdkj-rjrv', 'centerlineid,fullnameabv,fromleft,toleft,fromright,toright,the_geom',
   )
   if (streetRows.length < 25_000) throw new Error('Street file: too few rows')
-  const rows = await fetchRows<Row>(
-    '311', '2jgv-pqrq', FIELDS.join(),
-    POTHOLES,
-  )
+  const rows = await fetchRows<Row>('311', '2jgv-pqrq', FIELDS.join(), POTHOLES)
   if (!rows.length) throw new Error('311: empty reply')
   if (rows.filter(cityPoint).length < rows.length * 0.9) throw new Error('311: too few map points')
 
   const streets = readStreets(streetRows)
-  const reports = clean(rows, streets, today)
+  const reports = clean(rows, streets, today, await sentToWaterBoard())
   assertNothingPrivate(reports, new Set(streets.names.values()))
   // Extra detail, so the city dropping this table doesn't stop the update. Pages then show only the link to its map.
   const projectRows = await fetchRows<ProjectRow>('Street projects', 'u5mk-y9z4', PROJECT_FIELDS.join(), "current_phase in('Planned','Construction')")

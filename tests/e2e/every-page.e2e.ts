@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs'
 import { SPOT, expect, test } from './site.ts'
 
 const PAGES = ['/', SPOT, '/search#q=Napoleon', '/near', '/search#q=2026-9999999', '/report/2026-1342799', '/area/b', '/scoreboard', '/why', '/nothing-here']
+/** A place's next step replaces the top bar's report button. */
+const hasTracker = (path: string) => path === SPOT || path === '/report/2026-1342799'
 // From the security plan, not public/_headers, so loosening a rule means changing both on purpose.
 const HEADERS = [...readFileSync('docs/security.md', 'utf8').matchAll(/^ {2}([\w-]+): (.+)$/gm)]
 
@@ -27,12 +29,13 @@ for (const path of PAGES) {
     expect(violations.filter(({ impact }) => impact === 'serious' || impact === 'critical')).toEqual([])
   })
 
-  test(`E9: ${path} keeps "Report a pothole" in view, and every outside link opens a new tab and says so`, async ({ page }) => {
+  test(`E9: ${path} keeps "Report a pothole" in view, except on a place's page, and every outside link opens a new tab and says so`, async ({ page }) => {
     await page.goto(path)
-    await expect(page.getByRole('link', { name: 'City 311 data' }).last()).toBeVisible()
+    await expect(page.getByRole('link', { name: "Source: the city's 311 data" }).last()).toBeVisible()
     await page.evaluate(() => scrollTo(0, document.body.scrollHeight))
-    const report = page.locator('header').getByRole('link', { name: 'Report a pothole' })
-    await expect(report).toBeInViewport({ ratio: 1 })
+    const report = page.locator('header a', { hasText: 'Report a pothole' })
+    if (hasTracker(path)) await expect(report).toBeHidden()
+    else await expect(report).toBeInViewport({ ratio: 1 })
     // Checked, never opened: it is the city's real form.
     await expect(report).toHaveAttribute('href', 'https://nola311.org/service-request')
     if (await page.locator('.map').count()) await expect(page.locator('.map')).toHaveAttribute('data-pins', /./, { timeout: 20_000 })
@@ -46,7 +49,7 @@ for (const path of PAGES) {
 test('E3: data more than 5 days old gets a dated notice on every page', async ({ page }) => {
   await page.clock.setFixedTime('2026-12-28T18:00:00Z')
   await page.goto(SPOT)
-  await expect(page.locator('.card').first()).toBeVisible()
+  await expect(page.locator('.track')).toBeVisible()
   await expect(page.locator('.notice')).toHaveCount(0)
   await page.clock.setFixedTime('2026-12-29T18:00:00Z')
   for (const path of PAGES) {
@@ -57,9 +60,9 @@ test('E3: data more than 5 days old gets a dated notice on every page', async ({
   }
 })
 
-test('the top bar sits in the same place on every page', async ({ page }) => {
+test('the top bar sits in the same place on every page that has all of it', async ({ page }) => {
   const spots = new Set<string>()
-  for (const path of PAGES) {
+  for (const path of PAGES.filter((path) => !hasTracker(path))) {
     await page.goto(path)
     await expect(page.locator('footer')).toBeVisible()
     await page.evaluate(() => document.fonts.ready)

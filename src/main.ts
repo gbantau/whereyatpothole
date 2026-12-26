@@ -5,7 +5,7 @@ import { el, fill, icon, link, out, setTitle, tiles, words } from './dom.ts'
 import { areaPage } from './pages/area.ts'
 import { home, near, results } from './pages/find.ts'
 import { scoreboard } from './pages/score.ts'
-import { reportPage, spotPage } from './pages/spot.ts'
+import { spotPage } from './pages/spot.ts'
 import { why } from './pages/why.ts'
 import { DATA_URL, REPORT_URL, message } from './parts.ts'
 import type { Counts } from './score.ts'
@@ -37,7 +37,7 @@ function route(): Page {
   if (first === 'search') return results()
   if (first === 'near') return near
   if (first === 'spot') return spotPage(second)
-  if (first === 'report') return reportPage(second)
+  if (first === 'report') return results(second)
   if (first === 'area') return areaPage(second) ?? notFound
   if (first === 'scoreboard') return scoreboard
   if (first === 'why') return why

@@ -1,6 +1,7 @@
 // The only door out for city data. Nothing from a raw row leaves memory except what this file returns.
 import places from '../data/places.json' with { type: 'json' }
 import streetNotes from '../data/streets.json' with { type: 'json' }
+import { lastDay } from '../src/data.ts'
 import { distance } from '../src/search.ts'
 
 /** Blocks the owner looked up by hand, by request number. */
@@ -23,6 +24,10 @@ export type Report = {
   detail: string
   created: string
   closed: string | null
+  /** The day the city last changed a report that is still open. */
+  updated?: string
+  /** Who has it, when the city says. */
+  agency?: 'Public Works' | 'Sewerage & Water Board'
 }
 type Point = [lon: number, lat: number]
 export type Piece = { id: number; name: string; hundred: number; line: Point[]; length: number }
@@ -35,13 +40,17 @@ export const FIELDS = [
   'status',
   'date_created',
   'case_close_date',
+  'date_modified',
+  'responsible_agency',
   'address_councildis',
   'final_address',
   'latitude',
   'longitude',
 ] as const
 
-const OPEN_LABELS = ['Pending', 'Inspected', 'Reviewed', 'Scheduled', 'Need Further Information from Resident', 'Reopen']
+/** Labels we know that say nothing more about how a report was closed. */
+const OTHER_LABELS = ['Pending', 'Inspected', 'Reviewed', 'Scheduled', 'Need Further Information from Resident', 'Reopen',
+  'Not Enough Information- Resubmittal Required', 'Captured by Project', 'Invalid Case', 'Unfounded', 'Question Answered']
 const CLOSED_LABELS: Record<string, Status> = {
   Resolved: 'city_fixed',
   'Referred to External Agency': 'sent_elsewhere',
@@ -50,13 +59,6 @@ const CLOSED_LABELS: Record<string, Status> = {
   'Wrong Agency': 'sent_elsewhere',
   'Duplicate Request': 'duplicate',
   'Duplicate Case': 'duplicate',
-  'Not Enough Information- Resubmittal Required': 'closed_other',
-  'Captured by Project': 'closed_other',
-  'Invalid Case': 'closed_other',
-  Unfounded: 'closed_other',
-  'Question Answered': 'closed_other',
-  Inspected: 'closed_other',
-  Reviewed: 'closed_other',
 }
 const ID = /^(\d{4}-\d{6,7}|\d{12})$/
 const DATE = /^\d{4}-\d\d-\d\dT/
@@ -64,11 +66,13 @@ const DATE = /^\d{4}-\d\d-\d\dT/
 export const simple = (text = '') =>
   text.normalize('NFD').toUpperCase().replace(/[.'\u0300-\u036f]/g, '').replace(/\bSAINT\b/g, 'ST').replace(/\s+/g, ' ').trim()
 
-export const isKnownLabel = (label = 'Pending') => OPEN_LABELS.includes(label) || Object.hasOwn(CLOSED_LABELS, label)
+export const isKnownLabel = (label = 'Pending') => OTHER_LABELS.includes(label) || Object.hasOwn(CLOSED_LABELS, label)
 
 export function meters([lon1, lat1]: Point, [lon2, lat2]: Point) {
   return Math.hypot((lon1 - lon2) * 96_300, (lat1 - lat2) * 111_320)
 }
+
+const partWay = (a: Point, b: Point, part: number): Point => [a[0] + (b[0] - a[0]) * part, a[1] + (b[1] - a[1]) * part]
 
 /** How far a point is from the nearest part of a street. */
 function metersTo(line: Point[], point: Point) {
@@ -76,8 +80,7 @@ function metersTo(line: Point[], point: Point) {
     const start = line[i]!
     const [x, y] = [(end[0] - start[0]) * 96_300, (end[1] - start[1]) * 111_320]
     const along = ((point[0] - start[0]) * 96_300 * x + (point[1] - start[1]) * 111_320 * y) / (x * x + y * y || 1)
-    const part = Math.max(0, Math.min(1, along))
-    return meters(point, [start[0] + (end[0] - start[0]) * part, start[1] + (end[1] - start[1]) * part])
+    return meters(point, partWay(start, end, Math.max(0, Math.min(1, along))))
   }))
 }
 
@@ -87,10 +90,7 @@ function middle(line: Point[], left = lengthOf(line) / 2): Point {
   for (const [i, end] of line.slice(1).entries()) {
     const start = line[i]!
     const step = meters(start, end)
-    if (step >= left && step > 0) {
-      const part = left / step
-      return [start[0] + (end[0] - start[0]) * part, start[1] + (end[1] - start[1]) * part]
-    }
+    if (step >= left && step > 0) return partWay(start, end, left / step)
     left -= step
   }
   return line[0]!
@@ -145,8 +145,7 @@ const has = (text: string, name: string) => ` ${text} `.includes(` ${name} `)
 
 /** Where two streets meet, or null when they don't. 30 meters allows for a neutral ground. */
 function crossing(a: Point[][], b: Point[][]): Point | null {
-  const along = a.flatMap((line) => line.slice(1).flatMap((end, i) => Array.from({ length: 21 }, (_, step): Point =>
-    [line[i]![0] + (end[0] - line[i]![0]) * step / 20, line[i]![1] + (end[1] - line[i]![1]) * step / 20])))
+  const along = a.flatMap((line) => line.slice(1).flatMap((end, i) => Array.from({ length: 21 }, (_, step) => partWay(line[i]!, end, step / 20))))
   const [best] = along.map((point) => ({ point, away: Math.min(...b.map((line) => metersTo(line, point))) })).sort((x, y) => x.away - y.away)
   return best && best.away <= 30 ? best.point : null
 }
@@ -224,7 +223,7 @@ export function cityPoint({ latitude, longitude }: Row): Point | null {
 
 const round = (degrees: number) => Math.round(degrees * 1e5) / 1e5
 
-function toReport(row: Row, streets: Streets): Report {
+function toReport(row: Row, streets: Streets, today: string, toWaterBoard: Set<string>): Report {
   const answer = ANSWERS[row.service_request!]
   const lost = isStandIn(row)
   const { place, kind, point } = locate(answer ?? row.final_address, lost ? null : cityPoint(row), streets, !answer)
@@ -232,6 +231,8 @@ function toReport(row: Row, streets: Streets): Report {
   const open = row.request_status === 'Pending' || label === 'Reopen'
   const created = row.date_created!.slice(0, 10)
   const closed = open ? undefined : row.case_close_date?.slice(0, 10)
+  const status = open ? 'open' : Object.hasOwn(CLOSED_LABELS, label) ? CLOSED_LABELS[label]! : 'closed_other'
+  const updated = open && DATE.test(row.date_modified ?? '') ? row.date_modified!.slice(0, 10) : ''
   return {
     id: row.service_request!,
     district: !lost && /^[A-E]$/.test(row.address_councildis ?? '') ? row.address_councildis! : null,
@@ -239,14 +240,22 @@ function toReport(row: Row, streets: Streets): Report {
     kind,
     lat: point && round(point[1]),
     lon: point && round(point[0]),
-    status: open ? 'open' : Object.hasOwn(CLOSED_LABELS, label) ? CLOSED_LABELS[label]! : 'closed_other',
+    status,
     detail: isKnownLabel(label) ? label : row.request_status!,
     created,
     closed: closed ? (closed < created ? created : closed) : null,
+    ...(updated >= created && updated <= today && { updated }),
+    // 311 names Public Works even on reports it sent on. Only Public Works' own list says when that was to the water board.
+    ...(open && row.responsible_agency === 'Department of Public Works' && { agency: 'Public Works' }),
+    ...(!open && label === 'Referred to External Agency' && toWaterBoard.has(row.service_request!.split('-')[1]!) && { agency: 'Sewerage & Water Board' }),
   }
 }
 
-export function clean(rows: Row[], streets: Streets, today: string): Report[] {
+/** The report numbers in Public Works' list of what it sent to the water board. It leaves the year off most of them. */
+export const reportNumbers = (rows: { attributes?: { RequestID_311?: unknown } }[]) =>
+  new Set(rows.flatMap(({ attributes }) => String(attributes?.RequestID_311).match(/\b\d{6,7}\b/g) ?? []))
+
+export function clean(rows: Row[], streets: Streets, today: string, toWaterBoard = new Set<string>()): Report[] {
   const bad = rows.filter(
     (row) =>
       row.request_reason !== 'Pothole' ||
@@ -256,7 +265,7 @@ export function clean(rows: Row[], streets: Streets, today: string): Report[] {
       (row.case_close_date && !DATE.test(row.case_close_date)),
   )
   if (bad.length) throw new Error(`${bad.length} of ${rows.length} rows are not potholes, or lack a number, state or date`)
-  return rows.map((row) => toReport(row, streets))
+  return rows.map((row) => toReport(row, streets, today, toWaterBoard))
     .filter(({ created, closed }) => created <= today && (closed ?? '') <= today)
     // In one order, so the totals and the site settle ties alike.
     .sort((a, b) => (a.id < b.id ? -1 : 1))
@@ -269,9 +278,6 @@ export type Project = { name: string; phase: string; start: string; end: string 
 const QUARTER = /^(?:Jan-Mar|Apr-Jun|Jul-Sep|Oct-Dec) \d{4}$/
 const projectDate = (text = '') =>
   QUARTER.test(text) ? text : text.replace(/^(\d\d)\/(\d\d)\/(\d{4})$/, '$3-$1-$2').match(/^\d{4}-\d\d-\d\d$/)?.[0]
-/** The last day of a quarter, or the day itself, to compare as text. */
-const lastDay = (date: string) =>
-  QUARTER.test(date) ? `${date.slice(-4)}-${{ Mar: '03', Jun: '06', Sep: '09', Dec: '12' }[date.slice(4, 7)]}-31` : date
 // The name is the city's own text, so anything like an email or a house number is left out.
 const isProjectName = (name = '') => /^[\w .,&()/#'-]{3,120}$/.test(name) && !/(?<![A-Z\d])\d{2,5} +[A-Z]/i.test(name)
 

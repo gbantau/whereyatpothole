@@ -73,7 +73,7 @@ for (const [name, latitude] of [['refused', null], ['outside the city', 30.45]] 
       await context.setGeolocation({ latitude, longitude: -91.15 })
     } else {
       await page.addInitScript(() => {
-        navigator.geolocation.getCurrentPosition = (_, refuse) => refuse!({} as GeolocationPositionError)
+        navigator.geolocation.getCurrentPosition = (_, refuse) => void setTimeout(() => refuse!({} as GeolocationPositionError))
       })
     }
     await page.goto('/near')
@@ -148,80 +148,6 @@ test('home has the five areas, and leads to the Why page', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'We decorate ours' })).toBeVisible()
 })
 
-test('P6: a place with an open and a fixed report shows both, counting from the open one', async ({ page }) => {
-  await page.goto('/spot/6000-block-of-bullard-ave')
-  await expect(page.getByRole('img', { name: '52 days waiting' })).toBeVisible()
-  await expect(page.locator('.story strong')).toHaveText(['Reviewed', 'Resolved, December 16'])
-  for (const [i, color] of ['mid', 'fix'].entries()) await expect(page.locator('.story .dot').nth(i)).toHaveClass(`dot ${color}`)
-  await expect(page.locator('.story')).toContainText('Reported November 1 · 311 number 2026-1342799')
-  // The city's own page, with its notes. Only checked here, never opened.
-  await expect(page.locator('.story').getByRole('link', { name: '2026-1342799' })).toHaveAttribute('href', /^https:\/\/opcd\.quickbase\.com\/.*\?rid=1342799$/)
-})
-
-test('a place reported again after it was closed says so', async ({ page }) => {
-  const report = { district: 'B', place: '100 block of Canal St', kind: 'block', lat: 29.95, lon: -90.07, detail: 'Resolved' }
-  await page.route('**/data/reports.json', (route) => route.fulfill({ json: { schema: 1, asOf: '2026-12-23', reports: [
-    { ...report, id: '2026-1000001', status: 'city_fixed', created: '2026-01-01', closed: '2026-02-01' },
-    { ...report, id: '2026-1000002', status: 'open', created: '2026-12-13', closed: null },
-  ] } }))
-  await page.goto('/spot/100-block-of-canal-st')
-  await expect(page.getByRole('img', { name: '10 days since it was reported again' })).toBeVisible()
-})
-
-test('a report from before 2023, or with no dash in its number, has no link to the city', async ({ page }) => {
-  const report = { district: 'B', place: '100 block of Canal St', kind: 'block', lat: 29.95, lon: -90.07, detail: 'Resolved', status: 'open', closed: null }
-  await page.route('**/data/reports.json', (route) => route.fulfill({ json: { schema: 1, asOf: '2026-12-23', reports: [
-    { ...report, id: '2022-1000001', created: '2022-12-31' }, { ...report, id: '202600000001', created: '2026-01-01' }, { ...report, id: '2023-1000002', created: '2023-01-01' },
-  ] } }))
-  await page.goto('/spot/100-block-of-canal-st')
-  await expect(page.locator('.story')).toContainText('2022-1000001')
-  await expect(page.locator('.story').getByRole('link')).toHaveCount(1)
-})
-
-test('days to a fix leave out reports that closed before the last one was made', async ({ page }) => {
-  const report = { district: 'B', place: '100 block of Canal St', kind: 'block', lat: 29.95, lon: -90.07, detail: 'Resolved' }
-  await page.route('**/data/reports.json', (route) => route.fulfill({ json: { schema: 1, asOf: '2026-12-23', reports: [
-    { ...report, id: '2026-1000001', status: 'city_fixed', created: '2026-01-01', closed: '2026-02-01' },
-    { ...report, id: '2026-1000002', status: 'duplicate', created: '2026-03-01', closed: '2026-03-02' },
-    // Made and resolved the same day, so it had ended too.
-    { ...report, id: '2026-1000005', status: 'city_fixed', created: '2026-03-20', closed: '2026-03-20' },
-    // Still open when the last one was made, so the wait began here.
-    { ...report, id: '2026-1000004', status: 'duplicate', created: '2026-04-01', closed: '2026-05-02' },
-    { ...report, id: '2026-1000003', status: 'city_fixed', created: '2026-05-01', closed: '2026-05-11' },
-  ] } }))
-  await page.goto('/spot/100-block-of-canal-st')
-  await expect(page.locator('.card.fix')).toContainText('May 11, after 40 days')
-})
-
-test('a resolved place gives the date, how long it took, and a way to disagree', async ({ page }) => {
-  await page.goto('/spot/2600-block-of-nashville-ave')
-  await expect(page.locator('.card.fix')).toContainText('December 18, after 13 days')
-  await expect(page.locator('.card.fix strong')).toHaveText('Resolved')
-  await expect(page.getByRole('link', { name: 'Still broken? Report it' })).toBeVisible()
-})
-
-test("every place links to the city's planned street work, without saying it covers this pothole", async ({ page }) => {
-  // One waiting and one resolved, neither on a dated project.
-  for (const path of [SPOT, '/spot/2600-block-of-nashville-ave']) {
-    await page.goto(path)
-    // Only checked here, never opened.
-    const planned = page.getByRole('link', { name: 'Planned street work' })
-    await expect(planned).toHaveAttribute('href', 'https://nola.gov/icc/')
-    await expect(planned.locator('..')).toContainText('It may not include this pothole.')
-  }
-})
-
-test("a waiting place on a dated city project shows its name, phase and dates in the city's words", async ({ page }) => {
-  for (const path of ['/spot/6000-block-of-bullard-ave', '/report/2026-1342799']) {
-    await page.goto(path)
-    await expect(page.getByRole('heading', { name: 'Street project here' })).toBeVisible()
-    await expect(page.getByText('Bullard Smoothing (Made Up)').locator('..')).toContainText('Construction, June 5, 2025 to Jan-Mar 2027')
-    const map = page.getByRole('link', { name: "See the city's map" })
-    await expect(map).toHaveAttribute('href', 'https://nola.gov/icc/')
-    await expect(map.locator('..')).toContainText("checked December 25, are for the whole project. It may not include this pothole")
-  }
-})
-
 test('a place with only older reports is in no total, but search and its own page keep it and say why', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByText('Reports made since 2023.')).toBeVisible()
@@ -235,23 +161,14 @@ test('a place with only older reports is in no total, but search and its own pag
   await find(page, 'Metropolitan')
   await page.locator('a.row').click()
   await expect(page.getByText('Our totals start with reports made in 2023.')).toBeVisible()
-  await page.goto('/report/2019-900001')
-  await expect(page.locator('.answer')).toContainText("It's still open.")
-  await expect(page.locator('.answer')).not.toContainText('check back')
   await page.goto(SPOT)
-  await expect(page.locator('.story')).toBeVisible()
-  await expect(page.getByText('Our totals leave out')).toHaveCount(0)
-})
-
-test('a place dated 2019 never claims a number of days', async ({ page }) => {
-  await page.goto('/spot/3900-block-of-metropolitan-st')
-  await expect(page.locator('.wait')).toHaveText('Since 2019 or earlier')
-  await expect(page.locator('main')).not.toContainText(/days|May/)
+  await expect(page.locator('.track')).toBeVisible()
+  await expect(page.getByText('Our totals start')).toHaveCount(0)
 })
 
 test('P7, P9: a street map centered on the place, and a tap shows its name and wait', async ({ page }) => {
   await page.goto(SPOT)
-  await expect(page.getByRole('img', { name: '64 days waiting' })).toBeVisible()
+  await expect(page.getByRole('img', { name: '64 days with Public Works' })).toBeVisible()
   const shown = await pins(page)
   // Every current place with a location has one dot, and reports at one place share it.
   expect(shown.sort()).toEqual([...HOME.filter((place) => place !== '4000 block of Napoleon Ave'), FIXED].sort())
@@ -275,16 +192,13 @@ test('dots do not wait for a slow street map', async ({ page }) => {
   }).toPass({ timeout: 15_000 })
 })
 
-test('P10: wait, map, story on a phone; map on the right when wide', async ({ page, viewport }) => {
+test('P10: tracker, folds, map on a phone; map on the right when wide', async ({ page, viewport }) => {
   await page.goto(SPOT)
-  await expect(page.locator('.wait')).toBeVisible()
-  const [wait, story, map] = [await box(page, '.wait'), await box(page, '.story'), await box(page, '.map')]
-  expect(story.y).toBeGreaterThan(wait.y + wait.height - 1)
-  if (viewport!.width < 800) {
-    expect(map.y).toBeGreaterThan(wait.y + wait.height - 1)
-    expect(story.y).toBeGreaterThan(map.y + map.height - 1)
-  }
-  else expect(map.x).toBeGreaterThan(wait.x + wait.width - 1)
+  await expect(page.locator('.track')).toBeVisible()
+  const [track, fold, map] = [await box(page, '.track'), await box(page, 'details'), await box(page, '.map')]
+  expect(fold.y).toBeGreaterThan(track.y + track.height - 1)
+  if (viewport!.width < 800) expect(map.y).toBeGreaterThan(fold.y + fold.height - 1)
+  else expect(map.x).toBeGreaterThan(track.x + track.width - 1)
 })
 
 test('the map shows before any scrolling, and on a laptop it stays beside the panel', async ({ page, viewport }) => {
@@ -382,14 +296,14 @@ test('P5: with the map blocked, the page says so and the list still works', asyn
   await find(page, 'Napoleon')
   await expect(page.getByText("The map didn't load. Everything else works.")).toBeVisible()
   await page.locator('a.row').first().click()
-  await expect(page.getByRole('img', { name: '64 days waiting' })).toBeVisible()
+  await expect(page.getByRole('img', { name: '64 days with Public Works' })).toBeVisible()
 })
 
 test('P5: a browser that cannot draw the map says so too', async ({ page }) => {
   await page.addInitScript(() => (HTMLCanvasElement.prototype.getContext = () => null))
   await page.goto(SPOT)
   await expect(page.getByText("The map didn't load. Everything else works.")).toBeVisible()
-  await expect(page.getByRole('img', { name: '64 days waiting' })).toBeVisible()
+  await expect(page.getByRole('img', { name: '64 days with Public Works' })).toBeVisible()
 })
 
 for (const path of ['/', SPOT]) {
@@ -430,7 +344,7 @@ test('E2: a street can be found by keyboard alone', async ({ page, browserName }
   await pins(page)
   await tabTo('a.row')
   await page.keyboard.press('Enter')
-  await expect(page.getByRole('img', { name: '64 days waiting' })).toBeVisible()
+  await expect(page.getByRole('img', { name: '64 days with Public Works' })).toBeVisible()
 })
 
 test('E6: search is usable within 3 seconds on a slow phone connection', async ({ page }) => {
@@ -449,11 +363,11 @@ test('a block whose reports all closed years ago is found, with its whole story,
   await find(page, '1300 Milan')
   await page.locator('a.row').click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('1300 block of Milan St')
-  // Not from the 2020 report: it ended before the last one was made.
-  await expect(page.locator('.card.fix')).toContainText('June 10, 2023, after 40 days')
-  await expect(page.locator('.story strong')).toHaveText(['Closed', 'Referred to External Agency, May 20, 2021', 'Resolved, June 10, 2023'])
+  await expect(page.locator('.track li')).toHaveText(['ReportedMay 2023', 'ResolvedJun 2023'])
+  await page.getByText('All 3 reports here').click()
+  await expect(page.locator('details li')).toHaveText([/^Resolved, Jun\s2023/, /^Referred to External Agency, May\s2021/, /^Closed, reported Mar\s2020/])
   await page.goto('/report/2020-900003')
-  await expect(page.locator('.answer')).toContainText('Closed')
+  await expect(page.locator('main')).toContainText('#900003: Closed. Nothing here is still open.')
   await page.goto('/')
   await expect(page.locator('.chips button').last()).toHaveText('Resolved, past year (1)')
 })

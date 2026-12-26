@@ -80,6 +80,6 @@ Talk about streets, never people. Use these only when the count is current.
 - Old records: "Since 2019 or earlier"
 - What the totals count: "Reports made since 2023."
 - No location: "Not on the map"
-- On every place's page: "Planned street work, on the city's map. It may not include this pothole."
-- On a waiting place with a dated city project: **Street project here**, then the project's name, "Construction, June 5, 2025 to Jan-Mar 2027", and "The city's phase and dates, checked December 26, are for the whole project. It may not include this pothole, or fix it any sooner. See the city's map"
+- A place's page: the words are in [place-page.md](place-page.md). Say "updated", never "inspected on", and "sent", never "caused by"
+- On a waiting place with a dated city project: **Street project**, then the project's name, "Construction, June 5, 2025 to Jan-Mar 2027", and "The city's phase and dates, checked December 26, are for the whole project. It may not include this pothole, or fix it any sooner."
 - Never "our math" on a page. Say whose data it is, and fold the arithmetic under "How we got these numbers".

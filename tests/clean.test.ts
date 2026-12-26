@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
-import { cityPoint, clean, readStreets } from '../pipeline/clean.ts'
+import { cityPoint, clean, readStreets, reportNumbers } from '../pipeline/clean.ts'
 import { row, streets } from './city.ts'
 
 const known = readStreets(streets)
@@ -275,6 +275,31 @@ describe('dates', () => {
     expect(one({ ...closed, case_close_date: '2026-12-01T00:00:00.000' }).closed).toBe('2026-12-02')
     expect(one({ case_close_date: '2026-12-05T00:00:00.000' }).closed).toBeNull()
   })
+})
+
+test('the last update shows only on an open report, and only when the date makes sense', () => {
+  expect(one({ date_modified: '2026-12-05T10:00:00.000' }).updated).toBe('2026-12-05')
+  for (const date_modified of [undefined, 'soon', '2026-11-30T10:00:00.000', '2099-01-01T10:00:00.000'])
+    expect(one({ date_modified })).not.toHaveProperty('updated')
+  expect(one({ request_status: 'Closed', status: 'Resolved', case_close_date: '2026-12-09T00:00:00.000', date_modified: '2026-12-10T10:00:00.000' })).not.toHaveProperty('updated')
+})
+
+test('names who has a report only when the city says so', () => {
+  const sent = { request_status: 'Closed', status: 'Referred to External Agency', responsible_agency: 'Department of Public Works' }
+  const agency = (over: object) => clean([row(over)], known, '2027-01-31', new Set(['1000001']))[0]!.agency
+  expect(agency({ responsible_agency: 'Department of Public Works' })).toBe('Public Works')
+  // A made-up name stands for anything else the city might type there.
+  for (const responsible_agency of [undefined, 'Pat Example']) expect(agency({ responsible_agency })).toBeUndefined()
+  // 311 still names Public Works on a report it sent on, so that is never repeated.
+  expect(agency(sent)).toBe('Sewerage & Water Board')
+  expect(agency({ ...sent, service_request: '2026-1000002' })).toBeUndefined()
+  expect(agency({ ...sent, request_status: 'Pending' })).toBe('Public Works')
+  for (const status of ['Resolved', 'Referred to Property Owner']) expect(agency({ ...sent, status })).toBeUndefined()
+})
+
+test("report numbers in Public Works' list are read with or without the year, and nothing else is", () => {
+  const list = ['1342799', '2026-1000001', ' 900002 ', '', null, 'Pat Example 504-555-0100'].map((RequestID_311) => ({ attributes: { RequestID_311 } }))
+  expect([...reportNumbers([...list, {}])]).toEqual(['1342799', '1000001', '900002'])
 })
 
 test('leaves out a report dated in the future, so one typo cannot move every total', () => {

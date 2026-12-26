@@ -14,6 +14,8 @@ Every count at launch comes from one public dataset, plus city totals entered by
 | `request_status` | `Pending` or `Closed`. **Decides whether a report is open** | As `status` |
 | `status` | Detail label. Often missing on older rows | As `status` and `detail` |
 | `date_created`, `case_close_date` | Dates | Day only |
+| `date_modified` | Last day the city changed the report. Includes bulk edits: 166 open reports share March 10, 2025 | Day only, as `updated`, on open reports |
+| `responsible_agency` | Who has it. Public Works on 3,005 of 3,007 open reports. Still says so on 1,374 of 1,375 it referred, so only trust it on open ones | "Public Works" on open reports, as `agency` |
 | `address_councildis` | District A to E. Sometimes missing | Yes |
 | `final_address` | Free text. **Can contain a person's name** | Only after cleaning |
 | `latitude`, `longitude` | Location. Never blank: a missing one is `0` (49 of 17,211 rows) | Corners only |
@@ -90,6 +92,17 @@ The real field holds forms like these:
 - A project's name is the city's text. One that holds anything like an email or a house number is left out.
 - On December 26, 2026, 215 of the 1,761 waiting places were on a dated project.
 - If this table fails, the update goes on without it and prints a warning. Pages then show only the link.
+
+## Reports sent to the water board
+
+`https://maps.nola.gov/server/rest/services/OpenGov/OpenGov_Requests/MapServer/0`, Public Works' own request list. The city states no license for it. On December 26, 2026 the owner chose to use it for one thing: naming the water board on reports 311 only calls "Referred to External Agency".
+
+- Ask only for `RequestID_311`, for rows whose `ResponseNotes` contain "Referred to SWB". **Never fetch the notes or any other field:** they hold staff names and what residents wrote.
+- `RequestID_311` is usually the last seven digits, without the year. Match on those.
+- The list starts in December 2025, so older referrals mostly have no agency. It named the water board for 302 of 1,375.
+- It returned 1,067 water board rows and gives 2,000 at most. The job warns if it is cut off.
+- Its own status sometimes disagrees with 311's. We always show 311's.
+- If it fails, the update goes on without it and prints a warning.
 
 ## Known traps
 
@@ -183,4 +196,4 @@ The city's Power BI "DPW Maintenance Dashboard" and "311 Dashboard" run on the s
 
 ### Public Works feeds
 
-They link to 311 by request number (35 of 35 checked), but state no license. Only 36% of completed pothole jobs link to a request, and 48% have no completion date. They also carry staff usernames and crew notes. Do not use them without a decision in [architecture.md](architecture.md).
+They link to 311 by request number (35 of 35 checked), but state no license. Only 36% of completed pothole jobs link to a request, and 48% have no completion date. They also carry staff usernames and crew notes. The one part we use is under "Reports sent to the water board". Do not use the rest without a decision in [decisions.md](decisions.md).
