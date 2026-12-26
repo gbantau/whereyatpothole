@@ -14,6 +14,9 @@ test.each([
   'git -C /Users/x/Where\\ Yat\\ Pothole push',
   'git --work-tree /x push origin main',
   "cat > x <<'E'\nit's text\nE\ngit push origin main",
+  "# don't wait\ngit push origin HEAD:main\n# that's all",
+  'out="$(git push origin HEAD:main 2>&1)"; echo "$out"',
+  'git commit -m "Fix #12" && git push origin main',
   'git push',
   'git push -o ci.skip origin',
   'git push origin HEAD',
@@ -40,6 +43,8 @@ test.each([
 test.each([
   'git push -u origin claude/fix-search',
   'git push origin HEAD:claude/fix-main-map 2>&1 | tail -3',
+  'git push origin claude/fix-search # not main',
+  'curl -fsSL https://api.github.com/repos/o/r/contents/README.md',
   'git fetch origin main && git merge origin/main',
   'git commit -m "Stop git push to main" && git push origin claude/fix-search',
   "git commit -F - <<'E'\nStop git push origin main\nE",

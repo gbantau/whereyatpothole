@@ -14,7 +14,7 @@ function problem(part: string) {
     if (!targets.length || targets.some((target) => UNCLEAR.test(target))) return 'Name the branch: git push origin <branch>.'
   }
   if (!/\b(gh|curl)\s/.test(part)) return
-  const writes = /\s(-X|--method|--request)[ =]*(POST|PUT|PATCH|DELETE)\b|\s(-[fFd]|--(raw-)?field|--input|--data\S*)[ =]?/i.test(part)
+  const writes = /\s(-X|--method|--request)[ =]*(POST|PUT|PATCH|DELETE)\b|\bgh\s.*\s(-[fF]|--(raw-)?field|--input)|\bcurl\s.*\s(-d|--data)/.test(part)
   const main = /heads\/main\b|\/merges\b.*\bbase=main\b|\bbase=main\b.*\/merges\b|createCommitOnBranch|updateRef/.test(part) || (part.includes('/contents/') && !/\bbranch=(?!main\b)/.test(part))
   if (writes && (main || /tags\/live\b/.test(part))) return 'Never change main or the live tag through GitHub\'s API.'
   if (writes && part.includes('/pending_deployments')) return 'Only the owner approves a release.'
@@ -25,6 +25,8 @@ const { tool_input } = JSON.parse(readFileSync(0, 'utf8')) as { tool_input: { co
 const parts = tool_input.command
   .replace(/\\\n/g, ' ')
   .replace(/<<-?\s*(['"]?)(\w+)\1(.*)\n(?:[\s\S]*?\n)?\s*\2(?!\w)/g, '$3\n') // text in a heredoc is not a command
+  .replace(/^\s*#.*|\s#[^'"\n]*$/gm, '') // nor is a comment
+  .replace(/"\$\(([^"]*)\)"/g, '; $1 ;')
   .replace(/\b(?:ba|z)?sh\s+-\w*c\s+(['"])([\s\S]*?)\1/g, '; $2 ;')
   .replace(/"((?:\\.|[^"\\])*)"|'([^']*)'/g, (_, double, single) => (double ?? single).replace(/[\s;&|()<>]+/g, '_')) // quoted text is one word
   .replace(/\\\s/g, '_')
