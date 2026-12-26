@@ -101,9 +101,7 @@ export function summarize(reports: Report[], checkedAt: string, goalFrom: string
     asOf,
     checkedAt,
     city: standing(named, asOf, goalFrom),
-    areas: Object.fromEntries(
-      AREAS.map((area) => [area, standing(named.filter(({ lead }) => lead.district === area), asOf, goalFrom)]),
-    ) as Record<(typeof AREAS)[number], ReturnType<typeof standing>>,
+    areas: Object.fromEntries(AREAS.map((area) => [area, standing(named.filter(({ lead }) => lead.district === area), asOf, goalFrom)])),
     usualWait: Object.fromEntries(AREAS.map((area) => [area, usualWait(counted.filter(({ district }) => district === area), asOf)])),
     sinceGoal: { from: goalFrom, fixed: count(named, (spot) => fixedAfter(spot, sinceGoal)) },
     byReport: {

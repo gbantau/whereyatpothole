@@ -3,7 +3,7 @@ import words from './strings/en.json'
 
 export { words }
 
-const PICTURES = import.meta.glob<string>('../design/{icons/*.svg,photos/*.webp}', { eager: true, import: 'default' })
+export const PICTURES = import.meta.glob<string>('../design/{icons/*.svg,photos/*.webp}', { eager: true, import: 'default' })
 
 export function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -29,9 +29,6 @@ export const setTitle = (title?: string) => {
 
 export const icon = (name: string, size: number) =>
   el('img', { src: PICTURES[`../design/icons/${name}.svg`]!, alt: '', width: String(size) })
-
-export const photo = (name: string, alt: string) =>
-  el('img', { class: 'photo', src: PICTURES[`../design/photos/${name}.webp`]!, alt, width: '900', height: '675', loading: 'lazy' })
 
 /** A link to another site. It opens a new tab, and says so. */
 export const out = (href: string, text: string, kind = '') =>

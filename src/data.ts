@@ -44,7 +44,6 @@ export const yearBefore = (date: string) => `${Number(date.slice(0, 4)) - 1}${da
 export const niceDate = (date: string) =>
   (date.slice(0, 4) === today().slice(0, 4) ? thisYear : otherYear).format(new Date(date))
 export const fullDate = (date: string) => otherYear.format(new Date(date))
-export const slug = (place: string) => place.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
 /** The map, areas and Scoreboard count reports made from 2023 on. Search and a place's own page keep the older ones. */
 export const isCounted = ({ created }: Report) => created >= '2023-01-01'
@@ -67,7 +66,7 @@ function toSpot(key: string, list: Report[], asOf: string): Spot {
   const located = reports.find(({ lat }) => lat !== null)
   return {
     key,
-    path: lead.place ? `/spot/${slug(lead.place)}` : `/report/${lead.id}`,
+    path: lead.place ? `/spot/${lead.place.toLowerCase().replace(/[^a-z0-9]+/g, '-')}` : `/report/${lead.id}`,
     place: lead.place,
     reports,
     open,
