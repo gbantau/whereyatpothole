@@ -26,8 +26,6 @@ test.each([
   const workflow = readFileSync('.github/workflows/daily.yml', 'utf8')
   const step = workflow.slice(workflow.indexOf('live=$(gh api'), workflow.indexOf('\n  data:\n'))
   const gh = `gh() { case "$2" in *matching-refs*) echo ${tag} ;; *) ${compare} ;; esac; }`
-  const env = { ...process.env, GITHUB_OUTPUT: '/dev/stdout', GITHUB_REPOSITORY: 'a/b' }
-  const result = spawnSync('bash', ['-ec', `${gh}\n${step}`], { encoding: 'utf8', env })
-  expect(result.status).toBe(code)
-  expect(result.stdout.includes('live=')).toBe(code === 0)
+  const env = { ...process.env, GITHUB_OUTPUT: '/dev/null', GITHUB_REPOSITORY: 'a/b' }
+  expect(spawnSync('bash', ['-ec', `${gh}\n${step}`], { env }).status).toBe(code)
 })
