@@ -74,7 +74,7 @@ Both `dev` and `prod` need `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, a
 
 This matters because agents work under the owner's GitHub identity, so a rule that says "never merge" is only a request. Merged code doesn't reach visitors without a release approval. Do not give any agent a token that can approve deployments. A hook, `.claude/hooks/guard.ts`, also stops Claude from pushing to `main`, moving the `live` tag or starting a release. It catches slips, not someone set on getting around it.
 
-**What this doesn't stop:** the files in `.github/workflows` run from `main`, not from `live`, so a merged change there takes effect at once. And anyone holding the owner's full GitHub sign-in can move the tag to other code on `main`, or approve a release. So the approval catches mistakes, not a stolen account. After launch the owner reads every workflow change before merging it. A workflow change that needs new code fails until that code is released, so release it the same day, then run the daily job.
+**What this doesn't stop:** the files in `.github/workflows` run from `main`, not from `live`, so a merged change there takes effect at once. The daily job deploys the `live` tag only if the owner approved a release of that commit, so moving the tag alone publishes nothing. But anyone holding the owner's full GitHub sign-in can approve a release, or forge the record of one. So the approval catches mistakes, not a stolen account. After launch the owner reads every workflow change before merging it. A workflow change that needs new code fails until that code is released, so release it the same day, then run the daily job.
 
 ## Browser rules
 
