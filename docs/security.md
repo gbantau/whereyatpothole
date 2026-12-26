@@ -26,7 +26,7 @@ There are no logins, no forms and no database, so there is little to break into.
 | Step 1 | Read-only workflow permissions. Only the daily job may write the `data` branch and open issues, and only the release may move the tag. Actions pinned to a full commit hash. Dependabot alerts. Lockfile installs with `npm ci` |
 | Step 2 | Address tests, output scan, held updates |
 | Step 6b, before any key exists | Check the full history of every branch, `data` included, then make the repository public. That turns on free branch rules, secret scanning, push protection and release approval |
-| Step 6b | Cloudflare token for this one site only. Security headers. Heartbeat |
+| Step 6b | One Cloudflare token each for dev and prod. Security headers. Heartbeat |
 
 Until step 6b the repository is private. A test copy of the site has been up since December 25, 2026, behind Cloudflare's login, so only invited testers can open it. GitHub's free plan does not offer branch rules or release approval on private repositories.
 
@@ -64,12 +64,13 @@ A clean scan means no **known** holes. It doesn't prove there are none, so the r
 
 ## Release approval
 
-Two GitHub environments, one copy of the Cloudflare token:
+There are two copies of the site. **Dev** is behind a sign-in and shows whatever was last merged. **Prod** is whereyatpothole.org and shows only approved releases. Three GitHub environments:
 
-- `daily` holds the token and the heartbeat address. It can run only from `main`, and it uses the last **approved** version of the code.
+- `dev` holds a Cloudflare token that can publish only dev.
+- `prod` holds a different token that can publish only prod, and the heartbeat address. It uses the last **approved** version of the code.
 - `release` holds no secret. It needs the owner's approval in GitHub, then marks the code as approved with the `live` tag and starts the daily deploy.
 
-The `daily` environment's three secrets are `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and `HEARTBEAT_URL`. Set up `release`, with the owner as required reviewer, before the first release. GitHub creates a missing environment with no rules, so `release.yml` stops unless that reviewer is there. Turn off the setting that lets administrators skip that approval. Limit both environments to `main`, and do that before adding the secrets, or a workflow on any branch could read them.
+Both `dev` and `prod` need `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, and `prod` also needs `HEARTBEAT_URL`. Until they're set, that copy isn't deployed and nothing fails. Set up `release`, with the owner as required reviewer, before the first release. GitHub creates a missing environment with no rules, so `release.yml` stops unless that reviewer is there. Turn off the setting that lets administrators skip that approval. Limit all three environments to `main`, and do that before adding the secrets, or a workflow on any branch could read them.
 
 This matters because agents work under the owner's GitHub identity, so a rule that says "never merge" is only a request. Merged code doesn't reach visitors without a release approval. Do not give any agent a token that can approve deployments. A hook, `.claude/hooks/guard.ts`, also stops Claude from pushing to `main`, moving the `live` tag or starting a release. It catches slips, not someone set on getting around it.
 
@@ -117,7 +118,7 @@ Everything below is free and comes to the owner by email.
 
 **A number is wrong:** stop the daily job first, or it will publish the same mistake again the next day. Then roll back, fix, and add it to the public corrections list with the dates it was wrong.
 
-**An account is taken over:** recover it with the offline codes, sign out every session, replace the Cloudflare token, and check recent releases.
+**An account is taken over:** recover it with the offline codes, sign out every session, replace the Cloudflare tokens, and check recent releases.
 
 To undo a change for good, undo it on `main`, turn the daily job back on, then release. A release needs that job to deploy.
 
@@ -127,4 +128,4 @@ Practice the Cloudflare rollback once before launch.
 
 - Run a free outside scan of the live site, such as Mozilla's HTTP Observatory.
 - Ask someone who knows web security, and didn't build this, to spend an hour trying to break it.
-- Replace the Cloudflare token, test the recovery codes, and remove access nobody uses.
+- Replace both Cloudflare tokens, test the recovery codes, and remove access nobody uses.

@@ -88,9 +88,9 @@ If there is nothing to do, it stops at once.
 | --- | --- | --- |
 | Daily data | n/a | Automatic, if checks pass |
 | Small dependency updates | Builder | Owner merges if tests pass. They go live with the next approved release |
-| Changes that touch only tests or wording | Builder merges after all checks, QA and reviewer pass | Same. They go live with the next approved release |
-| Other fixes and approved ideas | Builder merges after all checks, QA and reviewer pass | Owner merges, then approves the release |
-| City status words, data, workflows, settings and libraries | Builder merges after all checks, QA and reviewer pass | Owner merges, always |
+| Changes that touch only tests or wording | Builder merges after all checks, QA and reviewer pass. Once testers are invited, the owner says yes first, because a merge updates dev | Builder merges after all checks, QA and reviewer pass. They go live with the next approved release |
+| Other fixes and approved ideas | Same as above | Owner merges, then approves the release |
+| City status words, data, workflows, settings and libraries | Same as above | Owner merges, always |
 | City counts, goals, or how a number is calculated | Owner | Owner, always |
 | Money, accounts, secrets, new outside services | Owner | Owner, always |
 
