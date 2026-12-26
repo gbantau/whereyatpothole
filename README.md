@@ -23,6 +23,21 @@ Independent. Not affiliated with the City of New Orleans.
 | [docs/build-plan.md](docs/build-plan.md) | Build steps, each with "done when" checks |
 | [data/city-counts.json](data/city-counts.json) | City Hall's published totals, entered by hand |
 
+## Run it
+
+You need Node 26 or newer. This starts the site with made-up reports:
+
+```
+npm ci --ignore-scripts
+npm run dev
+```
+
+`npm run check` runs the tests. The other commands are in [CLAUDE.md](CLAUDE.md).
+
+## Suggest something
+
+[Open an issue](https://github.com/gbantau/whereyatpothole/issues/new/choose) to suggest a change or report a mistake. We don't take pull requests, so nobody's work goes to waste. To report a security problem, see [SECURITY.md](SECURITY.md). To report a pothole, use the city's 311.
+
 ## License
 
 The code is [MIT](LICENSE). The fonts have their own license, in `design/fonts/`. Photo credits and licenses are in [docs/content.md](docs/content.md).
