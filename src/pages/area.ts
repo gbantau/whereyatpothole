@@ -8,10 +8,6 @@ import { findNumber } from './spot.ts'
 
 type District = keyof typeof words.areas.names
 
-export const areaLinks = () =>
-  el('nav', { class: 'areas', 'aria-label': words.home.areas }, ...Object.entries(words.areas.names).map(([letter, name]) =>
-    el('a', { href: `/area/${letter.toLowerCase()}` }, name.split(', ').slice(0, 2).join(', '))))
-
 const stat = (value: number, label: string, note: string) =>
   el('div', { class: 'card stat' }, el('strong', { class: 'big' }, number(value)), el('strong', {}, label), el('span', { class: 'sm' }, note))
 
@@ -28,7 +24,7 @@ export function areaPage(letter: string): Page | undefined {
     body: ({ counted, asOf }, { areas }) => {
       const here = counted.filter(({ lead }) => lead.district === district)
       const spots = current(here, asOf)
-      const { waiting, atGoal, fixed, fixedBefore, made, madeBefore, typicalWait } = areas[district]
+      const { waiting, atGoal, fixed, fixedBefore, made, madeBefore, typicalWait } = areas[district]!
       const title = el('h2')
       let query = ''
       const { map, list, chips, show, note } = board(spots, current(here, asOf, false), 5, (shown, found, list) => {
