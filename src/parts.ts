@@ -74,11 +74,11 @@ export function spotList(spots: Spot[], first = 50) {
 }
 
 /** The map loads after the page's words, so a slow or blocked map never holds up the answer. */
-export function mapBox(spots: Spot[], focus?: Spot) {
+export function mapBox(spots: Spot[], focus?: Spot, close?: Spot[], moved?: (shown: Spot[]) => void) {
   // Nothing to draw: say so rather than showing a map of somewhere else.
   if (focus ? !focus.point : !spots.some(({ point }) => point)) return el('p', { class: 'map off' }, words.spot.offMap)
   const box = el('div', { class: 'map', role: 'region', 'aria-label': words.map.label })
-  import('./map.ts').then(({ showMap }) => showMap(box, spots, focus)).catch(() => {
+  import('./map.ts').then(({ showMap }) => showMap(box, spots, focus, close, moved)).catch(() => {
     box.classList.add('off')
     box.replaceChildren(el('p', {}, words.map.failed))
   })

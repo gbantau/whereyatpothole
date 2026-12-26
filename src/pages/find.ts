@@ -16,7 +16,7 @@ const front = el('section', { class: 'in split' }, el('div', { class: 'stack' },
 
 export const home: Page = {
   top: [front],
-  reports: true,
+  reports: 'recent',
   counts: true,
   body: ({ counted, asOf }, summary, counts) => {
     const title = el('h2', { 'aria-live': 'polite' })
@@ -39,17 +39,12 @@ export const home: Page = {
   },
 }
 
-/** A list of spots with its map. */
-const listed = (heading: Node[], spots: Spot[]) =>
-  el('section', { class: 'in split' }, el('div', { class: 'stack' }, ...heading), el('div', { class: 'stack' }, ...spotList(spots)), mapBox(spots))
-
 /** What a search finds, or one report's own address. */
 export function results(query = new URLSearchParams(location.hash.slice(1)).get('q') ?? ''): Page {
   const form = searchForm(goSearch, words.search.label, query)
   return {
     title: query,
-    reports: true,
-    history: true,
+    reports: 'all',
     body: (data, summary) => {
       const report = findNumber(query, data.reports)
       if (report) return [view(data.spots.find(({ reports }) => reports.includes(report))!, data, summary, report)]
@@ -57,7 +52,7 @@ export function results(query = new URLSearchParams(location.hash.slice(1)).get(
       const found = search(query, data.spots)
       if (found.length) {
         const count = fill(found.length === 1 ? words.results.one : words.results.count, { query, count: found.length })
-        return [listed([el('h1', {}, count), form], found)]
+        return [el('section', { class: 'in split' }, el('div', { class: 'stack' }, el('h1', {}, count), form), el('div', { class: 'stack' }, ...spotList(found)), mapBox(found))]
       }
       const close = suggest(query, data.spots)
       return [
@@ -75,17 +70,25 @@ export function results(query = new URLSearchParams(location.hash.slice(1)).get(
 
 export const near: Page = {
   title: words.near.title,
-  reports: true,
-  body: ({ counted }) => {
+  reports: 'recent',
+  body: ({ counted, asOf }) => {
     const section = message(words.near.title, el('p', {}, words.near.privacy), el('p', { role: 'status' }, words.near.finding))
     const show = (here: [number, number] | null) => {
       if (!here) return section.replaceWith(message(words.near.refused, el('p', {}, words.near.why), searchForm()))
       const away = ({ point }: Spot) => meters(here, point!)
-      const sorted = counted.filter(({ point }) => point).sort((a, b) => away(a) - away(b))
+      const sorted = current(counted, asOf).filter(({ point }) => point).sort((a, b) => away(a) - away(b))
       // The 10 closest within half a mile, or the 5 closest if there are none.
       const close = sorted.slice(0, 10).filter((spot) => away(spot) <= 805)
-      section.replaceWith(close.length ? listed([el('h1', {}, words.near.title)], close)
-        : listed([el('h1', {}, words.near.title), el('p', {}, words.near.far)], sorted.slice(0, 5)))
+      const start = close.length ? close : sorted.slice(0, 5)
+      const count = el('p', { class: 'sm', role: 'status' })
+      const list = el('div', { class: 'stack' }, ...spotList(start))
+      // The list follows the map: move it or zoom out, and the list shows what is in view.
+      const map = mapBox(sorted, undefined, start, (shown) => {
+        count.textContent = fill(words.near.inView, { count: shown.length })
+        list.replaceChildren(...spotList(shown, 10))
+      })
+      section.replaceWith(el('section', { class: 'in split' },
+        el('div', { class: 'stack' }, el('h1', {}, words.near.title), !close.length && el('p', {}, words.near.far), count), list, map))
     }
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => show(cityPoint({ latitude: String(coords.latitude), longitude: String(coords.longitude) })), () => show(null), { timeout: 10_000 })

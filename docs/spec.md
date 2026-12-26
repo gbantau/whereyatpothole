@@ -162,6 +162,8 @@ Four numbers: locations waiting (and when the goal began), resolved in the last 
 
 The matching places as a list, with their map. A misspelled street suggests close matches. A street with no reports says so.
 
+"Near me" opens on the 10 closest places within half a mile, or the 5 closest if there are none. Its map has every place the front page's map has. Move the map or zoom out, and the list shows what is in view, closest to you first, and says how many.
+
 ### Scoreboard
 
 The goal and the city's count on one line, five numbers from 311, then the quarters, the waits, the city's status and the districts. The chart shows before scrolling on a laptop. Potholes filled, reports or places resolved, and blocks repaved are never added together.

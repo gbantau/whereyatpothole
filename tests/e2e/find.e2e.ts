@@ -63,7 +63,29 @@ test('"Near me" shows the closest spots and their map', async ({ page, context }
   await page.goto('/')
   await page.getByRole('link', { name: 'Near me' }).click()
   await expect(page.locator('a.row').first()).toContainText('Napoleon Ave at S Saratoga St')
-  expect(await pins(page)).toHaveLength((await rows(page)).length)
+  await expect(page.getByText('on this map, closest to you first')).toBeVisible({ timeout: 20_000 })
+})
+
+test('"Near me": zooming out adds places to the map and its list, closest first', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 29.9286, longitude: -90.0995 })
+  await page.goto('/near')
+  const list = page.locator('a.row strong')
+  await expect(page.getByText('on this map, closest to you first')).toBeVisible({ timeout: 20_000 })
+  const before = await rows(page)
+  expect(before.length).toBeLessThan(6)
+  // The map holds every place the front page's map does, not only the closest few.
+  expect((await pins(page)).sort()).toEqual([...HOME.filter((place) => place !== '4000 block of Napoleon Ave'), FIXED].sort())
+  for (let i = 0; i < 6; i++) {
+    await page.getByRole('button', { name: 'Zoom out' }).click()
+    await page.waitForTimeout(500)
+  }
+  await expect(list).toHaveCount(6)
+  expect((await rows(page)).slice(0, before.length)).toEqual(before)
+  await expect(page.getByText('6 on this map, closest to you first')).toBeVisible()
+  await expect(async () => {
+    expect((await page.locator('.map').getAttribute('data-drawn'))!.split('|').sort()).toEqual((await rows(page)).sort())
+  }).toPass()
 })
 
 for (const [name, latitude] of [['refused', null], ['outside the city', 30.45]] as const) {

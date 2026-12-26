@@ -41,14 +41,15 @@ const style = (tiles: string[], maxzoom: number): StyleSpecification => ({
   ],
 })
 
-export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot) {
+/** Opens on `close`, or else on every spot. Each move hands `moved` the spots now in view, in the order given. */
+export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, close?: Spot[], moved?: (shown: Spot[]) => void) {
   // Asked for first, so a blocked map service shows our message and not an empty box.
   const response = await fetch(`${HOST}/planet`, { signal: AbortSignal.timeout(10_000) })
   const { tiles, maxzoom } = await response.json()
   const pinned = spots.filter(({ point }) => point)
   // A few far-off places would shrink the city, so a big map opens on the middle 98%.
   const middle = (axis: 0 | 1) => {
-    const sorted = pinned.map(({ point }) => point![axis]).sort((a, b) => a - b)
+    const sorted = (close ?? pinned).map(({ point }) => point![axis]).sort((a, b) => a - b)
     const skip = Math.floor(sorted.length / 100)
     return [sorted[skip]!, sorted.at(-1 - skip)!] as const
   }
@@ -67,6 +68,9 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot) {
   })
   map.touchZoomRotate.disableRotation()
   map.addControl(new NavigationControl({ showCompass: false }))
+  const tell = () => moved?.(pinned.filter(({ point }) => map.getBounds().contains(point!)))
+  map.on('moveend', tell)
+  tell()
 
   // Not 'load', which waits for every street to download. The dots are ours and need none of them.
   map.once('style.load', () => {

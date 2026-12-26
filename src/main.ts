@@ -15,10 +15,8 @@ export type Page = {
   title?: string
   /** Shown at once, before any data arrives. */
   top?: Node[]
-  /** Whether the page needs every report, and not only the totals. */
-  reports?: boolean
-  /** Whether it needs the older closed reports too, back to 2020. */
-  history?: boolean
+  /** The reports the page needs, if the totals aren't enough. "all" adds the older closed ones, back to 2020. */
+  reports?: 'recent' | 'all'
   /** Whether it needs the city's published counts. */
   counts?: boolean
   body: (data: City, summary: Summary, counts: Counts) => Node[]
@@ -53,7 +51,7 @@ const header = el('header', { class: 'top' }, el('div', { class: 'in' },
     out(REPORT_URL, words.nav.report, 'btn dk'),
   ),
 ))
-const { title, top = [], reports, history, counts, body } = route()
+const { title, top = [], reports, counts, body } = route()
 setTitle(title)
 const loading = el('p', { class: 'in', role: 'status' }, words.loading)
 const main = el('main', {}, ...top, loading)
@@ -65,7 +63,7 @@ addEventListener('hashchange', () => location.reload())
 try {
   const [summary, older, data, published] = await Promise.all([
     load<Summary>('summary'),
-    history ? load<Reports>('history') : null,
+    reports === 'all' ? load<Reports>('history') : null,
     reports ? load<Reports>('reports') : null,
     counts ? fetch(countsUrl).then((response) => response.json() as Promise<Counts>) : null,
   ])
