@@ -29,3 +29,10 @@ test.each([
   const env = { ...process.env, GITHUB_OUTPUT: '/dev/null', GITHUB_REPOSITORY: 'a/b' }
   expect(spawnSync('bash', ['-ec', `${gh}\n${step}`], { env }).status).toBe(code)
 })
+
+test('dev never has the key while it builds, and only dev.yml publishes main', () => {
+  const [build, deploy] = readFileSync('.github/workflows/dev.yml', 'utf8').split('\n  deploy:\n')
+  expect(build).not.toMatch(/secrets\.|environment:/)
+  expect(deploy).toContain('deploy --env dev')
+  expect(readFileSync('.github/workflows/daily.yml', 'utf8')).not.toContain('--env dev')
+})

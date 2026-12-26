@@ -71,7 +71,7 @@ When you must ask, ask everything at once, with a recommendation. Then carry on 
 ## Working style
 
 - One build step per branch and pull request. Never push to `main`.
-- Before a merge, bring the branch up to date with `main`, because the browser tests don't run again afterward. Then tests pass, then the `qa` agent passes, then the `reviewer` agent. Fix blockers and add a test for each bug. Before launch you may then merge it yourself. After launch the owner merges. Never approve a release or move the `live` tag.
+- Before a merge, bring the branch up to date with `main`, because the browser tests don't run again afterward. Then tests pass, then the `qa` agent passes, then the `reviewer` agent. Fix blockers and add a test for each bug. Before launch you may then merge it yourself. Merging updates dev, so once testers are invited, ask the owner first. After launch the owner merges. The owner approves every public release: never approve one or move the `live` tag. After the first public release, never publish from the owner's computer.
 - Do not start other agents unless a step needs it. They use up the plan.
 - Write the "done when" checks as tests first.
 - All visible words live in `src/strings/en.json`, so Spanish and Vietnamese can be added.

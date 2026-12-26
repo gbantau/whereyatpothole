@@ -118,7 +118,7 @@ Everything below is free and comes to the owner by email.
 
 **A number is wrong:** stop the daily job first, or it will publish the same mistake again the next day. Then roll back, fix, and add it to the public corrections list with the dates it was wrong.
 
-**An account is taken over:** recover it with the offline codes, sign out every session, replace the Cloudflare token, and check recent releases.
+**An account is taken over:** recover it with the offline codes, sign out every session, replace the Cloudflare tokens, and check recent releases.
 
 To undo a change for good, undo it on `main`, turn the daily job back on, then release. A release needs that job to deploy.
 
@@ -128,4 +128,4 @@ Practice the Cloudflare rollback once before launch.
 
 - Run a free outside scan of the live site, such as Mozilla's HTTP Observatory.
 - Ask someone who knows web security, and didn't build this, to spend an hour trying to break it.
-- Replace the Cloudflare token, test the recovery codes, and remove access nobody uses.
+- Replace both Cloudflare tokens, test the recovery codes, and remove access nobody uses.

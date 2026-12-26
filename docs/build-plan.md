@@ -122,7 +122,7 @@ The owner approved [the mock-up](https://claude.ai/artifact/Wf9oE9fKTgTvUdENaCP3
 
 - [ ] Every item under "Ready to launch when" in spec.md is true.
 - [ ] The launch check in qa-plan.md is complete.
-- [ ] whereyatpothole.org works with and without www, over a secure connection. The .com forwards to it.
+- [ ] whereyatpothole.org works with and without www, over a secure connection. The .com, with and without www, forwards to it.
 - [ ] An email to hello@whereyatpothole.org arrives.
 - [ ] The daily job has updated the live site by itself on December 30, and again on December 31. If the second run fails, don't share the link.
 - [ ] A dry run on the evening of December 30: open the link on a phone, find a pothole, look up a report, open the Scoreboard.
