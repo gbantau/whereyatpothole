@@ -1,7 +1,7 @@
 name: daily
 on:
   schedule:
-    - cron: '17 11,19 * * *' # the second run covers for a missed first one
+    - cron: '17 * * * *' # hourly for a day, to see whether GitHub starts it. Then back to '17 11,19'
   workflow_dispatch:
     inputs:
       accept:
