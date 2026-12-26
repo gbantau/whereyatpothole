@@ -9,7 +9,7 @@ flowchart LR
   C --> D{Checks pass?}
   D -->|yes| E[Save clean files to data branch]
   D -->|no| I[Hold, keep last good site, email owner]
-  E --> F[Build from last approved code]
+  E --> F[Build prod from last approved code]
   H[City totals, entered by hand] --> F
   F --> G[Cloudflare]
   N[New code: tests, QA, reviewer] --> O{Owner approves release?}
@@ -109,9 +109,10 @@ Rounding a house's coordinates can put the pin on the wrong street, because Upto
 1. Run at 11:17 UTC, early morning in New Orleans, and again at 19:17 UTC in case GitHub skipped the first. The odd minute is because GitHub delays jobs most at the top of the hour. Both do the same checks. If the city's numbers haven't changed, the second saves nothing new.
 2. Fetch, clean and check in memory. Print counts only, never rows. Catch errors and print our own message: Node's own "not valid JSON" error quotes the data.
 3. Commit clean files to the `data` branch. Git history then becomes the record of what changed.
-4. Run everything, the data steps included, with the code at the `live` tag, not `main`. Otherwise an unapproved change to the cleaning rules could publish a name overnight. Until the first release there is no tag, so use `main` and don't deploy. If the tag points at anything not on `main`, stop.
-   Until the three secrets in [security.md](security.md) are set, the deploy is skipped with a note and nothing fails.
-5. Deploy, load the live site and confirm its `checkedAt` is today. Only then signal the heartbeat. A release starts this same job, so new code never goes out with data the old code cleaned. The site is built in a separate step, away from the Cloudflare key.
+4. Run everything, the data steps included, with the code at the `live` tag, not `main`. Otherwise an unapproved change to the cleaning rules could publish a name overnight. Until the first release there is no tag, so use `main` and skip prod. If the tag points at anything not on `main`, stop.
+   Until the secrets in [security.md](security.md) are set, that copy's deploy is skipped with a note and nothing fails.
+5. Build and deploy two copies, each away from the other's Cloudflare key. **Dev** is behind a sign-in and gets `main` after every merge and every daily run, with data cleaned by `main`'s own code. **Prod** is whereyatpothole.org and gets the code at the `live` tag with the saved data. If one fails, the other still goes out.
+   On prod, load the live site and confirm its `checkedAt` is today. Only then signal the heartbeat. A release starts this same job, so new code never goes out with data the old code cleaned.
 6. If any step fails, open a GitHub issue, unless the job already has one open, and leave the live site alone. An issue somebody else opens with the same title does not count.
 
 Only one deploy runs at a time, so a daily run and a release cannot overwrite each other. The limit goes on the deploy, not on the wait for approval, or a waiting release would block the daily job. GitHub keeps only one run waiting, so check that no daily run is in progress before releasing.

@@ -109,8 +109,8 @@ The owner approved [the mock-up](https://claude.ai/artifact/Wf9oE9fKTgTvUdENaCP3
 - [ ] Each page has its own title. The share image, icon and description show up when the link is texted, the same for every page. A test checks the tags; the owner texts the link once.
 - [ ] The whole history, `data` branch included, is checked for names and keys, then the repository goes public.
 - [ ] `main` needs a pull request and passing tests. Secret scanning, push protection, dependency review and CodeQL are on, with no high or critical findings.
-- [ ] New code waits for the owner's release approval. The daily job ships only approved code.
-- [ ] The site deploys to a Cloudflare address with the headers in [security.md](security.md).
+- [ ] Each merge to `main` shows up on dev by itself. Prod waits for the owner's release approval, and the daily job ships only approved code there.
+- [ ] Dev has the headers in [security.md](security.md).
 - [ ] The heartbeat emails the owner when a run is missed.
 
 ### 7. Five real people
