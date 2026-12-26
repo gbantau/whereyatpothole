@@ -20,12 +20,18 @@ test('the Cloudflare key is never on the machine that builds the site', () => {
 })
 
 test.each([
-  ['', '', 0], ['abc', 'echo behind', 0], ['abc', 'echo identical', 0],
-  ['abc', 'echo ahead', 1], ['abc', 'echo diverged', 1], ['abc', 'false', 1],
-])('only code on main is deployed, and a failed lookup stops the job: tag "%s", %s', (tag, compare, code) => {
+  ['', '', '', 0],
+  ['abc', 'echo behind', 'echo success; echo in_progress; echo waiting', 0],
+  ['abc', 'echo identical', 'echo in_progress; echo waiting', 0],
+  ['abc', 'echo ahead', 'echo in_progress', 1], ['abc', 'echo diverged', 'echo in_progress', 1],
+  ['abc', 'false', 'echo in_progress', 1],
+  ['abc', 'echo behind', 'echo waiting', 1], // asked for, not approved
+  ['abc', 'echo behind', 'echo failure; echo waiting', 1], // turned down
+  ['abc', 'echo behind', 'false', 1],
+])('only approved code on main is deployed, and a failed lookup stops the job: tag "%s", %s, %s', (tag, compare, states, code) => {
   const workflow = readFileSync('.github/workflows/daily.yml', 'utf8')
   const step = workflow.slice(workflow.indexOf('live=$(gh api'), workflow.indexOf('\n  data:\n'))
-  const gh = `gh() { case "$2" in *matching-refs*) echo ${tag} ;; *) ${compare} ;; esac; }`
+  const gh = `gh() { case "$2" in *matching-refs*) echo ${tag} ;; *statuses*) ${states || ':'} ;; *deployments*) echo 1 ;; *) ${compare || ':'} ;; esac; }`
   const env = { ...process.env, GITHUB_OUTPUT: '/dev/null', GITHUB_REPOSITORY: 'a/b' }
   expect(spawnSync('bash', ['-ec', `${gh}\n${step}`], { env }).status).toBe(code)
 })
