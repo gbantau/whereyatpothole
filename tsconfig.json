@@ -11,5 +11,5 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["src", "pipeline", "scripts", "tests", "*.ts"]
+  "include": ["src", "pipeline", "scripts", "tests", ".claude/hooks", "*.ts"]
 }

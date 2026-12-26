@@ -1,6 +1,6 @@
 # Decision log
 
-When something is unclear, the builder picks the simplest choice that fits the spec, writes one line here, and keeps going.
+When something is unclear, the builder asks the owner first. If the choice is easy to undo and isn't about money, accounts, anything public or how a number is calculated, the builder takes its own recommendation, writes one line here and tells the owner.
 
 | Date | Decision | Why |
 | --- | --- | --- |
@@ -128,3 +128,7 @@ When something is unclear, the builder picks the simplest choice that fits the s
 | 2026-12-26 | Owner: the public project starts as a clean copy of the code and saved data. The first repository stays private | Its old issues and pull requests can't be deleted, and they were working notes |
 | 2026-12-26 | Before going public, two fresh reviews by Claude, one of the design and one of the security, led to four changes. A corner's pin uses the city's point only within 30 meters of both streets, not 300. The site is built away from the Cloudflare key. The `live` tag must be on `main`. A release fetches fresh data, so it waits if the city's data is down | A point farther off can be someone's house (20 of 2,417 corner pins moved, and none was lost). The rest close ways to steal the key or skip review |
 | 2026-12-26 | Only collaborators can open pull requests, and approved work comes only from issues the owner opened | Strangers can still suggest things in an issue, but can't put code or changed text in front of an agent |
+| 2026-12-26 | Owner: Claude asks before building when something is unclear, instead of picking the simplest option and going on. Small choices that are easy to undo still go ahead, and get a line here | Approved things had been changed without asking |
+| 2026-12-26 | Owner: after launch, Claude may merge changes that touch only tests or wording. The owner merges everything else | Those can't change a number, the data or what the site is allowed to do |
+| 2026-12-26 | The rules agents follow, `CLAUDE.md`, `docs/agents.md` and `.claude/`, count as settings, so the owner merges them after launch | They are only words, but they decide what Claude may do |
+| 2026-12-26 | A hook stops Claude from pushing to `main`, moving the `live` tag or starting a release. A push must name its branch, and the daily job is the only workflow Claude may start | A plain `git push` could go to `main`. The hook catches slips. Release approval is still the real lock |
