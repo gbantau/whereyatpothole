@@ -60,6 +60,8 @@ flowchart LR
 
 When a change touches `pipeline/` or a public number, the builder also runs `/code-review` before the reviewer starts, and fixes what it finds.
 
+**When QA is skipped:** only when a change can't alter the site or its data. That means every file it touches is a test, a doc, `CLAUDE.md`, the pull request template or in `.claude/`. All of GitHub's checks and the reviewer still run, and the pull request says "Not needed" under "QA result". If in doubt, run QA.
+
 QA and the reviewer start fresh. They get the owner's request, not the builder's explanation. People miss bugs in their own work, and so do agents.
 
 ## Agents we chose not to have
@@ -94,7 +96,7 @@ If there is nothing to do, it stops at once.
 | City counts, goals, or how a number is calculated | Owner | Owner, always |
 | Money, accounts, secrets, new outside services | Owner | Owner, always |
 
-"Wording" means the site's own words: `src/strings/en.json`, `docs/content.md` and the line that logs the change in `docs/decisions.md`. It never means a number, a goal or a city status word. The other docs, `CLAUDE.md` and `.claude/` count as settings, because agents follow them. If a change mixes kinds, the owner merges it. The weekly run never merges anything.
+Where this table says QA must pass, a change that skips QA needs only the checks and the reviewer. "Wording" means the site's own words: `src/strings/en.json`, `docs/content.md` and the line that logs the change in `docs/decisions.md`. It never means a number, a goal or a city status word. The other docs, `CLAUDE.md` and `.claude/` count as settings, because agents follow them. If a change mixes kinds, the owner merges it. The weekly run never merges anything.
 
 ## Safety
 

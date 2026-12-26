@@ -1,6 +1,6 @@
 ---
 name: qa
-description: Uses the running site like a real visitor and tries to break it. Use after every build step and every approved issue, once the builder says it works.
+description: Uses the running site like a real visitor and tries to break it. Use after every build step and every approved issue that can change the site or its data, once the builder says it works.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
