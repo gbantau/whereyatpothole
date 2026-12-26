@@ -12,6 +12,7 @@ const TITLES = [
   ['/search#q=Napoleon', 'Napoleon'],
   ['/near', words.near.title],
   ['/report/2026-9999999', words.report.missing],
+  ['/report/nothing', 'nothing'],
   ['/area/b', words.areas.names.B],
   ['/scoreboard', words.score.title],
   ['/why', words.nav.why],

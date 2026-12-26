@@ -14,8 +14,6 @@ const CREDIT = [
   ['https://openmaptiles.org', '© OpenMapTiles'],
   ['https://www.openstreetmap.org/copyright', 'Data from OpenStreetMap'],
 ].map(([href, name]) => `<a target="_blank" rel="noopener" href="${href}">${name}<span class="hid">${words.newTab}</span></a>`).join(' ')
-const FONT = ['Noto Sans Regular']
-const HALO = { 'text-color': '#4C5870', 'text-halo-color': '#fff', 'text-halo-width': 1.5 }
 
 /** Our own short style: land, water, streets and street names in the site's colors. */
 const style = (tiles: string[], maxzoom: number): StyleSpecification => ({
@@ -37,18 +35,11 @@ const style = (tiles: string[], maxzoom: number): StyleSpecification => ({
       type: 'symbol',
       source: 'city',
       'source-layer': 'transportation_name',
-      layout: { 'symbol-placement': 'line', 'symbol-spacing': 160, 'text-field': ['get', 'name'], 'text-font': FONT, 'text-size': 13 },
-      paint: HALO,
+      layout: { 'symbol-placement': 'line', 'symbol-spacing': 160, 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 13 },
+      paint: { 'text-color': '#4C5870', 'text-halo-color': '#fff', 'text-halo-width': 1.5 },
     },
   ],
 })
-
-function popup(spot: Spot) {
-  return el('div', {},
-    el('a', { href: spot.path }, spotName(spot)),
-    el('p', {}, spotLine(spot)),
-  )
-}
 
 export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot) {
   // Asked for first, so a blocked map service shows our message and not an empty box.
@@ -132,6 +123,8 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot) {
     const away = (spot: Spot) => map.project(spot.point!).dist(point)
     const keys = map.queryRenderedFeatures([[x - 16, y - 16], [x + 16, y + 16]], { layers: ['dots'] }).map(({ properties }) => properties.key)
     const spot = pinned.filter(({ key }) => keys.includes(key)).sort((a, b) => away(a) - away(b))[0]
-    if (spot) new Popup({ offset: 12 }).setLngLat(spot.point!).setDOMContent(popup(spot)).addTo(map)
+    if (!spot) return
+    const text = el('div', {}, el('a', { href: spot.path }, spotName(spot)), el('p', {}, spotLine(spot)))
+    new Popup({ offset: 12 }).setLngLat(spot.point!).setDOMContent(text).addTo(map)
   })
 }

@@ -43,8 +43,8 @@ test('the Scoreboard shows the goal, the city count with its date and source, an
   for (const [i, text] of [`${city.open} open reports`, `${city.made} new in Dec`, `${city.fixed} resolved in Dec`,
     `${city.typicalWait} days, typical wait`, '0 resolved in 90 days'].entries())
     await expect(tally(page).nth(i)).toContainText(text)
-  await expect(page.getByRole('link', { name: 'City 311 data' }).first()).toHaveAttribute('href', 'https://data.nola.gov/d/2jgv-pqrq')
-  await expect(page.locator('.board .sm')).toContainText(/City 311 data .* as of December 23/)
+  await expect(page.getByRole('link', { name: "Source: the city's 311 data" }).first()).toHaveAttribute('href', 'https://data.nola.gov/d/2jgv-pqrq')
+  await expect(page.locator('.board .sm')).toContainText(/Source: the city's 311 data .* as of December 23/)
 })
 
 test('90 days reads as one in so many', async ({ page }) => {

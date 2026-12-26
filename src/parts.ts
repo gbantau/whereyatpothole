@@ -30,7 +30,7 @@ export function searchForm(find = goSearch, label = words.search.label, value = 
   return form
 }
 
-export const daysWords = (days: number) => (days === 1 ? words.spot.day : fill(words.spot.days, { days }))
+export const daysWord = (days: number) => (days === 1 ? words.spot.day : words.spot.days)
 
 /** Records dated 2019 were all given one date, so we never say how old they are. */
 export const isAncient = ({ created }: Report) => created < '2020-01-01'
@@ -45,7 +45,7 @@ export function spotLine({ open, lead, kind, days, point }: Spot, onMap = !!poin
     ? kind === 'fix' && lead.closed ? fill(words.spot.fixedOn, { date: niceDate(lead.closed) }) : lead.detail
     : isAncient(lead) ? words.spot.since2019
     : kind === 'old' ? fill(words.spot.waitingSince, { month: monthYear.format(new Date(lead.created)) })
-    : fill(words.spot.waitingDays, { days: daysWords(days) })
+    : fill(words.spot.waitingDays, { days: `${number(days)} ${daysWord(days)}` })
   return onMap ? line : `${line} · ${words.spot.offMap}`
 }
 
