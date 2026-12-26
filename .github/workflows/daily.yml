@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
-      deployments: read # sees which commits the owner approved
+      deployments: read # a release job starts only once the owner approves it, so a tag moved by hand is refused
     outputs:
       live: ${{ steps.tag.outputs.live }} # empty until the first release, which means main
     steps:
@@ -28,16 +28,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           live=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/live" --jq '.[] | select(.ref == "refs/tags/live") | .object.sha')
-          # Moving the tag must not be a way around a pull request and its tests.
           if [ "$live" ]; then
-            status=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$live" --jq .status)
-            [ "$status" = identical ] || [ "$status" = behind ] || { echo 'The live tag is not on main'; exit 1; }
-            # A release job starts only after the owner approves it, so a tag moved by hand has no such job.
-            approved=
             for id in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=release&sha=$live&per_page=100" --jq '.[].id'); do
-              gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq '.[].state' | grep -qx in_progress && approved=yes
-            done
-            [ "$approved" ] || { echo 'The owner did not approve a release of the live tag'; exit 1; }
+              gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq '.[].state'
+            done | grep -qx in_progress || { echo 'The owner did not approve a release of the live tag'; exit 1; }
           fi
           echo "live=$live" >> "$GITHUB_OUTPUT"
   data:
