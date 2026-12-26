@@ -1,5 +1,4 @@
-// Stops Claude before it pushes to main, moves the live tag or starts a release. It catches slips, not someone set on getting around it.
-// It doesn't tell a command from text that mentions one. For a message like that, use a file.
+// Stops Claude before it pushes to main, moves the live tag or starts a release. It catches slips, not tricks, and also stops text that mentions one.
 import { readFileSync } from 'node:fs'
 
 const PUSH = /\bgit(?:\s+-\S+(?:\s+(?!-)(?:"[^"]*"|'[^']*'|\\.|[^\s"'\\])+)?)*\s+push\b(.*)/
