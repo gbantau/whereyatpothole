@@ -5,7 +5,6 @@ import { el, fill, link, out, tiles, words } from '../dom.ts'
 import { REPORT_URL, board, goSearch, listTitle, mapBox, message, searchForm, spotList } from '../parts.ts'
 import { search, suggest } from '../search.ts'
 import type { Page } from '../main.ts'
-import { areaLinks } from './area.ts'
 import { scoreCard } from './score.ts'
 import { findNumber, missing, view } from './spot.ts'
 
@@ -31,7 +30,10 @@ export const home: Page = {
     )
     front.append(el('div', { class: 'stack' },
       scoreCard(summary, counts),
-      title, list, note, areaLinks(), link('/why', words.home.meet),
+      title, list, note,
+      el('nav', { class: 'areas', 'aria-label': words.home.areas }, ...Object.entries(words.areas.names).map(([letter, name]) =>
+        link(`/area/${letter.toLowerCase()}`, name.split(', ').slice(0, 2).join(', ')))),
+      link('/why', words.home.meet),
     ), map)
     return []
   },

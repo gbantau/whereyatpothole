@@ -1,5 +1,5 @@
 // Pothole history, and the owner's words. All of it is in docs/content.md.
-import { el, icon, link, out, photo, words } from '../dom.ts'
+import { PICTURES, el, icon, link, out, words } from '../dom.ts'
 import type { Page } from '../main.ts'
 
 const POST = 'https://www.instagram.com/reel/DhOyNBQgNbw'
@@ -7,10 +7,9 @@ const MACHINES = 'https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipme
 const PHOTOS = words.why.photos as [name: string, alt: string, caption: string, page: string, license: string, note: string][]
 
 /** A photo with its credit and license. */
-function credited(index: number) {
-  const [name, alt, text, page, version, note] = PHOTOS[index]!
+function credited([name, alt, text, page, version, note]: (typeof PHOTOS)[number]) {
   return el('figure', {},
-    photo(name, alt),
+    el('img', { class: 'photo', src: PICTURES[`../design/photos/${name}.webp`]!, alt, width: '900', height: '675', loading: 'lazy' }),
     el('figcaption', {},
       el('strong', {}, text),
       el('span', { class: 'sm' }, words.why.photo, out(page, words.why.by), ', ',
@@ -29,7 +28,7 @@ export const why: Page = {
   top: [
     el('section', { class: 'in' },
       el('h1', {}, words.why.headline),
-      el('div', { class: 'photos' }, ...PHOTOS.map((_, i) => credited(i)),
+      el('div', { class: 'photos' }, ...PHOTOS.map(credited),
         el('div', { class: 'card purple' }, el('h2', {}, words.why.party[0]!), paragraph(words.why.party[1]!))),
     ),
     el('section', { class: 'in' },

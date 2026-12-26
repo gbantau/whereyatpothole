@@ -1,6 +1,6 @@
 // The one map, used by every page that has one. The list beside it says the same things in words.
 import 'maplibre-gl/dist/maplibre-gl.css'
-import { LngLatBounds, Map as MapView, NavigationControl, Popup, setWorkerUrl, type StyleSpecification } from 'maplibre-gl'
+import { Map as MapView, NavigationControl, Popup, setWorkerUrl, type StyleSpecification } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import type { Spot } from './data.ts'
 import { el, words } from './dom.ts'
@@ -53,17 +53,15 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot) {
     return [sorted[skip]!, sorted.at(-1 - skip)!] as const
   }
   const [[west, east], [south, north]] = [middle(0), middle(1)]
-  const bounds = new LngLatBounds([west, south], [east, north])
 
   const map = new MapView({
     container: box,
     style: style(tiles, maxzoom),
     // Room for the zoom buttons and the credits, so neither covers a dot.
-    ...(focus?.point ? { center: focus.point, zoom: 16 } : { bounds, fitBoundsOptions: { padding: { top: 24, left: 24, right: 56, bottom: 72 }, maxZoom: 16 } }),
+    ...(focus?.point ? { center: focus.point, zoom: 16 } : { bounds: [west, south, east, north], fitBoundsOptions: { padding: { top: 24, left: 24, right: 56, bottom: 72 }, maxZoom: 16 } }),
     attributionControl: { compact: true, customAttribution: CREDIT },
     cooperativeGestures: true,
     dragRotate: false,
-    pitchWithRotate: false,
     touchPitch: false,
     locale: words.map.locale,
   })
@@ -103,10 +101,7 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot) {
         'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 10, ['match', ['get', 'kind'], 'fix', 1.2, 0.4], 16, ['match', ['get', 'kind'], 'fix', 4, 1.5]],
       },
     })
-    const filter = () => {
-      const { shown } = box.dataset
-      map.setFilter('dots', shown === undefined ? null : ['match', ['get', 'key'], shown.split('|'), true, false])
-    }
+    const filter = () => map.setFilter('dots', box.dataset.shown === undefined ? null : ['match', ['get', 'key'], box.dataset.shown.split('|'), true, false])
     // What is pinned and what is really drawn, for the tests. The map can settle once on the old dots before the new ones arrive.
     map.on('idle', () => {
       const drawn = map.queryRenderedFeatures({ layers: ['dots'] }).map(({ properties }) => properties.key as string)
