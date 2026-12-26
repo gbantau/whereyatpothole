@@ -94,7 +94,7 @@ If there is nothing to do, it stops at once.
 | City counts, goals, or how a number is calculated | Owner | Owner, always |
 | Money, accounts, secrets, new outside services | Owner | Owner, always |
 
-"Wording" means the site's own words and the docs. It never means a number, a goal or a city status word. `CLAUDE.md`, this file and `.claude/` count as settings. If a change mixes kinds, the owner merges it. The weekly run never merges anything.
+"Wording" means the site's own words: `src/strings/en.json`, `docs/content.md` and the line that logs the change in `docs/decisions.md`. It never means a number, a goal or a city status word. The other docs, `CLAUDE.md` and `.claude/` count as settings, because agents follow them. If a change mixes kinds, the owner merges it. The weekly run never merges anything.
 
 ## Safety
 

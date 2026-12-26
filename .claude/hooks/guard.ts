@@ -2,12 +2,12 @@
 import { readFileSync } from 'node:fs'
 
 const OWNERS = /^(refs\/)?(heads\/|tags\/)?(main|live)$/
-const UNCLEAR = /^$|^HEAD$|^@$|[$*`]/
+const UNCLEAR = /^$|^HEAD|^@|[$*`{]/
 
 function problem(part: string) {
-  const push = /\bgit(?:\s+-[cC]\s+\S+|\s+-\S+)*\s+push\b(.*)/.exec(part)
+  const push = /\bgit(?:\s+(?:-[cC]|--git-dir|--work-tree)\s+\S+|\s+-\S+)*\s+push\b(.*)/.exec(part)
   if (push) {
-    const args = push[1]!.split(/\s+/).filter(Boolean)
+    const args = push[1]!.replace(/\s(-o|--push-option)\s+\S+/g, '').split(/\s+/).filter(Boolean)
     if (args.some((arg) => /^--(all|branches|mirror|tags|follow-tags)$/.test(arg))) return 'That push could include main or the live tag.'
     const targets = args.filter((arg) => !arg.startsWith('-')).slice(1).map((ref) => ref.replace(/^\+/, '').split(':').at(-1)!)
     if (targets.some((target) => OWNERS.test(target))) return 'Never push to main or move the live tag.'
@@ -15,12 +15,22 @@ function problem(part: string) {
   }
   if (!/\b(gh|curl)\s/.test(part)) return
   const writes = /\s(-X|--method|--request)[ =]*(POST|PUT|PATCH|DELETE)\b|\s(-[fFd]|--(raw-)?field|--input|--data\S*)[ =]?/i.test(part)
-  if (writes && /\b(heads\/main|tags\/live)\b/.test(part)) return 'Never change main or the live tag through GitHub\'s API.'
-  if (/\bworkflow\s+run\b|\/dispatches\b/.test(part) && (/\brelease\b/.test(part) || !/\bdaily\b/.test(part))) return 'Only the owner starts a release. Claude may start only daily.yml.'
+  const main = /heads\/main\b|\/merges\b.*\bbase=main\b|\bbase=main\b.*\/merges\b|createCommitOnBranch|updateRef/.test(part) || (part.includes('/contents/') && !/\bbranch=(?!main\b)/.test(part))
+  if (writes && (main || /tags\/live\b/.test(part))) return 'Never change main or the live tag through GitHub\'s API.'
+  if (writes && part.includes('/pending_deployments')) return 'Only the owner approves a release.'
+  if (/\bworkflow\s(.*\s)?run\b|\/dispatches\b/.test(part) && (/\brelease\b/.test(part) || !/\bdaily\b/.test(part))) return 'Only the owner starts a release. Claude may start only daily.yml.'
 }
 
 const { tool_input } = JSON.parse(readFileSync(0, 'utf8')) as { tool_input: { command: string } }
-const parts = tool_input.command.replace(/\\\n/g, ' ').replace(/['"()]/g, '').replace(/\d?>+\s*(&\d|\S+)/g, ' ').split(/[;&|\n]+/)
+const parts = tool_input.command
+  .replace(/\\\n/g, ' ')
+  .replace(/<<-?\s*(['"]?)(\w+)\1(.*)\n(?:[\s\S]*?\n)?\s*\2(?!\w)/g, '$3\n') // text in a heredoc is not a command
+  .replace(/\b(?:ba|z)?sh\s+-\w*c\s+(['"])([\s\S]*?)\1/g, '; $2 ;')
+  .replace(/"((?:\\.|[^"\\])*)"|'([^']*)'/g, (_, double, single) => (double ?? single).replace(/[\s;&|()<>]+/g, '_')) // quoted text is one word
+  .replace(/\\\s/g, '_')
+  .replace(/[()]/g, '')
+  .replace(/\d?>+\s*(&\d|\S+)/g, ' ')
+  .split(/[;&|\n]+/)
 const found = parts.map(problem).find(Boolean)
 if (found) {
   console.error(found)
