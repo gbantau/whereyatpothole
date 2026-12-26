@@ -29,7 +29,7 @@ export const home: Page = {
       chips,
     )
     front.append(el('div', { class: 'stack' },
-      scoreCard(summary, counts),
+      scoreCard(counts),
       title, list, note,
       el('nav', { class: 'areas', 'aria-label': words.home.areas }, ...Object.entries(words.areas.names).map(([letter, name]) =>
         link(`/area/${letter.toLowerCase()}`, name.split(', ').slice(0, 2).join(', ')))),
