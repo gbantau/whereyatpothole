@@ -72,8 +72,9 @@
     "title": "Potholes near you",
     "privacy": "We use your location once, on your phone. We never save it.",
     "finding": "Finding you…",
-    "far": "Nothing waiting or recent within half a mile. These are the closest.",
+    "far": "Nothing waiting or recent within half a mile.",
     "inView": "{count} on this map, closest to you first",
+    "empty": "Nothing waiting or recent here. Zoom out to see more.",
     "refused": "No problem. Type your street.",
     "why": "We can't tell where you are in New Orleans, so tell us instead."
   },

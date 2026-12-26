@@ -77,15 +77,17 @@ export const near: Page = {
       if (!here) return section.replaceWith(message(words.near.refused, el('p', {}, words.near.why), searchForm()))
       const away = ({ point }: Spot) => meters(here, point!)
       const sorted = current(counted, asOf).filter(({ point }) => point).sort((a, b) => away(a) - away(b))
-      // The 10 closest within half a mile, or the 5 closest if there are none.
       const close = sorted.slice(0, 10).filter((spot) => away(spot) <= 805)
       const start = close.length ? close : sorted.slice(0, 5)
       const count = el('p', { class: 'sm', role: 'status' })
       const list = el('div', { class: 'stack' }, ...spotList(start))
       // The list follows the map: move it or zoom out, and the list shows what is in view.
       const map = mapBox(sorted, undefined, start, (shown) => {
-        count.textContent = fill(words.near.inView, { count: shown.length })
+        count.textContent = shown.length ? fill(words.near.inView, { count: shown.length }) : words.near.empty
+        // The closest rows come back in the same order, so someone tabbing through them keeps their place.
+        const at = [...list.querySelectorAll('a')].findIndex((row) => row === document.activeElement)
         list.replaceChildren(...spotList(shown, 10))
+        list.querySelectorAll('a')[at]?.focus()
       })
       section.replaceWith(el('section', { class: 'in split' },
         el('div', { class: 'stack' }, el('h1', {}, words.near.title), !close.length && el('p', {}, words.near.far), count), list, map))

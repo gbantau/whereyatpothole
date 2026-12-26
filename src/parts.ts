@@ -91,14 +91,12 @@ const CHIPS = ['new', 'mid', 'old', 'fix'] as const
 function offMap(spots: Spot[]) {
   if (!spots.length) return el('div')
   const title = fill(words.map.off, { count: spots.length })
-  const close = el('button', { class: 'btn line' }, words.map.locale['Popup.Close'])
-  const box = el('dialog', { 'aria-label': title }, el('div', { class: 'head' }, el('h2', {}, title), close),
+  const box = el('dialog', { 'aria-label': title }, el('div', { class: 'head' }, el('h2', {}, title), el('form', { method: 'dialog' }, el('button', { class: 'btn line' }, words.map.locale['Popup.Close']))),
     el('ul', { class: 'list' }, ...spots.map((spot) => el('li', { class: 'row' }, dot(spot.kind), el('span', {},
       el('strong', {}, link(spot.path, spotName(spot))),
       el('span', { class: 'sm' }, spotLine(spot, true), ' · ', cityPage(spot.lead.id, fill(words.report.number, { id: spot.lead.id }))))))))
   const open = el('button', { class: 'plain' }, title)
   open.addEventListener('click', () => box.showModal())
-  close.addEventListener('click', () => box.close())
   return el('div', {}, open, box)
 }
 

@@ -44,8 +44,7 @@ const style = (tiles: string[], maxzoom: number): StyleSpecification => ({
 /** Opens on `close`, or else on every spot. Each move hands `moved` the spots now in view, in the order given. */
 export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, close?: Spot[], moved?: (shown: Spot[]) => void) {
   // Asked for first, so a blocked map service shows our message and not an empty box.
-  const response = await fetch(`${HOST}/planet`, { signal: AbortSignal.timeout(10_000) })
-  const { tiles, maxzoom } = await response.json()
+  const { tiles, maxzoom } = await (await fetch(`${HOST}/planet`, { signal: AbortSignal.timeout(10_000) })).json()
   const pinned = spots.filter(({ point }) => point)
   // A few far-off places would shrink the city, so a big map opens on the middle 98%.
   const middle = (axis: 0 | 1) => {
@@ -67,6 +66,7 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, clo
     locale: words.map.locale,
   })
   map.touchZoomRotate.disableRotation()
+  map.keyboard.disableRotation()
   map.addControl(new NavigationControl({ showCompass: false }))
   const tell = () => moved?.(pinned.filter(({ point }) => map.getBounds().contains(point!)))
   map.on('moveend', tell)
