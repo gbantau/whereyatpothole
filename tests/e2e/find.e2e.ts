@@ -195,10 +195,13 @@ test('dots do not wait for a slow street map', async ({ page }) => {
 test('P10: tracker, folds, map on a phone; map on the right when wide', async ({ page, viewport }) => {
   await page.goto(SPOT)
   await expect(page.locator('.track')).toBeVisible()
-  const [track, fold, map] = [await box(page, '.track'), await box(page, 'details'), await box(page, '.map')]
-  expect(fold.y).toBeGreaterThan(track.y + track.height - 1)
-  if (viewport!.width < 800) expect(map.y).toBeGreaterThan(fold.y + fold.height - 1)
-  else expect(map.x).toBeGreaterThan(track.x + track.width - 1)
+  // The page still moves while its fonts and older reports load, so measure until it settles.
+  await expect(async () => {
+    const [track, fold, map] = [await box(page, '.track'), await box(page, 'details'), await box(page, '.map')]
+    expect(fold.y).toBeGreaterThan(track.y + track.height - 1)
+    if (viewport!.width < 800) expect(map.y).toBeGreaterThan(fold.y + fold.height - 1)
+    else expect(map.x).toBeGreaterThan(track.x + track.width - 1)
+  }).toPass({ timeout: 10_000 })
 })
 
 test('the map shows before any scrolling, and on a laptop it stays beside the panel', async ({ page, viewport }) => {
