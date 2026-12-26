@@ -1,0 +1,16 @@
+name: Idea or mistake
+description: Suggest a change, or tell us something is wrong
+body:
+  - type: markdown
+    attributes:
+      value: "To report a pothole, use 311, not this form. Please leave out names and home addresses."
+  - type: textarea
+    id: what
+    attributes:
+      label: What should change, or what's wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: How would you know it's fixed?

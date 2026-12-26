@@ -1,0 +1,5 @@
+{"schema":1,"asOf":"2026-12-23","checkedAt":"2026-12-25","reports":[
+{"id":"2020-900003","district":"B","place":"1300 block of Milan St","kind":"block","lat":29.92511,"lon":-90.09821,"status":"closed_other","detail":"Closed","created":"2020-03-04","closed":null},
+{"id":"2021-900005","district":"B","place":"1300 block of Milan St","kind":"block","lat":29.92511,"lon":-90.09821,"status":"sent_elsewhere","detail":"Referred to External Agency","created":"2021-05-18","closed":"2021-05-20"},
+{"id":"2023-900004","district":"B","place":"1300 block of Milan St","kind":"block","lat":29.92511,"lon":-90.09821,"status":"city_fixed","detail":"Resolved","created":"2023-05-01","closed":"2023-06-10"}
+]}

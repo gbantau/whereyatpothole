@@ -1,0 +1,325 @@
+# NOLA pothole tracker: MVP spec
+
+December 25, 2026. This copy is the one to keep current. Technical detail lives in [architecture.md](architecture.md) and [data.md](data.md), and the steps in [build-plan.md](build-plan.md).
+
+## Where it stands
+
+As of December 26, 2026, every page described here is built and in private testing. What's left before launch is in steps 6b to 8 of the [build plan](build-plan.md).
+
+## The opening
+
+The city already has a map of street work. What I have not found is an independent, plain-English scorecard of what City Hall promised against what got fixed. That is the product.
+
+| Promise or fact | Where it stands | Source |
+| --- | --- | --- |
+| Fill 1,500 potholes a week (set March 30, 2026) | About 600 a week through September 10; 19,092 filled in 2026 by then | [City Public Works slides, September 10](https://content.govdelivery.com/attachments/LANOLA/2026/09/10/file_attachments/3776672/2026.09.10%20Public%20Works%20Comittee.pdf) |
+| New paving and milling machines (announced December 22, 2026) | City says they can finish a full block of patch, mill and overlay in a week | [Fox 8, December 22](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/) |
+| How many repairs the machines will deliver in 2027 | Fox 8 asked; its story carried no answer | [Fox 8, December 22](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/) |
+| City infrastructure map | Live since summer 2026, searchable by address, covers several agencies | [GNO, Inc.](https://gnoinc.org/news/gno-inc-sunday-night-highlight-new-orleans-launches-infrastructure-map/) |
+
+The published target is weekly, not annual. The machines repave blocks rather than fill single holes, so the tracker needs two counters: potholes filled and blocks repaved.
+
+## Who it serves
+
+The site answers one question for a resident on a phone: is the city keeping its word on my street?
+
+### Personas
+
+These people are invented. They are assumptions, not interviews. When two of them want different things, Marcus and Denise win.
+
+**Marcus, the daily dodger.** Lives Uptown and swerves around the same hole every morning.
+
+- **Uses:** his phone, for about a minute.
+- **Asks:** “Does anybody know about this one, and how long has it been?”
+- **Leaves if:** he has to work out a map before he sees his street.
+- **Success:** finds his pothole in under 30 seconds.
+
+**Denise, still waiting.** Lives in New Orleans East and filed a 311 report three weeks ago.
+
+- **Uses:** her phone, with her 311 request number in a text or email.
+- **Asks:** “Did my report go anywhere, and is my side of town being skipped?”
+- **Leaves if:** the East looks like an afterthought, or her report is missing with no reason given.
+- **Success:** finds her report, or knows why it is missing and what to do next.
+
+**Renee, the scorekeeper.** Runs a neighborhood association newsletter and gets quoted by reporters.
+
+- **Uses:** a laptop, once a week.
+- **Asks:** “Are they hitting 1,500, and can I repeat this number in public?”
+- **Leaves if:** a number has no date or source, or turns out to be wrong.
+- **Success:** copies one sentence with a number, a date and a link.
+
+**Tony, on the repair side.** Works on street repairs for the city and gets sent the link by a friend.
+
+- **Uses:** his phone, on a break.
+- **Asks:** “Is this fair, and does it show what we fixed?”
+- **Leaves if:** it reads as a pile-on.
+- **Success:** sees finished work get as much space as missed goals.
+
+**City leadership.** Set the public goal and is measured by it.
+
+- **On the record:** the goal is 1,500 potholes a week. In July the city said it had also moved crews toward smoothing whole streets ([Fox 8, July 15](https://www.fox8live.com/2026/07/15/public-works-department-falling-short-mayor-morenos-goal-1500-pothole-repairs-per-week/)).
+- **Asks:** "Is this accurate, is it current, and does it count repaving?"
+- **Success:** a good week is worth sharing, and a hard week is described fairly.
+
+The site never changes a number to please or to criticize anyone.
+
+### User journeys
+
+**1. Check my street (Marcus)**
+
+1. Opens the site and sees one search box and a “Near me” button first.
+2. Types a street, taps “Near me”, taps a dot on the map or picks one of five areas.
+3. Sees every matching place, with how long it has waited.
+4. Taps one to see its whole story.
+
+Every place's page also links to the city's map of planned street work. If a place our totals count as waiting is on a city street project that has dates, the page also shows the project's name, phase and dates in the city's own words. It says the dates are for the whole project and may not include this pothole. Projects with no dates, plans whose end has passed, and completed projects are left out. See "Street projects" in [data.md](data.md).
+
+*If it goes wrong:* a street with no reports says “No reports here” and offers the report button. A misspelled street suggests close matches.
+
+**2. Find my report (Denise)**
+
+1. Types her street or her 311 request number in the same search box.
+2. Sees her report’s status in plain words and what to do next.
+3. If it is not there, sees why it may be missing and a link to check with 311.
+
+*If it is missing,* the site gives the likely reasons in order: the city has not posted it yet, it was merged with a nearby report, it has no map location, or it was filed as another problem type. It then links to the city’s status page to look up the request number.
+
+**3. Check the score (Renee, Tony)**
+
+1. Sees the goal, potholes filled a week by the city's count, and reported places resolved a week, each with its date.
+2. Opens Scoreboard for what is open, how long it has waited, each quarter and each district.
+3. Unfolds "How we got these numbers".
+
+*If the number is old,* the site shows its date and never presents it as this week’s count.
+
+**4. Report a new pothole (anyone)**
+
+1. Taps “Report a pothole”, which is at the top of every page.
+2. Goes to the city’s 311 form in a new tab and gets a request number there.
+
+*If the 311 form is down,* people can call 311 or 504-539-3266. The number is on every page that can't find or load a report.
+
+### Scope
+
+- **In scope:** a public, read-only mobile website built on city data.
+- **Out of scope for January 1:** Spanish and Vietnamese (next, in January), accounts, comments, photo uploads, direct 311 submission and a native app.
+- **Tone:** neutral. Show the target, the result and the source, and let people judge.
+
+## What each page does
+
+The [layout mock-up](https://claude.ai/artifact/2gz68vr1jZcunZZ27q9ok3) shows every page but Scoreboard, which has [its own](https://claude.ai/artifact/Wf9oE9fKTgTvUdENaCP3yv). Where they and this file differ, this file wins.
+
+**We count places, not complaints.** Several reports at one place count as one location. "Waiting" means a named place with at least one open report. Only Scoreboard counts reports, because the city works through reports. It says so, and why its numbers are higher than the map's. A report we can't place, even with the city's map point, can be found by its number but isn't in any count of locations.
+
+### Every page
+
+- The top bar stays in view: the name in street tiles, Map, Scoreboard, Why? and a "Report a pothole" button. On a phone, the cone alone is the way home.
+- **Pages with a map share one layout.** Wide: the details are a panel on the left, and the map fills the rest of the window and stays put. Phone: the answer first, then the map, then the list. By keyboard, the list always comes before the map's own buttons.
+- Links to other sites open a new tab, show ↗ and say so to screen readers.
+- The bottom line gives the date of the 311 data and says the site is not connected to the city.
+
+### Which reports count
+
+The owner chose this on December 26, 2026. The map, "Near me", the area pages, Scoreboard and the front page's 311 numbers count reports made from January 1, 2023 on, however they were closed. The city's lookup site opened every 2023 report we tried and none from before.
+
+- Older reports are left out of those numbers. Scoreboard says how many are still open, and how many were resolved since the goal began.
+- Search and each place's own page keep them. A place's page says when it has reports the totals leave out. Its wait still counts from the oldest open report, so it can be longer than the map's.
+
+### Home
+
+Search first. Then the number of locations waiting, with "Near me" beside it, the color buttons, and the map. The color buttons are the key and the filter: one tap shows only that color, and a second tap brings all back. Each says how many places it has, on the map or not, so they add up to the number waiting. "Not on the map" opens a list of the places it can't show, including reports with no place we can name, each with its status and 311 number. After the map: the score, the five longest waits with "See all", links to the five areas, and a way into the Why page. "See all" says how many of its places are Resolved.
+
+### The dots
+
+| Dot | Meaning |
+| --- | --- |
+| Gold | Waiting 30 days or less |
+| Orange | Waiting more than 30 days, up to a year |
+| Purple | Waiting more than a year |
+| Green ring | Nothing open, and the city's newest closing there is Resolved |
+| Blue | Nothing open, and the city sent it to another agency or the owner |
+| Gray | Nothing open, and the city's newest closing there is anything else |
+
+Blue and gray places, and places resolved more than a year ago, show in search and on their own pages, not on the home or area maps. Words always say the same thing as the color.
+
+### Street page
+
+The place, how many days it has waited, and "The story so far": every report there, oldest first, with its status now, the date the city closed it, the date it was reported and its 311 number. The dot's color matches the status. A report from 2023 on links to its own page on the city's 311 site, which has the city's notes. If an earlier report was closed and a neighbor reported it again, the count starts at the new report and says "since it was reported again". The map is centered on the place, which is ringed.
+
+A place with nothing open says the city's own status, such as "Resolved" with the date and how long it took, or "Referred to External Agency". Both offer the report button or 311's phone number.
+
+A report that names only a street counts as one location with others on that street that name no block.
+
+**Looking up a 311 number** opens the same page with one plain answer on top: still open, or the city's own closing status, or "We don't see that one yet" with the likely reasons. A combined report says whether that place still has an open report.
+
+Reports dated 2019 look like older records that were all given one date. The site says "since 2019 or earlier" for them.
+
+### Area page
+
+Four numbers: locations waiting (and when the goal began), resolved in the last 90 days, reported in the last 90 days, and the typical wait. Then a street search for this area, the five longest waits, "See all", the color buttons with counts, and the map. Areas are never ranked.
+
+- **Phone:** numbers, search, color buttons, map, then the list. **Wide:** the same, with the map on the right.
+
+### Search results and "Near me"
+
+The matching places as a list, with their map. A misspelled street suggests close matches. A street with no reports says so.
+
+### Scoreboard
+
+The goal and the city's count on one line, five numbers from 311, then the quarters, the waits, the city's status and the districts. The chart shows before scrolling on a laptop. Potholes filled, reports or places resolved, and blocks repaved are never added together.
+
+| Number | How it is worked out | Source |
+| --- | --- | --- |
+| Potholes filled a week | The city's newest 2026 total, minus what it filled before March 30, divided by the weeks from March 30 to the count's date. Rounded to the nearest 10 | City's published count |
+| Reported locations resolved a week (front page) | Places with a report resolved since March 30, divided by the weeks to the newest data | 311 |
+| Open reports | Every pothole report made from 2023 on that is still open. By how long it has waited: 30 days or less, more than 30 days, more than a year. By city status: Pending, Inspected, other | 311 |
+| New this month, resolved this month | Reports made, and reports closed as Resolved, since the 1st of the newest data's month | 311 |
+| Days, typical wait | The middle wait of the open reports, worked out as on the area pages | 311 |
+| Resolved in 90 days | Reports made 90 to 179 days ago, leaving out duplicates: how many were resolved within 90 days. Shown as "1 in 5" | 311 |
+| Each quarter | The last eight quarters, the current one so far. Reports made, resolved, and closed another way, each in the quarter it happened | 311 |
+| By district | Open, new, resolved and typical wait for each council district, in the usual order, never ranked. A few reports list no district | 311 |
+| Blocks repaved (on Why?) | "No city count yet" until the city publishes one | City |
+
+- **When the city shares a weekly count** no more than 14 days old, it replaces the average, with the words in [content.md](content.md). A week over 1,500 turns the score gold.
+- **On January 1** the score says "No 2027 count yet", gives the date of the last city count, and labels the average as 2026's.
+- There is no year goal. The city set a weekly one.
+- "How we got these numbers" is folded, in plain words.
+- Corrections are listed at the bottom, or "none so far".
+
+### Why?
+
+Pothole history in photos, why there are so many, why this site exists, the new street machines, how we count, and how to report a mistake. The words are in [content.md](content.md).
+
+## When things go wrong
+
+The rule for every failure is the same: show the last good data, say how old it is, and never guess.
+
+| Situation | What the site does |
+| --- | --- |
+| City beats the weekly goal | The score turns gold and shows "300 over" |
+| City reports zero | Shows 0, only when a source says zero |
+| No new count from the city | Shows the average so far and the date of the last count |
+| City corrects a past number | Updates it and notes the old figure on Scoreboard |
+| 311 feed is down or empty | Keeps yesterday’s map with a dated notice |
+| Feed changes format or drops many rows | Holds the update and alerts the site owner |
+| Report has no map point | Counts, and appears in the list, marked "Not on the map" |
+| Report has no place we can name | Can be looked up by its number, but is in no count of locations |
+| Location is outside the city | Left off the map and logged for review |
+| Marked resolved but still broken | Offers the report button |
+| Reopened request | Returns to open and keeps its original report date |
+| Map fails to load | The list is already on the page. The map's space says it couldn't load |
+| Our own data file fails to load | Says so, offers "Try again", and shows no numbers |
+| Traffic spike after news coverage | Cached pages keep loading |
+
+## Ready to launch when
+
+- [ ] A person can find a known pothole by street in under 30 seconds on a phone.
+- [ ] Map totals match the 311 dataset for the same day.
+- [ ] Every number shows a source and a date.
+- [ ] Each situation in the table above has been tested.
+- [ ] Every street page and area page has a working street map.
+- [ ] The site works by keyboard and screen reader, with everything on the map also in the list.
+- [ ] No names, unit numbers or exact house numbers appear in published data.
+- [ ] Wording for good and bad weeks is written: facts about streets, never about people; jokes about potholes, not officials; good weeks get the bigger celebration.
+- [ ] Visitors can report a mistake by email, and corrections are listed publicly.
+- [ ] Five real people have tried it on their own phones.
+- [ ] Every page says the site is independent and not affiliated with the City of New Orleans.
+
+## Design
+
+The [first mock-up](https://claude.ai/artifact/DWEuVmQ4UT3XwQPxNrKTL8) set the look. Navy, sidewalk gray and gold, with letters like the city's street tiles. Few words.
+
+| Color | Use |
+| --- | --- |
+| `#14213D` navy | Text, dark cards, the report button |
+| `#17408B` blue | Links, tiles, "sent elsewhere" |
+| `#F5B82E` gold | Main buttons, new dots |
+| `#EE5A1C` orange | Cone, dots over 30 days |
+| `#6A3590` purple | Dots over a year |
+| `#1C7A4B` green | Resolved |
+| `#F4F5F1`, `#D6D7D0`, `#4C5870` | Page, gray panels, small text |
+
+Letters are Outfit. Tiles are Barlow Semi Condensed. Both are hosted on our site.
+
+### Rules the screens follow
+
+- On a phone, the wait and status come first.
+- Every report lookup ends in one plain answer.
+- The five areas get the same space. Areas are not ranked.
+- If “Near me” is refused, the site asks for a street instead.
+- A street page lists every report there, so a fixed or referred one is never hidden behind an open one.
+- Reports on the same block can be different potholes, and the page says so.
+- Search accepts a request number with or without the year, spaces or a # sign. Older numbers have six digits after the year.
+
+## Security and privacy
+
+No logins, no forms, no database and no personal data. The full plan is in [security.md](security.md).
+
+## Running it as a public service
+
+The site is free, noncommercial and built to help New Orleans residents. It has no ads, sponsors, paid features or data sales.
+
+- **Low upkeep:** a static site with one daily data job keeps hosting and maintenance small.
+- **Independence:** the site takes no money from the city, paving contractors or political campaigns.
+- **Openness:** the method and data sources are published so anyone can check the numbers.
+- **Continuity:** the site shows the date of its last good update, and written recovery steps cover the domain, hosting and code.
+
+Success means people find their street or report. We do not count visits or searches at launch. See "Next version".
+
+## Monthly cost
+
+The site should cost about $2 a month, because the two domain names are the only bill.
+
+| Item | Cheapest option | Cost |
+| --- | --- | --- |
+| Domain (.org) | [Cloudflare Registrar](https://domainnamesinvestment.com/cloudflare-domain-pricing/): $8.50 the first year, $11.20 a year after | About $1 a month each, for the .org and the .com |
+| Website hosting | [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations), free and unlimited | $0 |
+| Daily data update | [GitHub Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions), free for public code | $0 |
+| Base map | [OpenFreeMap](https://openfreemap.org/), free with no service guarantee | $0 |
+| City data | Public feeds | $0 |
+
+Three choices keep it this low: no user accounts, no database visitors query directly, and no paid map service. Email alerts, photo uploads or direct 311 filing would add cost. Prices checked in December 2026; volunteer time is not included.
+
+## Building it independently
+
+The MVP needs no partners, outreach or city approval process. It uses public data, publishes its method and sends residents to the city’s own form.
+
+| Part | How it works without contacting anyone | Limit |
+| --- | --- | --- |
+| Pothole map | Built on the 311 dataset, which is public domain | Shows reports, not every pothole |
+| Repair status | 311 outcomes only | A crew may fix a hole nobody reported |
+| Goal counter | Reported potholes resolved from 311, plus published city totals entered by hand with a source | No exact daily count of potholes filled |
+| Report button | Opens the city’s 311 form | The resident finishes the report there |
+
+**Launch version:** use 311 data only. It can show a daily count of reported potholes resolved. In 2026 through December 23 that was 1,413 reports of any age, or 1,047 counting only those made from 2023 on, as the site does. Show it as locations, beside the goal and the city’s published total, never as progress toward the goal, because one report can cover several potholes and crews also fill unreported ones.
+
+## Next version
+
+After launch, in this order:
+
+1. **Owner's page.** Checks that nothing is missing, a searchable table, and visits. It runs only on the owner's computer and is never put online, so it has no address on the site.
+   - **Built:** `npm run owner` shows every column the city offers, in the city's exact words, with the city's address beside the one we show. White columns are the city's and yellow ones are ours. It also shows where every report ends up, how each was placed, and what looks wrong. Every column sorts and filters. Reviewing addresses and visits come later.
+   - **Addresses to review:** every report we can't place, newest first, with the city's own text, its map point and our best guess. The owner picks the block or corner, or skips it.
+   - The answer is saved as a request number and a place in `data/places.json`, and the daily job uses it from then on. The city's text is shown only on that computer and never saved, because it can hold a name.
+   - A mistake that keeps coming back becomes a rule in `clean.ts`, with a test.
+2. **Visit counts,** without cookies or tracking people: pages opened, where the link was shared, and city. This changes the privacy words, so the owner approves it first.
+3. **Why 2025 looks thin.** Scoreboard shows 2025 by quarter, and the city's 311 data has only 588 reports of any age marked Resolved that year (Scoreboard shows fewer, because it counts reports made since 2023), almost none in its last two months. Find out if some are missing.
+4. **More of the city's own data.** The Public Works feeds and dashboards. See "Later" in [data.md](data.md).
+5. Spanish and Vietnamese.
+
+## Open questions
+
+- [ ] Will the city keep the 1,500 goal in 2027? It has not been seen confirming it. A new goal is a one-line change in `data/city-counts.json`, with its start date.
+
+## Sources
+
+- [City infrastructure map configuration](https://www.arcgis.com/sharing/rest/content/items/a6f8532f3dc84e23b7d3b66d546cad9a/data?f=json), read in part
+- [Public Works pavement task feed](https://maps.nola.gov/server/rest/services/OpenGov/OpenGov_Tasks_Public/MapServer/2?f=json), queried December 25, 2026
+- [NOLA 311 portal](https://nola311.org/) and [FAQ](https://nola311.org/faq/)
+
+- [Fox 8: new street-repair equipment, December 22, 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)
+- [Fox 8: city short of the 1,500 goal, July 15, 2026](https://www.fox8live.com/2026/07/15/public-works-department-falling-short-mayor-morenos-goal-1500-pothole-repairs-per-week/)
+- [GNO, Inc.: infrastructure map launch, July 26, 2026](https://gnoinc.org/news/gno-inc-sunday-night-highlight-new-orleans-launches-infrastructure-map/)
+- [City of New Orleans: Infrastructure Coordination Committee](https://nola.gov/icc/)
+- [City Public Works slides, September 10, 2026](https://content.govdelivery.com/attachments/LANOLA/2026/09/10/file_attachments/3776672/2026.09.10%20Public%20Works%20Comittee.pdf)
+- [311 dataset, City of New Orleans](https://catalog.data.gov/dataset/311-opcd-calls-2012-present), queried December 25, 2026 for request reason “Pothole”, created on or after January 1, 2026

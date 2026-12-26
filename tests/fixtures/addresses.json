@@ -1,0 +1,105 @@
+{
+ "note": "Made-up examples of real formats. null means the site shows 'Location not listed'. Corners are put in alphabetical order, so both ways round match. A bare street name shows as the street. One that starts with '&' comes from the city's system, so it shows nothing.",
+ "cases": [
+  {
+   "city": "6012 BULLARD AVE",
+   "place": "6000 block of Bullard Ave"
+  },
+  {
+   "city": "6000 BULLARD AVE",
+   "place": "6000 block of Bullard Ave"
+  },
+  {
+   "city": "6099 Bullard Ave",
+   "place": "6000 block of Bullard Ave"
+  },
+  {
+   "city": "45 ESPLANADE AVE",
+   "place": "First block of Esplanade Ave"
+  },
+  {
+   "city": "100 block N Hennessey St",
+   "place": "100 block of N Hennessey St"
+  },
+  {
+   "city": "NAPOLEON AVE & S SARATOGA ST",
+   "place": "Napoleon Ave at S Saratoga St"
+  },
+  {
+   "city": "S SARATOGA ST & NAPOLEON AVE",
+   "place": "Napoleon Ave at S Saratoga St"
+  },
+  {
+   "city": "1234 ST CHARLES AVE",
+   "place": "1200 block of St Charles Ave"
+  },
+  {
+   "city": "8800 GENERAL DE GAULLE DR",
+   "place": "8800 block of General De Gaulle Dr"
+  },
+  {
+   "city": "  7501   curran   rd ",
+   "place": "7500 block of Curran Rd"
+  },
+  {
+   "city": "PAT EXAMPLE 6012 BULLARD AVE",
+   "place": null
+  },
+  {
+   "city": "6012 BULLARD AVE (PAT EXAMPLE)",
+   "place": null
+  },
+  {
+   "city": "6000 BLK BULLARD AVE",
+   "place": "6000 block of Bullard Ave"
+  },
+  {
+   "city": "6012 PAT EXAMPLE BULLARD AVE",
+   "place": null
+  },
+  {
+   "city": "6012 BULLARD AVE APT 3",
+   "place": null
+  },
+  {
+   "city": "6012 BULLARD AVE UNIT B",
+   "place": null
+  },
+  {
+   "city": "Example Bakery, Bullard Ave",
+   "place": null
+  },
+  {
+   "city": "PAT EXAMPLE",
+   "place": null
+  },
+  {
+   "city": "in front of the blue house",
+   "place": null
+  },
+  {
+   "city": "504-555-0100",
+   "place": null
+  },
+  {
+   "city": "BULLARD AVE",
+   "place": "Bullard Ave"
+  },
+  {
+   "city": "& BULLARD AVE",
+   "place": null
+  },
+  {
+   "city": "",
+   "place": null
+  },
+  {
+   "city": null,
+   "place": null
+  },
+  {
+   "city": "<img src=x onerror=alert(1)>",
+   "place": null
+  }
+ ]
+}

@@ -1,0 +1,245 @@
+{
+  "name": "Where Y'at Pothole?",
+  "loading": "Loading…",
+  "notFound": "We can't find that page",
+  "trouble": "We can't load the reports right now.",
+  "tryAgain": "Try again",
+  "need311": "Need 311? Call 311 or 504-539-3266.",
+  "stale": "The city's newest report is from {date}.",
+  "newTab": " (opens in a new tab)",
+  "footer": {
+    "data": "City 311 data",
+    "date": ", {date}. ",
+    "independent": "Not connected to the City of New Orleans."
+  },
+  "nav": {
+    "map": "Map",
+    "scoreboard": "Scoreboard",
+    "why": "Why?",
+    "report": "Report a pothole"
+  },
+  "search": {
+    "label": "Street or 311 number",
+    "area": "Street in this area",
+    "button": "Find it"
+  },
+  "home": {
+    "near": "Near me",
+    "waiting": "{count} locations waiting",
+    "since": "Reports made since 2023.",
+    "areas": "Areas",
+    "meet": "Not from here? Meet our potholes."
+  },
+  "kinds": {
+    "label": "Show only",
+    "new": "New",
+    "mid": "30+ days",
+    "old": "1+ year",
+    "fix": "Resolved, past year"
+  },
+  "spot": {
+    "waitingDays": "Waiting {days}",
+    "waitingSince": "Waiting since {month}",
+    "since2019": "Since 2019 or earlier",
+    "earlier": "2019 or earlier",
+    "days": "{days} days",
+    "day": "1 day",
+    "fixedOn": "Resolved {date}",
+    "after": "{date}, after {days}",
+    "waited": "waiting",
+    "again": "since it was reported again",
+    "story": "The story so far",
+    "number": "Reported {date} · 311 number {id}",
+    "block": "Reports on one block can be different potholes.",
+    "older": "Our totals start with reports made in 2023.",
+    "planned": "Planned street work, on the city's map",
+    "plannedNote": ". It may not include this pothole.",
+    "project": "Street project here",
+    "projectDates": "{phase}, {start} to {end}",
+    "projectNote": "The city's phase and dates, checked {date}, are for the whole project. It may not include this pothole, or fix it any sooner.",
+    "projectMap": "See the city's map",
+    "offMap": "Not on the map",
+    "unlisted": "Location not listed",
+    "none": "We have no pothole reports for that spot.",
+    "reportToo": "Report it too",
+    "reportAgain": "Still broken? Report it",
+    "ask": "Ask 311 who has it"
+  },
+  "results": {
+    "count": "{query}: {count} locations",
+    "one": "{query}: 1 location",
+    "hidden": "Nothing in this color",
+    "none": "No reports here",
+    "noneFor": "Nothing for \"{query}\".",
+    "suggest": "Did you mean:"
+  },
+  "near": {
+    "title": "Potholes near you",
+    "privacy": "We use your location once, on your phone. We never save it.",
+    "finding": "Finding you…",
+    "far": "Nothing waiting or recent within half a mile. These are the closest.",
+    "refused": "No problem. Type your street.",
+    "why": "We can't tell where you are in New Orleans, so tell us instead."
+  },
+  "map": {
+    "label": "Street map of the potholes listed on this page",
+    "failed": "The map didn't load. Everything else works.",
+    "off": "{count} not on the map",
+    "locale": {
+      "Map.Title": "Street map",
+      "Popup.Close": "Close",
+      "NavigationControl.ZoomIn": "Zoom in",
+      "NavigationControl.ZoomOut": "Zoom out",
+      "AttributionControl.ToggleAttribution": "Map credits",
+      "CooperativeGesturesHandler.WindowsHelpText": "Hold Ctrl and scroll to zoom",
+      "CooperativeGesturesHandler.MacHelpText": "Hold ⌘ and scroll to zoom",
+      "CooperativeGesturesHandler.MobileHelpText": "Use two fingers to move the map"
+    }
+  },
+  "next": {
+    "sent_elsewhere": "It was referred to someone else. Call 311 to ask who.",
+    "owner": "It was referred to the property owner. Call 311 if you think that's wrong.",
+    "closed_other": "The report is closed, but not as Resolved."
+  },
+  "report": {
+    "number": "311 number {id}",
+    "open": "We found it. It's still open. Status: {status}.",
+    "openNext": "Keep your number and check back in a few days.",
+    "stillOpen": "That spot still has an open report ({days}).",
+    "ancient": "That spot still has a report open since 2019 or earlier.",
+    "spotFixed": "Another report at that spot was resolved {date}.",
+    "noneOpen": "That spot has no open report, but yours wasn't marked Resolved.",
+    "unknown": "We can't tell which report it was joined to, so we can't say if it's Resolved.",
+    "missing": "We don't see that one yet",
+    "mayBe": "You searched for {query}. It may be:",
+    "reasons": [
+      ["Too new", "We update once a day."],
+      ["Combined", "Joined with a nearby report."],
+      ["Missing a location", "It can't go on the map."],
+      ["Filed another way", "Listed as a different street problem."]
+    ],
+    "check": "Check it with 311",
+    "call": "Call 311 or 504-539-3266",
+    "byStreet": "Search by street"
+  },
+  "areas": {
+    "names": {
+      "E": "New Orleans East",
+      "D": "Gentilly, Seventh Ward",
+      "A": "Lakeview, Carrollton, Audubon",
+      "B": "Uptown, Central City, Garden District",
+      "C": "Algiers, French Quarter, Bywater"
+    },
+    "waiting": "waiting",
+    "atGoal": "{count} when the goal began",
+    "fixed": "resolved",
+    "reported": "reported",
+    "up": "Last 90 days, up from {count}",
+    "down": "Last 90 days, down from {count}",
+    "same": "Last 90 days, same as before",
+    "wait": "days, typical wait",
+    "waitNote": "Half have waited longer",
+    "longest": "Waiting longest",
+    "all": "See all {count}",
+    "allMixed": "See all {count} (resolved: {fixed})",
+    "none": "Not on this map",
+    "city": "Search the whole city"
+  },
+  "score": {
+    "goal": "Goal: {goal} filled a week",
+    "filled": "filled a week, by the city's count",
+    "filledIn": "filled a week in {year}, by the city's count",
+    "filledWeek": "filled {from} to {through}, by the city's count",
+    "located": "reported locations resolved a week",
+    "bar": "{filled} a week is {percent}% of the goal",
+    "about": "About {filled}",
+    "cityCount": "city count, {date}",
+    "noCount": "No {year} count yet",
+    "count": "City count",
+    "asOf": " as of {date}. ",
+    "see": "See the scoreboard",
+    "verdict": {
+      "beat": ["{filled} filled. That's {over} over!", "Somebody cue the brass band."],
+      "met": ["{filled} on the nose.", "Right on beat."],
+      "close": ["{filled} filled. {left} to go.", "So close, baby."],
+      "behind": ["{filled} filled. The goal is {goal}.", "Next week's a new week."],
+      "streak": ["Three weeks under {goal}.", "{trend}"],
+      "zero": ["0 filled.", ""]
+    },
+    "title": "Scoreboard",
+    "open": "open reports",
+    "made": "new in {month}",
+    "fixed": "resolved in {month}",
+    "wait": "days, typical wait",
+    "oneIn": "1 in {count}",
+    "in90": "resolved in 90 days",
+    "chart": "Since {month}: {fixed} resolved, {made} new",
+    "legend": [["made", "Reported"], ["fixed", "Resolved"], ["sent", "Closed another way"]],
+    "quarters": ["Jan–Mar", "Apr–Jun", "Jul–Sep", "Oct–Dec"],
+    "soFar": "so far",
+    "quarter": ": {made} reported, {fixed} resolved, {other} closed another way",
+    "chartNote": "Another way: mostly duplicates, or sent to another agency. Of the {fixed} resolved since {month}, {old} were for reports over a year old.",
+    "waiting": "Time waiting",
+    "ages": [["new", "30 days or less"], ["mid", "30+ days"], ["old", "1+ year"]],
+    "stage": "City status",
+    "stages": [["pending", "Pending"], ["inspected", "Inspected"], ["other", "Other"]],
+    "byDistrict": "By district",
+    "columns": ["District", "Open", "New in {month}", "Resolved in {month}", "Days, typical wait"],
+    "news": "Fox 8",
+    "how": "How we got these numbers",
+    "math": [
+      ["{average} a week:", "the city's count is {total} potholes filled in {year} as of {date}. We count about {since} of them, over {weeks} weeks."],
+      ["Reports, not places:", "several neighbors can report one pothole, so the map, which counts places, shows fewer. On the front page, {perWeek} a week means {places} places resolved since {from}."],
+      ["{month}:", "counted through {through}. Of the reports made since 2023, {closed} were closed, {fixed} of them as Resolved."],
+      ["Open reports:", "{open} now, and {atGoal} when the goal began on {from}."],
+      ["Before 2023:", "older reports aren't in these numbers. Still open: {older}. Resolved since {from}: {olderFixed}. Search still finds them, back to 2020."],
+      ["Typical wait:", "half of the open reports have waited longer, half less."],
+      ["90 days:", "{due} reports were made 90 to 179 days ago, leaving out duplicates. {in90} were resolved within 90 days."],
+      ["Districts:", "their open reports add up to {inAreas}. Another {noArea} list no district. More reports can just mean more people reporting."],
+      ["Resolved:", "the city's own status. We show every status the way the city does, and we don't check the street."],
+      ["Corrections:", "none so far. When we get something wrong, we'll list it here."]
+    ],
+    "mathBefore": " We leave out about {before} filled before the goal began. "
+  },
+  "why": {
+    "headline": "Other cities have potholes. We decorate ours.",
+    "photos": [
+      ["cart", "A red shopping cart and two traffic cones stuck in a deep pothole", "Free cart. Lowerline Street, 2015", "https://www.flickr.com/photos/29350288@N06/16725636035", "2.0", ""],
+      ["flamingo", "A plastic flamingo and a bucket standing in a flooded pothole", "A flamingo moves in. Broadmoor, 2006", "https://commons.wikimedia.org/wiki/File:BroadmoorFlamingoForLandrieuPothole2.jpg", "2.5", ", cropped"],
+      ["ladder", "A ladder with two tinsel teddy bears standing in a pothole filled with oyster shells", "Bring your own ladder. Lakeview, 2008", "https://www.flickr.com/photos/29350288@N06/3044258135", "2.0", ", cropped"]
+    ],
+    "photo": "Photo: ",
+    "by": "Infrogmation of New Orleans",
+    "party": ["In 2016 we threw one a party.", "Canal Street caved in. So on May 5, people celebrated Sinkhole de Mayo."],
+    "many": "Why so many?",
+    "causes": [
+      ["sinks", "The ground sinks", "We built on drained swamp."],
+      ["leaks", "The pipes leak", "Water washes out the dirt below."],
+      ["waited", "Repairs waited", "For decades."]
+    ],
+    "title": "Why this exists",
+    "text": [
+      "I moved to New Orleans in July, and this city runs on community. I wanted to add something to it.",
+      "Potholes seemed like a good place to start. But when I went looking for how repairs were going, it was a lot to dig through. I work in tech, so I built this.",
+      "The city does what it does best: paying for repairs and figuring out how to do them better. My part, as a neighbor, is to make it easy for everyone to see how it's going."
+    ],
+    "going": "See how it's going",
+    "post": ["The post that got me going", "In December, the mayor showed off two new street machines. Was our long, weird history with potholes about to change?"],
+    "watch": "Watch it on Instagram",
+    "machines": "New machines redo whole blocks",
+    "steps": [["mill", "1. Mill", "Grind off the worn top layer."], ["overlay", "2. Overlay", "Pave fresh asphalt on top."]],
+    "blocks": "One block takes about a week. Blocks done so far: no city count yet. ",
+    "newsDate": "Fox 8, December 22, 2026",
+    "howTitle": "How we count",
+    "how": [
+      ["Locations and reports", "They come from the city's 311 data, once a day. Several reports at one place count as one location. Totals start with reports made in 2023. They're not every pothole."],
+      ["Status", "Pending, Inspected, Resolved and the rest are the city's own words, straight from its 311 data. We don't check the street."],
+      ["Potholes filled", "It's the city's own number. We show it only when the city shares one, with the date and a link."],
+      ["Your privacy", "We leave out names and house numbers. We don't track you. The map comes from OpenFreeMap, which can see your internet address and the area you're viewing."],
+      ["Something dangerous?", "Someone in danger: call 911. Road caving in, or water coming up: call 311 now."]
+    ],
+    "mistake": ["See a mistake?", "Email ", ". We list every correction."],
+    "email": "hello@whereyatpothole.org",
+    "community": "A free community project, not connected to the City of New Orleans or Where Y'at Magazine."
+  }
+}

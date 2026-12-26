@@ -1,0 +1,103 @@
+# QA plan
+
+Written before the build, so "done" is decided before anyone is tempted to call it done. The builder writes these as tests first. QA then checks them by hand, as a visitor would.
+
+## What gets tested, and by whom
+
+| Level | Who | When | What |
+| --- | --- | --- | --- |
+| Unit tests | Builder | Every change | Address cleaning, statuses, dates, counts, goal wording |
+| Data checks | Daily job | Every day | Real data, before it can go live |
+| Browser tests | Builder writes, GitHub runs | Every change | The four journeys, failure cases, accessibility |
+| Exploratory | QA agent | Every step or approved issue | Doing the job as each persona, then trying to break it |
+| Code and security | Reviewer agent | Every step or approved issue | [security.md](security.md) and data rules |
+| Real people | Five neighbors | December 30 | Whether they can find a pothole without help |
+| Launch check | Owner, with the builder | Evening of December 30 | The list at the end |
+
+## Test data
+
+- `tests/fixtures/addresses.json`: made-up addresses with the right answer for each. Never use real ones for this.
+- `reports.json`, `history.json` and `summary.json` in `tests/fixtures/`: a small made-up set covering every status, a missing district, a missing location, and dates around New Year. `npm run dev` and the browser tests use it.
+- Tests never call the city's site. A saved, made-up reply stands in for it.
+
+## Must-pass cases
+
+| # | Case | Expected |
+| --- | --- | --- |
+| **Data** | | |
+| D1 | Every row in `addresses.json` | The listed answer, exactly |
+| D2 | `A & B` and `B & A` | One spot, not two |
+| D9 | A report from 2023 or later closed as resolved in 2026 | Counts in 2026 |
+| D11 | A report made on December 31, 2022, and one made on January 1, 2023 | Only the second is in the map, areas and Scoreboard. Search and the place's page show both |
+| D10 | The date moves from December 31 to January 1 | No hold |
+| D3 | Pending request marked "Inspected" | Open |
+| D4 | Closed with no label, or a label never seen before | Closed, never fixed |
+| D5 | City returns rows that aren't potholes | Stop. Nothing is published |
+| D6 | Empty, cut-off or 2% smaller data | Held. Yesterday's files stay |
+| D7 | Owner accepts a held update | It publishes, with the reason logged |
+| D8 | Report created 11:30 pm December 31, New Orleans time | Counts in 2026 |
+| **Find my pothole** | | |
+| P1 | "Napoleon", "napoleon ave", "NAPOLEON AVENUE" | The same spots |
+| P2 | "Napolean" | Suggests Napoleon Ave |
+| P3 | A street with no reports | Says so, and offers to report |
+| P4 | Location refused, or outside the city | Asks for a street |
+| P7 | Any street page | A street map centered on that spot, with dots that match the data and use the list's colors |
+| P8 | Any area page | A street map with every place the page counts, and none from another district |
+| P9 | Tap a pin | The place, how long it has been open, and its status |
+| P10 | Street and area pages at 390px and 1280px | Street page on a phone: wait, map, story. Area page on a phone: numbers, map, list. Wide: map on the right, filling the window. The map shows before any scrolling, even at 813 by 597 |
+| P11 | A report with no location | In the list, marked "not on the map" |
+| P12 | Home, before any data arrives | Search is there and works. The map loads last |
+| P5 | Map blocked | The page says so, and the list still does the job |
+| P6 | A spot with one open and one fixed report | Shows both. Days open is from the oldest open one |
+| **Find my report** | | |
+| R1 | `2026-1342799`, `1342799`, `#2026-1342799` | The same report. Six-digit numbers work too |
+| R2 | One request for each status | One plain answer and a next step, on its street page |
+| R3 | A number that doesn't exist | Likely reasons, and a link to 311 |
+| **Score** | | |
+| S1 | 675, 1,500 and 1,800 in a week | Behind, met, and 300 over |
+| S2 | A weekly count 15 days old | The average instead. No "behind", "met" or "beat" |
+| S3 | City says zero, and no count at all | "0", and the average with its date. Never swapped |
+| S4 | January 1 with no 2027 count | "No 2027 count yet", the last count's date, and the average labeled 2026 |
+| S5 | Scoreboard in an 813 by 597 window | The quarterly chart shows before scrolling |
+| S6 | Any count of locations | Equals the number of places in its list |
+| S7 | Open reports on Scoreboard | The waits add up to it, and so do the city statuses. Districts fall short only by reports with no district |
+| **Everywhere** | | |
+| E1 | 390px and 1280px wide, and text at 200% | No sideways scroll, nothing cut off. With 200% text on a phone, the district table may scroll inside its own box |
+| E2 | Keyboard only, and axe | The main task can be finished. No serious issues |
+| E3 | City data 6 days old | A dated notice on every page |
+| E4 | `<img src=x onerror=alert(1)>` as a street or in city data | Shown as plain text |
+| E5 | Every page | No security header errors in the console |
+| E7 | Our data file is blocked | A clear message and "Try again". No blank page, no zeros |
+| E8 | The link pasted into a text message | Name, description and share image appear |
+| E9 | Any link to another site | Opens a new tab and says so |
+| E6 | Slow phone connection | Search is usable within 3 seconds |
+| E10 | As many reports as the real city data, all made up | Search, the full list and the map still work. Each search answers within 3 seconds, or 5 if the front page is still drawing its map |
+
+## Devices
+
+Playwright runs Chromium and WebKit at phone size, and Chromium, Firefox and WebKit at laptop size. Before launch, try it by hand on one real iPhone and one real Android phone.
+
+## Bugs
+
+| Level | Meaning | Rule |
+| --- | --- | --- |
+| Blocker | Someone can't finish, a number is wrong or undated, or something private shows | Nothing merges or launches |
+| Major | Someone can finish, but it's confusing or slow | Fix before launch |
+| Minor | Looks off | Goes on the issue list |
+
+Every fixed bug gets a test that would have caught it.
+
+## The five-person test
+
+Give them the link and one sentence: "Find a pothole near your house and tell me what's going on with it." Then stay quiet. Write down where they stop, what they tap first, and what they say out loud. Ask one question after: "Would you believe these numbers?"
+
+## Launch check
+
+- [ ] Every must-pass case passes on the live address, not just on a computer.
+- [ ] No open blockers or majors.
+- [ ] Ten random reports match the city's own data.
+- [ ] Area totals match the city's data for the same day.
+- [ ] Search the published files for house numbers and names. None found.
+- [ ] No open high or critical security findings, and the code is under its size cap.
+- [ ] Rolling back in Cloudflare has been tried once.
+- [ ] The heartbeat email arrives when the job is skipped on purpose.
