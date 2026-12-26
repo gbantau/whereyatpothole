@@ -58,6 +58,13 @@
    "madeBefore": 44
   }
  },
+ "usualWait": {
+  "A": 581,
+  "B": 288,
+  "C": 682,
+  "D": 562,
+  "E": 523
+ },
  "sinceGoal": {
   "from": "2026-03-30",
   "fixed": 878
