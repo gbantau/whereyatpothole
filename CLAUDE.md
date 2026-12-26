@@ -17,6 +17,7 @@ This matters more than speed or cleverness. Less code means fewer security holes
 - What to build: `docs/spec.md`
 - How it fits together: `docs/architecture.md`
 - City data fields and traps: `docs/data.md`. Read it before touching anything in `pipeline/`
+- One place's page: `docs/place-page.md`
 - What to do next: `docs/build-plan.md`. Work on one step at a time
 - Who does what, and who may merge: `docs/agents.md`
 - Before touching workflows, headers or dependencies: `docs/security.md`
@@ -35,7 +36,7 @@ If two files disagree, `docs/security.md` wins on privacy and security, and the 
 5. **Never submit anything to the city's 311 form,** including in tests. Link to it.
 6. **Old data beats bad data.** If a check fails, keep the last good file and show its date.
 7. Text from city data is untrusted. Set it with `textContent`, never `innerHTML`.
-8. No tracking, cookies, ads or new third-party requests. Visitors' browsers may contact only our site and OpenFreeMap. The daily job may also use the city's data site and the heartbeat service.
+8. No tracking, cookies, ads or new third-party requests. Visitors' browsers may contact only our site and OpenFreeMap. The daily job may also use the city's data site, Public Works' request list at maps.nola.gov (report numbers only) and the heartbeat service.
 9. **This repository becomes public.** Write every file, commit message and issue as if a neighbor, a reporter and the mayor will read it.
 
 ## Stack

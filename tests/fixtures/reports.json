@@ -1,23 +1,23 @@
 {"schema":1,"asOf":"2026-12-23","checkedAt":"2026-12-25","projects":[
 {"name":"Bullard Smoothing (Made Up)","phase":"Construction","start":"2025-06-05","end":"Jan-Mar 2027","places":["6000 block of Bullard Ave"]}
 ],"reports":[
-{"id":"2019-900001","district":"D","place":"3900 block of Metropolitan St","kind":"block","lat":29.99877,"lon":-90.04655,"status":"open","detail":"Pending","created":"2019-05-01","closed":null},
-{"id":"2024-900002","district":"C","place":"800 block of Teche St","kind":"block","lat":29.94655,"lon":-90.04911,"status":"open","detail":"Reopen","created":"2024-04-04","closed":null},
+{"id":"2019-900001","district":"D","place":"3900 block of Metropolitan St","kind":"block","lat":29.99877,"lon":-90.04655,"status":"open","detail":"Pending","created":"2019-05-01","closed":null,"agency":"Public Works"},
+{"id":"2024-900002","district":"C","place":"800 block of Teche St","kind":"block","lat":29.94655,"lon":-90.04911,"status":"open","detail":"Reopen","created":"2024-04-04","closed":null,"updated":"2024-06-03","agency":"Public Works"},
 {"id":"2025-1000009","district":"C","place":"2900 block of Elmira Ave","kind":"block","lat":29.94012,"lon":-90.03544,"status":"city_fixed","detail":"Resolved","created":"2025-12-31","closed":"2026-01-02"},
-{"id":"2026-1000001","district":"B","place":"Napoleon Ave at S Saratoga St","kind":"intersection","lat":29.92855,"lon":-90.09951,"status":"open","detail":"Inspected","created":"2026-10-20","closed":null},
-{"id":"2026-1000002","district":"B","place":"Napoleon Ave at S Saratoga St","kind":"intersection","lat":29.92855,"lon":-90.09951,"status":"open","detail":"Pending","created":"2026-11-16","closed":null},
+{"id":"2026-1000001","district":"B","place":"Napoleon Ave at S Saratoga St","kind":"intersection","lat":29.92855,"lon":-90.09951,"status":"open","detail":"Inspected","created":"2026-10-20","closed":null,"updated":"2026-11-02","agency":"Public Works"},
+{"id":"2026-1000002","district":"B","place":"Napoleon Ave at S Saratoga St","kind":"intersection","lat":29.92855,"lon":-90.09951,"status":"open","detail":"Pending","created":"2026-11-16","closed":null,"agency":"Public Works"},
 {"id":"2026-1000003","district":"B","place":"Napoleon Ave at S Saratoga St","kind":"intersection","lat":29.92855,"lon":-90.09951,"status":"duplicate","detail":"Duplicate Request","created":"2026-11-18","closed":"2026-11-19"},
 {"id":"2026-1000004","district":"B","place":"Napoleon Ave at S Saratoga St","kind":"intersection","lat":29.92855,"lon":-90.09951,"status":"duplicate","detail":"Duplicate Case","created":"2026-12-02","closed":"2026-12-03"},
-{"id":"2026-1000005","district":"B","place":"4000 block of Napoleon Ave","kind":"block","lat":null,"lon":null,"status":"open","detail":"Pending","created":"2026-12-10","closed":null},
+{"id":"2026-1000005","district":"B","place":"4000 block of Napoleon Ave","kind":"block","lat":null,"lon":null,"status":"open","detail":"Pending","created":"2026-12-10","closed":null,"agency":"Public Works"},
 {"id":"2026-1000006","district":"E","place":"6000 block of Bullard Ave","kind":"block","lat":null,"lon":null,"status":"city_fixed","detail":"Resolved","created":"2026-12-01","closed":"2026-12-16"},
-{"id":"2026-1000007","district":"A","place":"100 block of N Hennessey St","kind":"block","lat":29.97421,"lon":-90.09763,"status":"sent_elsewhere","detail":"Referred to External Agency","created":"2026-09-03","closed":"2026-09-20"},
+{"id":"2026-1000007","district":"A","place":"100 block of N Hennessey St","kind":"block","lat":29.97421,"lon":-90.09763,"status":"sent_elsewhere","detail":"Referred to External Agency","created":"2026-09-03","closed":"2026-09-20","agency":"Sewerage & Water Board"},
 {"id":"2026-1000008","district":"C","place":"1200 block of Pauger St","kind":"block","lat":29.96892,"lon":-90.05731,"status":"closed_other","detail":"Not Enough Information- Resubmittal Required","created":"2026-08-11","closed":"2026-08-20"},
 {"id":"2026-1000010","district":"C","place":"2900 block of Elmira Ave","kind":"block","lat":29.94012,"lon":-90.03544,"status":"closed_other","detail":"Closed","created":"2026-01-01","closed":"2026-01-05"},
 {"id":"2026-1000011","district":"A","place":"7700 block of Earhart Blvd","kind":"block","lat":29.95311,"lon":-90.12102,"status":"duplicate","detail":"Duplicate Request","created":"2026-07-07","closed":"2026-07-08"},
-{"id":"2026-1000012","district":"B","place":"Louisiana Ave at St Charles Ave","kind":"intersection","lat":29.92531,"lon":-90.09402,"status":"open","detail":"Pending","created":"2026-12-23","closed":null},
+{"id":"2026-1000012","district":"B","place":"Louisiana Ave at St Charles Ave","kind":"intersection","lat":29.92531,"lon":-90.09402,"status":"open","detail":"Pending","created":"2026-12-23","closed":null,"agency":"Public Works"},
 {"id":"2026-1000013","district":"B","place":"500 block of Canal St","kind":"block","lat":29.95012,"lon":-90.06633,"status":"sent_elsewhere","detail":"Referred to Property Owner","created":"2026-06-02","closed":"2026-06-09"},
 {"id":"2026-1000014","district":"A","place":"2600 block of Nashville Ave","kind":"block","lat":29.93602,"lon":-90.11204,"status":"city_fixed","detail":"Resolved","created":"2026-12-05","closed":"2026-12-18"},
-{"id":"2026-1000015","district":"D","place":null,"kind":null,"lat":null,"lon":null,"status":"open","detail":"Pending","created":"2026-12-12","closed":null},
-{"id":"2026-1000016","district":null,"place":"1500 block of Elysian Fields Ave","kind":"block","lat":29.97512,"lon":-90.05533,"status":"open","detail":"Pending","created":"2026-03-15","closed":null},
-{"id":"2026-1342799","district":"E","place":"6000 block of Bullard Ave","kind":"block","lat":30.04441,"lon":-89.95882,"status":"open","detail":"Reviewed","created":"2026-11-01","closed":null}
+{"id":"2026-1000015","district":"D","place":null,"kind":null,"lat":null,"lon":null,"status":"open","detail":"Pending","created":"2026-12-12","closed":null,"agency":"Public Works"},
+{"id":"2026-1000016","district":null,"place":"1500 block of Elysian Fields Ave","kind":"block","lat":29.97512,"lon":-90.05533,"status":"open","detail":"Pending","created":"2026-03-15","closed":null,"updated":"2026-03-20","agency":"Public Works"},
+{"id":"2026-1342799","district":"E","place":"6000 block of Bullard Ave","kind":"block","lat":30.04441,"lon":-89.95882,"status":"open","detail":"Reviewed","created":"2026-11-01","closed":null,"updated":"2026-12-02","agency":"Public Works"}
 ]}

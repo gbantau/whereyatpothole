@@ -12,9 +12,10 @@ const many = Array.from({ length: 25_000 }, (_, i) => streets[i % streets.length
 const city = (count: number, over: (i: number) => Row = () => ({})) =>
   Array.from({ length: count }, (_, i) => row({ service_request: `2026-${1000000 + i}`, ...over(i) }))
 let projects: unknown = []
+let waterBoard: unknown = {}
 const reply = (rows: unknown, streetFile: unknown = many) =>
   vi.stubGlobal('fetch', async (url: URL) =>
-    new Response(typeof rows === 'string' ? rows : JSON.stringify(url.pathname.includes('fdkj') ? streetFile : url.pathname.includes('u5mk') ? projects : rows)),
+    new Response(typeof rows === 'string' ? rows : JSON.stringify(url.pathname.includes('fdkj') ? streetFile : url.pathname.includes('u5mk') ? projects : url.hostname === 'maps.nola.gov' ? waterBoard : rows)),
   )
 const read = (file: string) => JSON.parse(readFileSync(join(folder, file), 'utf8'))
 const day = (today: string, accept = '') => run(folder, today, accept)
@@ -23,6 +24,7 @@ beforeEach(() => {
   folder = mkdtempSync(join(tmpdir(), 'pothole-'))
   printed = ''
   projects = []
+  waterBoard = {}
   for (const method of ['log', 'error'] as const)
     vi.spyOn(console, method).mockImplementation((...words) => void (printed += words.join(' ') + '\n'))
 })
@@ -219,4 +221,33 @@ test('one project keeps every place it covers: a block, a first block, and a cor
   expect(read('reports.json').projects).toMatchObject([
     { name: project.project_name, places: ['6000 block of Bullard Ave', 'First block of Curran Rd', 'N Hennessey St at Napoleon Ave'] },
   ])
+})
+
+test("Public Works' list names the water board, and only its report numbers are asked for", async () => {
+  waterBoard = { features: [{ attributes: { RequestID_311: '1000003', ResponseNotes: 'Pat Example, made up' } }], exceededTransferLimit: true }
+  reply(city(200, (i) => (i < 5 ? { request_status: 'Closed', status: 'Referred to External Agency', case_close_date: '2026-12-02T00:00:00.000' } : {})))
+  const asked = vi.spyOn(globalThis, 'fetch')
+  expect(await day('2026-12-25')).toBe(true)
+  expect(read('reports.json').reports.filter(({ agency }: Report) => agency).map(({ id }: Report) => id)).toEqual(['2026-1000003'])
+  const url = asked.mock.calls.map(([sent]) => sent as URL).find(({ hostname }) => hostname === 'maps.nola.gov')!
+  expect(url.searchParams.get('outFields')).toBe('RequestID_311')
+  expect(printed).toContain('Sent to the water board: 1 numbers')
+  expect(printed).toContain('cut off')
+  expect(printed + readdirSync(folder).map((file) => readFileSync(join(folder, file), 'utf8')).join()).not.toContain('Pat Example')
+})
+
+test.each([['an error', { error: { message: 'Pat Example' } }], ['nonsense', { features: 'Pat Example' }], ['nothing', null]])(
+  "%s from Public Works' list does not stop the update, and is never printed", async (_, bad) => {
+    waterBoard = bad
+    reply(city(200))
+    expect(await day('2026-12-25')).toBe(true)
+    expect(printed).toContain('Warning: no usable list of what went to the water board')
+    expect(printed).not.toContain('Pat Example')
+  })
+
+test("Public Works' list being down does not stop the update", async () => {
+  reply(city(200))
+  const up = globalThis.fetch
+  vi.stubGlobal('fetch', (url: URL) => (url.hostname === 'maps.nola.gov' ? Promise.reject(new Error('down')) : up(url)))
+  expect(await day('2026-12-25')).toBe(true)
 })

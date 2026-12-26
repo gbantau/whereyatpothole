@@ -64,7 +64,7 @@ function goalRow(now: Score) {
 }
 
 /** The month of a date, like "Dec". */
-const monthOf = (date: string, month: 'short' | 'long' = 'short') =>
+export const monthOf = (date: string, month: 'short' | 'long' = 'short') =>
   new Date(date).toLocaleDateString('en-US', { month, timeZone: 'UTC' })
 
 /** Five numbers from 311: right now, and this month so far. */

@@ -1,0 +1,192 @@
+// One place, like tracking a package: where the report is, what comes next, and one thing to do. See docs/place-page.md.
+import AxeBuilder from '@axe-core/playwright'
+import type { Page } from '@playwright/test'
+import type { Report } from '../../pipeline/clean.ts'
+import { SPOT, expect, test } from './site.ts'
+
+const CANAL = '/spot/100-block-of-canal-st'
+/** Shows made-up reports at one block, on December 23, 2026. */
+const at = async (page: Page, reports: Partial<Report>[], projects: object[] = []) => {
+  const report = { district: 'B', place: '100 block of Canal St', kind: 'block', lat: 29.95, lon: -90.07, detail: 'Pending', status: 'open', closed: null }
+  await page.route('**/data/reports.json', (route) => route.fulfill({ json: {
+    schema: 1, asOf: '2026-12-23', checkedAt: '2026-12-25', projects, reports: reports.map((over) => ({ ...report, ...over })) } }))
+}
+const stops = (page: Page) => page.locator('.track li')
+
+for (const [path, days, now, next, step, phone] of [
+  ['/spot/napoleon-ave-at-s-saratoga-st', '64 days with Public Works', 'Inspectedupdated Nov 2026', 'Resolvedusually over a year', 'No news by January? Call 311.', null],
+  ['/spot/1500-block-of-elysian-fields-ave', '283 days with Public Works', 'Pendingupdated Mar 2026', 'Resolved', 'Call 311', '311'],
+  ['/spot/800-block-of-teche-st', '993 days with Public Works', 'Reopenupdated Jun 2024', 'Resolvedusually over a year', 'Call council office 504-658-1030', '504-658-1030'],
+  ['/spot/6000-block-of-bullard-ave', '52 days with Public Works', 'Reviewedupdated Dec 2026', 'Street projectdue Mar 2027', 'Check back in Mar 2027.', null],
+  ['/spot/100-block-of-n-hennessey-st', '94 days with the Sewerage & Water Board', 'Referred to External AgencySep 2026', 'Resolved311 stops tracking', 'Call the water board 504-529-2837', '504-529-2837'],
+  ['/spot/500-block-of-canal-st', '197 days with the property owner', 'Referred to Property OwnerJun 2026', 'Resolved311 stops tracking', 'Call 311', '311'],
+] as const) {
+  test(`${path} shows who has it, three stops and one next step`, async ({ page }) => {
+    await page.goto(path)
+    await expect(page.getByRole('img', { name: days })).toBeVisible()
+    await expect(stops(page).nth(1)).toHaveText(now)
+    await expect(stops(page).nth(2)).toHaveText(next)
+    await expect(page.locator('.ask')).toContainText(step)
+    if (phone) await expect(page.locator('.ask .btn')).toHaveAttribute('href', `tel:${phone}`)
+    else await expect(page.locator('.ask .btn')).toHaveCount(0)
+  })
+}
+
+test('the next step changes on day 90 and after a year, and a place with no district calls 311', async ({ page }) => {
+  for (const [created, district, step] of [
+    ['2026-09-25', 'B', 'No news by December?'], ['2026-09-24', 'B', 'Call 311'], ['2025-12-23', 'B', 'Call 311'], ['2025-12-22', 'B', '504-658-1020'], ['2025-12-22', null, 'Call 311'],
+  ] as const) {
+    await at(page, [{ id: '2026-1000001', created, district }])
+    await page.goto(CANAL)
+    await expect(page.locator('.ask')).toContainText(step)
+    await page.unroute('**/data/reports.json')
+  }
+})
+
+test('a referral with no name says another agency, and 311 is who to ask', async ({ page }) => {
+  await at(page, [{ id: '2026-1000001', status: 'sent_elsewhere', detail: 'Referred to External Agency', created: '2026-01-01', closed: '2026-12-22' }])
+  await page.goto(CANAL)
+  await expect(page.getByRole('img', { name: '1 day with another agency' })).toBeVisible()
+  await expect(page.locator('.ask .btn')).toHaveText('Call 311 to ask who')
+})
+
+test('an open report the city gives to no agency only says it is waiting', async ({ page }) => {
+  await at(page, [{ id: '2026-1000001', created: '2026-12-13' }])
+  await page.goto(CANAL)
+  await expect(page.getByRole('img', { name: '10 days waiting' })).toBeVisible()
+  await expect(stops(page).nth(1)).toHaveText('Pending')
+})
+
+test('a street project past its date says so, and is no reason to wait', async ({ page }) => {
+  const project = (name: string, end: string) => ({ name, phase: 'Construction', start: '2024-01-05', end, places: ['100 block of Canal St'] })
+  await at(page, [{ id: '2025-1000001', created: '2025-01-01', agency: 'Public Works' }], [project('Old Smoothing', '2026-03-31')])
+  await page.goto(CANAL)
+  await expect(stops(page).nth(2)).toHaveText('Street projectwas due Mar 2026')
+  await expect(page.locator('.ask .btn')).toContainText('504-658-1020')
+  // Of two projects, the one still coming is the one to watch.
+  await page.unroute('**/data/reports.json')
+  await at(page, [{ id: '2025-1000001', created: '2025-01-01' }], [project('Old Smoothing', '2026-03-31'), project('New Smoothing', 'Apr-Jun 2027')])
+  await page.reload()
+  await expect(page.locator('.ask')).toContainText('Check back in Jun 2027.')
+  await page.locator('summary', { hasText: 'Street project' }).click()
+  await expect(page.locator('main')).toContainText('New Smoothing')
+})
+
+test("a street project is in the city's words, and never said to cover this pothole", async ({ page }) => {
+  for (const path of ['/spot/6000-block-of-bullard-ave', '/report/2026-1342799']) {
+    await page.goto(path)
+    await page.locator('summary', { hasText: 'Street project' }).click()
+    await expect(page.getByText('Bullard Smoothing (Made Up)').locator('..')).toContainText('Construction, June 5, 2025 to Jan-Mar 2027')
+    await expect(page.locator('main')).toContainText('checked December 25, are for the whole project. It may not include this pothole')
+  }
+})
+
+test('a resolved place has two stops, and a way to disagree', async ({ page }) => {
+  await page.goto('/spot/2600-block-of-nashville-ave')
+  await expect(stops(page)).toHaveText(['ReportedDec 2026', 'ResolvedDec 2026'])
+  // Checked, never opened: it is the city's real form.
+  await expect(page.getByRole('link', { name: 'Still a hole? Report it again' })).toHaveAttribute('href', 'https://nola311.org/service-request')
+  await expect(page.locator('.tally')).toHaveCount(0)
+  await expect(page.getByText('Other ways to push')).toHaveCount(0)
+})
+
+for (const [id, line, lead] of [
+  ['2026-1000003', '#1000003: Duplicate Request. This one is still open.', '#1000001'],
+  ['2026-1000006', '#1000006: Resolved. This one is still open.', '#1342799'],
+] as const) {
+  test(`looking up ${id} says what happened to it, then follows what matters now`, async ({ page }) => {
+    await page.goto(`/report/${id}`)
+    await expect(page.locator('main')).toContainText(line)
+    await expect(page.locator('.track')).toContainText(lead)
+  })
+}
+
+test('looking up a report that is open, or was sent on, follows that one', async ({ page }) => {
+  await page.goto('/report/2026-1000002')
+  await expect(page.getByRole('img', { name: '37 days with Public Works' })).toBeVisible()
+  await expect(page.locator('.track')).toContainText('#1000002')
+  await at(page, [
+    { id: '2026-1000001', created: '2026-01-01' },
+    { id: '2026-1000002', status: 'sent_elsewhere', detail: 'Referred to External Agency', agency: 'Sewerage & Water Board', created: '2026-02-01', closed: '2026-12-13' },
+  ])
+  await page.goto('/report/2026-1000002')
+  await expect(page.getByRole('img', { name: '10 days with the Sewerage & Water Board' })).toBeVisible()
+  await expect(page.locator('main')).toContainText('Another report here is still open.')
+  await page.goto(CANAL)
+  await expect(page.locator('main')).toContainText('Another report went to the water board in Dec 2026.')
+})
+
+test('every report here is one tap away, newest first, with a link to the city when it has one', async ({ page }) => {
+  await at(page, [
+    { id: '2022-1000001', created: '2022-12-31' }, { id: '202300000001', created: '2023-01-01' },
+    { id: '2023-1000002', created: '2023-02-01', status: 'city_fixed', detail: 'Resolved', closed: '2023-03-04' },
+  ])
+  await page.goto(CANAL)
+  await expect(page.locator('details li').first()).toBeHidden()
+  await page.getByText('All 3 reports here').click()
+  await expect(page.locator('details').first().getByRole('listitem')).toHaveText([/^Resolved, Mar\s2023#1000002/, /^Pending, reported Jan\s2023#202300000001/, /^Pending, reported Dec\s2022#1000001/])
+  await expect(page.locator('details').first().getByRole('link')).toHaveAttribute('href', /^https:\/\/opcd\.quickbase\.com\/.*\?rid=1000002$/)
+})
+
+test('other ways to push are folded, and none is sent from here', async ({ page }) => {
+  await page.goto(SPOT)
+  await page.getByText('Other ways to push').click()
+  const links = page.locator('details', { hasText: 'Other ways to push' }).getByRole('link')
+  expect(await links.evaluateAll((all) => all.map((link) => link.getAttribute('href')))).toEqual(
+    ['tel:311', 'https://nola311.org/service-request', 'tel:504-529-2837', 'tel:504-658-1020', 'https://nola.gov/icc/'])
+})
+
+test('reports dated 2019 never claim a number of days or a month', async ({ page }) => {
+  await page.goto('/report/2019-900001')
+  await expect(page.locator('.tally')).toHaveText('Since 2019 or earlier, with Public Works')
+  await expect(page.locator('main')).not.toContainText(/\d days|May/)
+})
+
+test('no word or date is split when text is at 200%', async ({ page }) => {
+  await page.goto('/spot/100-block-of-n-hennessey-st')
+  await page.getByText('Other ways to push').click()
+  await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
+  // A word on one line has one box. One that is split has two.
+  expect(await page.locator('.track li, details:has(li) li').evaluateAll((items) => items.flatMap((item) => {
+    const texts = document.createTreeWalker(item, NodeFilter.SHOW_TEXT)
+    const split: string[] = []
+    while (texts.nextNode()) if (!texts.currentNode.parentElement!.matches('.hid')) for (const { 0: word, index } of texts.currentNode.textContent!.matchAll(/[^\s-]+/g)) {
+      const range = document.createRange()
+      range.setStart(texts.currentNode, index)
+      range.setEnd(texts.currentNode, index + word.length)
+      if (range.getClientRects().length > 1) split.push(word)
+    }
+    return split
+  }))).toEqual([])
+})
+
+test('data from before this page still works', async ({ page }) => {
+  await page.route('**/data/summary.json', async (route) => {
+    const { usualWait, ...summary } = await (await route.fetch()).json()
+    await route.fulfill({ json: summary })
+  })
+  await page.goto('/spot/800-block-of-teche-st')
+  await expect(stops(page).nth(2)).toHaveText('Resolved')
+})
+
+test('the usual wait is in days, months or over a year', async ({ page }) => {
+  for (const [days, text] of [[45, 'usually 45 days'], [288, 'usually 9 months'], [366, 'usually over a year'], [null, 'usually over a year']] as const) {
+    await page.route('**/data/summary.json', async (route) => {
+      const summary = await (await route.fetch()).json()
+      await route.fulfill({ json: { ...summary, usualWait: { C: days } } })
+    })
+    await page.goto('/spot/800-block-of-teche-st')
+    await expect(stops(page).nth(2)).toHaveText(`Resolved${text}`)
+    await page.unroute('**/data/summary.json')
+  }
+})
+
+test('a place page asks for one thing: the top bar has no second report button, and all folds open are accessible', async ({ page }) => {
+  await page.goto('/spot/6000-block-of-bullard-ave')
+  await expect(page.locator('.track')).toBeVisible()
+  await expect(page.getByRole('banner').getByRole('link', { name: 'Report a pothole' })).toBeHidden()
+  for (const fold of await page.locator('summary').all()) await fold.press('Enter')
+  expect((await new AxeBuilder({ page }).exclude('.map').analyze()).violations).toEqual([])
+  await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+})

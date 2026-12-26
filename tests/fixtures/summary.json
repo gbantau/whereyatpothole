@@ -223,5 +223,12 @@
    "closingDate": 10
   },
   "notListed": 1
+ },
+ "usualWait": {
+  "A": 13,
+  "B": null,
+  "C": null,
+  "D": null,
+  "E": 15
  }
 }

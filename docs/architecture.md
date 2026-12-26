@@ -4,7 +4,7 @@ One job runs each day, turns city data into small clean files, and publishes the
 
 ```mermaid
 flowchart LR
-  A[City 311 data, street file and street projects] -->|every day| B[Fetch, in memory]
+  A[City 311 data, street file, street projects and water board referrals] -->|every day| B[Fetch, in memory]
   B --> C[Clean: drop names and house numbers]
   C --> D{Checks pass?}
   D -->|yes| E[Save clean files to data branch]
@@ -56,7 +56,9 @@ flowchart LR
       "status": "open",
       "detail": "Pending",
       "created": "2026-12-08",
-      "closed": null
+      "closed": null,
+      "updated": "2026-12-09",
+      "agency": "Public Works"
     }
   ]
 }
@@ -65,12 +67,13 @@ flowchart LR
 - `asOf` is the newest report date in the city's data. `checkedAt` is when we last looked. They differ when the city stops updating.
 - `kind` is `block` or `intersection`. For a block, the point is its middle. `place` and `kind` are null when the location isn't listed.
 - `projects` holds the city's dated street projects and the waiting places on each. Files saved before December 26, 2026 don't have it. See [data.md](data.md).
+- `updated` is on open reports only. `agency` is on open reports 311 gives to Public Works, and on those Public Works sent to the water board. Either can be missing.
 - Sort by `id`, one report per line, so each day's change in git stays small.
 - `status`: `open`, `city_fixed`, `sent_elsewhere`, `duplicate` or `closed_other`. The mapping is in [data.md](data.md).
 - `lat` and `lon` can be null. Those reports count in totals and appear in every list, marked "not on the map".
 - "Over 30 days" is worked out in the browser from `created` and `asOf`, never from today's date.
 
-`public/data/summary.json` holds every 311 number on Scoreboard and the area pages, plus `asOf`. All count reports made from 2023 on (`isCounted` in `src/data.ts`), and by location except `byReport`, which is Scoreboard's and counts reports. How each is worked out is in [spec.md](spec.md). The site shows these and does not recount them. The daily job groups reports into places with the same code the site uses (`toSpots` in `src/data.ts`), so the totals and the lists agree.
+`public/data/summary.json` holds every 311 number on Scoreboard and the area pages, plus `asOf`. All count reports made from 2023 on (`isCounted` in `src/data.ts`), and by location except `byReport`, which is Scoreboard's and counts reports. How each is worked out is in [spec.md](spec.md). `usualWait` is each council district's usual days to Resolved, or null when half never were. See [place-page.md](place-page.md). The site shows these and does not recount them. The daily job groups reports into places with the same code the site uses (`toSpots` in `src/data.ts`), so the totals and the lists agree.
 
 It also holds the counts the next run compares against: rows by status and by district, over reports that are open or were made or closed since January 1, 2022. The older ones are not checked: if the city dropped them, location pages would lose them with no warning.
 

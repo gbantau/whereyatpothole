@@ -43,13 +43,6 @@ const style = (tiles: string[], maxzoom: number): StyleSpecification => ({
   ],
 })
 
-function popup(spot: Spot) {
-  return el('div', {},
-    el('a', { href: spot.path }, spotName(spot)),
-    el('p', {}, spotLine(spot)),
-  )
-}
-
 export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot) {
   // Asked for first, so a blocked map service shows our message and not an empty box.
   const response = await fetch(`${HOST}/planet`, { signal: AbortSignal.timeout(10_000) })
@@ -132,6 +125,8 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot) {
     const away = (spot: Spot) => map.project(spot.point!).dist(point)
     const keys = map.queryRenderedFeatures([[x - 16, y - 16], [x + 16, y + 16]], { layers: ['dots'] }).map(({ properties }) => properties.key)
     const spot = pinned.filter(({ key }) => keys.includes(key)).sort((a, b) => away(a) - away(b))[0]
-    if (spot) new Popup({ offset: 12 }).setLngLat(spot.point!).setDOMContent(popup(spot)).addTo(map)
+    if (!spot) return
+    const text = el('div', {}, el('a', { href: spot.path }, spotName(spot)), el('p', {}, spotLine(spot)))
+    new Popup({ offset: 12 }).setLngLat(spot.point!).setDOMContent(text).addTo(map)
   })
 }

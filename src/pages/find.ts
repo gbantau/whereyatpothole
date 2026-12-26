@@ -48,9 +48,9 @@ export function results(): Page {
     title: query,
     reports: true,
     history: true,
-    body: (data) => {
+    body: (data, summary) => {
       const report = findNumber(query, data.reports)
-      if (report) return [reportView(report, data)]
+      if (report) return [reportView(report, data, summary)]
       if (report === null) return [missing(query)]
       const found = search(query, data.spots)
       if (found.length) {
@@ -71,15 +71,6 @@ export function results(): Page {
   }
 }
 
-const position = () =>
-  new Promise<[number, number] | null>((done) => {
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => done(cityPoint({ latitude: String(coords.latitude), longitude: String(coords.longitude) })),
-      () => done(null),
-      { timeout: 10_000 },
-    )
-  })
-
 /** The 10 closest within half a mile, or the 5 closest if there are none. */
 function nearest(spots: Spot[], here: [number, number]) {
   const sorted = spots
@@ -95,11 +86,13 @@ export const near: Page = {
   reports: true,
   body: ({ counted }) => {
     const section = message(words.near.title, el('p', {}, words.near.privacy), el('p', { role: 'status' }, words.near.finding))
-    position().then((here) => {
+    const show = (here: [number, number] | null) => {
       if (!here) return section.replaceWith(message(words.near.refused, el('p', {}, words.near.why), searchForm()))
       const { far, close } = nearest(counted, here)
       section.replaceWith(listed([el('h1', {}, words.near.title), ...(far ? [el('p', {}, words.near.far)] : [])], close))
-    })
+    }
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => show(cityPoint({ latitude: String(coords.latitude), longitude: String(coords.longitude) })), () => show(null), { timeout: 10_000 })
     return [section]
   },
 }

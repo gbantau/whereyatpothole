@@ -190,3 +190,16 @@ test('each hold rule works alone, just past its limit and not at it', () => {
   expect(problems({ notListed: 120 })).toEqual([])
   expect(problems({ notListed: 121 })).toHaveLength(1)
 })
+
+test('the usual wait is when half were resolved, counting open ones only as long as we could watch them', () => {
+  const usual = (...list: Report[]) => summarize(list, '2026-12-25', GOAL).usualWait.A
+  const newest = report({ created: '2026-12-23', status: 'duplicate' })
+  const slow = [fixed('2026-01-01', '2026-01-11'), fixed('2026-01-01', '2026-04-11'), report({ created: '2026-01-01' }), report({ created: '2026-01-01' })]
+  expect(usual(newest, ...slow)).toBe(100)
+  // One more still open, and fewer than half have been resolved.
+  expect(usual(newest, ...slow, report({ created: '2026-01-01' }))).toBeNull()
+  // Closed another way on day 20: it counts until then, and never as resolved.
+  expect(usual(newest, slow[0]!, slow[1]!, report({ created: '2026-01-01', status: 'closed_other', closed: '2026-01-21' }), report({ created: '2026-01-01' }))).toBe(100)
+  // Duplicates, reports made over two years ago, and closings with no date count for nothing.
+  expect(usual(newest, ...slow, report({ created: '2026-01-01', status: 'duplicate', closed: '2026-01-02' }), fixed('2024-12-01', '2024-12-02'), report({ created: '2026-01-01', status: 'city_fixed' }))).toBe(100)
+})

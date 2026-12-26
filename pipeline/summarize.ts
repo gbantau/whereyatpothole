@@ -1,4 +1,4 @@
-import { addDays, age, ageKind, isCounted, toSpots, type Spot } from '../src/data.ts'
+import { addDays, age, ageKind, isCounted, toSpots, yearBefore, type Spot } from '../src/data.ts'
 import type { Report } from './clean.ts'
 
 const AREAS = ['A', 'B', 'C', 'D', 'E'] as const
@@ -31,6 +31,21 @@ function standing(spots: Spot[], asOf: string, goalFrom: string) {
     made: made(recent, asOf),
     madeBefore: made(before, recent),
   }
+}
+
+/** Days until half of a district's reports from the past two years were resolved, or null if half never were. Duplicates, and closed reports with no date, are left out.
+ *  A report still open, or closed another way, counts only for the days we could watch it (the Kaplan-Meier method). */
+function usualWait(reports: Report[], asOf: string) {
+  const watched = reports
+    .filter(({ status, created, closed }) => status !== 'duplicate' && (closed || status === 'open') && created > yearBefore(yearBefore(asOf)))
+    .map(({ status, created, closed }) => ({ days: age(created, closed ?? asOf), resolved: status === 'city_fixed' }))
+    .sort((a, b) => a.days - b.days || Number(b.resolved) - Number(a.resolved))
+  let waiting = 1
+  for (const [i, { days, resolved }] of watched.entries()) {
+    if (resolved) waiting *= 1 - 1 / (watched.length - i)
+    if (waiting <= 0.5) return days
+  }
+  return null
 }
 
 const quarter = (date: string) => Number(date.slice(0, 4)) * 4 + Math.floor((Number(date.slice(5, 7)) - 1) / 3)
@@ -89,6 +104,7 @@ export function summarize(reports: Report[], checkedAt: string, goalFrom: string
     areas: Object.fromEntries(
       AREAS.map((area) => [area, standing(named.filter(({ lead }) => lead.district === area), asOf, goalFrom)]),
     ) as Record<(typeof AREAS)[number], ReturnType<typeof standing>>,
+    usualWait: Object.fromEntries(AREAS.map((area) => [area, usualWait(counted.filter(({ district }) => district === area), asOf)])),
     sinceGoal: { from: goalFrom, fixed: count(named, (spot) => fixedAfter(spot, sinceGoal)) },
     byReport: {
       ...byReport(counted, asOf, goalFrom),

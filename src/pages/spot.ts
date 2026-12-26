@@ -1,11 +1,15 @@
-// One place and its story. Looking up a 311 number opens the same page, with one plain answer on top.
-import { age, ageKind, closedKind, current, fullDate, isCounted, niceDate, type City, type Report, type Spot } from '../data.ts'
-import { el, fill, icon, link, out, setTitle, tiles, words } from '../dom.ts'
-import { REPORT_URL, cityPage, daysWords, dot, isAncient, mapBox, message, spotName } from '../parts.ts'
+// One place and its story. Looking up a 311 number opens the same page, with one line on what happened to that report.
+import { addDays, age, ageKind, closedKind, current, fullDate, isCounted, lastDay, niceDate, type City, type Report, type Spot, type Summary } from '../data.ts'
+import { el, fill, link, number, out, setTitle, tiles, words } from '../dom.ts'
+import { REPORT_URL, cityPage, daysWord, dot, isAncient, mapBox, message, spotName } from '../parts.ts'
 import type { Page } from '../main.ts'
+import { monthOf } from './score.ts'
+import { fold } from './why.ts'
 
 const STATUS_URL = 'https://nola311.org/service-request-status'
 const PLANNED_URL = 'https://nola.gov/icc/'
+const WATER_BOARD = '504-529-2837'
+const OWNER = 'Referred to Property Owner'
 
 /** Takes "2026-1342799", "1342799" or "#2026-1342799". Undefined if it isn't a request number. */
 export function findNumber(query: string, reports: Report[]) {
@@ -15,102 +19,109 @@ export function findNumber(query: string, reports: Report[]) {
   return reports.findLast(({ id }) => id.replace('-', '') === digits || id.split('-')[1] === digits) ?? null
 }
 
-/** What we can say about the spot a combined report was joined to. The city doesn't say which report. */
-export function combined(spot: Spot, { created }: Report) {
-  if (spot.open.length)
-    return isAncient(spot.lead) ? words.report.ancient : fill(words.report.stillOpen, { days: daysWords(spot.days) })
-  // Only a fix made after this report was filed can be about it.
-  if (spot.kind === 'fix' && spot.lead.closed && spot.lead.closed >= created) return fill(words.report.spotFixed, { date: niceDate(spot.lead.closed) })
-  return spot.reports.every(({ status }) => status === 'duplicate') ? words.report.unknown : words.report.noneOpen
+// With a space that never breaks, so the year stays with its month.
+const month = (date: string) => new Date(date).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).replace(' ', '\u00a0')
+const madeOn = (report: Report) => (isAncient(report) ? words.spot.earlier : month(report.created))
+const shortId = ({ id }: Report) => `#${id.split('-').at(-1)}`
+
+/** The project to watch: the first one still to end, or else the last that should have. */
+function projectHere({ place }: Spot, { projects = [], checkedAt }: City) {
+  const here = projects.filter(({ places }) => places.includes(place!)).sort((a, b) => lastDay(a.end).localeCompare(lastDay(b.end)))
+  const next = here.find(({ end }) => lastDay(end) >= checkedAt)
+  const project = next ?? here.at(-1)
+  return project && { ...project, late: !next, due: /^\d/.test(project.end) ? month(project.end) : project.end.slice(4) }
+}
+type Project = ReturnType<typeof projectHere>
+
+/** Half of the district's reports are resolved by then. How it is worked out is in docs/place-page.md. */
+function usually(district: string | null, { usualWait }: Summary) {
+  const days = usualWait?.[district!]
+  if (days === undefined) return ''
+  if (days === null || days > 365) return words.track.overYear
+  return days < 60 ? fill(words.track.usualDays, { days }) : fill(words.track.usualMonths, { months: Math.round(days / 30.4) })
 }
 
-const isOwner = ({ detail }: Report) => detail === 'Referred to Property Owner'
-const nextWords = (report: Report) =>
-  isOwner(report) ? words.next.owner : report.status !== 'city_fixed' && words.next[report.status as 'sent_elsewhere' | 'closed_other']
+const callButton = (text: string, phone: string) => el('a', { href: `tel:${phone}`, class: 'btn' }, text, ' ', el('small', {}, phone))
+const councilPhone = (district: string) => `504-658-10${'ABCDE'.indexOf(district) + 1}0`
 
-function answer(report: Report, spot: Spot) {
-  const open = report.status === 'open'
-  // None of the older ones we tried opened on the city's site, so there is nowhere to check back.
-  const next = open ? isCounted(report) && words.report.openNext : report.status === 'duplicate' || (report.status === 'city_fixed' && spot.open.length) ? combined(spot, report) : nextWords(report)
-  return el('div', { class: 'card answer' },
-    el('span', { class: 'sm' }, fill(words.report.number, { id: report.id })),
-    el('strong', {}, open ? fill(words.report.open, { status: report.detail }) : report.detail),
-    // The box below already says what the last closing means.
-    (spot.open.length > 0 || report.detail !== spot.lead.detail || report.status === 'duplicate') && next && el('span', {}, next),
+/** The one thing to do now, by who has it and how long it has been. */
+function nextStep(lead: Report, days: number, project: Project) {
+  const { status, detail, agency, district, created } = lead
+  if (status === 'sent_elsewhere')
+    return agency ? callButton(words.track.callWater, WATER_BOARD) : link('tel:311', detail === OWNER ? words.track.call : words.track.askWho, 'btn')
+  if (status !== 'open') return out(REPORT_URL, words.track.again, 'btn')
+  if (project && !project.late) return fill(words.track.checkBack, { month: project.due })
+  if (days > 365 && district) return callButton(words.track.callCouncil, councilPhone(district))
+  if (days >= 90) return link('tel:311', words.track.call, 'btn')
+  return fill(words.track.noNews, { month: monthOf(addDays(created, 90), 'long') })
+}
+
+/** Where the report is, like tracking a package: made, where it stands now, what comes next. */
+function tracker(lead: Report, asOf: string, summary: Summary, project: Project) {
+  const { status, detail, agency, closed, updated, created, district } = lead
+  const [open, sent] = [status === 'open', status === 'sent_elsewhere']
+  const days = age((sent && closed) || created, asOf)
+  const who = agency ? words.track.with[agency] : !sent ? words.track.waiting : detail === OWNER ? words.track.withOwner : words.track.withOther
+  const label = isAncient(lead) ? `${words.spot.since2019}, ${who}` : `${daysWord(days)} ${who}`
+  const stop = (kind: string, name: string, note: string) => el('li', {}, dot(kind), el('strong', {}, name), el('span', {}, note))
+  const step = nextStep(lead, days, project)
+  return el('div', { class: 'card track' },
+    (open || sent) && el('div', { class: 'tally', role: 'img', 'aria-label': isAncient(lead) ? label : `${number(days)} ${label}` },
+      !isAncient(lead) && tiles(number(days)), el('strong', {}, label)),
+    el('ol', {},
+      stop('done', words.track.reported, madeOn(lead)),
+      stop(open ? ageKind(days) : closedKind(status), detail, updated ? fill(words.track.updated, { month: month(updated) }) : closed ? month(closed) : ''),
+      sent && stop('next', words.track.resolved, words.track.stops),
+      open && (project ? stop('next', words.track.project, fill(project.late ? words.track.wasDue : words.track.due, { month: project.due }))
+        : stop('next', words.track.resolved, usually(district, summary)))),
+    el('div', { class: 'ask' }, step, el('span', {}, (open || sent) && typeof step !== 'string' && `${words.track.about} `, cityPage(lead.id, shortId(lead)))),
   )
 }
 
-/** The first report since the last time this place was resolved. That is when the wait began. */
-function waitBegan({ lead, reports }: Spot) {
-  const before = reports.flatMap(({ status, closed }) => (status === 'city_fixed' && closed! < lead.closed! ? [closed!] : [])).sort().at(-1) ?? ''
-  // One that closed before the last was made is a story that had ended.
-  return reports.filter((report) => report === lead || (report.created >= before && (report.closed ?? '') >= lead.created)).sort((a, b) => a.created.localeCompare(b.created))[0]!
-}
+const line = (text: string, answer: Node | string) => el('li', {}, el('span', {}, text), el('span', {}, answer))
 
-/** The big box: how long it has waited, or how it ended. */
-function outcome(spot: Spot) {
-  const { open, lead, reports, days, kind } = spot
-  if (open.length) {
-    const again = reports.some(({ created }) => created < lead.created)
-    const label = `${days === 1 ? 'day' : 'days'} ${again ? words.spot.again : words.spot.waited}`
-    return el('div', { class: 'card wait' }, icon('cone', 64),
-      isAncient(lead)
-        ? el('strong', {}, words.spot.since2019)
-        : el('div', { role: 'img', 'aria-label': `${days} ${label}` }, tiles(String(days)), el('strong', {}, label)),
-    )
-  }
-  const began = waitBegan(spot)
-  return el('div', { class: `card ${kind}` },
-    el('strong', { class: 'big' }, lead.detail),
-    kind === 'fix' && lead.closed &&
-      el('span', {}, isAncient(began) ? niceDate(lead.closed)
-        : fill(words.spot.after, { date: niceDate(lead.closed), days: daysWords(age(began.created, lead.closed)) })),
-    lead.status !== 'duplicate' && nextWords(lead) && el('span', {}, nextWords(lead)),
-  )
-}
+/** Every report here, newest first, each with where it stands now. */
+const allReports = ({ reports, lead }: Spot) =>
+  fold(fill(words.spot.all, { count: reports.length }),
+    el('ul', {}, ...reports.map((report) =>
+      line(`${report.detail}, ${report.closed ? month(report.closed) : fill(words.spot.made, { month: madeOn(report) })}`, cityPage(report.id, shortId(report))))),
+    lead.kind === 'block' && el('p', { class: 'sm' }, words.spot.block))
 
-/** Every report here, oldest first, each with where it stands now. */
-const story = ({ reports }: Spot, asOf: string) =>
-  el('ol', { class: 'story' }, ...reports.toReversed().map((report) => {
-    const { id, status, created, closed } = report
-    const date = isAncient(report) ? words.spot.earlier : niceDate(created)
-    const open = status === 'open'
-    return el('li', {}, dot(open ? ageKind(age(created, asOf)) : closedKind(status)), el('span', {},
-      el('strong', {}, report.detail, !open && closed ? `, ${niceDate(closed)}` : ''),
-      el('span', { class: 'sm' }, cityPage(id, fill(words.spot.number, { date, id })))))
-  }))
-
-/** The city's projects here, in its own words, or just a link to its map. */
-function planned({ place }: Spot, { projects = [], checkedAt }: City) {
-  const here = projects.filter(({ places }) => places.includes(place!))
-  if (!here.length) return [el('p', { class: 'sm' }, out(PLANNED_URL, words.spot.planned), words.spot.plannedNote)]
+function aboutProject({ name, phase, start, end }: NonNullable<Project>, checkedAt: string) {
   const date = (text: string) => (/^\d/.test(text) ? fullDate(text) : text)
-  return [
-    el('h2', {}, words.spot.project),
-    ...here.map(({ name, phase, start, end }) =>
-      el('p', {}, el('strong', {}, name), el('br', {}), fill(words.spot.projectDates, { phase, start: date(start), end: date(end) }))),
-    el('p', { class: 'sm' }, fill(words.spot.projectNote, { date: niceDate(checkedAt) }), ' ', out(PLANNED_URL, words.spot.projectMap)),
-  ]
+  return fold(words.track.project,
+    el('p', {}, el('strong', {}, name), el('br'), fill(words.spot.projectDates, { phase, start: date(start), end: date(end) })),
+    el('p', { class: 'sm' }, fill(words.spot.projectNote, { date: niceDate(checkedAt) })))
 }
 
-function view(spot: Spot, city: City, report?: Report) {
-  const { counted, asOf } = city
+const otherWays = ({ district }: Report) =>
+  fold(words.push.title, el('ul', {},
+    line(words.push.update, link('tel:311', words.track.call)),
+    line(words.push.worse, out(REPORT_URL, words.push.photo)),
+    line(words.push.water, link(`tel:${WATER_BOARD}`, WATER_BOARD)),
+    ...(district ? [line(words.push.council, link(`tel:${councilPhone(district)}`, councilPhone(district)))] : []),
+    line(words.push.planned, out(PLANNED_URL, words.push.map))))
+
+function view(spot: Spot, city: City, summary: Summary, report?: Report) {
+  const { counted, asOf, checkedAt } = city
   setTitle(spotName(spot))
-  const { status } = spot.lead
+  const { reports, open } = spot
+  // Someone's own report leads while it is open or with another agency. Otherwise what matters is what's still open here.
+  const unsettled = ({ status }: Report) => status === 'open' || status === 'sent_elsewhere'
+  const lead = report && unsettled(report) ? report : spot.lead
+  const project = lead.status === 'open' ? projectHere(spot, city) : undefined
+  const other = unsettled(lead) && reports.find((another) => unsettled(another) && another.status !== lead.status)
   return el('section', { class: 'in split' },
     el('div', { class: 'stack' },
       el('h1', {}, spotName(spot)),
-      report && answer(report, spot),
-      outcome(spot),
-      status === 'sent_elsewhere' ? link('tel:311', words.spot.ask, 'btn line')
-        : out(REPORT_URL, status === 'open' ? words.spot.reportToo : words.spot.reportAgain, 'btn'),
-    ),
-    el('div', { class: 'stack' },
-      el('h2', {}, words.spot.story),
-      story(spot, asOf),
-      spot.lead.kind === 'block' && el('p', { class: 'sm' }, words.spot.block),
-      !spot.reports.every(isCounted) && el('p', { class: 'sm' }, words.spot.older),
-      ...planned(spot, city),
+      report && report !== lead && el('p', { class: 'sm' },
+        `${shortId(report)}: ${report.detail}. ${open.length ? words.spot.stillOpen : words.spot.noneOpen}`),
+      tracker(lead, asOf, summary, project),
+      other && el('p', { class: 'sm' }, other.status === 'open' ? words.spot.alsoOpen : fill(other.agency ? words.spot.alsoWater : words.spot.alsoSent, { month: month(other.closed ?? other.created) })),
+      !isCounted(lead) && el('p', { class: 'sm' }, words.spot.older),
+      reports.length > 1 && allReports(spot),
+      project && aboutProject(project, checkedAt),
+      unsettled(lead) && otherWays(lead),
     ),
     mapBox([...current(counted, asOf).filter(({ key }) => key !== spot.key), spot], spot),
   )
@@ -128,23 +139,24 @@ export function missing(query: string) {
   )
 }
 
-export const reportView = (report: Report, data: City) => view(data.spots.find(({ reports }) => reports.includes(report))!, data, report)
+export const reportView = (report: Report, data: City, summary: Summary) =>
+  view(data.spots.find(({ reports }) => reports.includes(report))!, data, summary, report)
 
 export const reportPage = (id: string): Page => ({
   reports: true,
   history: true,
-  body: (data) => {
+  body: (data, summary) => {
     const report = findNumber(id, data.reports)
-    return [report ? reportView(report, data) : missing(id)]
+    return [report ? reportView(report, data, summary) : missing(id)]
   },
 })
 
 export const spotPage = (name: string): Page => ({
   reports: true,
   history: true,
-  body: (data) => {
+  body: (data, summary) => {
     const spot = data.spots.find(({ path }) => path === `/spot/${name}`)
-    if (spot) return [view(spot, data)]
+    if (spot) return [view(spot, data, summary)]
     setTitle(words.results.none)
     return [message(words.results.none, el('p', {}, words.spot.none), out(REPORT_URL, words.nav.report, 'btn'), link('/', words.report.byStreet, 'btn line'))]
   },
