@@ -1,4 +1,4 @@
-// The score: the city's own count, then what 311 says. The counts stay apart.
+// The score: the city's own count, and what 311 says. The counts stay apart.
 import { age, niceDate, today, type Summary } from '../data.ts'
 import { bar, el, fill, link, number, out, tiles, words } from '../dom.ts'
 import { DATA_URL, dot } from '../parts.ts'
@@ -8,9 +8,6 @@ import { fold } from './why.ts'
 
 const said = words.score
 type Score = ReturnType<typeof score>
-
-const perWeek = ({ sinceGoal: { from, fixed }, asOf }: Summary) =>
-  Math.round(fixed / ((age(from, asOf) + 1) / 7))
 
 const row = (value: string, label: string) =>
   el('p', { class: 'tally' }, tiles(value), el('span', { class: 'hid' }, value), ' ', el('strong', {}, label))
@@ -37,8 +34,8 @@ const color = ({ verdict }: Score) => (verdict === 'beat' ? 'gold' : 'navy')
 const goalWords = ({ goal }: Score) => fill(said.goal, { goal })
 const asOfWords = (date: string) => fill(said.asOf, { date: niceDate(date) })
 
-/** On the front page: the goal, the city's count, then the 311 count. Two counts, never added together. */
-export function scoreCard(summary: Summary, counts: Counts) {
+/** On the front page: the goal and the city's count. Only that count measures the goal. */
+export function scoreCard(counts: Counts) {
   const now = score(counts, today())
   const { year, week, total, count } = now
   const values = { year: total.through.slice(0, 4), from: niceDate(count.from), through: niceDate(count.through) }
@@ -47,8 +44,7 @@ export function scoreCard(summary: Summary, counts: Counts) {
     cheer(now),
     row(number(filledOf(now)), fill(week ? said.filledWeek : total.through < year ? said.filledIn : said.filled, values)),
     goalBar(now),
-    row(number(perWeek(summary)), said.located),
-    el('p', {}, said.count, asOfWords(count.through), words.footer.data, asOfWords(summary.asOf)),
+    !week && el('p', {}, fill(said.averaged, values)),
     link('/scoreboard', said.see),
   )
 }
@@ -123,7 +119,7 @@ function how(summary: Summary, { average, total, before, since, weeksCounted }: 
   const inAreas = Object.values(areas).reduce((sum, { open }) => sum + open, 0)
   const values = {
     open: city.open, closed: city.closed, fixed: city.fixed, atGoal, older, olderFixed, inAreas, noArea: city.open - inAreas,
-    due: in90.due, in90: in90.fixed, places: sinceGoal.fixed, perWeek: perWeek(summary),
+    due: in90.due, in90: in90.fixed, places: sinceGoal.fixed, perWeek: Math.round(sinceGoal.fixed / ((age(sinceGoal.from, asOf) + 1) / 7)),
     average, before, total: total.filled, since: Math.round(since / 100) * 100, weeks: weeksCounted.toFixed(1),
     from: niceDate(sinceGoal.from), date: niceDate(total.through), year: total.through.slice(0, 4),
     month: monthOf(asOf, 'long'), through: niceDate(asOf),
