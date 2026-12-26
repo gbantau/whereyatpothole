@@ -51,14 +51,16 @@ flowchart LR
 
 | | Builder | QA | Reviewer |
 | --- | --- | --- | --- |
-| Input | One build step or approved issue, CLAUDE.md, docs | The running site, the "done when" list, personas and failure cases | The change, the spec and the data guide |
+| Input | One build step or approved issue, CLAUDE.md, docs | The owner's request word for word, the running site, the "done when" list, personas and failure cases | The owner's request word for word, the change, the spec and the data guide |
 | Output | A pull request with test results and screenshots | Bugs with exact steps, or "Pass" | Blockers with file and line, or "Pass" |
 | Can't | Touch `main`, secrets, spending or the city's form | Edit files | Edit files |
 | Defined in | `CLAUDE.md` | `.claude/agents/qa.md` | `.claude/agents/reviewer.md` |
 
 **The loop:** the builder finishes, QA uses it, the builder fixes the blockers and adds a test for each one. The reviewer then reads the final version. After three rounds on the same problem, stop and ask the owner.
 
-QA and the reviewer start fresh and do not see the builder's explanation. People miss bugs in their own work, and so do agents.
+When a change touches `pipeline/` or a public number, the builder also runs `/code-review` before the reviewer starts, and fixes what it finds.
+
+QA and the reviewer start fresh. They get the owner's request, not the builder's explanation. People miss bugs in their own work, and so do agents.
 
 ## Agents we chose not to have
 
@@ -86,9 +88,13 @@ If there is nothing to do, it stops at once.
 | --- | --- | --- |
 | Daily data | n/a | Automatic, if checks pass |
 | Small dependency updates | Builder | Owner merges if tests pass. They go live with the next approved release |
-| Fixes and approved ideas | Builder merges after tests, QA and reviewer pass. Once testers are invited, the owner says yes first, because a merge updates dev | Owner merges, then approves the release |
+| Changes that touch only tests or wording | Builder merges after all checks, QA and reviewer pass. Once testers are invited, the owner says yes first, because a merge updates dev | Builder merges after all checks, QA and reviewer pass. They go live with the next approved release |
+| Other fixes and approved ideas | Same as above | Owner merges, then approves the release |
+| City status words, data, workflows, settings and libraries | Same as above | Owner merges, always |
 | City counts, goals, or how a number is calculated | Owner | Owner, always |
 | Money, accounts, secrets, new outside services | Owner | Owner, always |
+
+"Wording" means the site's own words: `src/strings/en.json`, `docs/content.md` and the line that logs the change in `docs/decisions.md`. It never means a number, a goal or a city status word. The other docs, `CLAUDE.md` and `.claude/` count as settings, because agents follow them. If a change mixes kinds, the owner merges it. The weekly run never merges anything.
 
 ## Safety
 

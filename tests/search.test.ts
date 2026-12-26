@@ -51,6 +51,15 @@ test('suggestions are streets within two letters', () => {
   expect(suggest('zzzzzz', spots)).toEqual([])
 })
 
+test('a short word only gets streets that share more than half its letters', () => {
+  const streets = toSpots(['Oak St', 'Polk Ave', 'Laurel St'].map((place, i) => ({ ...reports[0]!, id: `${i}`, place })), asOf)
+  expect(suggest('oka', streets)).toEqual(['Oak St'])
+  expect(suggest('pokl', streets)).toEqual(['Polk Ave'])
+  expect(suggest('luarl', streets)).toEqual(['Laurel St'])
+  // One letter off in two, two off in three, two off in four.
+  for (const word of ['ok', 'ark', 'pick']) expect(suggest(word, streets), word).toEqual([])
+})
+
 test('a spot counts from its oldest open report and keeps the point any report has', () => {
   const bullard = spots.find(({ place }) => place === '6000 block of Bullard Ave')!
   expect([bullard.days, bullard.kind, bullard.reports.length]).toEqual([52, 'mid', 2])

@@ -55,24 +55,29 @@ Keep this list true:
 - `npm run owner` opens the owner's page, on this computer only. It shows raw city text, so never save or share what it shows
 - `npm run data` fetches, cleans and checks city data, and writes `public/data/`
 
-## Work without asking
+## Ask before building
 
-If something is unclear, choose the simplest option that fits the spec, add a line to `docs/decisions.md`, and keep going. Do not stop between build steps.
+If something is unclear, ask before you build. Ask everything at once, with a recommendation, and carry on with work that isn't blocked.
 
-Stop and ask only for:
+If a choice is easy to undo and isn't about money, accounts, anything public or how a number is calculated, don't wait. Take your recommendation, add a line to `docs/decisions.md` and tell the owner.
+
+Never drop or change something the owner approved without asking.
+
+Always stop and ask for:
 
 - money, accounts, secrets or a new outside service
+- making anything public
 - changing how a public number is calculated, or a goal
 - breaking one of the rules above
 - city data that does not match `docs/data.md` in a way that changes a number
 - the same check failing after three different fixes
 
-When you must ask, ask everything at once, with a recommendation. Then carry on with work that isn't blocked.
+Do not stop between build steps when nothing is unclear.
 
 ## Working style
 
-- One build step per branch and pull request. Never push to `main`.
-- Before a merge, bring the branch up to date with `main`, because the browser tests don't run again afterward. Then tests pass, then the `qa` agent passes, then the `reviewer` agent. Fix blockers and add a test for each bug. Before launch you may then merge it yourself. Merging updates dev, so once testers are invited, ask the owner first. After launch the owner merges. The owner approves every public release: never approve one or move the `live` tag. After the first public release, never publish from the owner's computer.
+- One build step per branch and pull request. Never push to `main`. Fill in every part of `.github/pull_request_template.md`.
+- Before a merge, bring the branch up to date with `main`, because the browser tests don't run again afterward. Then tests pass, then the `qa` agent passes, then the `reviewer` agent. Fix blockers and add a test for each bug. Before launch you may then merge it yourself, but once testers are invited, ask the owner first, because merging updates dev. After launch you may merge only changes that touch nothing but tests or wording. The owner merges everything else. "Who decides" in `docs/agents.md` has the full list. The weekly run never merges. The owner approves every public release: never approve one or move the `live` tag. After the first public release, never publish from the owner's computer.
 - Do not start other agents unless a step needs it. They use up the plan.
 - Write the "done when" checks as tests first.
 - All visible words live in `src/strings/en.json`, so Spanish and Vietnamese can be added.
