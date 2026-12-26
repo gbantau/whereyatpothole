@@ -86,7 +86,7 @@ Every waiting place's page also links to the city's map of planned street work. 
 
 **3. Check the score (Renee, Tony)**
 
-1. Sees the goal, potholes filled a week by the city's count, and reported places resolved a week, each with its date.
+1. Sees the goal and one number beside it, potholes filled a week by the city's count, with its date.
 2. Opens Scoreboard for what is open, how long it has waited, each quarter and each district.
 3. Unfolds "How we got these numbers".
 
@@ -120,14 +120,14 @@ The [layout mock-up](https://claude.ai/artifact/2gz68vr1jZcunZZ27q9ok3) shows ev
 
 ### Which reports count
 
-The owner chose this on December 26, 2026. The map, "Near me", the area pages, Scoreboard and the front page's 311 numbers count reports made from January 1, 2023 on, however they were closed. The city's lookup site opened every 2023 report we tried and none from before.
+The owner chose this on December 26, 2026. The map, "Near me", the area pages, Scoreboard and the number waiting on the front page count reports made from January 1, 2023 on, however they were closed. The city's lookup site opened every 2023 report we tried and none from before.
 
 - Older reports are left out of those numbers. Scoreboard says how many are still open, and how many were resolved since the goal began.
 - Search and each place's own page keep them. A place's page says so when an older report leads it. Its wait counts from the oldest open report, so it can be longer than the map's.
 
 ### Home
 
-Search first. Then the number of locations waiting, with "Near me" beside it, the color buttons, and the map. The color buttons are the key and the filter: one tap shows only that color, and a second tap brings all back. Each says how many places it has, on the map or not, so they add up to the number waiting. "Not on the map" opens a list of the places it can't show, including reports with no place we can name, each with its status and 311 number. After the map: the score, the five longest waits with "See all", links to the five areas, and a way into the Why page. "See all" says how many of its places are Resolved.
+Search first. Then the number of locations waiting, with "Near me" beside it, the color buttons, and the map. The color buttons are the key and the filter: one tap shows only that color, and a second tap brings all back. Each says how many places it has, on the map or not, so they add up to the number waiting. "Not on the map" opens a list of the places it can't show, including reports with no place we can name, each with its status and 311 number. After the map: the score (the goal and potholes filled a week, nothing else), the five longest waits with "See all", links to the five areas, and a way into the Why page. "See all" says how many of its places are Resolved.
 
 ### The dots
 
@@ -171,7 +171,7 @@ The goal and the city's count on one line, five numbers from 311, then the quart
 | Number | How it is worked out | Source |
 | --- | --- | --- |
 | Potholes filled a week | The city's newest 2026 total, minus what it filled before March 30, divided by the weeks from March 30 to the count's date. Rounded to the nearest 10 | City's published count |
-| Reported locations resolved a week (front page) | Places with a report resolved since March 30, divided by the weeks to the newest data | 311 |
+| Places resolved a week (Scoreboard, in "How we got these numbers") | Places with a report resolved since March 30, divided by the weeks to the newest data | 311 |
 | Open reports | Every pothole report made from 2023 on that is still open. By how long it has waited: 30 days or less, more than 30 days, more than a year. By city status: Pending, Inspected, other | 311 |
 | New this month, resolved this month | Reports made, and reports closed as Resolved, since the 1st of the newest data's month | 311 |
 | Days, typical wait | The middle wait of the open reports, worked out as on the area pages | 311 |
@@ -291,7 +291,7 @@ The MVP needs no partners, outreach or city approval process. It uses public dat
 | Goal counter | Reported potholes resolved from 311, plus published city totals entered by hand with a source | No exact daily count of potholes filled |
 | Report button | Opens the city’s 311 form | The resident finishes the report there |
 
-**Launch version:** use 311 data only. It can show a daily count of reported potholes resolved. In 2026 through December 23 that was 1,413 reports of any age, or 1,047 counting only those made from 2023 on, as the site does. Show it as locations, beside the goal and the city’s published total, never as progress toward the goal, because one report can cover several potholes and crews also fill unreported ones.
+**Launch version:** use 311 data only. It can show a daily count of reported potholes resolved. In 2026 through December 23 that was 1,413 reports of any age, or 1,047 counting only those made from 2023 on, as the site does. Show it on Scoreboard, never as progress toward the goal, because one report can cover several potholes and crews also fill unreported ones.
 
 ## Next version
 
