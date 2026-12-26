@@ -1,0 +1,46 @@
+import AxeBuilder from '@axe-core/playwright'
+import { SPOT, expect, test } from './site.ts'
+
+test('a tester sends a note with the page filled in, and it survives a failed send', async ({ page }) => {
+  const sent: Record<string, string>[] = []
+  await page.route('**/feedback', (route) => {
+    sent.push(route.request().postDataJSON())
+    return sent.length === 1 ? route.fulfill({ status: 502 }) : route.fulfill({ json: { number: 84 } })
+  })
+  await page.goto(SPOT)
+  const open = page.getByRole('button', { name: 'Feedback' })
+  await expect(page.locator('.track')).toBeVisible()
+  await open.focus()
+  await page.keyboard.press('Enter')
+  const box = page.getByRole('dialog', { name: 'What’s going on?' })
+  await expect(box).toContainText('Page: Napoleon Ave at S Saratoga St')
+  await expect(box).toContainText('city data from December 23')
+  await expect(box).toContainText('No errors on this page')
+  expect((await new AxeBuilder({ page }).include('dialog.note').analyze()).violations).toEqual([])
+  const send = box.getByRole('button', { name: 'Send' })
+  await send.click()
+  expect(sent).toHaveLength(0) // needs a kind and a note first
+  await box.getByText('Confusing').click()
+  await box.getByLabel('Tell us what happened').fill('What does Reopen mean?')
+  await send.click()
+  await expect(box.getByRole('alert')).toContainText('didn’t send')
+  await expect(box.getByLabel('Tell us what happened')).toHaveValue('What does Reopen mean?')
+  await send.click()
+  const done = page.getByRole('dialog', { name: 'Got it. That’s ticket 84.' })
+  await expect(done).toBeVisible()
+  expect(sent[1]).toMatchObject({ kind: 'Confusing', text: 'What does Reopen mean?', page: 'Napoleon Ave at S Saratoga St' })
+  expect(sent[1]!.address).toContain(SPOT)
+  await done.getByRole('button', { name: 'Send another' }).click()
+  await expect(box.getByLabel('Tell us what happened')).toHaveValue('')
+  await page.keyboard.press('Escape')
+  await expect(box).toBeHidden()
+  await expect(open).toBeFocused()
+})
+
+test('a map that failed to load is in the note', async ({ page }) => {
+  await page.context().route('https://tiles.openfreemap.org/**', (route) => route.abort())
+  await page.goto(SPOT)
+  await expect(page.locator('.map.off')).toBeVisible()
+  await page.getByRole('button', { name: 'Feedback' }).click()
+  await expect(page.getByRole('dialog')).toContainText("The map didn't load")
+})

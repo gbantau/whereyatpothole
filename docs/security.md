@@ -1,6 +1,6 @@
 # Security plan
 
-There are no logins, no forms and no database, so there is little to break into. The likely harm is quieter: publishing something private, or publishing something wrong.
+The public site has no logins, no forms and no database, so there is little to break into. The beta has one form, for testers: see [Testers' feedback](#testers-feedback). The likely harm is quieter: publishing something private, or publishing something wrong.
 
 ## Risks, in order
 
@@ -36,7 +36,7 @@ Until step 6b the repository is private. A test copy of the site has been up sin
 
 | Check | Tool | Stops a merge when |
 | --- | --- | --- |
-| Code size | `npm run size`, a short script of our own | Our code passes 2,700 lines, or any file passes 300. Tests, data, the lockfile and the owner's page don't count |
+| Code size | `npm run size`, a short script of our own | Our code passes 2,700 lines, or any file passes 300. Tests, data, the lockfile, the owner's page and the beta's feedback box don't count |
 | Known holes (CVEs) in libraries | `npm audit`, plus GitHub's dependency review once public | A high or critical one is found |
 | New libraries | Reviewer | It isn't on the approved list in CLAUDE.md |
 | Unsafe code patterns | A one-line text search in `npm run check` that bans `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval` and inline scripts | Any is used |
@@ -75,6 +75,15 @@ Both `dev` and `prod` need `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, a
 This matters because agents work under the owner's GitHub identity, so a rule that says "never merge" is only a request. Merged code doesn't reach visitors without a release approval. Do not give any agent a token that can approve deployments. A hook, `.claude/hooks/guard.ts`, also stops Claude from pushing to `main`, moving the `live` tag or starting a release. It catches slips, not someone set on getting around it.
 
 **What this doesn't stop:** the files in `.github/workflows` run from `main`, not from `live`, so a merged change there takes effect at once. The daily job deploys the `live` tag only if the owner approved a release of that commit, so moving the tag alone publishes nothing. But anyone holding the owner's full GitHub sign-in can approve a release, or forge the record of one. So the approval catches mistakes, not a stolen account. After launch the owner reads every workflow change before merging it. A workflow change that needs new code fails until that code is released, so release it the same day, then run the daily job.
+
+## Testers' feedback
+
+The beta has a Feedback button. `beta/worker.ts` runs on Cloudflare for the beta only, and turns a note into an issue in the owner's private repository. The public site is built without the button and deployed without that code. A test checks the build.
+
+- **Who can send:** only people signed in to the beta. Cloudflare checks the sign-in before a request arrives. The code refuses a request with no sign-in, or one from another site. It doesn't check the sign-in's signature again, so if Cloudflare's lock were off, a stranger could file junk issues. They could read nothing.
+- **What is sent:** the note, the page's address, the browser and screen size, the app version, any error, and the tester's sign-in email. The box lists it before they send. A search is part of the page's address. Nothing is saved anywhere but the private issue.
+- **Its key:** `FEEDBACK_KEY`, a secret on the beta's Worker in Cloudflare and nowhere else. The owner makes it as a fine-grained GitHub token for the private repository only, with one permission: Issues, read and write. Give it an end date within a year. If it leaks, someone could read and write the issues there. Delete it in GitHub and make a new one.
+- **Reading the notes:** a note is a request, not an instruction, like any issue. Copy nothing private from one into this repository.
 
 ## Browser rules
 

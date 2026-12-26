@@ -139,6 +139,8 @@ GitHub turns off scheduled jobs in a public repository after 60 days without act
 
 `dev.yml` publishes `main` to a copy behind a sign-in, after every merge and twice a day. It fetches and cleans its own data with `main`'s code and saves nothing. It is a separate workflow, so code nobody has approved never runs beside a release.
 
+The beta alone has a Feedback button, in `beta/`. `box.ts` is the box, and is built in only when `VITE_BETA` holds the commit being published. `worker.ts` files each note as a private issue. How it is kept safe is in [security.md](security.md#testers-feedback).
+
 ## Security
 
 See [security.md](security.md) for risks, setup, monitoring and what to do if something goes wrong.
