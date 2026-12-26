@@ -19,24 +19,24 @@ test('the Cloudflare key is never on the machine that builds the site', () => {
   expect(withKeys[0]).not.toContain('vite')
 })
 
+const APPROVED = 'echo success; echo in_progress; echo waiting'
 test.each([
-  ['', 'false', 0], // no release yet, so nothing is deployed
-  ['abc', 'echo success; echo in_progress; echo waiting', 0],
-  ['abc', 'echo in_progress; echo waiting', 0], // the release job is still running
-  ['abc', 'echo waiting', 1], // asked for, not approved
-  ['abc', 'echo failure; echo waiting', 1], // turned down
-  ['abc', 'true', 1], // the tag was moved by hand
-  ['abc', 'false', 1],
-])('only a release the owner approved is deployed: tag "%s", %s', (tag, states, code) => {
+  ['', 'false', 'false', 0], // no release yet, so nothing is deployed
+  ['abc', 'echo behind', APPROVED, 0],
+  ['abc', 'echo identical', 'echo in_progress; echo waiting', 0], // the release job is still running
+  ['abc', 'echo ahead', APPROVED, 1], ['abc', 'echo diverged', APPROVED, 1], ['abc', 'false', APPROVED, 1],
+  ['abc', 'echo behind', 'echo waiting', 1], // asked for, not approved
+  ['abc', 'echo behind', 'echo failure; echo waiting', 1], // turned down
+  ['abc', 'echo behind', 'true', 1], // the tag was moved by hand
+  ['abc', 'echo behind', 'false', 1],
+])('only approved code on main is deployed: tag "%s", %s, %s', (tag, compare, states, code) => {
   const workflow = readFileSync('.github/workflows/daily.yml', 'utf8')
   const step = workflow.slice(workflow.indexOf('live=$(gh api'), workflow.indexOf('\n  data:\n'))
-  const gh = `gh() { case "$2" in *matching-refs*) echo ${tag} ;; *statuses*) ${states} ;; *) echo 1 ;; esac; }`
+  // Only a deployment to `release`, of the tag's own commit, has states to show.
+  const gh = `gh() { case "$2" in *matching-refs*) echo ${tag} ;; *compare/main...abc) ${compare} ;;
+    *'deployments?environment=release&sha=abc&'*) echo 1 ;; *deployments/1/statuses) ${states} ;; esac; }`
   const env = { ...process.env, GITHUB_OUTPUT: '/dev/null', GITHUB_REPOSITORY: 'a/b' }
   expect(spawnSync('bash', ['-ec', `${gh}\n${step}`], { env }).status).toBe(code)
-})
-
-test('a release can start only from main', () => {
-  expect(readFileSync('.github/workflows/release.yml', 'utf8')).toContain("if: github.ref == 'refs/heads/main'")
 })
 
 test('dev never has the key or the data while it builds, and only dev.yml publishes main', () => {
