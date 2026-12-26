@@ -32,7 +32,6 @@ function goalBar(now: Score) {
 
 const color = ({ verdict }: Score) => (verdict === 'beat' ? 'gold' : 'navy')
 const goalWords = ({ goal }: Score) => fill(said.goal, { goal })
-const asOfWords = (date: string) => fill(said.asOf, { date: niceDate(date) })
 
 /** On the front page: the goal and the city's count. Only that count measures the goal. */
 export function scoreCard(counts: Counts) {
@@ -141,7 +140,7 @@ export const scoreboard: Page = {
           el('p', {}, el('strong', {}, fill(now.week ? '{filled}' : said.about, { filled: filledOf(now) })), ' · ',
             out(now.count.source, fill(said.cityCount, { date: niceDate(now.count.through) })))),
         cheer(now), five(summary),
-        el('p', { class: 'sm' }, out(DATA_URL, words.footer.data), asOfWords(summary.asOf), words.home.since)),
+        el('p', { class: 'sm' }, out(DATA_URL, words.footer.data), fill(said.asOf, { date: niceDate(summary.asOf) }), words.home.since)),
       el('div', { class: 'panels' },
         chart(summary),
         el('div', { class: 'panel lists' }, rows(said.waiting, said.ages, city.ages), rows(said.stage, said.stages, stages)),
