@@ -87,7 +87,7 @@ jobs:
     needs: [code, build]
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment: daily
+    environment: prod
     permissions:
       contents: read
     steps:
@@ -96,7 +96,7 @@ jobs:
         env:
           READY: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' && secrets.HEARTBEAT_URL != '' }}
         run: |
-          [ "$READY" = true ] || echo '::notice::Not deployed. The three secrets in the daily environment are not all set.'
+          [ "$READY" = true ] || echo '::notice::Not deployed. The three secrets in the prod environment are not all set.'
           echo "ready=$READY" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.keys.outputs.ready == 'true'
@@ -114,16 +114,14 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/deploy.ndjson
-        run: npx --no-install wrangler deploy
+        run: npx --no-install wrangler deploy --env prod
       - name: Check the live site shows this data
         if: steps.keys.outputs.ready == 'true'
         run: |
           want=$(jq -r .checkedAt dist/data/summary.json)
           [ "$want" = "$(TZ=America/Chicago date +%F)" ]
-          url=$(jq -r 'select(.type == "deploy").targets[0] | split(" ")[0] | if startswith("https://") then . else "https://" + . end' "$RUNNER_TEMP/deploy.ndjson")
           for try in 1 2 3 4 5 6 7 8 9 10; do
-            got=$(curl -fsS --max-time 20 "$url/data/summary.json?run=$GITHUB_RUN_ID-$try" | jq -r .checkedAt) || got=
+            got=$(curl -fsS --max-time 20 "https://whereyatpothole.org/data/summary.json?run=$GITHUB_RUN_ID-$try" | jq -r .checkedAt) || got=
             [ "$got" != "$want" ] || exit 0
             sleep 15
           done

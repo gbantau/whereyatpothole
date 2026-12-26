@@ -34,7 +34,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 26 }
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps "${PROJECT#*-}"
+      # Only Safari's engine needs extra system packages. Fetching them for the others once took over 8 minutes.
+      - run: npx playwright install ${{ endsWith(matrix.project, 'webkit') && '--with-deps' || '' }} "${PROJECT#*-}"
       - run: xvfb-run npm run test:e2e -- --project "$PROJECT"
   security:
     runs-on: ubuntu-latest
