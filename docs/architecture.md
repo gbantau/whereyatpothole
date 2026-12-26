@@ -110,7 +110,7 @@ Rounding a house's coordinates can put the pin on the wrong street, because Upto
 
 ## Daily job
 
-1. Run at 11:17 UTC, early morning in New Orleans, and again at 19:17 UTC in case the first one failed to start. GitHub's own schedule never started a job here in a day of tests, so a small timer on Cloudflare does it: see [The timer](#the-timer). Both runs do the same checks. If the city's numbers haven't changed, the second saves nothing new.
+1. Run at 11:17 UTC, early morning in New Orleans, and again at 19:17 UTC in case the first one failed to start. GitHub's own schedule never started a job in our tests, so a small timer on Cloudflare does it: see [The timer](#the-timer). Both runs do the same checks. If the city's numbers haven't changed, the second saves nothing new.
 2. Fetch, clean and check in memory. Print counts only, never rows. Catch errors and print our own message: Node's own "not valid JSON" error quotes the data.
 3. Commit clean files to the `data` branch. Git history then becomes the record of what changed.
 4. Run everything, the data steps included, with the code at the `live` tag, not `main`. Otherwise an unapproved change to the cleaning rules could publish a name overnight. Until the first release there is no tag, so use `main` and don't deploy. If the tag points at anything not on `main`, or at a commit the owner never approved for release, stop.
@@ -138,7 +138,7 @@ Warn, but still publish, if `asOf` has not moved for 5 days.
 
 - Its Cron Trigger is `17 11,19 * * *`, in UTC.
 - Its one secret, `GITHUB_KEY`, is described in [security.md](security.md).
-- If GitHub refuses, the run shows as failed under the Worker's Cron Events. If the data job doesn't start, the heartbeat emails the owner.
+- If GitHub refuses, the run shows as failed under the Worker's Cron Events. After the first release, the heartbeat also emails the owner if the data job doesn't run. Until then there is no email, so look at the runs by hand.
 
 **Dates:** the city's timestamps have no time zone. Treat them as New Orleans time and cut the date from the text. Do not convert them through UTC. "Today" and the current year on the site also mean New Orleans, wherever the visitor is.
 
