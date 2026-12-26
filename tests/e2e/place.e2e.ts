@@ -180,6 +180,16 @@ test('no word or date is split when text is at 200%', async ({ page }) => {
   }))).toEqual([])
 })
 
+test('the phone number on the button stays on one line when text is at 200%', async ({ page }) => {
+  await page.goto('/spot/800-block-of-teche-st')
+  await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
+  expect(await page.getByText('504-658-1030', { exact: true }).first().evaluate((phone) => {
+    const range = document.createRange()
+    range.selectNodeContents(phone)
+    return range.getClientRects().length
+  })).toBe(1)
+})
+
 test('data from before this page still works', async ({ page }) => {
   await page.route('**/data/summary.json', async (route) => {
     const { usualWait, ...summary } = await (await route.fetch()).json()
