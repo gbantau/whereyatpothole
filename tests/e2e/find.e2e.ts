@@ -370,7 +370,7 @@ test('a block whose reports all closed years ago is found, with its whole story,
   await page.getByText('All 3 reports here').click()
   await expect(page.locator('details li')).toHaveText([/^Resolved, closed Jun\s2023/, /^Referred to External Agency, closed May\s2021/, /^Closed, no reason shown, reported Mar\s2020/])
   await page.goto('/report/2020-900003')
-  await expect(page.locator('main')).toContainText('#900003: Closed. Nothing here is still open.')
+  await expect(page.locator('main')).toContainText('#900003: Closed, no reason shown. Nothing here is still open.')
   await page.goto('/')
   await expect(page.locator('.chips button').last()).toHaveText('Resolved, past year (1)')
 })

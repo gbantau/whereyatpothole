@@ -19,7 +19,7 @@ Someone who reported a pothole, or keeps dodging one. They want to know where it
 | I reported it today. Where is it? | Search says it may be too new, and links to 311's lookup | The city's data can run days behind |
 | How long does it usually take? | Under the last stop: "usually over a year" | Time after inspection. The city publishes no inspection date |
 | Why was it closed? | The city's own reason and the month: "Not Enough Information- Resubmittal Required, closed Jun 2026" | More than the city's label. When it has none, the page says "no reason shown". That is 1,677 closed reports, all made before 2022 |
-| Mine was a duplicate. Which one is open? | "#1330189: Duplicate Request. This one is still open." | Which report the city joined it to. We show the oldest open one at the same place |
+| Mine was a duplicate. Which one is open? | "#1330189: Duplicate Request, closed Oct 2026. This one is still open." | Which report the city joined it to. We show the oldest open one at the same place |
 | All closed. Do I report it again? | "Still a hole? Report it again" | Whether the hole is still there |
 | How many others reported it? | "All 3 reports here" | How many people. One person can report twice |
 | Has everyone forgotten me? | Under the current stop: "updated Mar 2025" | What changed. Some dates come from the city editing many reports at once |

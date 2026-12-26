@@ -26,7 +26,7 @@ const list = (...parts: (string | false | null | 0)[]) => parts.filter(Boolean).
 
 /** When the city closed it. Some only say "Closed", so the page says there is no reason to show. */
 const closing = ({ detail, closed }: Report) =>
-  detail === 'Closed' ? list(closed && month(closed), words.spot.noReason) : closed ? fill(words.spot.closed, { month: month(closed) }) : ''
+  detail === 'Closed' ? list(closed && month(closed), words.spot.noReason) : fill(words.spot.closed, { month: closed ? month(closed) : '' }).trim()
 
 /** The project to watch: the first one still to end, or else the last that should have. */
 function projectHere({ place }: Spot, { projects = [], checkedAt }: City) {
@@ -125,7 +125,7 @@ export function view(spot: Spot, city: City, summary: Summary, report?: Report) 
     el('div', { class: 'stack' },
       el('h1', {}, spotName(spot)),
       report && report !== lead && el('p', { class: 'sm' },
-        `${shortId(report)}: ${report.detail}. ${open.length ? words.spot.stillOpen : words.spot.noneOpen}`),
+        `${shortId(report)}: ${list(report.detail, closing(report))}. ${open.length ? words.spot.stillOpen : words.spot.noneOpen}`),
       tracker(lead, asOf, summary, project),
       other && el('p', { class: 'sm' }, other.status === 'open' ? words.spot.alsoOpen : fill(other.agency ? words.spot.alsoWater : words.spot.alsoSent, { month: month(other.closed ?? other.created) })),
       !isCounted(lead) && el('p', { class: 'sm' }, words.spot.older),

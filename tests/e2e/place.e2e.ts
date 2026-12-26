@@ -91,8 +91,8 @@ test('a resolved place has two stops, and a way to disagree', async ({ page }) =
 })
 
 for (const [id, line, lead] of [
-  ['2026-1000003', '#1000003: Duplicate Request. This one is still open.', '#1000001'],
-  ['2026-1000006', '#1000006: Resolved. This one is still open.', '#1342799'],
+  ['2026-1000003', /#1000003: Duplicate Request, closed \w+\s\d{4}\. This one is still open\./, '#1000001'],
+  ['2026-1000006', /#1000006: Resolved, closed \w+\s\d{4}\. This one is still open\./, '#1342799'],
 ] as const) {
   test(`looking up ${id} says what happened to it, then follows what matters now`, async ({ page }) => {
     await page.goto(`/report/${id}`)
@@ -143,12 +143,12 @@ test("every status is on the page before any tap, in the city's words, split by 
 
 test('a place with one closed report says why it was closed, or that no reason is shown', async ({ page }) => {
   for (const [detail, closed, text] of [
-    ['Captured by Project', '2026-06-02', 'Captured by Projectclosed Jun 2026'], ['Closed', '2026-06-02', 'ClosedJun 2026, no reason shown'], ['Closed', null, 'Closedno reason shown'],
+    ['Captured by Project', '2026-06-02', 'Captured by Projectclosed Jun 2026'], ['Closed', '2026-06-02', 'ClosedJun 2026, no reason shown'], ['Closed', null, 'Closedno reason shown'], ['Unfounded', null, 'Unfoundedclosed'],
   ] as const) {
     await at(page, [{ id: '2026-1000001', status: 'closed_other', detail, created: '2026-01-01', closed }])
     await page.goto(CANAL)
     await expect(stops(page).nth(1)).toHaveText(text)
-    await expect(page.locator('details')).toHaveCount(0)
+    await expect(page.locator('.stack > details')).toHaveCount(0)
     await page.unroute('**/data/reports.json')
   }
 })
