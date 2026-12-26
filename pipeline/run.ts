@@ -104,6 +104,4 @@ export async function run(folder: string, today: string, acceptReason: string) {
   }
 }
 
-if (import.meta.main) {
-  if (!(await run('public/data', today(), process.env.ACCEPT_REASON ?? ''))) process.exitCode = 1
-}
+if (import.meta.main && !(await run('public/data', today(), process.env.ACCEPT_REASON ?? ''))) process.exitCode = 1

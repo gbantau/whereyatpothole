@@ -54,7 +54,7 @@ test('dates say how new the data is and when we looked', () => {
 
 test('places are counted once, however many reports they have', () => {
   expect(summary.city).toMatchObject({ waiting: 3, typicalWait: 31 })
-  expect(summary.areas.A.waiting).toBe(1)
+  expect(summary.areas.A!.waiting).toBe(1)
   expect(summary.areas.B).toMatchObject({ waiting: 2, made: 2, madeBefore: 0, fixed: 0 })
   expect(summary.areas.C).toMatchObject({ waiting: 0, atGoal: 0, typicalWait: 0 })
 })
