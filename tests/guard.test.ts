@@ -1,8 +1,12 @@
 import { spawnSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 
-const exit = (command: string) =>
-  spawnSync('node', ['.claude/hooks/guard.ts'], { input: JSON.stringify({ tool_input: { command } }) }).status
+// The hook exactly as Claude Code runs it.
+const { hooks } = JSON.parse(readFileSync('.claude/settings.json', 'utf8')) as { hooks: { PreToolUse: { hooks: { command: string }[] }[] } }
+const run = (input: string) =>
+  spawnSync('sh', ['-c', hooks.PreToolUse[0]!.hooks[0]!.command], { input, encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: process.cwd() } })
+const exit = (command: string) => run(JSON.stringify({ tool_input: { command } })).status
 
 test.each([
   'git push origin main',
@@ -80,6 +84,7 @@ test.each([
   'gh api repos/o/r/git/ref/tags/live',
 ])('allows %s', (command) => expect(exit(command)).toBe(0))
 
-test('stops everything it cannot read', () => {
-  expect(spawnSync('sh', ['-c', 'node .claude/hooks/guard.ts || exit 2'], { input: 'not json' }).status).toBe(2)
+test('stops everything it cannot read, and says why it stopped a push', () => {
+  expect(run('not json').status).toBe(2)
+  expect(run(JSON.stringify({ tool_input: { command: 'git push' } })).stderr).toContain('Push only to a branch named in full')
 })
