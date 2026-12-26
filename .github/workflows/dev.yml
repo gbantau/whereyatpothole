@@ -3,18 +3,15 @@ name: dev
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '47 11,19 * * *'
   workflow_dispatch:
-permissions: {}
+permissions:
+  contents: read
 concurrency:
   group: dev
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
@@ -29,8 +26,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: dev # its key can publish only dev
-    permissions:
-      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
