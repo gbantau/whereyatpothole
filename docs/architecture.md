@@ -113,7 +113,7 @@ Rounding a house's coordinates can put the pin on the wrong street, because Upto
 2. Fetch, clean and check in memory. Print counts only, never rows. Catch errors and print our own message: Node's own "not valid JSON" error quotes the data.
 3. Commit clean files to the `data` branch. Git history then becomes the record of what changed.
 4. Run everything, the data steps included, with the code at the `live` tag, not `main`. Otherwise an unapproved change to the cleaning rules could publish a name overnight. Until the first release there is no tag, so use `main` and don't deploy. If the tag points at anything not on `main`, stop.
-   Set prod's secrets from [security.md](security.md) before the first release. Without them the deploy fails and opens an issue.
+   Set prod's secrets from [security.md](security.md) before the first release. A missing one fails the job and opens an issue.
 5. Build the site away from the Cloudflare key, deploy it to prod, load the live site and confirm its `checkedAt` is today. Only then signal the heartbeat. A release starts this same job, so new code never goes out with data the old code cleaned.
 6. If any step fails, open a GitHub issue, unless the job already has one open, and leave the live site alone. An issue somebody else opens with the same title does not count.
 
