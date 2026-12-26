@@ -94,14 +94,10 @@ async function update(folder: string, today: string, acceptReason: string) {
 }
 
 /** Returns false, and leaves the old files alone, if anything looks wrong. */
-export async function run(folder: string, today: string, acceptReason: string) {
-  try {
-    await update(folder, today, acceptReason)
-    return true
-  } catch (error) {
-    console.error(`Held. The last good files stay.\n${(error as Error).message}`)
+export const run = (folder: string, today: string, acceptReason: string) =>
+  update(folder, today, acceptReason).then(() => true, (error: Error) => {
+    console.error(`Held. The last good files stay.\n${error.message}`)
     return false
-  }
-}
+  })
 
 if (import.meta.main && !(await run('public/data', today(), process.env.ACCEPT_REASON ?? ''))) process.exitCode = 1

@@ -28,6 +28,7 @@ flowchart LR
 | City totals | `data/city-counts.json` | Published figures, each with a date and source. Edited by hand in a pull request |
 | Places looked up by hand | `data/places.json` | Blocks the owner found for reports we couldn't place, by request number. A block, never a house number |
 | Automation | `.github/workflows/` | `ci.yml` tests pull requests. `daily.yml` updates data and deploys approved code to prod. `dev.yml` deploys `main` to dev. `release.yml` waits for the owner, moves the `live` tag, then starts `daily.yml` |
+| Timer | `scripts/timer.js` | Starts `daily.yml` and `dev.yml` twice a day, from Cloudflare |
 
 ## Files the site reads
 
@@ -109,7 +110,7 @@ Rounding a house's coordinates can put the pin on the wrong street, because Upto
 
 ## Daily job
 
-1. Run at 11:17 UTC, early morning in New Orleans, and again at 19:17 UTC in case GitHub skipped the first. The odd minute is because GitHub delays jobs most at the top of the hour. Both do the same checks. If the city's numbers haven't changed, the second saves nothing new.
+1. Run at 11:17 UTC, early morning in New Orleans, and again at 19:17 UTC in case the first one failed to start. GitHub's own schedule never started a job here in a day of tests, so a small timer on Cloudflare does it: see [The timer](#the-timer). Both runs do the same checks. If the city's numbers haven't changed, the second saves nothing new.
 2. Fetch, clean and check in memory. Print counts only, never rows. Catch errors and print our own message: Node's own "not valid JSON" error quotes the data.
 3. Commit clean files to the `data` branch. Git history then becomes the record of what changed.
 4. Run everything, the data steps included, with the code at the `live` tag, not `main`. Otherwise an unapproved change to the cleaning rules could publish a name overnight. Until the first release there is no tag, so use `main` and don't deploy. If the tag points at anything not on `main`, or at a commit the owner never approved for release, stop.
@@ -131,13 +132,19 @@ Only one deploy runs at a time, so a daily run and a release cannot overwrite ea
 
 Warn, but still publish, if `asOf` has not moved for 5 days.
 
-GitHub turns off scheduled jobs in a public repository after 60 days without activity. Daily commits may or may not count. The heartbeat catches it either way.
+### The timer
+
+`scripts/timer.js` is a Cloudflare Worker of its own, named `whereyatpothole-timer`. It has no web address and is no part of the site. It asks GitHub to start `daily.yml` and `dev.yml`, and does nothing else. It is pasted in by hand in Cloudflare, so after changing the file, paste it again.
+
+- Its Cron Trigger is `17 11,19 * * *`, in UTC.
+- Its one secret, `GITHUB_KEY`, is described in [security.md](security.md).
+- If GitHub refuses, the run shows as failed under the Worker's Cron Events. If the data job doesn't start, the heartbeat emails the owner.
 
 **Dates:** the city's timestamps have no time zone. Treat them as New Orleans time and cut the date from the text. Do not convert them through UTC. "Today" and the current year on the site also mean New Orleans, wherever the visitor is.
 
 ## Dev
 
-`dev.yml` publishes `main` to a copy behind a sign-in, after every merge and twice a day. It fetches and cleans its own data with `main`'s code and saves nothing. It is a separate workflow, so code nobody has approved never runs beside a release.
+`dev.yml` publishes `main` to a copy behind a sign-in, after every merge, and twice a day when the timer starts it. It fetches and cleans its own data with `main`'s code and saves nothing. It is a separate workflow, so code nobody has approved never runs beside a release.
 
 ## Security
 
