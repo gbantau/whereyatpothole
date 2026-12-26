@@ -3,15 +3,15 @@ import { afterEach, expect, test, vi } from 'vitest'
 
 // Plain JavaScript, so what is pasted into Cloudflare is the same file as here.
 const { default: timer } = await import(new URL('../scripts/timer.js', import.meta.url).href)
-const start = (status: number) => {
-  const calls = vi.fn(async (_url: string, _options: RequestInit) => new Response(null, { status }))
+const start = (status: (url: string) => number) => {
+  const calls = vi.fn(async (url: string, _options: RequestInit) => new Response(null, { status: status(url) }))
   vi.stubGlobal('fetch', calls)
   return { calls, done: timer.scheduled({}, { GITHUB_KEY: 'made-up' }) as Promise<void> }
 }
 afterEach(() => vi.unstubAllGlobals())
 
 test('the timer starts the data job and dev on main, and never accepts held numbers or starts a release', async () => {
-  const { calls, done } = start(204)
+  const { calls, done } = start(() => 204)
   await done
   expect(calls.mock.calls.map(([url]) => url)).toEqual(['daily', 'dev'].map((name) =>
     `https://api.github.com/repos/gbantau/whereyatpothole/actions/workflows/${name}.yml/dispatches`))
@@ -22,9 +22,14 @@ test('the timer starts the data job and dev on main, and never accepts held numb
   }
 })
 
-test('a refused start fails loudly in Cloudflare, without showing the key', async () => {
-  const { done } = start(401)
-  await expect(done).rejects.toThrow(/^GitHub answered 401 for daily\.yml$/)
+test('one refused start fails loudly in Cloudflare, without showing the key, and the other still starts', async () => {
+  for (const refused of ['daily', 'dev']) {
+    const { calls, done } = start((url) => url.includes(`/${refused}.yml`) ? 403 : 204)
+    await expect(done).rejects.toThrow(refused === 'daily'
+      ? /^GitHub answered 403 for daily and 204 for dev$/
+      : /^GitHub answered 204 for daily and 403 for dev$/)
+    expect(calls).toHaveBeenCalledTimes(2)
+  }
 })
 
 test('both workflows can be started this way, and neither also waits for GitHub\'s own schedule', () => {

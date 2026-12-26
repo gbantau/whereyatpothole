@@ -3,9 +3,8 @@ const WORKFLOWS = 'https://api.github.com/repos/gbantau/whereyatpothole/actions/
 export default {
   async scheduled(_event, { GITHUB_KEY }) {
     const headers = { authorization: `Bearer ${GITHUB_KEY}`, 'user-agent': 'whereyatpothole' }
-    for (const name of ['daily', 'dev']) {
-      const { ok, status } = await fetch(`${WORKFLOWS}/${name}.yml/dispatches`, { method: 'POST', headers, body: '{"ref":"main"}' })
-      if (!ok) throw new Error(`GitHub answered ${status} for ${name}.yml`)
-    }
+    const start = (name) => fetch(`${WORKFLOWS}/${name}.yml/dispatches`, { method: 'POST', headers, body: '{"ref":"main"}' })
+    const [daily, dev] = await Promise.all([start('daily'), start('dev')])
+    if (!daily.ok || !dev.ok) throw new Error(`GitHub answered ${daily.status} for daily and ${dev.status} for dev`)
   },
 }
