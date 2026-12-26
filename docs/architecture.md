@@ -27,7 +27,7 @@ flowchart LR
 | Clean data | `public/data/` | Files the site reads. Kept on the `data` branch, never on `main`, and never edited by hand. `npm run dev` and tests use `tests/fixtures/` instead |
 | City totals | `data/city-counts.json` | Published figures, each with a date and source. Edited by hand in a pull request |
 | Places looked up by hand | `data/places.json` | Blocks the owner found for reports we couldn't place, by request number. A block, never a house number |
-| Automation | `.github/workflows/` | `ci.yml` tests pull requests. `daily.yml` updates data and deploys approved code. `release.yml` waits for the owner, moves the `live` tag, then starts `daily.yml` to deploy the last saved data |
+| Automation | `.github/workflows/` | `ci.yml` tests pull requests. `daily.yml` updates data and deploys approved code. `release.yml` waits for the owner, moves the `live` tag, then starts `daily.yml` |
 
 ## Files the site reads
 

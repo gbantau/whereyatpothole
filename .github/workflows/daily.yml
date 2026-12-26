@@ -28,10 +28,11 @@ jobs:
         run: |
           live=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/live" --jq '.[] | select(.ref == "refs/tags/live") | .object.sha')
           # Moving the tag must not be a way around a pull request and its tests.
-          case "${live:+$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$live" --jq .status)}" in
-            ''|identical|behind) echo "live=$live" >> "$GITHUB_OUTPUT" ;;
-            *) echo 'The live tag is not on main'; exit 1 ;;
-          esac
+          if [ "$live" ]; then
+            status=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$live" --jq .status)
+            [ "$status" = identical ] || [ "$status" = behind ] || { echo 'The live tag is not on main'; exit 1; }
+          fi
+          echo "live=$live" >> "$GITHUB_OUTPUT"
   data:
     needs: code
     runs-on: ubuntu-latest
