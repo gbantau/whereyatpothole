@@ -6,8 +6,6 @@ import type { Page } from '../main.ts'
 import { monthOf } from './score.ts'
 import { fold } from './why.ts'
 
-const STATUS_URL = 'https://nola311.org/service-request-status'
-const PLANNED_URL = 'https://nola.gov/icc/'
 const WATER_BOARD = '504-529-2837'
 const OWNER = 'Referred to Property Owner'
 
@@ -23,6 +21,12 @@ export function findNumber(query: string, reports: Report[]) {
 const month = (date: string) => new Date(date).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).replace(' ', '\u00a0')
 const madeOn = (report: Report) => (isAncient(report) ? words.spot.earlier : month(report.created))
 const shortId = ({ id }: Report) => `#${id.split('-').at(-1)}`
+
+const list = (...parts: (string | false | null | 0)[]) => parts.filter(Boolean).join(', ')
+
+/** When the city closed it. Some only say "Closed", so the page says there is no reason to show. */
+const closing = ({ detail, closed }: Report) =>
+  detail === 'Closed' ? list(closed && month(closed), words.spot.noReason) : closed ? fill(words.spot.closed, { month: month(closed) }) : ''
 
 /** The project to watch: the first one still to end, or else the last that should have. */
 function projectHere({ place }: Spot, { projects = [], checkedAt }: City) {
@@ -71,7 +75,7 @@ function tracker(lead: Report, asOf: string, summary: Summary, project: Project)
       !ancient && tiles(number(days)), el('strong', {}, label)),
     el('ol', {},
       stop('done', words.track.reported, madeOn(lead)),
-      stop(open ? ageKind(days) : closedKind(status), detail, updated ? fill(words.track.updated, { month: month(updated) }) : closed ? month(closed) : ''),
+      stop(open ? ageKind(days) : closedKind(status), detail, !open ? closing(lead) : updated ? fill(words.track.updated, { month: month(updated) }) : ''),
       sent && stop('next', words.track.resolved, words.track.stops),
       open && (project ? stop('next', words.track.project, fill(project.late ? words.track.wasDue : words.track.due, { month: project.due }))
         : stop('next', words.track.resolved, usually(district, summary)))),
@@ -81,11 +85,16 @@ function tracker(lead: Report, asOf: string, summary: Summary, project: Project)
 
 const line = (text: string, answer: Node | string) => el('li', {}, el('span', {}, text), el('span', {}, answer))
 
-/** Every report here, newest first, each with where it stands now. */
-const allReports = ({ reports, lead }: Spot) =>
-  fold(fill(words.spot.all, { count: reports.length }),
+/** The city's status words and how many reports have each, like "Closed: 2 Duplicate Request, 1 Resolved. " */
+const statuses = (text: string, reports: Report[]) => reports.length > 0 && fill(text, { list: list(...[...Map.groupBy(reports, ({ detail }) => detail)]
+  .map(([detail, { length }]) => `${number(length)} ${detail === 'Closed' ? words.spot.noReason : detail}`)) })
+
+/** Every status here, without a tap. It opens to each report, newest first. */
+const allReports = ({ reports, open, lead }: Spot) =>
+  fold(el('span', {}, fill(words.spot.all, { count: reports.length }), el('br'), el('span', { class: 'sm' },
+    statuses(words.spot.openNow, open), statuses(words.spot.closedAs, reports.filter(({ status }) => status !== 'open')))),
     el('ul', {}, ...reports.map((report) =>
-      line(`${report.detail}, ${report.closed ? month(report.closed) : fill(words.spot.made, { month: madeOn(report) })}`, cityPage(report.id, shortId(report))))),
+      line(list(report.detail, report.status !== 'open' && closing(report), !report.closed && fill(words.spot.made, { month: madeOn(report) })), cityPage(report.id, shortId(report))))),
     lead.kind === 'block' && el('p', { class: 'sm' }, words.spot.block))
 
 function aboutProject({ name, phase, start, end }: NonNullable<Project>, checkedAt: string) {
@@ -101,7 +110,7 @@ const otherWays = ({ district }: Report) =>
     line(words.push.worse, out(REPORT_URL, words.push.photo)),
     line(words.push.water, link(`tel:${WATER_BOARD}`, WATER_BOARD)),
     ...(district ? [line(words.push.council, link(`tel:${councilPhone(district)}`, councilPhone(district)))] : []),
-    line(words.push.planned, out(PLANNED_URL, words.push.map))))
+    line(words.push.planned, out('https://nola.gov/icc/', words.push.map))))
 
 export function view(spot: Spot, city: City, summary: Summary, report?: Report) {
   const { counted, asOf, checkedAt } = city
@@ -134,7 +143,7 @@ export function missing(query: string) {
     el('p', {}, fill(words.report.mayBe, { query })),
     el('ul', { class: 'list' }, ...words.report.reasons.map(([title, text]) =>
       el('li', { class: 'row' }, el('span', {}, el('strong', {}, title!), el('span', { class: 'sm' }, text!))))),
-    out(STATUS_URL, words.report.check, 'btn'),
+    out('https://nola311.org/service-request-status', words.report.check, 'btn'),
     link('tel:311', words.report.call, 'btn line'),
     link('/', words.report.byStreet, 'btn line'),
   )

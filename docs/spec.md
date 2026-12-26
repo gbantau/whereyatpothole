@@ -144,7 +144,7 @@ Blue and gray places, and places resolved more than a year ago, show in search a
 
 ### Street page
 
-Works like tracking a package: how many days, who has it, three stops (reported, now, next) and one next step. The other reports here, the street project and other ways to push are folded. The full design is in [place-page.md](place-page.md). The map is centered on the place, which is ringed.
+Works like tracking a package: how many days, who has it, three stops (reported, now, next) and one next step. One line gives every status here, open and closed, and opens to each report. The street project and other ways to push are folded. The full design is in [place-page.md](place-page.md). The map is centered on the place, which is ringed.
 
 A report that names only a street counts as one location with others on that street that name no block.
 
@@ -245,7 +245,7 @@ Letters are Outfit. Tiles are Barlow Semi Condensed. Both are hosted on our site
 - Every report lookup ends in one plain answer.
 - The five areas get the same space. Areas are not ranked.
 - If “Near me” is refused, the site asks for a street instead.
-- A street page lists every report there, one tap away, and says when another was referred.
+- A street page shows the city's status for every report there without a tap, says which are closed, and lists each one, one tap away. It says when another was referred.
 - Reports on the same block can be different potholes, and the page says so.
 - Search accepts a request number with or without the year, spaces or a # sign. Older numbers have six digits after the year.
 

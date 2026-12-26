@@ -8,7 +8,8 @@ Someone who reported a pothole, or keeps dodging one. They want to know where it
 
 1. **A tracker.** How many days, who has it, and three stops: reported, where it is now, what comes next.
 2. **One next step,** chosen by who has it and how long it has been.
-3. **Everything else is folded:** the other reports here, the street project, and other ways to push.
+3. **Every status here, in the city's words,** on one line: "Open: 1 Inspected. Closed: 2 Duplicate Request, 1 Resolved." It opens to each report.
+4. **Everything else is folded:** the street project, and other ways to push.
 
 ## Their questions
 
@@ -17,9 +18,10 @@ Someone who reported a pothole, or keeps dodging one. They want to know where it
 | What's the status, and who has it? | "236 days with Public Works", and the tracker with the city's own status word | 311 doesn't name the agency for referred reports. Public Works' list names the water board for some |
 | I reported it today. Where is it? | Search says it may be too new, and links to 311's lookup | The city's data can run days behind |
 | How long does it usually take? | Under the last stop: "usually over a year" | Time after inspection. The city publishes no inspection date |
+| Why was it closed? | The city's own reason and the month: "Not Enough Information- Resubmittal Required, closed Jun 2026" | More than the city's label. When it has none, the page says "no reason shown". That is 1,677 closed reports, all made before 2022 |
 | Mine was a duplicate. Which one is open? | "#1330189: Duplicate Request. This one is still open." | Which report the city joined it to. We show the oldest open one at the same place |
 | All closed. Do I report it again? | "Still a hole? Report it again" | Whether the hole is still there |
-| How many others reported it? | "All 3 reports here", folded | How many people. One person can report twice |
+| How many others reported it? | "All 3 reports here" | How many people. One person can report twice |
 | Has everyone forgotten me? | Under the current stop: "updated Mar 2025" | What changed. Some dates come from the city editing many reports at once |
 | What can I do besides wait? | The one next step | |
 | Is a project coming? Is it late? | The last stop: "Street project, due Mar 2027", or "was due" | Why it's late, or whether it covers this hole |
