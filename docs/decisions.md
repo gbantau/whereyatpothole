@@ -1,0 +1,128 @@
+# Decision log
+
+When something is unclear, the builder picks the simplest choice that fits the spec, writes one line here, and keeps going.
+
+| Date | Decision | Why |
+| --- | --- | --- |
+| 2026-12-25 | Potholes are the main number, with repaving beside it | The city now does both |
+| 2026-12-25 | 2027 is the main scoreboard. 2026 is "Last year", with no year goal | The weekly goal began March 30, 2026 |
+| 2026-12-25 | Jobs run the site. Agents only build approved changes | Cheaper, and nothing breaks if an agent stops |
+| 2026-12-25 | "Near me" shows the 10 closest spots within half a mile, or the 5 closest if there are none | Enough to scan on a phone |
+| 2026-12-25 | Search ignores case, punctuation, street type and spelled-out directions, and suggests names within 2 letters | Matches the prototype |
+| 2026-12-25 | A location counts as in the city if it has a council district and falls within 29.86 to 30.20 north, 90.15 to 89.60 west | Simple, and good enough to catch bad rows |
+| 2026-12-25 | The Outfit font is hosted on our site | Fewer outside requests |
+| 2026-12-25 | Year history starts in 2022 | Earlier rows often have no status |
+| 2026-12-25 | Ideas come in as GitHub issues, or by email for the owner to add | No form or database to protect |
+| 2026-12-25 | The site is Where Y'at Pothole? at whereyatpothole.org | A friendly local greeting. We always use the full name, and we aren't connected to Where Y'at Magazine |
+| 2026-12-25 | Fetch reports closed since 2022 too, not only open or created since 2022 | Without it, 2026 shows 1,256 fixed instead of 1,413 |
+| 2026-12-25 | Publish a street name only if it is in the city's own street file | An address pattern alone lets a name through when it sits before the street |
+| 2026-12-25 | Block middles come from that same file. The Census geocoder is gone | One less outside service, and nothing to save between runs |
+| 2026-12-25 | Accept `6000 BLK BULLARD AVE` | About 3,000 rows use it, and the docs didn't list it |
+| 2026-12-25 | Hold checks compare everything fetched, never `reports.json` | That file shrinks every January 1, which would freeze the site on launch day |
+| 2026-12-25 | The data steps also run from the `live` tag | Unapproved cleaning code could publish a name overnight |
+| 2026-12-25 | A release moves the tag, then calls the daily deploy. One deploy path, one copy of the token | Less code, and one less place for a secret |
+| 2026-12-25 | City labels we don't know are counted, not printed | They are raw city text, and the logs become public |
+| 2026-12-25 | No ESLint or actionlint. A text search bans unsafe code, and zizmor checks workflows | ESLint's TypeScript add-on doesn't support current TypeScript, and fewer libraries is safer |
+| 2026-12-25 | Dropped `exact` from the data files | `kind` already says it |
+| 2026-12-25 | Browser tests run on `wrangler dev` | Vite ignores the security headers |
+| 2026-12-25 | The year comes from the New Orleans date. Before January 1, the quiet site shows 2026 as this year, with no goal bar | Same code, no special case |
+| 2026-12-25 | The last release is approved December 30. On January 1 the owner only checks and shares | New code on launch morning would be untested |
+| 2026-12-25 | New city counts go live with the next approved release | The owner approves both anyway |
+| 2026-12-25 | "Invalid reports" in the 30-day measure means the label Invalid Case only | That is what the spec says |
+| 2026-12-25 | Size cap counts everything we write by hand: code, styles, page, words, workflows and settings. Tests, data and the lockfile don't count | So nothing hides from the cap |
+| 2026-12-25 | No visit counting at launch | The spec already says so |
+| 2026-12-25 | Owner: the code license is MIT | Other cities can reuse it |
+| 2026-12-25 | Owner: build as fast as the checks allow, not by the calendar | The dates are the latest, not a schedule |
+| 2026-12-25 | The reviewer runs on Opus | agents.md says so for security reviews, but its own file said Sonnet |
+| 2026-12-25 | `.npmrc` blocks install scripts and waits 7 days before using a new library version | Makes the security.md rule automatic |
+| 2026-12-25 | The map library is added in step 3, when a page first needs it | No code for later |
+| 2026-12-25 | Owner: `@types/node` is approved | It lets the type check cover the data job. It never reaches visitors |
+| 2026-12-25 | Only count changes can be accepted by hand. Bad rows and possible private details always stop the run | A tired click should not be able to publish a name |
+| 2026-12-25 | The daily job installs no libraries | Nothing outside our own code runs next to the key that can change the repository |
+| 2026-12-25 | Owner: a street map is required on every street page and area page. The front page has none. Only "Near me" may be cut, then the launch date moves | The one map in the prototype was a limit of the try-out |
+| 2026-12-25 | Owner: on phones the order is card, map, lists. On wide screens, card and lists left, map right | Status first, then where it is |
+| 2026-12-25 | An area map shows the open reports its card counts, from the last 12 months | The pins and the number must agree. Older open reports are in search and in the backlog count |
+| 2026-12-25 | Owner approved the words in content.md | |
+| 2026-12-25 | Each page is a normal page load, with no router. What was typed goes after `#`, so it never reaches a server | Least code, and nothing typed is sent anywhere |
+| 2026-12-25 | A spot with only combined or other closed reports gets a plain pothole pin and "Closed another way" | The four icons had none, and a cone would look open |
+| 2026-12-25 | Until the Report page is built in step 6, "Report a pothole" links straight to the city's form | No page before its step |
+| 2026-12-25 | `npm run data` clears the old local files first. The daily job is unchanged | The made-up set from `npm run dev` would otherwise hold the real one |
+| 2026-12-25 | The map asks OpenFreeMap for its tile list before drawing | A blocked map service then shows our message, not an empty box |
+| 2026-12-25 | Where one report at a spot has no map point and another does, the spot's pin covers both, so neither is marked "Not on the map" | The report is on the map, at that spot |
+| 2026-12-25 | Search knows a few everyday spellings: 1st, MLK, Gen DeGaulle, and a pasted full address | QA found "No reports here" for streets that had reports |
+| 2026-12-25 | A combined report says a spot is fixed only if a fix closed after it was filed. A spot with newer reports than its last closing shows "Combined" instead | QA found fixes from a year earlier being claimed for new reports |
+| 2026-12-25 | Area pages keep each spot's real age and report count, and say these include older reports | Days open counts from the oldest open report |
+| 2026-12-25 | Owner approved the new design and the order: docs, PR 12 fixes, step 5 checks, then the design. The owner's page and visit counts wait until after launch | |
+| 2026-12-25 | Owner: the name has no comma, "Where Y'at Pothole?" | |
+| 2026-12-25 | Owner: count places, not reports. Reports show in one spot, on Scoreboard | Ten reports about one hole is one pothole |
+| 2026-12-25 | Owner: the front page has a map. This replaces "the front page has none" | |
+| 2026-12-25 | Owner: "Report a pothole" is a button at the top of every page and goes straight to 311. There is no page in between | One tap fewer. The danger advice moved to the Why page |
+| 2026-12-25 | Owner: the city's count is 19,092 as of September 10, from its own slides | Newer than Fox 8's July figure |
+| 2026-12-25 | An old city count is shown with its date, not greyed out | The words "behind", "met" and "beat" still need a count under 15 days old |
+| 2026-12-25 | No year goal, and no 78,000 | The city set a weekly goal. A yearly one was ours |
+| 2026-12-25 | "City says fixed" on the maps means the past 12 months, not the calendar year | In December they are nearly the same. On January 1 a calendar year would empty the map |
+| 2026-12-25 | The monthly chart shows the last 12 months | Same reason |
+| 2026-12-25 | Looking up a 311 number opens the street page with an answer on top | One page instead of two |
+| 2026-12-25 | Reports dated 2019 always say "since 2019 or earlier", though one mock-up showed months | Those dates aren't real |
+| 2026-12-25 | Step 5 ships inside the new design, not on its own. Its QA and review found 8 blockers, and all are fixed there | The new design replaces that code |
+| 2026-12-25 | A week is judged by the goal in force that week, and a streak carries over New Year | A later goal must not rewrite an earlier week |
+| 2026-12-25 | A week leads the score only if it is newer than the latest total and no more than 14 days old | An old week was hiding a newer total |
+| 2026-12-25 | A place belongs to the district of the report its street page leads with | A place with reports in two districts must count in one |
+| 2026-12-25 | The whole-city map opens on the middle 98% of places. The rest are a drag away | Three far-off places made the city tiny |
+| 2026-12-25 | Owner: place reports with the city's map point when the address text isn't exact | It placed 1,069 of the 1,205 reports the text rules refused |
+| 2026-12-25 | Every count of locations leaves out reports we can't place, "marked fixed" included. It is 30.5 a week, so it shows as 30 or 31 | One rule for every number. Review found "marked fixed" was the exception |
+| 2026-12-25 | Owner: the top bar is the same on every page, the front page included | It sat on the left there and on the right everywhere else |
+| 2026-12-25 | Owner: addresses we can't place go on the owner's page to review, and each answer is remembered | |
+| 2026-12-25 | A release is started by hand, and approved in GitHub. It starts the daily job instead of calling it | No secrets or extra rights pass between workflows |
+| 2026-12-25 | The release stops if its environment has no required reviewer | GitHub would otherwise create it open and release without asking |
+| 2026-12-25 | The daily job deploys only after a release, and only when all three secrets are set | Nothing changes until the accounts exist |
+| 2026-12-25 | Search engines are told to skip the `workers.dev` address, not the real domain | Quiet until launch, with nothing to undo |
+| 2026-12-25 | No custom domain in `wrangler.jsonc` yet | It would put the site on the real address early |
+| 2026-12-25 | Share tags have no `og:url` | Some apps would send every shared link to the front page |
+| 2026-12-25 | A corner we work out is pinned at the crossing, not at the city's point | Review found the point can be someone's house |
+| 2026-12-25 | "After N days" on a fixed place runs from the first report since the last fix | It ran from the latest report, which hid most of the wait |
+| 2026-12-25 | Each report from 2023 on links to its own page on the city's 311 site | Owner asked for the city's notes. They aren't in the open data, so we link instead of copying. Of 26 pages tried, nearly all from 2023 on opened and none from before |
+| 2026-12-25 | "City says fixed" now adds that the city's notes sometimes say no pothole was found | Seen in the notes for 2023-1014316 and 2024-1068496, both closed as resolved |
+| 2026-12-25 | The owner's address answers are kept in `data/places.json` | The first two, ahead of the owner's page |
+| 2026-12-25 | Every place we can name gets a pin on its own street, even when the city's street file lacks that block | Owner found 129 places left off the map, though the city's point was on the named street for most of them. The pin is still never a house |
+| 2026-12-25 | A report with only a street name shows it as the city writes it, like "& Science St", with no pin. It stays on the "Not on the map" list | Owner asked. We don't make up the rest |
+| 2026-12-25 | A few open reports are in the city's open data but not on its 311 site | 2024-1074841 and 2022-898792 are Pending in the data, and their pages say "Record Not Found". We show what the data says |
+| 2026-12-25 | We read the city's page by hand for the few open or fixed reports with no address, and save the place in `data/places.json` | Owner asked. By hand only: the daily job never reads those pages |
+| 2026-12-25 | "The story so far" lists each report once, with its status now and the date it closed | Owner asked. Before, one report showed as up to two steps, and it was hard to see which were still open |
+| 2026-12-25 | "Not on the map" opens a list, in place of the count "Only in the list" | Owner found the count confusing, and wants to help place them |
+| 2026-12-25 | Which report a combined one was joined to is not shown | The open data doesn't say. The city's notes sometimes do, and we link to them |
+| 2026-12-25 | Owner asked for the data page now, not after launch. It is `scripts/owner/`, run with `npm run owner`. It answers only on the owner's computer, saves nothing, and is not in the built site | To find what is missing before launch |
+| 2026-12-25 | Owner: on wide screens the map fills the window beside a panel of details. On phones the map comes before lists and stories. Scoreboard keeps its layout until its own redesign | The map was below the fold on a laptop. The [new mock-up](https://claude.ai/artifact/2gz68vr1jZcunZZ27q9ok3) wins over the first one for every page but Scoreboard |
+| 2026-12-25 | The Map/List switch is gone. The front page shows the map and the five longest waits together | Both fit now, and it is less code |
+| 2026-12-25 | A color button shows only its color. It used to hide it | Owner wanted to tap a color and see it on the map |
+| 2026-12-26 | GitHub runs the five browser setups at the same time, one machine each | Every test still runs in every browser. They ran one after another, which took about 11 minutes |
+| 2026-12-26 | Street suggestions count two swapped letters as one mistake, not two | The daily job already did. Now both use the same few lines |
+| 2026-12-25 | The map sits beside the details from 800px wide, down from 860. Dots show before the streets finish loading | A zoomed-in laptop got the phone layout. With a slow map service, dots took 20 seconds |
+| 2026-12-26 | Owner: Scoreboard gets [its own design](https://claude.ai/artifact/Wf9oE9fKTgTvUdENaCP3yv) and counts reports. The map, front page and area pages still count places | The city works through reports, and five plain numbers, quarters and districts say more than the old cards |
+| 2026-12-26 | Off Scoreboard: "Share the score", the 9 in 100 dots and the monthly chart. The new machines moved to Why? | Owner found no use for them there |
+| 2026-12-26 | "Marked fixed in 90 days" looks at reports made 90 to 179 days ago | Each has had its full 90 days, and the number stays recent |
+| 2026-12-26 | With 200% text on a phone, the district table scrolls inside its own box | Five columns of big text cannot fit, and accessibility rules allow it for tables |
+| 2026-12-26 | Districts keep the site's usual order and are never ranked | More reports can just mean more people reporting |
+| 2026-12-26 | Browser tests run two at a time on GitHub, down from one | Same tests in the same browsers, in less time |
+| 2026-12-26 | "See all" still builds every row at once, over 3,000 of them | It takes one to two seconds on a slow phone, only when asked for. Showing them in batches would add code and another button |
+| 2026-12-26 | Owner: the limit for the public site's code is 2,700 lines, up from 2,500. The owner's page is not counted | Simplifying first took out only 12 lines. The owner's page runs on one computer and is not in the built site |
+| 2026-12-26 | Status history needs no new code | The daily job already saves each day's clean file to the `data` branch, status label included. Comparing two days shows what changed. It begins December 25, 2026 |
+| 2026-12-26 | The daily job is set to start twice, at 11:17 and 19:17 UTC | GitHub never started the first scheduled run, and says it can delay or drop them. The second is the backup |
+| 2026-12-26 | The browser tests run on pull requests only, not again after a merge. A branch must be up to date with `main` before it merges | The same code has just passed. This frees about 12 minutes of GitHub time per merge. The quick checks still run on `main` |
+| 2026-12-26 | Owner: the map, areas and Scoreboard count reports made from 2023 on. Each place's page and search keep older ones | The city's lookup site opened none of the 16 numbers tried from 2021 and 2022, and all 12 from 2023. The city's data still lists 761 older reports as open, and marked 366 older ones fixed in 2026, so the site says how many it leaves out |
+| 2026-12-26 | Owner: reports at 311's two stand-in points have no district, and "& Baldwin St" shows as "Location not listed" | The city's system made both up from the point. "& Science St" stays, because that report has its own point |
+| 2026-12-26 | West Robert E Lee is Zephyr Ct, not Allen Toussaint Blvd | We had 20 reports on the wrong street, six of them a third to half a mile too far east. The city's street file has the new name |
+| 2026-12-26 | The daily job puts reports in number order before counting | Two reports made the same day on one block, in different districts, put it in C in the totals and D in the list |
+| 2026-12-26 | Owner: the data page shows the city's columns and values exactly as they come, never reworded. Only our own columns, marked in yellow, hold anything we worked out | The page is for checking our work against the city's data |
+| 2026-12-26 | The data page's "not changed after its first day" check counts only reports open over 30 days | A report made yesterday isn't a problem yet |
+| 2026-12-26 | Owner: every place's page links to the city's planned street work map. Claude chose the city's page about the map over the map itself | A link only, with no data taken from it. The city's page explains what the map shows, and nearby work may not cover the same pothole |
+| 2026-12-26 | Owner: every report shows the city's status word for word, such as "Resolved" or "Duplicate Request", with no "City says" in front. A blank status shows the city's Request Status, Pending or Closed. This replaces the "City says fixed" rule | The site shows only the city's data. Why? still says once that we don't check the street |
+| 2026-12-26 | Owner: each location's page shows its reports as far back as the data allows. We start at 2020, and keep them in their own file | The city's data dates 19,474 older reports in 2019, 15,994 of them January 1 or 2, and nearly all have no status, so they can't tell a story. The map and front page stay as quick as before |
+| 2026-12-26 | Owner: "after N days" leaves out reports that closed before the last one was made | With reports back to 2020, a report closed years ago would start the count, and one place would say 2,058 days instead of 44 |
+| 2026-12-26 | Owner: a waiting place on a city street project with dates shows the project's name, phase and dates. Others keep the link | The projects table is on the same city data site and matches by block. Projects with no date are left out, because the city's own map leaves them out. The table states no license, unlike 311 |
+| 2026-12-26 | If the street projects table fails, the daily update goes on without it | It adds detail to a page but no number, so it shouldn't freeze the counts |
+| 2026-12-26 | A street word spelled out, such as "Road", matches the city's "Rd". Twelve more reports were looked up by hand | Owner asked why reports with a clear address showed none. A page that only hints at a place stays "Location not listed" |
+| 2026-12-26 | Owner: an address like "& Science St" is not a real address, so it shows "Location not listed". A street someone named shows without the "&" | The city's system writes these from a map point that is often wrong. This replaces the December 25 decision to show them as the city does, and the December 26 one to keep "& Science St". Locations waiting goes from 1,762 to 1,761, because that open report has no place |
+| 2026-12-26 | The search speed test allows 3 seconds once the front page is ready, and 5 if its map is still drawing. Before, it was 3 for both | One run took 3.3 seconds in Safari's engine on GitHub's busy machine. In our timings there, a search during map drawing took up to 2.3 seconds, and 1.6 without it |
+| 2026-12-26 | Owner: the table of every report is for admins only, so it is not part of the site. It was at `/reports` in the test copy for part of the day, and was never public | It is for checking the data, not for visitors |
+| 2026-12-26 | Owner: the public project starts as a clean copy of the code and saved data. The first repository stays private | Its old issues and pull requests can't be deleted, and they were working notes |

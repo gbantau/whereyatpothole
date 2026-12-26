@@ -1,0 +1,32 @@
+# Where Y'at Pothole?
+
+A free community website that shows New Orleans pothole reports street by street, and tracks repairs against the city's goal of 1,500 a week.
+
+Independent. Not affiliated with the City of New Orleans.
+
+**Status:** built and in private testing. What's left before launch is in [docs/build-plan.md](docs/build-plan.md).
+
+## What's here
+
+| File | What it answers |
+| --- | --- |
+| [CLAUDE.md](CLAUDE.md) | Rules Claude Code reads every session |
+| [docs/spec.md](docs/spec.md) | What we're building, for whom, and what happens when things go wrong |
+| [docs/architecture.md](docs/architecture.md) | How the parts fit together, and why |
+| [docs/security.md](docs/security.md) | Risks, setup, monitoring, and what to do if something goes wrong |
+| [docs/qa-plan.md](docs/qa-plan.md) | What must pass, who tests it, and the launch check |
+| [docs/data.md](docs/data.md) | The city data: fields, statuses, cleaning rules, known traps |
+| [docs/agents.md](docs/agents.md) | Which jobs and agents run the project, and who decides |
+| [docs/content.md](docs/content.md) | The words on the site |
+| [docs/weekly-task.md](docs/weekly-task.md) | The weekly check for new city counts |
+| [docs/decisions.md](docs/decisions.md) | Choices made, so nobody asks twice |
+| [docs/build-plan.md](docs/build-plan.md) | Build steps, each with "done when" checks |
+| [data/city-counts.json](data/city-counts.json) | City Hall's published totals, entered by hand |
+
+## License
+
+The code is [MIT](LICENSE). The fonts have their own license, in `design/fonts/`. Photo credits and licenses are in [docs/content.md](docs/content.md).
+
+## Sources
+
+Reports come from the City of New Orleans [311 dataset](https://data.nola.gov/resource/2jgv-pqrq) (public domain, CC0). City totals link to their source in `data/city-counts.json`.

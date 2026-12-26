@@ -1,0 +1,81 @@
+import AxeBuilder from '@axe-core/playwright'
+import { readFileSync } from 'node:fs'
+import { SPOT, expect, test } from './site.ts'
+
+const PAGES = ['/', SPOT, '/search#q=Napoleon', '/near', '/search#q=2026-9999999', '/report/2026-1342799', '/area/b', '/scoreboard', '/why', '/nothing-here']
+// From the security plan, not public/_headers, so loosening a rule means changing both on purpose.
+const HEADERS = [...readFileSync('docs/security.md', 'utf8').matchAll(/^ {2}([\w-]+): (.+)$/gm)]
+
+for (const path of PAGES) {
+  test(`E5: ${path} sends every security header and breaks none of them`, async ({ page }) => {
+    const errors: string[] = []
+    page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
+    page.on('pageerror', (error) => errors.push(error.message))
+    const response = await page.goto(path)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    // Let the map finish, so its worker and pictures are checked too.
+    if (await page.locator('.map').count()) await expect(page.locator('.map')).toHaveAttribute('data-pins', /./, { timeout: 20_000 })
+    expect(HEADERS).toHaveLength(5)
+    for (const [, name, value] of HEADERS) expect(response!.headers()[name!.toLowerCase()]).toBe(value)
+    expect(errors).toEqual([])
+  })
+
+  test(`E2: ${path} has no serious accessibility issues and says it is independent`, async ({ page }) => {
+    await page.goto(path)
+    await expect(page.locator('footer', { hasText: 'Not connected to the City of New Orleans' })).toBeVisible()
+    const { violations } = await new AxeBuilder({ page }).analyze()
+    expect(violations.filter(({ impact }) => impact === 'serious' || impact === 'critical')).toEqual([])
+  })
+
+  test(`E9: ${path} keeps "Report a pothole" in view, and every outside link opens a new tab and says so`, async ({ page }) => {
+    await page.goto(path)
+    await expect(page.getByRole('link', { name: 'City 311 data' }).last()).toBeVisible()
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight))
+    const report = page.locator('header').getByRole('link', { name: 'Report a pothole' })
+    await expect(report).toBeInViewport({ ratio: 1 })
+    // Checked, never opened: it is the city's real form.
+    await expect(report).toHaveAttribute('href', 'https://nola311.org/service-request')
+    if (await page.locator('.map').count()) await expect(page.locator('.map')).toHaveAttribute('data-pins', /./, { timeout: 20_000 })
+    const links = await page.locator('a[href^="http"]').evaluateAll((all) =>
+      all.map((a) => [a.getAttribute('target'), a.getAttribute('rel'), a.textContent!.includes('opens in a new tab')]))
+    expect(links.length).toBeGreaterThan(1)
+    for (const link of links) expect(link).toEqual(['_blank', 'noopener', true])
+  })
+}
+
+test('E3: data more than 5 days old gets a dated notice on every page', async ({ page }) => {
+  await page.clock.setFixedTime('2026-12-28T18:00:00Z')
+  await page.goto(SPOT)
+  await expect(page.locator('.card').first()).toBeVisible()
+  await expect(page.locator('.notice')).toHaveCount(0)
+  await page.clock.setFixedTime('2026-12-29T18:00:00Z')
+  for (const path of PAGES) {
+    // Between two searches only the part after # changes, so start from an empty page.
+    await page.goto('about:blank')
+    await page.goto(path)
+    await expect(page.locator('.notice')).toContainText('December 23')
+  }
+})
+
+test('the top bar sits in the same place on every page', async ({ page }) => {
+  const spots = new Set<string>()
+  for (const path of PAGES) {
+    await page.goto(path)
+    await expect(page.locator('footer')).toBeVisible()
+    await page.evaluate(() => document.fonts.ready)
+    spots.add(await page.locator('header a').evaluateAll((links) =>
+      links.map((a) => [a.textContent, ...[a.getBoundingClientRect()].flatMap(({ x, y, width }) => [x, y, width].map(Math.round))].join(' ')).join(', ')))
+  }
+  expect([...spots]).toHaveLength(1)
+})
+
+test('the top bar fits on one line where the map moves beside the details, scrollbar and all', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 600 })
+  await page.goto('/scoreboard')
+  await expect(page.locator('footer')).toBeVisible()
+  // The test browser hides scrollbars. On Windows one takes about 15px.
+  await page.evaluate(() => (document.body.style.paddingRight = '16px'))
+  // The map is sized for a bar this tall.
+  await expect(page.locator('.logo .tiles')).toBeVisible()
+  expect((await page.locator('.top').boundingBox())!.height).toBe(52)
+})

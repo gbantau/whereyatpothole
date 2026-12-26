@@ -1,0 +1,32 @@
+# The owner runs this by hand and approves it. It marks main as released, then has the daily job deploy it.
+name: release
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: release # the owner is its required reviewer
+    permissions:
+      contents: write # moves the live tag
+      actions: write # starts the daily job
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Stop unless this release had to be approved
+        # GitHub creates a missing environment with no rules, which would release without asking.
+        run: |
+          rules=$(gh api "repos/$GITHUB_REPOSITORY/environments/release" --jq '[.protection_rules[] | select(.type == "required_reviewers")] | length')
+          [ "$rules" != 0 ] || { echo 'The release environment has no required reviewer'; exit 1; }
+      - name: Move the live tag to the approved commit
+        run: |
+          old=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/live" --jq '.[] | select(.ref == "refs/tags/live") | .ref')
+          if [ "$old" ]; then
+            gh api --silent -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/live" -f sha="$GITHUB_SHA" -F force=true
+          else
+            gh api --silent "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/tags/live -f sha="$GITHUB_SHA"
+          fi
+      - name: Deploy it with the last saved data
+        run: gh workflow run daily.yml -R "$GITHUB_REPOSITORY" --ref main -f deploy_only=true

@@ -1,0 +1,192 @@
+import { expect, test } from 'vitest'
+import type { Report } from '../pipeline/clean.ts'
+import { oddChanges, published, summarize } from '../pipeline/summarize.ts'
+import { current, toSpots } from '../src/data.ts'
+
+let next = 0
+const report = (over: Partial<Report>): Report => ({
+  id: `2026-${1000000 + next++}`,
+  district: 'A',
+  place: '6000 block of Bullard Ave',
+  kind: 'block',
+  lat: null,
+  lon: null,
+  status: 'open',
+  detail: 'Closed',
+  created: '2026-12-01',
+  closed: null,
+  ...over,
+})
+const fixed = (created: string, closed: string, over = {}) => report({ status: 'city_fixed', created, closed, ...over })
+
+const GOAL = '2026-03-30'
+const place = (n: number) => ({ place: `${n}00 block of Bullard Ave` })
+const reports = [
+  // Waiting since before the goal, with two reports at one place.
+  report({ created: '2023-01-01', ...place(1) }),
+  report({ created: '2026-12-22', ...place(1) }),
+  // Waiting: day 30 is new, day 31 is not.
+  report({ created: '2026-11-23', ...place(2), district: 'B' }),
+  report({ created: '2026-11-22', ...place(3), district: 'B' }),
+  // Fixed on day 30, on day 31, and long ago but open when the goal began.
+  fixed('2026-10-01', '2026-10-31', place(4)),
+  fixed('2026-10-01', '2026-11-01', place(5)),
+  fixed('2023-05-01', '2026-04-05', place(6)),
+  // Fixed twice in one month at one place, and again the next.
+  fixed('2026-08-01', '2026-08-10', place(7)),
+  fixed('2026-08-02', '2026-08-11', place(7)),
+  fixed('2026-09-01', '2026-09-02', place(7)),
+  // Closed without a fix.
+  report({ status: 'duplicate', created: '2026-10-01', closed: '2026-10-02', ...place(8) }),
+  report({ status: 'closed_other', detail: 'Invalid Case', created: '2026-10-01', closed: '2026-10-02', ...place(9) }),
+  report({ status: 'sent_elsewhere', created: '2026-01-05', closed: '2026-02-01', ...place(10) }),
+  // No usable address: in no count.
+  report({ created: '2026-05-01', place: null }),
+  fixed('2026-03-01', '2026-03-29', { place: null }),
+  fixed('2026-03-01', '2026-03-30', { place: null }),
+  report({ created: '2026-12-23', status: 'duplicate', closed: '2026-12-23', ...place(8) }),
+]
+const summary = summarize(reports, '2026-12-25', GOAL)
+
+test('dates say how new the data is and when we looked', () => {
+  expect(summary).toMatchObject({ asOf: '2026-12-23', checkedAt: '2026-12-25' })
+})
+
+test('places are counted once, however many reports they have', () => {
+  expect(summary.city).toMatchObject({ waiting: 3, typicalWait: 31 })
+  expect(summary.areas.A.waiting).toBe(1)
+  expect(summary.areas.B).toMatchObject({ waiting: 2, made: 2, madeBefore: 0, fixed: 0 })
+  expect(summary.areas.C).toMatchObject({ waiting: 0, atGoal: 0, typicalWait: 0 })
+})
+
+test('waiting when the goal began looks at that day, not at today', () => {
+  expect(summary.city.atGoal).toBe(2)
+})
+
+test('the last 90 days and the 90 before them do not overlap', () => {
+  // From September 25 on: places 4 and 5. Before that, from June 27: place 7, once.
+  expect(summary.city).toMatchObject({ fixed: 2, fixedBefore: 1 })
+})
+
+test('D9: a place fixed since the goal counts once, from March 30 itself, and only if we can say where', () => {
+  expect(summary.sinceGoal).toEqual({ from: GOAL, fixed: 4 })
+})
+
+test('since the goal starts on March 30 and not the day before', () => {
+  expect(summarize([fixed('2026-03-01', '2026-03-30')], '2026-12-25', GOAL).sinceGoal.fixed).toBe(1)
+  expect(summarize([fixed('2026-03-01', '2026-03-29')], '2026-12-25', GOAL).sinceGoal.fixed).toBe(0)
+})
+
+test('Scoreboard counts reports, even those with no place we can name', () => {
+  // Open: two at place 1, one each at 2 and 3, and one with no place.
+  expect(summary.byReport.city).toEqual({
+    open: 5, ages: { new: 2, mid: 2, old: 1 }, typicalWait: 31, made: 2, fixed: 0, closed: 1,
+  })
+  expect(summary.byReport.areas.B).toMatchObject({ open: 2, ages: { new: 1, mid: 1, old: 0 } })
+  expect(summary.byReport.areas.C).toEqual({ open: 0, ages: { new: 0, mid: 0, old: 0 }, typicalWait: 0, made: 0, fixed: 0, closed: 0 })
+  expect(summary.byReport.stages).toEqual({ pending: 0, inspected: 0, other: 5 })
+})
+
+test('the chart is the last eight quarters, each report in the quarter it was made and the quarter it was closed', () => {
+  const { quarters } = summary.byReport
+  expect(quarters.map(({ start }) => start)).toEqual(
+    ['2025-01-01', '2025-04-01', '2025-07-01', '2025-10-01', '2026-01-01', '2026-04-01', '2026-07-01', '2026-10-01'])
+  expect(quarters.slice(4)).toMatchObject([
+    { made: 3, fixed: 2, other: 1 }, { made: 1, fixed: 1, other: 0 }, { made: 3, fixed: 3, other: 0 }, { made: 8, fixed: 2, other: 3 },
+  ])
+})
+
+test('the totals leave out reports from before 2023, and say how many are still open', () => {
+  const older = [report({ created: '2022-12-31', ...place(1) }), fixed('2022-12-31', '2026-12-20', place(20)), report({ created: '2019-07-01', place: null })]
+  const now = summarize([...reports, ...older], '2026-12-25', GOAL)
+  expect(now.byReport).toEqual({ ...summary.byReport, older: 2, olderFixed: 1 })
+  expect([now.city, now.areas, now.sinceGoal]).toEqual([summary.city, summary.areas, summary.sinceGoal])
+  // Tomorrow's check still covers everything.
+  expect(now.check.total).toBe(reports.length + 3)
+})
+
+// One place, on each side of every edge. The data is as of December 23, 2026.
+const alone = (...list: Report[]) =>
+  summarize([...list, report({ created: '2026-12-23', status: 'duplicate', closed: '2026-12-23', ...place(99) })], '2026-12-25', GOAL)
+
+test('the 90-day windows start and end on the right day', () => {
+  const made = (created: string) => (({ made, madeBefore }) => [made, madeBefore])(alone(report({ created })).city)
+  const closed = (day: string) => (({ fixed, fixedBefore }) => [fixed, fixedBefore])(alone(fixed('2026-01-01', day)).city)
+  for (const [day, counts] of [['2026-09-25', [1, 0]], ['2026-09-24', [0, 1]], ['2026-06-27', [0, 1]], ['2026-06-26', [0, 0]]] as const) {
+    // The closing report itself was made on December 23, so it adds one.
+    expect(made(day)).toEqual([counts[0] + 1, counts[1]])
+    expect(closed(day)).toEqual(counts)
+  }
+})
+
+test('waiting when the goal began: reported by that day, and not closed until after it', () => {
+  const waited = (created: string, closed: string) => alone(fixed(created, closed)).city.atGoal
+  expect([waited('2026-03-30', '2026-03-31'), waited('2026-03-31', '2026-04-02'), waited('2026-03-01', '2026-03-30')]).toEqual([1, 0, 0])
+})
+
+test('a report turns purple after 365 days', () => {
+  expect(alone(report({ created: '2025-12-23' })).byReport.city.ages).toEqual({ new: 0, mid: 1, old: 0 })
+  expect(alone(report({ created: '2025-12-22' })).byReport.city.ages).toEqual({ new: 0, mid: 0, old: 1 })
+})
+
+test('90 days: made 90 to 179 days ago, fixed by day 90, and duplicates left out', () => {
+  const in90 = (...list: Report[]) => (({ due, fixed }) => [due, fixed])(alone(...list).byReport.in90)
+  expect([in90(report({ created: '2026-09-24' })), in90(report({ created: '2026-09-25' }))]).toEqual([[1, 0], [0, 0]])
+  expect([in90(report({ created: '2026-06-27' })), in90(report({ created: '2026-06-26' }))]).toEqual([[1, 0], [0, 0]])
+  expect([in90(fixed('2026-07-01', '2026-09-29')), in90(fixed('2026-07-01', '2026-09-30'))]).toEqual([[1, 1], [1, 0]])
+  expect(in90(report({ status: 'duplicate', created: '2026-07-01', closed: '2026-07-02' }))).toEqual([0, 0])
+})
+
+test('a quarter and a month change on their first day, and a reopened report is not closed', () => {
+  const last = (over: Partial<Report>) => alone(report(over)).byReport
+  expect(last({ status: 'city_fixed', created: '2026-09-01', closed: '2026-09-30' }).quarters.slice(6)).toMatchObject([{ made: 1, fixed: 1 }, { fixed: 0 }])
+  expect(last({ status: 'city_fixed', created: '2026-09-01', closed: '2026-10-01' }).quarters.slice(6)).toMatchObject([{ made: 1, fixed: 0 }, { fixed: 1 }])
+  // The closing report was also made and closed on December 23, as a duplicate.
+  expect(last({ status: 'city_fixed', created: '2026-11-30', closed: '2026-12-01' }).city).toMatchObject({ made: 1, fixed: 1, closed: 2 })
+  expect(last({ status: 'open', created: '2026-11-30', closed: '2026-12-01' }).city).toMatchObject({ open: 1, fixed: 0, closed: 1 })
+})
+
+test('fixes this quarter for reports over a year old are counted apart', () => {
+  expect(alone(fixed('2025-10-31', '2026-10-31')).byReport.oldFixes).toBe(0)
+  expect(alone(fixed('2025-10-30', '2026-10-31')).byReport.oldFixes).toBe(1)
+  expect(alone(fixed('2025-01-01', '2026-09-30')).byReport.oldFixes).toBe(0)
+})
+
+test('Scoreboard numbers add up: waits and city status to open, districts to no more than the city', () => {
+  const { city, stages, areas } = summary.byReport
+  const sum = (values: object) => Object.values(values).reduce((total: number, value) => total + value, 0)
+  expect([sum(city.ages), sum(stages)]).toEqual([city.open, city.open])
+  expect(Object.values(areas).reduce((total, { open }) => total + open, 0)).toBeLessThanOrEqual(city.open)
+})
+
+test('S6: the totals match the places the site lists, before and after New Year', () => {
+  for (const [list, day] of [[reports, '2026-12-25'], [[...reports, report({ created: '2027-01-02' })], '2027-01-03']] as const) {
+    const totals = summarize([...list], day, GOAL)
+    const shown = current(toSpots(published([...list], day), totals.asOf), totals.asOf).filter(({ open }) => open.length)
+    expect(shown).toHaveLength(totals.city.waiting)
+    for (const [area, { waiting }] of Object.entries(totals.areas))
+      expect(shown.filter(({ lead }) => lead.district === area)).toHaveLength(waiting)
+  }
+})
+
+test('published reports are the open ones plus everything since January 1 of last year, by number', () => {
+  const kept = published(reports, '2027-01-01')
+  expect(kept).toHaveLength(17)
+  expect(published([fixed('2024-01-01', '2025-12-31')], '2027-01-01')).toEqual([])
+  expect(kept.map(({ id }) => id)).toEqual(kept.map(({ id }) => id).sort())
+})
+
+test('each hold rule works alone, just past its limit and not at it', () => {
+  const check = { total: 1000, status: { open: 400 }, district: { A: 200 }, has: { mapPoint: 900, closingDate: 600 }, notListed: 70 }
+  const problems = (over: object) => oddChanges({ check } as never, { check: { ...check, ...over } } as never)
+  expect(problems({})).toEqual([])
+  expect(problems({ total: 981 })).toEqual([])
+  expect(problems({ total: 980 })).toHaveLength(1)
+  expect(problems({ status: { open: 460 } })).toEqual([])
+  expect(problems({ status: { open: 461 } })).toHaveLength(1)
+  expect(problems({ district: { A: 250 } })).toEqual([])
+  expect(problems({ district: { A: 149 } })).toHaveLength(1)
+  expect(problems({ has: { mapPoint: 700, closingDate: 600 } })).toHaveLength(1)
+  expect(problems({ notListed: 120 })).toEqual([])
+  expect(problems({ notListed: 121 })).toHaveLength(1)
+})

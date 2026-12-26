@@ -1,0 +1,32 @@
+{
+  "name": "where-yat-pothole",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "sample": "mkdir -p public/data && cp tests/fixtures/reports.json tests/fixtures/history.json tests/fixtures/summary.json public/data/",
+    "dev": "npm run sample && vite",
+    "banned": "! git grep --untracked -nP 'innerHTML|outerHTML|insertAdjacentHTML|document\\.write|\\beval\\(|new Function|(?i:<script)(?![^>]*\\ssrc=)|\\sstyle=|\\son[a-z]+=' -- src pipeline scripts public index.html",
+    "data": "rm -rf public/data && node pipeline/run.ts",
+    "owner": "node --disable-warning=ExperimentalWarning scripts/owner/serve.ts",
+    "size": "node scripts/size.ts",
+    "test": "vitest run",
+    "test:e2e": "npm run sample && vite build && playwright test",
+    "check": "tsc && npm run banned && npm test && npm run size"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2",
+    "wrangler": "4.176.0"
+  },
+  "dependencies": {
+    "maplibre-gl": "6.22.0"
+  }
+}

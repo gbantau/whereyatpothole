@@ -1,0 +1,44 @@
+// Link previews and tab names. Preview makers read the page as sent and run none of our code.
+import { readFileSync } from 'node:fs'
+import { SPOT, expect, test } from './site.ts'
+
+const words = JSON.parse(readFileSync('src/strings/en.json', 'utf8'))
+const SITE = 'https://whereyatpothole.org'
+const DESCRIPTION = "See what's happening with the potholes on your New Orleans street."
+const TITLES = [
+  ['/', ''],
+  [SPOT, 'Napoleon Ave'],
+  ['/spot/no-such-street', words.results.none],
+  ['/search#q=Napoleon', 'Napoleon'],
+  ['/near', words.near.title],
+  ['/report/2026-9999999', words.report.missing],
+  ['/area/b', words.areas.names.B],
+  ['/scoreboard', words.score.title],
+  ['/why', words.nav.why],
+  ['/nothing-here', words.notFound],
+]
+
+test('E8: a texted link has the name, description and share image, the same for every page', async ({ request }) => {
+  const heads = new Set<string>()
+  for (const [path] of TITLES) heads.add((await (await request.get(path!)).text()).match(/<head>[\s\S]*<\/head>/)![0])
+  expect(heads.size).toBe(1)
+  const [head] = [...heads]
+  const tag = (name: string) => head!.match(new RegExp(`(?:name|property)="${name}" content="([^"]*)"`))?.[1]
+  expect(tag('og:title')).toBe(words.name)
+  expect(tag('description')).toBe(DESCRIPTION)
+  expect(tag('og:description')).toBe(DESCRIPTION)
+  expect(tag('twitter:card')).toBe('summary_large_image')
+  const image = tag('og:image')!
+  expect(image).toBe(`${SITE}/share-image.png`)
+  const icon = head!.match(/rel="icon" href="([^"]*)"/)![1]!
+  // The real address is read from this build. A missing file would come back as the page.
+  for (const [file, type] of [[image.slice(SITE.length), 'image/png'], [icon, 'image/svg+xml']])
+    expect((await request.get(file!)).headers()['content-type']).toContain(type)
+})
+
+test('each page names its own tab', async ({ page }) => {
+  for (const [path, title] of TITLES) {
+    await page.goto(path!)
+    await expect(page).toHaveTitle(title ? new RegExp(`${title.replace(/[?()]/g, '\\$&')}.* · Where`) : words.name)
+  }
+})

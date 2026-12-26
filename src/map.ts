@@ -1,0 +1,137 @@
+// The one map, used by every page that has one. The list beside it says the same things in words.
+import 'maplibre-gl/dist/maplibre-gl.css'
+import { LngLatBounds, Map as MapView, NavigationControl, Popup, setWorkerUrl, type StyleSpecification } from 'maplibre-gl'
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
+import type { Spot } from './data.ts'
+import { el, words } from './dom.ts'
+import { spotLine, spotName } from './parts.ts'
+
+setWorkerUrl(workerUrl)
+
+const HOST = 'https://tiles.openfreemap.org'
+const CREDIT = [
+  ['https://openfreemap.org', 'OpenFreeMap'],
+  ['https://openmaptiles.org', '© OpenMapTiles'],
+  ['https://www.openstreetmap.org/copyright', 'Data from OpenStreetMap'],
+].map(([href, name]) => `<a target="_blank" rel="noopener" href="${href}">${name}<span class="hid">${words.newTab}</span></a>`).join(' ')
+const FONT = ['Noto Sans Regular']
+const HALO = { 'text-color': '#4C5870', 'text-halo-color': '#fff', 'text-halo-width': 1.5 }
+
+/** Our own short style: land, water, streets and street names in the site's colors. */
+const style = (tiles: string[], maxzoom: number): StyleSpecification => ({
+  version: 8,
+  glyphs: `${HOST}/fonts/{fontstack}/{range}.pbf`,
+  sources: { city: { type: 'vector', tiles, maxzoom } },
+  layers: [
+    { id: 'land', type: 'background', paint: { 'background-color': '#F2F1EE' } },
+    { id: 'water', type: 'fill', source: 'city', 'source-layer': 'water', paint: { 'fill-color': '#C5D2E0' } },
+    {
+      id: 'streets',
+      type: 'line',
+      source: 'city',
+      'source-layer': 'transportation',
+      paint: { 'line-color': '#fff', 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 10, 0.5, 16, 10] },
+    },
+    {
+      id: 'names',
+      type: 'symbol',
+      source: 'city',
+      'source-layer': 'transportation_name',
+      layout: { 'symbol-placement': 'line', 'symbol-spacing': 160, 'text-field': ['get', 'name'], 'text-font': FONT, 'text-size': 13 },
+      paint: HALO,
+    },
+  ],
+})
+
+function popup(spot: Spot) {
+  return el('div', {},
+    el('a', { href: spot.path }, spotName(spot)),
+    el('p', {}, spotLine(spot)),
+  )
+}
+
+export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot) {
+  // Asked for first, so a blocked map service shows our message and not an empty box.
+  const response = await fetch(`${HOST}/planet`, { signal: AbortSignal.timeout(10_000) })
+  const { tiles, maxzoom } = await response.json()
+  const pinned = spots.filter(({ point }) => point)
+  // A few far-off places would shrink the city, so a big map opens on the middle 98%.
+  const middle = (axis: 0 | 1) => {
+    const sorted = pinned.map(({ point }) => point![axis]).sort((a, b) => a - b)
+    const skip = Math.floor(sorted.length / 100)
+    return [sorted[skip]!, sorted.at(-1 - skip)!] as const
+  }
+  const [[west, east], [south, north]] = [middle(0), middle(1)]
+  const bounds = new LngLatBounds([west, south], [east, north])
+
+  const map = new MapView({
+    container: box,
+    style: style(tiles, maxzoom),
+    // Room for the zoom buttons and the credits, so neither covers a dot.
+    ...(focus?.point ? { center: focus.point, zoom: 16 } : { bounds, fitBoundsOptions: { padding: { top: 24, left: 24, right: 56, bottom: 72 }, maxZoom: 16 } }),
+    attributionControl: { compact: true, customAttribution: CREDIT },
+    cooperativeGestures: true,
+    dragRotate: false,
+    pitchWithRotate: false,
+    touchPitch: false,
+    locale: words.map.locale,
+  })
+  map.touchZoomRotate.disableRotation()
+  map.addControl(new NavigationControl({ showCompass: false }))
+
+  // Not 'load', which waits for every street to download. The dots are ours and need none of them.
+  map.once('style.load', () => {
+    map.addSource('spots', {
+      type: 'geojson',
+      data: {
+        type: 'FeatureCollection',
+        features: pinned.map((spot) => ({
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: spot.point! },
+          properties: { key: spot.key, kind: spot.kind, here: spot.key === focus?.key },
+        })),
+      },
+    })
+    map.addLayer({
+      id: 'here',
+      type: 'circle',
+      source: 'spots',
+      filter: ['get', 'here'],
+      paint: { 'circle-radius': 24, 'circle-color': '#fff', 'circle-stroke-color': '#14213D', 'circle-stroke-width': 4 },
+    })
+    map.addLayer({
+      id: 'dots',
+      type: 'circle',
+      source: 'spots',
+      // Places still waiting sit on top of fixed ones.
+      layout: { 'circle-sort-key': ['match', ['get', 'kind'], 'fix', 0, 1] },
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 3, 16, 10],
+        'circle-color': ['match', ['get', 'kind'], 'new', '#F5B82E', 'mid', '#EE5A1C', 'old', '#6A3590', 'fix', '#fff', 'sent', '#17408B', '#4C5870'],
+        'circle-stroke-color': ['match', ['get', 'kind'], 'fix', '#1C7A4B', '#fff'],
+        'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 10, ['match', ['get', 'kind'], 'fix', 1.2, 0.4], 16, ['match', ['get', 'kind'], 'fix', 4, 1.5]],
+      },
+    })
+    const filter = () => {
+      const { shown } = box.dataset
+      map.setFilter('dots', shown === undefined ? null : ['match', ['get', 'key'], shown.split('|'), true, false])
+    }
+    // What is pinned and what is really drawn, for the tests. The map can settle once on the old dots before the new ones arrive.
+    map.on('idle', () => {
+      const drawn = map.queryRenderedFeatures({ layers: ['dots'] }).map(({ properties }) => properties.key as string)
+      box.dataset.pins = pinned.map(({ key }) => key).join('|')
+      box.dataset.drawn = [...new Set(drawn)].sort().join('|')
+    })
+    box.addEventListener('filter', filter)
+    filter()
+  })
+  map.on('click', ({ point }) => {
+    if (!map.getLayer('dots')) return
+    // Dots are small when zoomed out, so a tap takes the closest one within a fingertip.
+    const { x, y } = point
+    const away = (spot: Spot) => map.project(spot.point!).dist(point)
+    const keys = map.queryRenderedFeatures([[x - 16, y - 16], [x + 16, y + 16]], { layers: ['dots'] }).map(({ properties }) => properties.key)
+    const spot = pinned.filter(({ key }) => keys.includes(key)).sort((a, b) => away(a) - away(b))[0]
+    if (spot) new Popup({ offset: 12 }).setLngLat(spot.point!).setDOMContent(popup(spot)).addTo(map)
+  })
+}

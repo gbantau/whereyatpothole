@@ -1,0 +1,14 @@
+node_modules
+dist/
+.env*
+.wrangler/
+.DS_Store
+test-results/
+
+# Raw city data can contain names. Never commit it.
+raw/
+
+# Clean data lives on the `data` branch, never on main.
+public/data/
+*.raw.*
+*.csv

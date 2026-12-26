@@ -1,0 +1,128 @@
+# Security plan
+
+There are no logins, no forms and no database, so there is little to break into. The likely harm is quieter: publishing something private, or publishing something wrong.
+
+## Risks, in order
+
+| Risk | What stops it | How we'd know |
+| --- | --- | --- |
+| A person's name or house number gets published | Only a block or corner built from the city's street file gets out, never the city's text. The one exception is a street project's official name, from a table with no reports in it. A filter drops any name that looks like an email or a house number. Raw data never leaves memory | Every run scans the places in its own output for anything that isn't a block or a corner, and stops |
+| A wrong number goes live | Checks compare each run with the last saved one. Odd changes are held | The run stops and emails the owner |
+| Someone takes over GitHub, Cloudflare or the domain | Two-factor sign-in, recovery codes kept offline, personal accounts only | Sign-in alerts from each service |
+| A bad change goes live | Tests, QA, reviewer, then the owner approves the release | The release waits for approval |
+| A code library is compromised | One runtime library, exact versions locked, a 7-day wait before updates, nothing ships without approval | Dependabot alerts |
+| An agent is tricked by text in an issue or city data | Works only on `approved` issues, has no secrets, can't release | The owner sees every change |
+| A password or key lands in the code | Keys live only in GitHub environments. Push protection turns on once the repository is public | Secret scanning alert |
+| The daily job stops without a word | A heartbeat service expects a signal every day | It emails when the signal is late |
+| Someone thinks this is a city site | "Independent" on every page, no city seal | Someone tells us |
+
+**A risk we accept:** request numbers are public, and anyone can look one up in the city's own data. We need them so people can find their report. We don't add anything the city left out. We also link to the city's own page for a report, which can show the full address and what the resident wrote. That page is the city's and already public. We never copy it.
+
+## What gets set up
+
+| When | What |
+| --- | --- |
+| Before building | Two-factor on GitHub, Cloudflare and email. Save recovery codes offline |
+| Step 1 | Read-only workflow permissions. Only the daily job may write the `data` branch and open issues, and only the release may move the tag. Actions pinned to a full commit hash. Dependabot alerts. Lockfile installs with `npm ci` |
+| Step 2 | Address tests, output scan, held updates |
+| Step 6b, before any key exists | Check the full history of every branch, `data` included, then make the repository public. That turns on free branch rules, secret scanning, push protection and release approval |
+| Step 6b | Cloudflare token for this one site only. Security headers. Heartbeat |
+
+Until step 6b the repository is private. A test copy of the site has been up since December 25, 2026, behind Cloudflare's login, so only invited testers can open it. GitHub's free plan does not offer branch rules or release approval on private repositories.
+
+## Checks while we build
+
+**The first defense is less code.** Every line and library is something to get wrong or keep patched.
+
+| Check | Tool | Stops a merge when |
+| --- | --- | --- |
+| Code size | `npm run size`, a short script of our own | Our code passes 2,700 lines, or any file passes 300. Tests, data, the lockfile and the owner's page don't count |
+| Known holes (CVEs) in libraries | `npm audit`, plus GitHub's dependency review once public | A high or critical one is found |
+| New libraries | Reviewer | It isn't on the approved list in CLAUDE.md |
+| Unsafe code patterns | A one-line text search in `npm run check` that bans `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval` and inline scripts | Any is used |
+| Deeper code scan | GitHub CodeQL, free once public | It finds a high or critical problem |
+| Keys and passwords in code | Gitleaks from step 1, GitHub secret scanning once public | Anything is found |
+| Workflow mistakes | zizmor | An action isn't pinned, or permissions are too wide |
+| Security headers | A browser test on every page | A header is missing or a page breaks a rule |
+
+If the size cap is hit, delete or simplify first. Only the owner can raise it.
+
+**Containers:** we don't use any. Nothing we run needs one, so there are no container images to scan. If one is ever proposed, that is an owner decision, and it would need a pinned image and a scan on every build.
+
+**Installing libraries:** always `npm ci --ignore-scripts`, so a library can't run its own code during install. If one truly needs an install script, allow only that one and log why.
+
+**When a CVE shows up after launch**
+
+| Where | Fix within |
+| --- | --- |
+| Ships to visitors, high or critical | 2 days. Skip the 7-day wait |
+| Ships to visitors, lower | 2 weeks |
+| Build tools only | 2 weeks, or 2 days if it could leak a key or change what ships |
+| No fix exists | Remove the library or the feature that needs it. If the hole can't be reached in our code, log why and check weekly |
+
+A clean scan means no **known** holes. It doesn't prove there are none, so the reviewer still reads every change.
+
+## Release approval
+
+Two GitHub environments, one copy of the Cloudflare token:
+
+- `daily` holds the token and the heartbeat address. It can run only from `main`, and it uses the last **approved** version of the code.
+- `release` holds no secret. It needs the owner's approval in GitHub, then marks the code as approved with the `live` tag and starts the daily deploy.
+
+The `daily` environment's three secrets are `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and `HEARTBEAT_URL`. Set up `release`, with the owner as required reviewer, before the first release. GitHub creates a missing environment with no rules, so `release.yml` stops unless that reviewer is there. Limit both environments to `main`, and do that before adding the secrets, or a workflow on any branch could read them.
+
+This matters because agents work under the owner's GitHub identity, so a rule that says "never merge" is only a request. Merged code doesn't reach visitors without a release approval. Do not give any agent a token that can approve deployments.
+
+**What this doesn't stop:** the files in `.github/workflows` run from `main`, not from `live`, so a merged change there takes effect at once. And anyone holding the owner's full GitHub sign-in can move the tag or approve a release. So the approval catches mistakes, not a stolen account. After launch the owner reads every workflow change before merging it. A workflow change that needs new code fails until that code is released, so release it the same day, then run the daily job.
+
+## Browser rules
+
+Set these in `public/_headers`, and test that no page breaks them:
+
+```
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Permissions-Policy: geolocation=(self), camera=(), microphone=()
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  Strict-Transport-Security: max-age=31536000
+```
+
+Serve MapLibre's worker file from our own site with `setWorkerUrl`. If the map needs a looser style rule, loosen only that one and log it in decisions.md.
+
+`_headers` also asks search engines to skip the Cloudflare `workers.dev` address, and `wrangler.jsonc` turns off preview addresses for old versions, so rolling back really takes a bad one down.
+
+These rules block `style="..."` in HTML, so use classes, and set bar widths from code with `element.style.width`. Vite's own server ignores `_headers`, so browser tests run against `wrangler dev`.
+
+## Monitoring
+
+Everything below is free and comes to the owner by email.
+
+| Watch | Tool |
+| --- | --- |
+| Risky libraries, leaked keys | GitHub Dependabot and secret scanning |
+| Daily job failed or held | GitHub issue, which emails the owner |
+| Daily job never ran, or the live site is down | Heartbeat service such as Healthchecks.io. The job signals only after it loads the live site and sees the right date |
+| Sign-ins | GitHub, Cloudflare and email account alerts |
+
+## If something goes wrong
+
+**A name or address is published**
+
+1. Stop the daily job, or it will publish the same thing again.
+2. In Cloudflare, roll back to the last good version. If unsure which is good, take the site down.
+3. Remove it from the `data` branch history, not just the latest file, and ask GitHub support to clear cached copies.
+4. Fix the pattern, add a test, then restart.
+5. Log a correction without repeating the private detail.
+
+**A number is wrong:** stop the daily job first, or it will publish the same mistake again the next day. Then roll back, fix, and add it to the public corrections list with the dates it was wrong.
+
+**An account is taken over:** recover it with the offline codes, sign out every session, replace the Cloudflare token, and check recent releases.
+
+Practice the Cloudflare rollback once before launch.
+
+## Every year
+
+- Run a free outside scan of the live site, such as Mozilla's HTTP Observatory.
+- Ask someone who knows web security, and didn't build this, to spend an hour trying to break it.
+- Replace the Cloudflare token, test the recovery codes, and remove access nobody uses.
