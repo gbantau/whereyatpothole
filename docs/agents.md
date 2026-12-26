@@ -86,7 +86,7 @@ If there is nothing to do, it stops at once.
 | --- | --- | --- |
 | Daily data | n/a | Automatic, if checks pass |
 | Small dependency updates | Builder | Owner merges if tests pass. They go live with the next approved release |
-| Fixes and approved ideas | Builder merges after tests, QA and reviewer pass | Owner merges, then approves the release |
+| Fixes and approved ideas | Builder merges after tests, QA and reviewer pass. Once testers are invited, the owner says yes first, because a merge updates dev | Owner merges, then approves the release |
 | City counts, goals, or how a number is calculated | Owner | Owner, always |
 | Money, accounts, secrets, new outside services | Owner | Owner, always |
 
