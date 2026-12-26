@@ -9,7 +9,7 @@ Written before the build, so "done" is decided before anyone is tempted to call 
 | Unit tests | Builder | Every change | Address cleaning, statuses, dates, counts, goal wording |
 | Data checks | Daily job | Every day | Real data, before it can go live |
 | Browser tests | Builder writes, GitHub runs | Every change | The four journeys, failure cases, accessibility |
-| Exploratory | QA agent | Every step or approved issue | Doing the job as each persona, then trying to break it |
+| Exploratory | QA agent | Every step or approved issue that can change the site or its data | Doing the job as each persona, then trying to break it |
 | Code and security | Reviewer agent | Every step or approved issue | [security.md](security.md) and data rules |
 | Real people | Five neighbors | December 30 | Whether they can find a pothole without help |
 | Launch check | Owner, with the builder | Evening of December 30 | The list at the end |

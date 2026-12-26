@@ -10,7 +10,7 @@
 
 ## QA result
 
-<!-- "Pass", or the bugs left. -->
+<!-- "Pass", or the bugs left. "Not needed" only if docs/agents.md says QA is skipped. -->
 
 ## Reviewer result
 
