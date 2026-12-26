@@ -103,7 +103,7 @@ const otherWays = ({ district }: Report) =>
     ...(district ? [line(words.push.council, link(`tel:${councilPhone(district)}`, councilPhone(district)))] : []),
     line(words.push.planned, out(PLANNED_URL, words.push.map))))
 
-function view(spot: Spot, city: City, summary: Summary, report?: Report) {
+export function view(spot: Spot, city: City, summary: Summary, report?: Report) {
   const { counted, asOf, checkedAt } = city
   setTitle(spotName(spot))
   const { reports, open } = spot
@@ -139,18 +139,6 @@ export function missing(query: string) {
     link('/', words.report.byStreet, 'btn line'),
   )
 }
-
-export const reportView = (report: Report, data: City, summary: Summary) =>
-  view(data.spots.find(({ reports }) => reports.includes(report))!, data, summary, report)
-
-export const reportPage = (id: string): Page => ({
-  reports: true,
-  history: true,
-  body: (data, summary) => {
-    const report = findNumber(id, data.reports)
-    return [report ? reportView(report, data, summary) : missing(id)]
-  },
-})
 
 export const spotPage = (name: string): Page => ({
   reports: true,

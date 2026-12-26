@@ -53,10 +53,7 @@ async function update(folder: string, today: string, acceptReason: string) {
     'Street file', 'fdkj-rjrv', 'centerlineid,fullnameabv,fromleft,toleft,fromright,toright,the_geom',
   )
   if (streetRows.length < 25_000) throw new Error('Street file: too few rows')
-  const rows = await fetchRows<Row>(
-    '311', '2jgv-pqrq', FIELDS.join(),
-    POTHOLES,
-  )
+  const rows = await fetchRows<Row>('311', '2jgv-pqrq', FIELDS.join(), POTHOLES)
   if (!rows.length) throw new Error('311: empty reply')
   if (rows.filter(cityPoint).length < rows.length * 0.9) throw new Error('311: too few map points')
 

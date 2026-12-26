@@ -53,16 +53,6 @@ export function scoreCard(summary: Summary, counts: Counts) {
   )
 }
 
-function goalRow(now: Score) {
-  const { week, count: { source, through } } = now
-  return el('div', { class: 'goal' },
-    el('h1', {}, goalWords(now)),
-    goalBar(now),
-    el('p', {}, el('strong', {}, fill(week ? '{filled}' : said.about, { filled: filledOf(now) })), ' · ',
-      out(source, fill(said.cityCount, { date: niceDate(through) }))),
-  )
-}
-
 /** The month of a date, like "Dec". */
 export const monthOf = (date: string, month: 'short' | 'long' = 'short') =>
   new Date(date).toLocaleDateString('en-US', { month, timeZone: 'UTC' })
@@ -150,7 +140,11 @@ export const scoreboard: Page = {
     const now = score(counts, today())
     const { city, stages } = summary.byReport
     return [
-      el('section', { class: `board ${color(now)}` }, goalRow(now), cheer(now), five(summary),
+      el('section', { class: `board ${color(now)}` },
+        el('div', { class: 'goal' }, el('h1', {}, goalWords(now)), goalBar(now),
+          el('p', {}, el('strong', {}, fill(now.week ? '{filled}' : said.about, { filled: filledOf(now) })), ' · ',
+            out(now.count.source, fill(said.cityCount, { date: niceDate(now.count.through) })))),
+        cheer(now), five(summary),
         el('p', { class: 'sm' }, out(DATA_URL, words.footer.data), asOfWords(summary.asOf), words.home.since)),
       el('div', { class: 'panels' },
         chart(summary),

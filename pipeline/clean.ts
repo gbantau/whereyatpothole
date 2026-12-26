@@ -48,7 +48,9 @@ export const FIELDS = [
   'longitude',
 ] as const
 
-const OPEN_LABELS = ['Pending', 'Inspected', 'Reviewed', 'Scheduled', 'Need Further Information from Resident', 'Reopen']
+/** Labels we know that say nothing more about how a report was closed. */
+const OTHER_LABELS = ['Pending', 'Inspected', 'Reviewed', 'Scheduled', 'Need Further Information from Resident', 'Reopen',
+  'Not Enough Information- Resubmittal Required', 'Captured by Project', 'Invalid Case', 'Unfounded', 'Question Answered']
 const CLOSED_LABELS: Record<string, Status> = {
   Resolved: 'city_fixed',
   'Referred to External Agency': 'sent_elsewhere',
@@ -57,13 +59,6 @@ const CLOSED_LABELS: Record<string, Status> = {
   'Wrong Agency': 'sent_elsewhere',
   'Duplicate Request': 'duplicate',
   'Duplicate Case': 'duplicate',
-  'Not Enough Information- Resubmittal Required': 'closed_other',
-  'Captured by Project': 'closed_other',
-  'Invalid Case': 'closed_other',
-  Unfounded: 'closed_other',
-  'Question Answered': 'closed_other',
-  Inspected: 'closed_other',
-  Reviewed: 'closed_other',
 }
 const ID = /^(\d{4}-\d{6,7}|\d{12})$/
 const DATE = /^\d{4}-\d\d-\d\dT/
@@ -71,11 +66,13 @@ const DATE = /^\d{4}-\d\d-\d\dT/
 export const simple = (text = '') =>
   text.normalize('NFD').toUpperCase().replace(/[.'\u0300-\u036f]/g, '').replace(/\bSAINT\b/g, 'ST').replace(/\s+/g, ' ').trim()
 
-export const isKnownLabel = (label = 'Pending') => OPEN_LABELS.includes(label) || Object.hasOwn(CLOSED_LABELS, label)
+export const isKnownLabel = (label = 'Pending') => OTHER_LABELS.includes(label) || Object.hasOwn(CLOSED_LABELS, label)
 
 export function meters([lon1, lat1]: Point, [lon2, lat2]: Point) {
   return Math.hypot((lon1 - lon2) * 96_300, (lat1 - lat2) * 111_320)
 }
+
+const partWay = (a: Point, b: Point, part: number): Point => [a[0] + (b[0] - a[0]) * part, a[1] + (b[1] - a[1]) * part]
 
 /** How far a point is from the nearest part of a street. */
 function metersTo(line: Point[], point: Point) {
@@ -83,8 +80,7 @@ function metersTo(line: Point[], point: Point) {
     const start = line[i]!
     const [x, y] = [(end[0] - start[0]) * 96_300, (end[1] - start[1]) * 111_320]
     const along = ((point[0] - start[0]) * 96_300 * x + (point[1] - start[1]) * 111_320 * y) / (x * x + y * y || 1)
-    const part = Math.max(0, Math.min(1, along))
-    return meters(point, [start[0] + (end[0] - start[0]) * part, start[1] + (end[1] - start[1]) * part])
+    return meters(point, partWay(start, end, Math.max(0, Math.min(1, along))))
   }))
 }
 
@@ -94,10 +90,7 @@ function middle(line: Point[], left = lengthOf(line) / 2): Point {
   for (const [i, end] of line.slice(1).entries()) {
     const start = line[i]!
     const step = meters(start, end)
-    if (step >= left && step > 0) {
-      const part = left / step
-      return [start[0] + (end[0] - start[0]) * part, start[1] + (end[1] - start[1]) * part]
-    }
+    if (step >= left && step > 0) return partWay(start, end, left / step)
     left -= step
   }
   return line[0]!
@@ -152,8 +145,7 @@ const has = (text: string, name: string) => ` ${text} `.includes(` ${name} `)
 
 /** Where two streets meet, or null when they don't. 30 meters allows for a neutral ground. */
 function crossing(a: Point[][], b: Point[][]): Point | null {
-  const along = a.flatMap((line) => line.slice(1).flatMap((end, i) => Array.from({ length: 21 }, (_, step): Point =>
-    [line[i]![0] + (end[0] - line[i]![0]) * step / 20, line[i]![1] + (end[1] - line[i]![1]) * step / 20])))
+  const along = a.flatMap((line) => line.slice(1).flatMap((end, i) => Array.from({ length: 21 }, (_, step) => partWay(line[i]!, end, step / 20))))
   const [best] = along.map((point) => ({ point, away: Math.min(...b.map((line) => metersTo(line, point))) })).sort((x, y) => x.away - y.away)
   return best && best.away <= 30 ? best.point : null
 }
