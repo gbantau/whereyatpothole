@@ -113,7 +113,7 @@ The [layout mock-up](https://claude.ai/artifact/2gz68vr1jZcunZZ27q9ok3) shows ev
 
 ### Every page
 
-- The top bar stays in view: the name in street tiles, Map, Scoreboard, Why? and a "Report a pothole" button. A place's page hides that button, because its next step covers it. On a phone, the cone alone is the way home.
+- The top bar stays in view: the name in street tiles, Map, Scoreboard, About and a "Report a pothole" button. A place's page hides that button, because its next step covers it. On a phone, the cone alone is the way home.
 - **Pages with a map share one layout.** Wide: the details are a panel on the left, and the map fills the rest of the window and stays put. Phone: the answer first, then the map, then the list. By keyboard, the list always comes before the map's own buttons.
 - Links to other sites open a new tab, show ↗ and say so to screen readers.
 - The bottom line links to the city's 311 data, gives its date and says the site is not connected to the city.
@@ -192,15 +192,19 @@ Five numbers from 311, then the quarters with a ring of how reports were closed 
 | The year open reports reach 0 | Open reports, divided by how many more were closed than made a day in the last 90 days, counted on from the newest data. A second one uses the days since March 30. "No time soon" if the backlog isn't shrinking or it would take over ten years | 311 |
 | New machines announced | A line at December 22, 2026. It moves to the day they start work once the city gives one | [Fox 8](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/) |
 | By district | Open, new, resolved and typical wait for each council district, in the usual order, never ranked. A few reports list no district | 311 |
-| Blocks repaved (on Why?) | "No city count yet" until the city publishes one | City |
+| Blocks repaved (on About) | "No city count yet" until the city publishes one | City |
 
 - **The city's goal of 1,500 a week is not measured.** 311 counts reports, not potholes filled, and the owner doesn't want the city's own claimed totals on the site. "How we got these numbers" states the goal, links to it and says why.
 - "How we got these numbers" is folded, in plain words.
 - Corrections are listed at the bottom, or "none so far".
 
-### Why?
+### About
 
-Pothole history in photos, why there are so many, why this site exists, the new street machines, how we count, and how to report a mistake. The words are in [content.md](content.md).
+In this order: the owner's photo, first name and story beside the mayor's video. Pothole history in photos. How a pothole is made. How the new street machines help, and what they can't fix. Then questions, such as how we count and who pays, and how to reach us. The words are in [content.md](content.md).
+
+- The video is a drawing that opens Instagram in a new tab. Nothing loads from Instagram on our page.
+- Contact is an email address. There is no form.
+- The owner's photo is a circle that says "Photo coming soon" until they pick one. Replace it before the first public release.
 
 ## When things go wrong
 

@@ -15,7 +15,7 @@
   "nav": {
     "map": "Map",
     "scoreboard": "Scoreboard",
-    "why": "Why?",
+    "about": "About",
     "report": "Report a pothole"
   },
   "search": {
@@ -203,7 +203,7 @@
     "line": "Open reports: {first} when 2023 began, {most} at the highest month's end, {peak}, {last} now.",
     "marks": ["{first} open", "{most} peak", "{last} now", "0 in {year}?"],
     "machines": "New machines announced",
-    "backlogNote": "Every open report, including {older} made before 2023 that the other numbers here leave out. Closed means Resolved or closed another way. At the pace since the city's weekly goal began on {goal}, open reports reach 0 {goalWhen}. New machines announced: ",
+    "backlogNote": "Every open report, including {older} made before 2023 that the other numbers here leave out. Closed means Resolved or closed another way. At the pace since the city's weekly goal began on {goal}, open reports reach 0 {goalWhen}. New machines announced: [Fox 8, December 22, 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)",
     "waiting": "Time waiting",
     "ages": [["new", "30 days or less"], ["mid", "30+ days"], ["old", "1+ year"]],
     "stage": "City status",
@@ -228,44 +228,50 @@
       ["Corrections:", "none so far. When we get something wrong, we'll list it here."]
     ]
   },
-  "why": {
-    "headline": "Other cities have potholes. We decorate ours.",
-    "photos": [
-      ["cart", "A red shopping cart and two traffic cones stuck in a deep pothole", "Free cart. Lowerline Street, 2015", "https://www.flickr.com/photos/29350288@N06/16725636035", "2.0", ""],
-      ["flamingo", "A plastic flamingo and a bucket standing in a flooded pothole", "A flamingo moves in. Broadmoor, 2006", "https://commons.wikimedia.org/wiki/File:BroadmoorFlamingoForLandrieuPothole2.jpg", "2.5", ", cropped"],
-      ["ladder", "A ladder with two tinsel teddy bears standing in a pothole filled with oyster shells", "Bring your own ladder. Lakeview, 2008", "https://www.flickr.com/photos/29350288@N06/3044258135", "2.0", ", cropped"]
-    ],
-    "photo": "Photo: ",
-    "by": "Infrogmation of New Orleans",
-    "party": ["In 2016 we threw one a party.", "Canal Street caved in. So on May 5, people celebrated Sinkhole de Mayo."],
-    "many": "Why so many?",
-    "causes": [
-      ["sinks", "The ground sinks", "We built on drained swamp."],
-      ["leaks", "The pipes leak", "Water washes out the dirt below."],
-      ["waited", "Repairs waited", "For decades."]
-    ],
+  "about": {
     "title": "Why this exists",
+    "name": "Gabriela, New Orleans",
+    "face": "Photo coming soon",
     "text": [
       "I moved to New Orleans in July, and this city runs on community. I wanted to add something to it.",
       "Potholes seemed like a good place to start. But when I went looking for how repairs were going, it was a lot to dig through. I work in tech, so I built this.",
       "The city does what it does best: paying for repairs and figuring out how to do them better. My part, as a neighbor, is to make it easy for everyone to see how it's going."
     ],
     "going": "See how it's going",
-    "post": ["The post that got me going", "In December, the mayor showed off two new street machines. Was our long, weird history with potholes about to change?"],
-    "watch": "Watch it on Instagram",
-    "machines": "New machines redo whole blocks",
-    "steps": [["mill", "1. Mill", "Grind off the worn top layer."], ["overlay", "2. Overlay", "Pave fresh asphalt on top."]],
-    "blocks": "One block takes about a week. Blocks done so far: no city count yet. ",
-    "newsDate": "Fox 8, December 22, 2026",
-    "howTitle": "How we count",
+    "post": ["The post that got me going", "In December, the mayor showed off two new street machines. Was our long, weird history with potholes about to change?", "Watch it on Instagram"],
+    "headline": "Other cities have potholes. We decorate ours.",
+    "photos": [
+      ["cart", "A red shopping cart and two traffic cones stuck in a deep pothole", "Free cart. Lowerline Street, 2015", "Photo: [Infrogmation of New Orleans](https://www.flickr.com/photos/29350288@N06/16725636035), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)"],
+      ["flamingo", "A plastic flamingo and a bucket standing in a flooded pothole", "A flamingo moves in. Broadmoor, 2006", "Photo: [Infrogmation of New Orleans](https://commons.wikimedia.org/wiki/File:BroadmoorFlamingoForLandrieuPothole2.jpg), [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/), cropped"],
+      ["ladder", "A ladder with two tinsel teddy bears standing in a pothole filled with oyster shells", "Bring your own ladder. Lakeview, 2008", "Photo: [Infrogmation of New Orleans](https://www.flickr.com/photos/29350288@N06/3044258135), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped"]
+    ],
+    "party": ["In 2016 we threw one a party.", "Canal Street caved in. So on May 5, people celebrated Sinkhole de Mayo."],
+    "made": "How a pothole is made",
+    "causes": [
+      ["sinks", "1. The ground sinks", "We built on drained swamp. The street sags and cracks."],
+      ["leaks", "2. Water gets in", "Rain from above, leaky pipes from below. It washes out the dirt."],
+      ["drives", "3. We drive over it", "Nothing left underneath. Crunch."],
+      ["waited", "4. Repairs wait", "For decades."]
+    ],
+    "sources": "Sources: [WWNO](https://www.wwno.org/coastal-desk/2016-08-01/sinkholes-a-part-of-daily-life-in-new-orleans), [Maryland's highway agency](https://www.roads.maryland.gov/OC/Potholes.pdf)",
+    "machines": "How the new machines help",
+    "steps": [
+      ["mill", "1. Mill", "Grind off the worn top layer."],
+      ["overlay", "2. Overlay", "Pave fresh asphalt on top."],
+      ["", "The catch", "A new top can't fix a leaky pipe underneath."],
+      ["", "So far", "One block takes about a week. Blocks done: no city count yet. [Fox 8, December 22, 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)"]
+    ],
+    "questions": "Good questions",
     "how": [
       ["Locations and reports", "They come from the city's 311 data, once a day. Several reports at one place count as one location. Totals start with reports made in 2023. They're not every pothole."],
       ["Status", "Pending, Inspected, Resolved and the rest are the city's own words, straight from its 311 data. We don't check the street."],
       ["Your privacy", "We leave out names and house numbers. We don't track you. The map comes from OpenFreeMap, which can see your internet address and the area you're viewing."],
-      ["Something dangerous?", "Someone in danger: call 911. Road caving in, or water coming up: call 311 now."]
+      ["Something dangerous?", "Someone in danger: call 911. Road caving in, or water coming up: call 311 now."],
+      ["Who pays for this?", "I do. No ads, no donations, no city money."],
+      ["Can I see how it works?", "Yes. [All the code is public](https://github.com/gbantau/whereyatpothole)."]
     ],
-    "mistake": ["See a mistake?", "Email ", ". We list every correction."],
-    "email": "hello@whereyatpothole.org",
+    "hello": ["Say hello", "See a mistake? Have an idea? Work for the city? Email me. We list every correction.", "hello@whereyatpothole.org"],
+    "pothole": "Got a pothole? I can't fix it, but [311 takes reports](https://nola311.org/service-request).",
     "community": "A free community project, not connected to the City of New Orleans or Where Y'at Magazine."
   }
 }

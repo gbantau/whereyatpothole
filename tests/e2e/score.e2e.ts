@@ -247,15 +247,37 @@ test('how we got these numbers opens to the arithmetic', async ({ page }) => {
   await expect(page.locator('details').getByRole('link', { name: 'Source' })).toHaveAttribute('href', goal.source)
 })
 
-test('the Why page has the story, a credit for every photo, and no embeds', async ({ page }) => {
-  await page.goto('/why')
-  await expect(page.getByRole('heading', { name: 'Why this exists' })).toBeVisible()
+test('the About page has the owner, every photo credit, and how to reach us', async ({ page }) => {
+  await page.goto('/about')
+  await expect(page.getByRole('heading', { level: 1, name: 'Why this exists' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(['The post that got me going', 'Other cities have potholes. We decorate ours.',
+    'In 2016 we threw one a party.', 'How a pothole is made', 'How the new machines help', 'Good questions', 'Say hello'])
+  await expect(page.locator('.face')).toBeVisible()
   await expect(page.locator('main')).toContainText("not connected to the City of New Orleans or Where Y'at Magazine")
   await expect(page.locator('figure')).toHaveCount(3)
   for (const figure of await page.locator('figure').all()) {
     await expect(figure.getByRole('link', { name: 'Infrogmation of New Orleans' })).toBeVisible()
     await expect(figure.getByRole('link', { name: /CC BY 2/ })).toHaveAttribute('href', /creativecommons\.org/)
   }
+  await expect(page.locator('.card.gold')).toContainText("A new top can't fix a leaky pipe underneath.")
   await expect(page.locator('.card.gold')).toContainText('no city count yet')
+  await expect(page.getByRole('link', { name: 'hello@whereyatpothole.org' })).toHaveAttribute('href', 'mailto:hello@whereyatpothole.org')
+  // A link written into our words must never show its brackets.
+  await expect(page.locator('main')).not.toContainText('](')
+})
+
+test("the mayor's video is a picture that links to Instagram, and nothing loads from there", async ({ page, baseURL }) => {
+  const elsewhere: string[] = []
+  page.on('request', (request) => {
+    const url = request.url()
+    if (!url.startsWith(baseURL!) && !url.startsWith('data:')) elsewhere.push(url)
+  })
+  await page.goto('/about')
+  const video = page.getByRole('link', { name: 'Watch it on Instagram' })
+  await expect(video).toHaveAttribute('href', 'https://www.instagram.com/reel/DhOyNBQgNbw')
+  await expect(video.locator('img')).toBeVisible()
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight))
+  await page.waitForLoadState('networkidle')
+  expect(elsewhere).toEqual([])
   await expect(page.locator('iframe')).toHaveCount(0)
 })

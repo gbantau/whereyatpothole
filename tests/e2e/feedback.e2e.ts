@@ -52,7 +52,7 @@ test('a map that failed to load is in the note', async ({ page }) => {
 })
 
 test('the button never hides the last words on a page', async ({ page }) => {
-  for (const path of ['/', SPOT, '/scoreboard', '/why', '/area/b']) {
+  for (const path of ['/', SPOT, '/scoreboard', '/about', '/area/b']) {
     await page.goto(path)
     await expect(page.locator('footer')).toContainText('December 23')
     // Scrolls again each time, because the page grows while the map loads.

@@ -86,7 +86,7 @@ It also holds the counts the next run compares against: rows by status and by di
 
 ## How the site behaves
 
-- **Loading:** search shows first and works before any data arrives. Then the numbers and the list, then the map. The home page has the map, so it loads `reports.json` (about 160 KB compressed, keep it under 300) and the map code (about 430 KB). Scoreboard and Why? load only `summary.json`.
+- **Loading:** search shows first and works before any data arrives. Then the numbers and the list, then the map. The home page has the map, so it loads `reports.json` (about 160 KB compressed, keep it under 300) and the map code (about 430 KB). Scoreboard and About load only `summary.json`.
 - **Search** runs in the browser over `reports.json` and `history.json`. Nothing typed is sent anywhere, unless a beta tester sends a note about it.
 - **Spots:** reports with the same `place` share a page that lists each one. The wait counts from the oldest report still open.
 - **Near me** uses the browser's location once, in memory. If refused, ask for a street.

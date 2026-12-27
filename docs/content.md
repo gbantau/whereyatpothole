@@ -10,9 +10,28 @@ The owner approved this copy on December 25, 2026.
 >
 > The city does what it does best: paying for repairs and figuring out how to do them better. My part, as a neighbor, is to make it easy for everyone to see how it's going.
 
-The page around it is "Why?". It opens with "Other cities have potholes. We decorate ours.", three photos, "In 2016 we threw one a party." and "Why so many?". A card links to the mayor's December 21, 2026 post. It is a link only, never embedded.
+The page around it is "About". Beside the story are the owner's photo, "Gabriela, New Orleans" and a card for the mayor's December 21, 2026 post. The card's picture is our own drawing and opens the post on Instagram. It is a link only, never embedded. Below are "Other cities have potholes. We decorate ours." with three photos, and "In 2016 we threw one a party."
 
-## How we count
+## How a pothole is made
+
+> 1. **The ground sinks.** We built on drained swamp. The street sags and cracks.
+> 2. **Water gets in.** Rain from above, leaky pipes from below. It washes out the dirt.
+> 3. **We drive over it.** Nothing left underneath. Crunch.
+> 4. **Repairs wait.** For decades.
+
+Sources: [WWNO, 2016](https://www.wwno.org/coastal-desk/2016-08-01/sinkholes-a-part-of-daily-life-in-new-orleans) for the sinking ground and leaking pipes, and [Maryland's highway agency](https://www.roads.maryland.gov/OC/Potholes.pdf) for how water and traffic open a hole. Maryland's page also blames frost, which we leave out.
+
+## How the new machines help
+
+> **Mill.** Grind off the worn top layer. **Overlay.** Pave fresh asphalt on top.
+>
+> **The catch.** A new top can't fix a leaky pipe underneath.
+>
+> **So far.** One block takes about a week. Blocks done: no city count yet.
+
+Say the machines "help", never that they fix potholes for good.
+
+## Good questions
 
 > **Locations and reports.** They come from the city's 311 data, once a day. Several reports at one place count as one location. Totals start with reports made in 2023. They're not every pothole.
 >
@@ -22,7 +41,15 @@ The page around it is "Why?". It opens with "Other cities have potholes. We deco
 >
 > **Something dangerous?** Someone in danger: call 911. Road caving in, or water coming up: call 311 now.
 >
-> **See a mistake?** Email hello@whereyatpothole.org. We list every correction.
+> **Who pays for this?** I do. No ads, no donations, no city money.
+>
+> **Can I see how it works?** Yes. All the code is public.
+
+## Say hello
+
+> See a mistake? Have an idea? Work for the city? Email me. We list every correction. hello@whereyatpothole.org
+>
+> Got a pothole? I can't fix it, but 311 takes reports.
 >
 > A free community project, not connected to the City of New Orleans or Where Y'at Magazine.
 
