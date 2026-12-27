@@ -11,7 +11,7 @@
   "nav": { "map": "Mapa", "scoreboard": "Marcador", "about": "Acerca de", "report": "Reportar bache" },
   "search": { "label": "Calle o número de 311", "area": "Calle en esta zona", "button": "Buscar" },
   "home": { "near": "Cerca de mí", "waiting": "{count} lugares en espera", "since": "Reportes hechos desde 2023.", "areas": "Zonas", "meet": "¿No es de aquí? Conozca nuestros baches." },
-  "kinds": { "label": "Mostrar solo", "new": "En espera hasta 30 días", "mid": "30+ días", "old": "1+ año", "fix": "Resueltos, último año", "sent": "Enviados a otra parte", "other": "Cerrados de otra forma" },
+  "kinds": { "label": "Mostrar solo", "new": "En espera hasta 30 días", "mid": "30+ días", "old": "1+ año", "fix": "Resolved, último año", "sent": "Enviados a otra parte", "other": "Cerrados de otra forma" },
   "spot": {
     "waitingDays": "En espera: {days}", "waitingSince": "En espera desde {month}", "since2019": "Desde 2019 o antes", "earlier": "2019 o antes", "days": "días", "day": "día", "fixedOn": "Resolved {date}",
     "block": "Los reportes de una cuadra pueden ser de baches distintos.", "older": "Nuestros totales empiezan con los reportes de 2023.",
@@ -53,7 +53,7 @@
     "places": "lugares resueltos en los últimos 90 días", "up": "Más que los {count} de los 90 días anteriores.", "down": "Menos que los {count} de los 90 días anteriores.", "same": "Igual que en los 90 días anteriores.",
     "through": "Datos del 311 de la ciudad, hasta el {date}.", "asOf": " al {date}. ", "see": "Ver el marcador", "open": "reportes abiertos", "made": "nuevos en {month}", "fixed": "resueltos en {month}", "wait": "días de espera típica", "oneIn": "1 de cada {count}", "in90": "resueltos en 90 días",
     "chart": "Desde {month} de {year}: {fixed} resueltos, {made} nuevos",
-    "legend": [["made", "Reportados"], ["fixed", "Resueltos"], ["sent", "Cerrados de otra forma"]],
+    "legend": [["made", "Reportados"], ["fixed", "Resolved"], ["sent", "Cerrados de otra forma"]],
     "quarters": ["Ene–Mar", "Abr–Jun", "Jul–Sep", "Oct–Dic"], "soFar": "hasta ahora",
     "quarter": ": {made} reportados, {fixed} resueltos, {other} cerrados de otra forma",
     "chartNote": "De esos {fixed} resueltos, {old} eran reportes de más de un año.",

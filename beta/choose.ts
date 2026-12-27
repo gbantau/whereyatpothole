@@ -2,12 +2,13 @@
 import en from '../src/strings/en.json'
 import es from './es.json'
 import vi from './vi.json'
+import short from './short.json'
 
-// Each one's name, its screen-reader label, and the words short enough to keep a phone's top bar on one row.
+// Each one's own name and words. short.json has the screen-reader label, and the words that keep a phone's top bar on one row.
 export const LANGUAGES = {
-  en: { name: 'English', label: 'Language', words: en, phone: { report: 'Report' } },
-  es: { name: 'Español', label: 'Idioma', words: es, phone: { report: 'Reportar', about: 'Info' } },
-  vi: { name: 'Tiếng Việt', label: 'Ngôn ngữ', words: vi, phone: { report: 'Báo cáo', scoreboard: 'Số liệu', about: 'Về tôi' } },
+  en: { name: 'English', words: en, ...short.en },
+  es: { name: 'Español', words: es, ...short.es },
+  vi: { name: 'Tiếng Việt', words: vi, ...short.vi },
 }
 type Code = keyof typeof LANGUAGES
 const KEY = 'language'

@@ -24,7 +24,7 @@ export const notFound: Page = {
   body: () => [],
 }
 
-const [, first = '', second = ''] = location.pathname.replace(/^\/(en|es|vi)(?=\/|$)/, '').split('/')
+const [, first = '', second = ''] = (import.meta.env.VITE_BETA ? location.pathname.replace(/^\/(en|es|vi)(?=\/|$)/, '') : location.pathname).split('/')
 
 const pages: Record<string, Page | undefined> = {
   '': home, near, scoreboard, about,

@@ -1,0 +1,5 @@
+{
+  "en": { "label": "Language", "phone": { "report": "Report" } },
+  "es": { "label": "Idioma", "phone": { "report": "Reportar", "about": "Info" } },
+  "vi": { "label": "Ngôn ngữ", "phone": { "report": "Báo cáo", "scoreboard": "Số liệu", "about": "Về tôi" } }
+}
