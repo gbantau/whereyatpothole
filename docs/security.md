@@ -13,7 +13,7 @@ The public site has no logins, no forms and no database, so there is little to b
 | A code library is compromised | One runtime library, exact versions locked, a 7-day wait before updates, nothing ships without approval | Dependabot alerts |
 | An agent is tricked by text in an issue or city data | Works only on `approved` issues the owner opened, has no secrets, can't release | The owner sees every change |
 | A password or key lands in the code | Keys live only in GitHub environments, and the timer's in Cloudflare. Push protection turns on once the repository is public | Secret scanning alert |
-| The daily job stops without a word | A heartbeat service expects a signal every day | It emails when the signal is late |
+| The daily job stops without a word | A small program on Cloudflare checks every morning that the numbers are from today | It emails the owner when they aren't |
 | Someone thinks this is a city site | "Independent" on every page, no city seal | Someone tells us |
 
 **A risk we accept:** request numbers are public, and anyone can look one up in the city's own data. We need them so people can find their report. We don't add anything the city left out. We also link to the city's own page for a report, which can show the full address and what the resident wrote. That page is the city's and already public. We never copy it.
@@ -26,7 +26,7 @@ The public site has no logins, no forms and no database, so there is little to b
 | Step 1 | Read-only workflow permissions. Only the daily job may write the `data` branch and open issues, and only the release may move the tag. Actions pinned to a full commit hash. Dependabot alerts. Lockfile installs with `npm ci` |
 | Step 2 | Address tests, output scan, held updates |
 | Step 6b, before any key exists | Check the full history of every branch, `data` included, then make the repository public. That turns on free branch rules, secret scanning, push protection and release approval |
-| Step 6b | One Cloudflare token each for dev and prod. Security headers. Heartbeat |
+| Step 6b | One Cloudflare token each for dev and prod. Security headers. An email when an update is missed |
 
 Until step 6b the repository is private. A test copy of the site has been up since December 25, 2026, behind Cloudflare's login, so only invited testers can open it. GitHub's free plan does not offer branch rules or release approval on private repositories.
 
@@ -67,10 +67,10 @@ A clean scan means no **known** holes. It doesn't prove there are none, so the r
 There are two copies of the site. **Dev** is behind a sign-in and shows whatever was last merged. **Prod** is whereyatpothole.org and shows only approved releases. Three GitHub environments:
 
 - `dev` holds a Cloudflare token that can publish only dev.
-- `prod` holds a different token that can publish only prod, and the heartbeat address. It uses the last **approved** version of the code.
+- `prod` holds a different token that can publish only prod. It uses the last **approved** version of the code.
 - `release` holds no secret. It needs the owner's approval in GitHub, then marks the code as approved with the `live` tag and starts the daily deploy.
 
-Both `dev` and `prod` need `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, and `prod` also needs `HEARTBEAT_URL`. Until dev's are set, dev isn't deployed and nothing fails. Set prod's before the first release: without the Cloudflare keys nothing is published, and without the heartbeat address the site is published but the job fails. Either way it opens an issue. Set up `release`, with the owner as required reviewer, before the first release. GitHub creates a missing environment with no rules, so `release.yml` stops unless that reviewer is there. Turn off the setting that lets administrators skip that approval. Limit all three environments to `main`, and do that before adding the secrets, or a workflow on any branch could read them.
+Both `dev` and `prod` need `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Until dev's are set, dev isn't deployed and nothing fails. Set prod's before the first release: without them nothing is published, and the job opens an issue. Set up `release`, with the owner as required reviewer, before the first release. GitHub creates a missing environment with no rules, so `release.yml` stops unless that reviewer is there. Turn off the setting that lets administrators skip that approval. Limit all three environments to `main`, and do that before adding the secrets, or a workflow on any branch could read them.
 
 **The timer's key.** The Cloudflare Worker that starts the daily job holds one GitHub key, `GITHUB_KEY`. The owner makes it as a fine-grained token for this repository only, with one permission: Actions, read and write. It can't change code, the `data` branch or the `live` tag, and it can't approve a release. Give it an end date within a year, and put that date in a calendar. It is stored as a secret in Cloudflare and nowhere else.
 
@@ -116,7 +116,7 @@ Everything below is free and comes to the owner by email.
 | --- | --- |
 | Risky libraries, leaked keys | GitHub Dependabot and secret scanning |
 | Daily job failed or held | GitHub issue, which emails the owner |
-| Daily job never ran, or the live site is down | Heartbeat service such as Healthchecks.io. The job signals only after it loads the live site and sees the right date |
+| Daily job never ran, or the live site is down | The timer on Cloudflare. Each morning it reads the numbers' date and emails the owner if it isn't today. After launch it reads the live site |
 | Sign-ins | GitHub, Cloudflare and email account alerts |
 
 ## If something goes wrong

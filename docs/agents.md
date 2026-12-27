@@ -32,7 +32,7 @@ flowchart LR
 | Pull, clean and check city data, then deploy | Daily | Live site stays as it was. Opens an issue |
 | Types, unit tests, browser tests | Every change | The change cannot merge |
 | Dependency updates (Dependabot) | Weekly, 7 days after release | The pull request waits. Nothing merges by itself |
-| Heartbeat | Daily | Emails the owner if the daily job goes quiet |
+| Morning check, from Cloudflare | Daily | Emails the owner if the numbers aren't from today |
 
 ## The team
 
