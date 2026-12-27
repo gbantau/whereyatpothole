@@ -35,14 +35,14 @@ section.one > * { max-width: 560px; }
 
 .top { position: sticky; top: 0; z-index: 20; background: var(--gray); }
 .top .in, main:has(.split, .panels) + footer, .panels + .in { max-width: none; }
-.top .in { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px clamp(8px, 100vw - 365px, 18px); }
+.top .in { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px clamp(6px, 100vw - 365px, 18px); }
 .logo .tiles { display: none; --tile: 19px; }
 .name .tiles { --tile: min(4.75vw, 1.3125rem); }
-.top .logo { gap: 8px; min-width: 34px; font-size: 1.2rem; font-weight: 800; }
+.top .logo { gap: 8px; min-width: 26px; font-size: 1.2rem; font-weight: 800; }
 .top nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(6px, min(2vw, 100vw - 354px), 26px); }
 .top a { display: inline-flex; align-items: center; min-height: 44px; color: var(--navy); font-size: 0.97rem; font-weight: 500; text-decoration: none; }
 .top nav a[aria-current] { text-decoration: underline 3px var(--orange); text-underline-offset: 7px; }
-.top nav .btn { padding: 0 clamp(6px, 100vw - 354px, 8px); color: #fff; font-size: 0.94rem; font-weight: 700; }
+.top nav .btn { padding: 0 clamp(4px, 100vw - 368px, 8px); color: #fff; font-size: 0.94rem; font-weight: 700; }
 .top .btn [aria-hidden] { display: none; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 4px 16px; border: 0; border-radius: 10px; background: var(--gold); color: var(--navy); font-weight: 700; text-decoration: none; }

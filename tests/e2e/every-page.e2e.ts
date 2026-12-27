@@ -120,7 +120,10 @@ for (const width of [360, 375])
     await page.goto('/about')
     // Measured in the site's own font. The stand-in shown while it loads is wider.
     await page.evaluate(() => document.fonts.load('500 16px Outfit'))
-    expect((await page.locator('.top').boundingBox())!.height).toBeLessThan(60)
+    // A failure says what was measured, because text is a little wider in some browsers.
+    const sizes = await page.evaluate(() => [innerWidth, document.documentElement.clientWidth, document.fonts.check('500 16px Outfit'),
+      ...[...document.querySelectorAll('.top a')].map((a) => Math.round(a.getBoundingClientRect().width * 10) / 10)].join(' '))
+    expect((await page.locator('.top').boundingBox())!.height, sizes).toBeLessThan(60)
   })
 
 test('going backward by keyboard never leaves a link under the top bar, even a two-row one', async ({ page, viewport }) => {
