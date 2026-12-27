@@ -85,13 +85,11 @@ dialog .head { position: sticky; top: 0; padding-block: 16px; background: inheri
 .split > .stack ~ .stack { order: 1; }
 .four { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: 8px; }
 .asks { grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); align-items: start; gap: 6px; }
-.face { flex: none; width: 6.5rem; height: 6.5rem; }
 .card { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; padding: 16px; border-radius: 14px; background: #fff; }
 .stat { gap: 0; padding: 8px 12px; overflow-wrap: normal; }
 .big { font-size: 1.6rem; line-height: 1.05; font-weight: 800; }
 .dk, .navy, .dot.done, .chips [aria-pressed='true'], .areas [aria-current] { background: var(--navy); color: #fff; }
 .lt { justify-content: start; padding-left: 4px; background: #fff; }
-.lt > span { min-width: min-content; }
 .purple, .dot.old, i.old { background: var(--purple); color: #fff; }
 .gold, .dot.new, i.new { background: var(--gold); }
 .sm a, .navy .sm, .gold .sm, .navy a:not(.btn), .gold a:not(.btn) { color: inherit; }
@@ -168,7 +166,7 @@ summary .sm { font-weight: 400; }
 :is(section, .stack) > details p { margin-top: 10px; }
 :is(section, .stack) > details li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; border-top: 1px solid var(--gray); }
 :is(section, .stack) > details li > :first-child { flex: 1 1 10em; }
-.photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 14px; object-fit: cover; }
+.photo, iframe { display: block; max-width: 100%; margin: auto; border: 0; border-radius: 14px; }
 .notice { padding: 10px 18px; background: var(--gold); font-weight: 700; text-align: center; }
 footer { padding-block: 36px 28px; }
 .maplibregl-popup { z-index: 3; }

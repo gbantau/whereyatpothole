@@ -12,9 +12,9 @@ The owner approved this copy on December 25, 2026.
 
 The page around it is "About". The owner's photo and "Gabriela, New Orleans" sit above the story, and a "See how it's going" button leads to Scoreboard. Beside it is a card for the mayor's December 21, 2026 post:
 
-> **The post that got me going.** In December, the mayor showed off two new street machines. Was our long, weird history with potholes about to change? Watch it on Instagram.
+> **The post that got me going.** In December, the mayor showed off two new street machines. Was our long, weird history with potholes about to change? Play the video. It plays from Instagram, which can then see your visit. Or open it there.
 
-The card's picture is our own drawing and opens the post on Instagram. It is a link only, never embedded. Below are "Other cities have potholes. We decorate ours." with three photos, and "In 2016 we threw one a party."
+The card's picture is our own drawing. Instagram's player takes its place only after a tap. Below are "Other cities have potholes. We decorate ours." with three photos, and "In 2016 we threw one a party."
 
 ## How a pothole is made
 
@@ -41,7 +41,7 @@ Say the machines "help", never that they fix potholes for good.
 >
 > **Status.** Pending, Inspected, Resolved and the rest are the city's own words, straight from its 311 data. We don't check the street.
 >
-> **Your privacy.** We leave out names and house numbers. We don't track you. The map comes from OpenFreeMap, which can see your internet address and the area you're viewing.
+> **Your privacy.** We leave out names and house numbers. We don't track you. The map comes from OpenFreeMap, which can see your internet address and the area you're viewing. The mayor's video loads from Instagram only if you press play. Then Instagram can see your visit, and may use cookies.
 >
 > **Something dangerous?** Someone in danger: call 911. Road caving in, or water coming up: call 311 now.
 >
