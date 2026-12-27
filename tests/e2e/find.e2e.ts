@@ -282,6 +282,8 @@ test('every map has a key to its colors, in view with it, and it stays when the 
     await page.goto(path)
     await expect(page.getByRole('list', { name: 'What the colors mean' }).getByRole('listitem')).toHaveText([...waits, 'Resolved'])
   }
+  // The smallest window with the map beside the panel, which is close to how the owner reads the site.
+  if (viewport!.width >= 800) await page.setViewportSize({ width: 813, height: 597 })
   for (const path of ['/', '/area/b', '/near', SPOT]) {
     await page.goto(path)
     await pins(page)
@@ -291,6 +293,8 @@ test('every map has a key to its colors, in view with it, and it stays when the 
       expect(key.x).toBeGreaterThanOrEqual(map.x)
       if (viewport!.width < 800) expect(map.y - key.y - key.height).toBeLessThan(20)
       else expect(key.y).toBeGreaterThan(map.y)
+      // Two rows of buttons at most, so it leaves the map room.
+      expect(key.height).toBeLessThan(110)
     }).toPass()
   }
   await context.route(TILES, (route) => route.abort())

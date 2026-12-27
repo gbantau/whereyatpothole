@@ -55,7 +55,7 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, clo
   const [[west, east], [south, north]] = [middle(0), middle(1)]
 
   // Room for the zoom buttons, the credits and, on a wide screen, the key. So none covers a dot.
-  const top = innerWidth < 800 ? 24 : 96
+  const top = innerWidth < 800 ? 24 : 112
   const map = new MapView({
     container: box,
     style: style(tiles, maxzoom),
