@@ -1,7 +1,7 @@
 // The one map, used by every page that has one. The list beside it says the same things in words.
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { Map as MapView, NavigationControl, Popup, setWorkerUrl, type StyleSpecification } from 'maplibre-gl'
-import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import type { Spot } from './data.ts'
 import { el, words } from './dom.ts'
 import { spotLine, spotName } from './parts.ts'
@@ -44,7 +44,7 @@ const style = (tiles: string[], maxzoom: number): StyleSpecification => ({
 /** Opens on `close`, or else on every spot. Each move hands `moved` the spots now in view, in the order given. */
 export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, close?: Spot[], moved?: (shown: Spot[]) => void) {
   // Asked for first, so a blocked map service shows our message and not an empty box.
-  const { tiles, maxzoom } = await (await fetch(`${HOST}/planet`, { signal: AbortSignal.timeout(10_000) })).json()
+  const { tiles, maxzoom } = await (await fetch(`${HOST}/planet`, { signal: AbortSignal.timeout?.(10_000) })).json()
   const pinned = spots.filter(({ point }) => point)
   // A few far-off places would shrink the city, so a big map opens on the middle 98%.
   const middle = (axis: 0 | 1) => {

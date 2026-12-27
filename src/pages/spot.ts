@@ -87,8 +87,8 @@ function tracker(lead: Report, asOf: string, summary: Summary, project: Project)
 const line = (text: string, answer: Node | string) => el('li', {}, el('span', {}, text), el('span', {}, answer))
 
 /** The city's status words and how many reports have each, like "Closed: 2 Duplicate Request, 1 Resolved. " */
-const statuses = (text: string, reports: Report[]) => reports.length > 0 && fill(text, { list: list(...[...Map.groupBy(reports, ({ detail }) => detail)]
-  .map(([detail, { length }]) => `${number(length)} ${detail === 'Closed' ? words.spot.noReason : detail}`)) })
+const statuses = (text: string, reports: Report[]) => reports.length > 0 && fill(text, { list: list(...[...new Set(reports.map(({ detail }) => detail))]
+  .map((detail) => `${number(reports.filter((report) => report.detail === detail).length)} ${detail === 'Closed' ? words.spot.noReason : detail}`)) })
 
 /** Every status here, without a tap. It opens to each report, newest first. */
 const allReports = ({ reports, open, lead }: Spot) =>
