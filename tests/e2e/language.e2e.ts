@@ -26,6 +26,8 @@ test('the choice is remembered on the next page, and English switches it back', 
   await expect(page).toHaveURL('/es/scoreboard')
   await choose(page, 'English')
   await expect(page).toHaveURL('/en/scoreboard')
+  // The choice is saved by the page's script, so wait for it to run before leaving.
+  await expect(page.locator('.languages button')).toContainText('EN')
   await page.goto('/scoreboard')
   await expect(page).toHaveURL('/scoreboard')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
