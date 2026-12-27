@@ -22,12 +22,12 @@
   },
   "results": { "count": "{query}: {count} lugares", "one": "{query}: 1 lugar", "hidden": "Nada de este color", "none": "No hay reportes aquí", "noneFor": "Nada para \"{query}\".", "suggest": "Quizás quiso decir:" },
   "near": {
-    "title": "Baches cerca de usted", "privacy": "Usamos su ubicación una vez, en su teléfono. Nunca la guardamos.", "finding": "Buscando su ubicación…", "far": "Nada en espera ni reciente a media milla.",
+    "title": "Baches cerca de usted", "privacy": "Usamos su ubicación una vez, en su teléfono. Nunca la guardamos.", "finding": "Buscando su ubicación…", "far": "Nada en espera ni reciente a menos de media milla.",
     "inView": "{count} en este mapa, primero los más cercanos", "empty": "Nada en espera ni reciente aquí. Aleje el mapa para ver más.", "refused": "No hay problema. Escriba su calle.", "why": "No podemos saber dónde está en Nueva Orleans, así que díganos."
   },
   "map": {
     "key": "Qué significan los colores", "label": "Mapa de calles de los baches de esta página", "failed": "El mapa no cargó. Todo lo demás funciona.", "off": "{count} fuera del mapa",
-    "locale": { "Map.Title": "Mapa de calles", "Popup.Close": "Cerrar", "NavigationControl.ZoomIn": "Acercar", "NavigationControl.ZoomOut": "Alejar", "AttributionControl.ToggleAttribution": "Créditos del mapa", "CooperativeGesturesHandler.WindowsHelpText": "Mantenga Ctrl presionada y desplácese para acercar", "CooperativeGesturesHandler.MacHelpText": "Mantenga ⌘ presionada y desplácese para acercar", "CooperativeGesturesHandler.MobileHelpText": "Use dos dedos para mover el mapa" }
+    "locale": { "Map.Title": "Mapa de calles", "Popup.Close": "Cerrar", "NavigationControl.ZoomIn": "Acercar", "NavigationControl.ZoomOut": "Alejar", "AttributionControl.ToggleAttribution": "Créditos del mapa", "CooperativeGesturesHandler.WindowsHelpText": "Mantenga presionada Ctrl y use la rueda para acercar o alejar", "CooperativeGesturesHandler.MacHelpText": "Mantenga presionada ⌘ y use la rueda para acercar o alejar", "CooperativeGesturesHandler.MobileHelpText": "Use dos dedos para mover el mapa" }
   },
   "track": {
     "with": { "Public Works": "con Obras Públicas", "Sewerage & Water Board": "con la Junta de Agua y Alcantarillado" },
@@ -51,7 +51,7 @@
   },
   "score": {
     "places": "lugares resueltos en los últimos 90 días", "up": "Más que los {count} de los 90 días anteriores.", "down": "Menos que los {count} de los 90 días anteriores.", "same": "Igual que en los 90 días anteriores.",
-    "through": "Datos del 311 de la ciudad, hasta el {date}.", "asOf": " al {date}. ", "see": "Ver el marcador", "open": "reportes abiertos", "made": "nuevos en {month}", "fixed": "resueltos en {month}", "wait": "días de espera típica", "oneIn": "1 de {count}", "in90": "resueltos en 90 días",
+    "through": "Datos del 311 de la ciudad, hasta el {date}.", "asOf": " al {date}. ", "see": "Ver el marcador", "open": "reportes abiertos", "made": "nuevos en {month}", "fixed": "resueltos en {month}", "wait": "días de espera típica", "oneIn": "1 de cada {count}", "in90": "resueltos en 90 días",
     "chart": "Desde {month} de {year}: {fixed} resueltos, {made} nuevos",
     "legend": [["made", "Reportados"], ["fixed", "Resueltos"], ["sent", "Cerrados de otra forma"]],
     "quarters": ["Ene–Mar", "Abr–Jun", "Jul–Sep", "Oct–Dic"], "soFar": "hasta ahora",
@@ -61,11 +61,11 @@
     "closings": [["Resolved", "Resolved"], ["Duplicate Request", "Duplicate Request"], ["Referred to External Agency", "Referred to External Agency"], ["other", "Otros motivos"]],
     "closedNote": "De los reportes hechos desde 2023, {total} se cerraron desde {month} de {year}.",
     "backlog": ["Los pendientes crecen: {made} nuevos por semana, {closed} cerrados", "Los pendientes siguen igual: {made} nuevos por semana, {closed} cerrados", "Los pendientes bajan: {closed} cerrados por semana, {made} nuevos"],
-    "zero": "Si sigue el ritmo de los últimos 90 días, los reportes abiertos llegan a 0 {when}.", "when": "en {year}", "never": "dentro de mucho tiempo",
-    "line": "Reportes abiertos: {first} al empezar 2023, {most} en el fin de mes más alto, {peak}, {last} ahora.",
+    "zero": "Si sigue el ritmo de los últimos 90 días, los reportes abiertos llegan a 0 {when}.", "when": "en {year}", "never": "quién sabe cuándo",
+    "line": "Reportes abiertos: {first} al empezar 2023, {most} en el cierre de mes más alto, el {peak}, y {last} ahora.",
     "marks": ["{first} abiertos", "{most} máximo", "{last} ahora", "¿0 en {year}?"],
     "machines": "Anuncian máquinas nuevas",
-    "backlogNote": "Todos los reportes abiertos, incluidos {older} hechos antes de 2023 que las otras cifras no cuentan. Cerrado quiere decir resuelto o cerrado de otra forma. Al ritmo desde que empezó la meta semanal de la ciudad, el {goal}, los reportes abiertos llegan a 0 {goalWhen}. Anuncio de las máquinas: [Fox 8, 22 de diciembre de 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)",
+    "backlogNote": "Todos los reportes abiertos, incluidos {older} hechos antes de 2023 que las otras cifras no cuentan. Cerrado quiere decir Resolved o cerrado de otra forma. Al ritmo desde que empezó la meta semanal de la ciudad, el {goal}, los reportes abiertos llegan a 0 {goalWhen}. Anuncio de las máquinas: [Fox 8, 22 de diciembre de 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)",
     "waiting": "Tiempo en espera", "ages": [["new", "30 días o menos"], ["mid", "30+ días"], ["old", "1+ año"]],
     "stage": "Estado según la ciudad", "stages": [["pending", "Pending"], ["inspected", "Inspected"], ["other", "Otros"]],
     "byDistrict": "Por distrito", "columns": ["Distrito", "Abiertos", "Nuevos en {month}", "Resueltos en {month}", "Días de espera típica"],
@@ -77,11 +77,11 @@
       ["Reportes abiertos:", "{open} ahora, y {atGoal} cuando empezó la meta el {from}."],
       ["Antes de 2023:", "los reportes más viejos no están en estas cifras. Aún abiertos: {older}. Resueltos desde el {from}: {olderFixed}. La búsqueda todavía los encuentra, desde 2020."],
       ["Pendientes:", "todos los reportes abiertos al final de cada mes, sin importar el año. El máximo es el más alto de ellos. Algunos reportes cerrados, casi todos de 2020 y 2021, no tienen fecha de cierre, así que los primeros meses pueden quedar un poco bajos."],
-      ["Llegar a 0:", "los reportes abiertos de hoy, divididos por cuántos más se cerraron que se hicieron cada día. Supone que el ritmo no cambia. No es una promesa."],
+      ["Llegar a 0:", "los reportes abiertos de hoy, divididos entre la diferencia diaria entre los reportes cerrados y los nuevos. Supone que el ritmo no cambia. No es una promesa."],
       ["Espera típica:", "la mitad de los reportes abiertos ha esperado más, la otra mitad menos."],
       ["Suele tardar más de un año:", "en la página de un lugar, es el tiempo hasta que se resuelve la mitad de los reportes de su distrito. Cubre los reportes de los últimos dos años, sin los duplicados."],
       ["90 días:", "{due} reportes se hicieron hace entre 90 y 179 días, sin contar duplicados. {in90} se resolvieron en 90 días."],
-      ["Distritos:", "sus reportes abiertos suman {inAreas}. Otros {noArea} no indican distrito. Más reportes puede querer decir solo que más gente reporta."],
+      ["Distritos:", "sus reportes abiertos suman {inAreas}. Otros {noArea} no indican distrito. Tener más reportes puede querer decir solo que más gente reporta."],
       ["Resolved:", "es el estado que pone la ciudad. Mostramos cada estado como lo escribe la ciudad, en inglés, y no revisamos la calle."],
       ["Correcciones:", "ninguna hasta ahora. Cuando nos equivoquemos, lo anotaremos aquí."]
     ]
@@ -116,7 +116,7 @@
       ["¿Algo peligroso?", "Si alguien corre peligro: llame al 911. Si la calle se está hundiendo o sale agua: llame al 311 ya."],
       ["¿Quién paga esto?", "Yo. Sin anuncios, sin donaciones, sin dinero de la ciudad."]
     ],
-    "hello": ["Salude", "¿Vio un error? ¿Tiene una idea? ¿Trabaja para la ciudad? Escríbame. Publicamos cada corrección.", "hello@whereyatpothole.org"],
+    "hello": ["Salúdeme", "¿Vio un error? ¿Tiene una idea? ¿Trabaja para la ciudad? Escríbame. Publicamos cada corrección.", "hello@whereyatpothole.org"],
     "pothole": "¿Tiene un bache? Yo no puedo arreglarlo, pero [el 311 recibe reportes](https://nola311.org/service-request).",
     "community": "Un proyecto comunitario gratis, sin relación con la Ciudad de Nueva Orleans ni con la revista Where Y'at."
   }

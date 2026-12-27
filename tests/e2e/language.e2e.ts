@@ -2,7 +2,10 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, SPOT, test } from './site.ts'
 
-const footer = (page: import('@playwright/test').Page, name: string) => page.locator('.languages').getByRole('link', { name })
+const choose = async (page: import('@playwright/test').Page, name: string) => {
+  await page.locator('.languages button').click()
+  await page.locator('.languages').getByRole('link', { name }).click()
+}
 
 test('each language has its own address, words and dates', async ({ page }) => {
   await page.goto('/es/scoreboard')
@@ -17,11 +20,11 @@ test('each language has its own address, words and dates', async ({ page }) => {
 
 test('the choice is remembered on the next page, and English switches it back', async ({ page }) => {
   await page.goto('/')
-  await footer(page, 'Español').click()
+  await choose(page, 'Español')
   await expect(page).toHaveURL('/es/')
   await page.getByRole('link', { name: 'Marcador' }).first().click()
   await expect(page).toHaveURL('/es/scoreboard')
-  await footer(page, 'English').click()
+  await choose(page, 'English')
   await expect(page).toHaveURL('/en/scoreboard')
   await page.goto('/scoreboard')
   await expect(page).toHaveURL('/scoreboard')
@@ -39,13 +42,33 @@ test('a browser that blocks storage still reads the language in the address', as
   await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get: () => { throw new Error('blocked') } }))
   await page.goto('/es/about')
   await expect(page.locator('html')).toHaveAttribute('lang', 'es')
-  await expect(page.locator('.languages')).toBeVisible()
+  await expect(page.locator('.languages button')).toBeVisible()
 })
 
-for (const code of ['es', 'vi']) test(`no page scrolls sideways in ${code}`, async ({ page }) => {
-  for (const path of ['', 'scoreboard', 'about', 'area/c', 'near']) {
-    await page.goto(`/${code}/${path}`)
-    await expect(page.locator('.languages')).toBeVisible()
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBe(0)
+test('the menu says which language it is, works by keyboard and closes', async ({ page }) => {
+  await page.goto('/')
+  const button = page.getByLabel('EN, Language: English')
+  await button.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.languages a')).toHaveText(['English', 'Español', 'Tiếng Việt'])
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.languages ul')).toBeHidden()
+  await expect(button).toBeFocused()
+  await button.click()
+  await page.locator('footer').click()
+  await expect(page.locator('.languages ul')).toBeHidden()
+})
+
+for (const code of ['en', 'es', 'vi']) test(`the top bar is one row and nothing scrolls sideways in ${code}`, async ({ page }) => {
+  await page.goto(`/${code}/`)
+  for (const width of [360, 375, 390, 800, 1280]) {
+    await page.setViewportSize({ width, height: 800 })
+    for (const path of ['', 'scoreboard', 'about', 'area/c', 'near']) {
+      await page.goto(`/${code}/${path}`)
+      await expect(page.locator('.languages button')).toBeVisible()
+      const [bar, sideways] = await page.evaluate(() => [document.querySelector('header')!.offsetHeight, document.documentElement.scrollWidth - document.documentElement.clientWidth])
+      expect([path, width, bar < 70, sideways]).toEqual([path, width, true, 0])
+    }
   }
 })

@@ -32,17 +32,18 @@ export async function load<T>(file: 'summary' | 'reports' | 'history'): Promise<
 }
 
 export const age = (from: string, to: string) => Math.max(0, Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000))
-// Made once and reused. Making one for each date froze phones on a long list.
 const local = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' })
-export const lang = globalThis.document?.documentElement.lang || 'en'
-const thisYear = new Intl.DateTimeFormat(lang, { month: 'long', day: 'numeric', timeZone: 'UTC' })
-const otherYear = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' })
 export const today = () => local.format(new Date())
 export const addDays = (date: string, days: number) => new Date(Date.parse(date) + days * 86_400_000).toISOString().slice(0, 10)
 export const yearBefore = (date: string) => `${Number(date.slice(0, 4)) - 1}${date.slice(4)}`
+// Made once and reused, on first use, when the page's language is known. Making one for each date froze phones on a long list.
+const made: Record<string, Intl.DateTimeFormat> = {}
+export const lang = () => globalThis.document?.documentElement.lang || 'en'
+export const dates = (date: string, options: Intl.DateTimeFormatOptions) =>
+  (made[JSON.stringify(options)] ??= new Intl.DateTimeFormat(lang(), { ...options, timeZone: 'UTC' })).format(new Date(date))
 export const niceDate = (date: string) =>
-  (date.slice(0, 4) === today().slice(0, 4) ? thisYear : otherYear).format(new Date(date))
-export const fullDate = (date: string) => otherYear.format(new Date(date))
+  dates(date, date.slice(0, 4) === today().slice(0, 4) ? { month: 'long', day: 'numeric' } : { dateStyle: 'long' })
+export const fullDate = (date: string) => dates(date, { dateStyle: 'long' })
 
 /** The map, areas and Scoreboard count reports made from 2023 on. Search and a place's own page keep the older ones. */
 export const isCounted = ({ created }: Report) => created >= '2023-01-01'

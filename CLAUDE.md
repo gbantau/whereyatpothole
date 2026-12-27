@@ -1,13 +1,13 @@
 # Where Y'at Pothole?
 
-Public, read-only website tracking New Orleans pothole reports and how many the city marks Resolved. A static site plus one daily data job. No server, database, logins or personal data. Only the beta has a small piece of server code, which files testers' notes.
+Public, read-only website tracking New Orleans pothole reports and how many the city marks Resolved. A static site plus one daily data job. No server, database, logins or personal data. Only the beta has a small piece of server code, which files testers' notes, and Spanish and Vietnamese.
 
 ## Write the least code that works
 
 This matters more than speed or cleverness. Less code means fewer security holes.
 
 - Before adding anything, ask whether it can be left out, or done with plain HTML, CSS or the browser itself.
-- The public site's code stays under 2,700 lines, with no file over 300. `npm run size` enforces it. The owner's page in `scripts/owner/` is not counted, because it runs only on the owner's computer and is not in the built site. Neither is the testers' feedback box in `beta/`, because the public site is built without it. If you hit the cap, delete or simplify. Never pack lines together to get under it, and never raise it yourself.
+- The public site's code stays under 2,700 lines, with no file over 300. `npm run size` enforces it. The owner's page in `scripts/owner/` is not counted, because it runs only on the owner's computer and is not in the built site. Neither is `beta/` (the testers' feedback box and the languages), because the public site is built without it. If you hit the cap, delete or simplify. Never pack lines together to get under it, and never raise it yourself.
 - No code for "later". No options nobody asked for. No wrappers around a single use.
 - After each step, look for code to delete before you call it done.
 - Do not skimp on tests, privacy checks or accessibility to save lines.
@@ -80,7 +80,7 @@ Do not stop between build steps when nothing is unclear.
 - Before a merge, bring the branch up to date with `main`, because the browser tests don't run again afterward. Then tests pass, then the `qa` agent passes, then the `reviewer` agent. Skip `qa` only when "When QA is skipped" in `docs/agents.md` allows it. Fix blockers and add a test for each bug. Before launch you may then merge it yourself, but once testers are invited, ask the owner first, because merging updates dev. After launch you may merge only changes that touch nothing but tests or wording. The owner merges everything else. "Who decides" in `docs/agents.md` has the full list. The weekly run never merges. The owner approves every public release: never approve one or move the `live` tag. After the first public release, never publish from the owner's computer.
 - Do not start other agents unless a step needs it. They use up the plan.
 - Write the "done when" checks as tests first.
-- All visible words live in `src/strings/en.json`, so Spanish and Vietnamese can be added. The testers' box in `beta/` keeps its own.
+- All visible words live in `src/strings/en.json`. Spanish and Vietnamese are on the beta, in `beta/es.json` and `beta/vi.json`: change all three together. The testers' box in `beta/` keeps its own words.
 - Words on screen: short, plain, a little funny. Joke about potholes, never about people or officials. No em dashes.
 - Check every screen at 390px and 1280px wide, by keyboard, and with the map blocked.
 - The owner is not a full-time developer. Explain decisions in plain English and lead with a recommendation.

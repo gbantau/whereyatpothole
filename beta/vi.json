@@ -11,33 +11,33 @@
   "nav": { "map": "Bản đồ", "scoreboard": "Bảng điểm", "about": "Giới thiệu", "report": "Báo ổ gà" },
   "search": { "label": "Tên đường hoặc số 311", "area": "Đường trong khu này", "button": "Tìm" },
   "home": { "near": "Gần tôi", "waiting": "{count} địa điểm đang chờ", "since": "Báo cáo từ năm 2023.", "areas": "Khu vực", "meet": "Không phải dân ở đây? Làm quen với ổ gà của chúng tôi." },
-  "kinds": { "label": "Chỉ xem", "new": "Chờ đến 30 ngày", "mid": "Hơn 30 ngày", "old": "Hơn 1 năm", "fix": "Đã giải quyết, năm qua", "sent": "Chuyển nơi khác", "other": "Đóng theo cách khác" },
+  "kinds": { "label": "Chỉ xem", "new": "Chờ đến 30 ngày", "mid": "Hơn 30 ngày", "old": "Hơn 1 năm", "fix": "Resolved, năm qua", "sent": "Chuyển nơi khác", "other": "Đóng theo cách khác" },
   "spot": {
     "waitingDays": "Đã chờ {days}", "waitingSince": "Chờ từ {month}", "since2019": "Từ năm 2019 hoặc trước đó", "earlier": "2019 hoặc trước đó", "days": "ngày", "day": "ngày", "fixedOn": "Resolved {date}",
     "block": "Các báo cáo trong cùng một dãy nhà có thể là các ổ gà khác nhau.", "older": "Tổng số của chúng tôi tính từ các báo cáo năm 2023.",
     "projectDates": "{phase}, từ {start} đến {end}", "projectNote": "Giai đoạn và ngày tháng của thành phố, kiểm tra ngày {date}, là cho cả dự án. Dự án có thể không gồm ổ gà này, hoặc không sửa sớm hơn.",
     "offMap": "Không có trên bản đồ", "unlisted": "Không ghi vị trí", "stillOpen": "Báo cáo này vẫn còn mở.", "noneOpen": "Ở đây không còn báo cáo nào đang mở.",
-    "alsoWater": "Một báo cáo khác đã chuyển cho sở cấp nước vào {month}.", "alsoOpen": "Ở đây còn một báo cáo khác đang mở.", "alsoSent": "Một báo cáo khác đã được chuyển đi vào {month}.",
+    "alsoWater": "Một báo cáo khác đã chuyển cho Sở Cấp Thoát Nước vào {month}.", "alsoOpen": "Ở đây còn một báo cáo khác đang mở.", "alsoSent": "Một báo cáo khác đã được chuyển đi vào {month}.",
     "all": "Tất cả {count} báo cáo ở đây", "made": "báo {month}", "closed": "đóng {month}", "noReason": "không ghi lý do", "openNow": "Đang mở: {list}. ", "closedAs": "Đã đóng: {list}."
   },
   "results": { "count": "{query}: {count} địa điểm", "one": "{query}: 1 địa điểm", "hidden": "Không có gì ở màu này", "none": "Không có báo cáo ở đây", "noneFor": "Không có gì cho \"{query}\".", "suggest": "Có phải bạn muốn tìm:" },
   "near": {
-    "title": "Ổ gà gần bạn", "privacy": "Chúng tôi dùng vị trí của bạn một lần, ngay trên điện thoại. Không bao giờ lưu lại.", "finding": "Đang tìm bạn…", "far": "Không có gì đang chờ hoặc mới đây trong nửa dặm.",
-    "inView": "{count} trên bản đồ này, gần bạn nhất xếp trước", "empty": "Ở đây không có gì đang chờ hoặc mới đây. Thu nhỏ để xem thêm.", "refused": "Không sao. Hãy gõ tên đường.", "why": "Chúng tôi không biết bạn đang ở đâu tại New Orleans, nên hãy cho chúng tôi biết."
+    "title": "Ổ gà gần bạn", "privacy": "Chúng tôi dùng vị trí của bạn một lần, ngay trên điện thoại. Không bao giờ lưu lại.", "finding": "Đang tìm bạn…", "far": "Trong vòng nửa dặm không có báo cáo nào đang chờ hoặc mới gần đây.",
+    "inView": "{count} địa điểm trên bản đồ này, gần bạn nhất xếp trước", "empty": "Ở đây không có báo cáo nào đang chờ hoặc mới gần đây. Thu nhỏ để xem thêm.", "refused": "Không sao. Hãy gõ tên đường.", "why": "Chúng tôi không biết bạn đang ở đâu tại New Orleans, nên hãy cho chúng tôi biết."
   },
   "map": {
-    "key": "Ý nghĩa các màu", "label": "Bản đồ đường phố với các ổ gà trong trang này", "failed": "Bản đồ không tải được. Mọi thứ khác vẫn dùng được.", "off": "{count} không có trên bản đồ",
+    "key": "Ý nghĩa các màu", "label": "Bản đồ đường phố với các ổ gà trong trang này", "failed": "Bản đồ không tải được. Mọi thứ khác vẫn dùng được.", "off": "{count} địa điểm không có trên bản đồ",
     "locale": { "Map.Title": "Bản đồ đường phố", "Popup.Close": "Đóng", "NavigationControl.ZoomIn": "Phóng to", "NavigationControl.ZoomOut": "Thu nhỏ", "AttributionControl.ToggleAttribution": "Nguồn bản đồ", "CooperativeGesturesHandler.WindowsHelpText": "Giữ Ctrl và cuộn để phóng to", "CooperativeGesturesHandler.MacHelpText": "Giữ ⌘ và cuộn để phóng to", "CooperativeGesturesHandler.MobileHelpText": "Dùng hai ngón tay để di chuyển bản đồ" }
   },
   "track": {
-    "with": { "Public Works": "do Sở Công Chánh phụ trách", "Sewerage & Water Board": "do Sở Cấp Thoát Nước phụ trách" },
-    "withOther": "do cơ quan khác phụ trách", "withOwner": "do chủ nhà đất phụ trách", "waiting": "đang chờ", "reported": "Đã báo", "resolved": "Resolved", "project": "Dự án đường", "updated": "cập nhật {month}",
+    "with": { "Public Works": "ở Sở Công Chánh", "Sewerage & Water Board": "ở Sở Cấp Thoát Nước" },
+    "withOther": "ở cơ quan khác", "withOwner": "chờ chủ nhà đất", "waiting": "đang chờ", "reported": "Đã báo", "resolved": "Resolved", "project": "Dự án đường", "updated": "cập nhật {month}",
     "due": "dự kiến {month}", "wasDue": "trước đó dự kiến {month}", "overYear": "thường mất hơn một năm", "usualMonths": "thường mất {months} tháng", "usualDays": "thường mất {days} ngày", "stops": "311 ngừng theo dõi",
-    "call": "Gọi 311", "askWho": "Gọi 311 để hỏi ai phụ trách", "callWater": "Gọi sở cấp nước", "callCouncil": "Gọi {name}", "councilmember": "Nghị viên Khu {district}, ",
+    "call": "Gọi 311", "askWho": "Gọi 311 để hỏi ai phụ trách", "callWater": "Gọi Sở Cấp Thoát Nước", "callCouncil": "Gọi {name}", "councilmember": "Nghị viên Khu {district}, ",
     "council": ["Aimee McCarron", "Lesli Harris", "Freddie King III", "Eugene J. Green", "Jason Hughes"],
     "again": "Vẫn còn hố? Báo lại", "checkBack": "Xem lại vào {month}.", "noNews": "Đến {month} chưa có tin? Gọi 311.", "about": "về"
   },
-  "push": { "title": "Cách khác để thúc giục", "update": "Hỏi tin mới", "worse": "Tệ hơn rồi", "photo": "Gửi ảnh", "water": "Được bảo gọi sở cấp nước", "council": "Văn phòng nghị viên của bạn", "planned": "Công trình đường đã lên kế hoạch", "map": "Bản đồ của thành phố" },
+  "push": { "title": "Cách khác để thúc giục", "update": "Hỏi tin mới", "worse": "Tệ hơn rồi", "photo": "Gửi ảnh", "water": "Được bảo gọi Sở Cấp Thoát Nước", "council": "Văn phòng nghị viên của bạn", "planned": "Công trình đường đã lên kế hoạch", "map": "Bản đồ của thành phố" },
   "report": {
     "number": "Số 311: {id}", "missing": "Chúng tôi chưa thấy số đó", "mayBe": "Bạn đã tìm {query}. Có thể là:",
     "reasons": [["Quá mới", "Dữ liệu của thành phố có thể chậm vài ngày."], ["Đã gộp", "Gộp vào một báo cáo gần đó."], ["Thiếu vị trí", "Không đưa lên bản đồ được."], ["Ghi theo mục khác", "Được xếp vào vấn đề đường phố khác."]],
@@ -52,14 +52,14 @@
   "score": {
     "places": "địa điểm đã giải quyết trong 90 ngày qua", "up": "Tăng từ {count} của 90 ngày trước đó.", "down": "Giảm từ {count} của 90 ngày trước đó.", "same": "Bằng 90 ngày trước đó.",
     "through": "Dữ liệu 311 của thành phố, đến ngày {date}.", "asOf": " tính đến {date}. ", "see": "Xem bảng điểm", "open": "báo cáo đang mở", "made": "mới trong {month}", "fixed": "giải quyết trong {month}", "wait": "ngày, thời gian chờ thường gặp", "oneIn": "1 trên {count}", "in90": "giải quyết trong 90 ngày",
-    "chart": "Từ {month} {year}: {fixed} đã giải quyết, {made} mới",
-    "legend": [["made", "Đã báo"], ["fixed", "Đã giải quyết"], ["sent", "Đóng theo cách khác"]],
+    "chart": "Từ {month} năm {year}: {fixed} đã giải quyết, {made} mới",
+    "legend": [["made", "Đã báo"], ["fixed", "Resolved"], ["sent", "Đóng theo cách khác"]],
     "quarters": ["Th1–3", "Th4–6", "Th7–9", "Th10–12"], "soFar": "đến nay",
     "quarter": ": {made} đã báo, {fixed} đã giải quyết, {other} đóng theo cách khác",
     "chartNote": "Trong {fixed} báo cáo đã giải quyết đó, {old} cái đã hơn một năm.",
     "closedHow": "Các báo cáo được đóng ra sao",
     "closings": [["Resolved", "Resolved"], ["Duplicate Request", "Duplicate Request"], ["Referred to External Agency", "Referred to External Agency"], ["other", "Lý do khác"]],
-    "closedNote": "Trong các báo cáo từ năm 2023, {total} cái đã đóng kể từ {month} {year}.",
+    "closedNote": "Trong các báo cáo từ năm 2023, {total} cái đã đóng kể từ {month} năm {year}.",
     "backlog": ["Tồn đọng tăng: {made} mới mỗi tuần, {closed} đã đóng", "Tồn đọng giữ nguyên: {made} mới mỗi tuần, {closed} đã đóng", "Tồn đọng giảm: {closed} đóng mỗi tuần, {made} mới"],
     "zero": "Nếu giữ nhịp 90 ngày qua, số báo cáo đang mở về 0 {when}.", "when": "vào năm {year}", "never": "sau rất lâu nữa",
     "line": "Báo cáo đang mở: {first} lúc đầu năm 2023, {most} ở cuối tháng cao nhất, {peak}, {last} hiện nay.",
@@ -77,7 +77,7 @@
       ["Báo cáo đang mở:", "{open} hiện nay, và {atGoal} khi mục tiêu bắt đầu ngày {from}."],
       ["Trước 2023:", "báo cáo cũ hơn không nằm trong các con số này. Còn mở: {older}. Giải quyết từ {from}: {olderFixed}. Tìm kiếm vẫn ra các báo cáo này, ngược về đến năm 2020."],
       ["Tồn đọng:", "mọi báo cáo đang mở vào cuối mỗi tháng, bất kể lập năm nào. Đỉnh là con số cao nhất trong đó. Một số báo cáo đã đóng, gần như đều từ 2020 và 2021, không có ngày đóng, nên các tháng đầu có thể hơi thấp."],
-      ["Về 0:", "số báo cáo đang mở hôm nay, chia cho số đóng nhiều hơn số mới mỗi ngày. Đây là phỏng đoán rằng nhịp không đổi, không phải lời hứa."],
+      ["Về 0:", "số báo cáo đang mở hôm nay, chia cho số báo cáo đóng dư ra mỗi ngày (số đóng trừ số mới). Đây là phỏng đoán rằng nhịp không đổi, không phải lời hứa."],
       ["Thời gian chờ thường gặp:", "một nửa báo cáo đang mở đã chờ lâu hơn, một nửa ít hơn."],
       ["Thường mất hơn một năm:", "trên trang của một địa điểm, là thời gian cho đến khi một nửa báo cáo của khu đó được giải quyết. Tính các báo cáo trong hai năm qua, không tính bản trùng."],
       ["90 ngày:", "{due} báo cáo được lập cách đây 90 đến 179 ngày, không tính bản trùng. {in90} được giải quyết trong 90 ngày."],
@@ -110,7 +110,7 @@
     "steps": [["mill", "1. Cào", "Cạo bỏ lớp mặt đã mòn."], ["overlay", "2. Phủ", "Trải nhựa mới lên trên."], ["", "Cái khó", "Lớp mặt mới không sửa được ống rò bên dưới."], ["", "Đến nay", "Một dãy nhà mất khoảng một tuần. Số dãy đã xong: thành phố chưa công bố. [Fox 8, ngày 22 tháng 12, 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)"]],
     "questions": "Câu hỏi hay",
     "how": [
-      ["Địa điểm và báo cáo", "Lấy từ dữ liệu 311 của thành phố, mỗi ngày một lần. Nhiều báo cáo tại một chỗ tính là một địa điểm. Tổng số tính từ báo cáo năm 2023. Đây không phải là mọi ổ gà."],
+      ["Địa điểm và báo cáo", "Lấy từ dữ liệu 311 của thành phố, mỗi ngày một lần. Nhiều báo cáo tại một chỗ tính là một địa điểm. Tổng số tính từ báo cáo năm 2023. Đây chưa phải là tất cả ổ gà."],
       ["Tình trạng", "Pending, Inspected, Resolved và các chữ khác là lời của thành phố, lấy thẳng từ dữ liệu 311. Chúng tôi không ra đường kiểm tra."],
       ["Quyền riêng tư", "Chúng tôi bỏ tên và số nhà. Chúng tôi không theo dõi bạn. Bản đồ lấy từ OpenFreeMap, nơi có thể thấy địa chỉ internet và khu vực bạn đang xem. Video của thị trưởng chỉ tải từ Instagram khi bạn bấm phát. Lúc đó Instagram có thể thấy lượt ghé của bạn và có thể dùng cookie."],
       ["Có gì nguy hiểm?", "Có người gặp nguy: gọi 911. Đường đang sụp hoặc nước trào lên: gọi 311 ngay."],

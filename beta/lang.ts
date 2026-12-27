@@ -1,35 +1,35 @@
-// Spanish and Vietnamese, on the beta only. The words are swapped in before the site's own code reads them.
-// Each language has its own address, /es and /vi, and /en goes back to English. The choice is kept on this device and nowhere else.
-import en from '../src/strings/en.json'
-import es from './es.json'
-import vi from './vi.json'
+// The beta's language button, and the short words a phone shows instead.
+import { LANGUAGES, code, page } from './choose.ts'
+import './box.ts'
+import '../src/main.ts'
+import { el } from '../src/dom.ts'
 import './lang.css'
 
-const LANGUAGES = { en: ['English', en], es: ['Español', es], vi: ['Tiếng Việt', vi] } as const
-type Code = keyof typeof LANGUAGES
-const KEY = 'language'
-
-const { pathname, search, hash } = location
-const asked = pathname.match(/^\/(en|es|vi)(?=\/|$)/)?.[1] as Code | undefined
-const page = asked ? pathname.slice(asked.length + 1) || '/' : pathname
-
-// A browser that blocks storage still gets the language in the address. It just isn't remembered.
-let saved: string | null = null
-try {
-  saved = localStorage.getItem(KEY)
-  if (asked) localStorage.setItem(KEY, asked)
-} catch {}
-const code = asked ?? (saved === 'es' || saved === 'vi' ? saved : 'en')
-
-// The site's own links have no language in them, so a remembered one is added back here.
-if (!asked && code !== 'en') location.replace(`/${code}${page}${search}${hash}`)
-else {
-  Object.assign(en, LANGUAGES[code][1])
-  document.documentElement.lang = code
-  await import('./box.ts')
-  await import('../src/main.ts')
-  const { el } = await import('../src/dom.ts')
-  document.querySelector('footer')!.prepend(el('nav', { class: 'languages' },
-    ...Object.entries(LANGUAGES).map(([to, [name]]) =>
-      el('a', { href: `/${to}${page}${search}${hash}`, lang: to, ...(to === code && { 'aria-current': 'true' }) }, name))))
+const { search, hash } = location
+const nav = document.querySelector('header nav')!
+const { label, name, phone } = LANGUAGES[code]
+const both = (long: string, short: string) => [el('span', { class: 'wider' }, long), el('span', { class: 'narrow' }, short)]
+const report = nav.querySelector('.btn')!
+report.firstChild!.replaceWith(...both(report.firstChild!.textContent!, phone.report))
+for (const [word, short] of Object.entries(phone)) {
+  const link = nav.querySelector(`a[href="/${word}"]`)
+  link?.replaceChildren(...both(link.textContent!, short))
 }
+const list = el('ul', { hidden: '' }, ...Object.entries(LANGUAGES).map(([to, other]) =>
+  el('li', {}, el('a', { href: `/${to}${page}${search}${hash}`, lang: to, ...(to === code && { 'aria-current': 'true' }) }, other.name))))
+const button = el('button', { type: 'button', 'aria-expanded': 'false', 'aria-label': `${code.toUpperCase()}, ${label}: ${name}` },
+  code.toUpperCase(), el('span', { 'aria-hidden': 'true' }, ' ▾'))
+const menu = el('div', { class: 'languages' }, button, list)
+const open = (yes: boolean) => {
+  list.hidden = !yes
+  button.setAttribute('aria-expanded', String(yes))
+}
+button.addEventListener('click', () => open(!!list.hidden))
+// A tap elsewhere or the Escape key closes it, like any menu.
+addEventListener('click', ({ target }) => menu.contains(target as Node) || open(false))
+menu.addEventListener('keydown', ({ key }) => {
+  if (key !== 'Escape') return
+  open(false)
+  button.focus()
+})
+report.before(menu)

@@ -82,6 +82,8 @@ This matters because agents work under the owner's GitHub identity, so a rule th
 
 ## Testers' feedback
 
+The beta also remembers a chosen language in the browser (`localStorage`): two letters, on the device only, never sent anywhere. The public site stores nothing.
+
 The beta has a Feedback button. `beta/worker.ts` runs on Cloudflare for the beta only, and turns a note into an issue in the owner's private repository. The public site is built without the button and deployed without that code. A test checks the build.
 
 - **Who can send:** only people signed in to the beta. Cloudflare checks the sign-in before a request arrives. The code refuses a request with no sign-in, or one from another site. It doesn't check the sign-in's signature again, so if Cloudflare's lock were off, a stranger could file junk issues. They could read nothing.
