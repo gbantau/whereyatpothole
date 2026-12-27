@@ -67,9 +67,8 @@ test('E11: every page and its map work without the newest browser features', asy
 })
 
 test('E11: the built files hold no code an older phone would refuse to read', () => {
-  const files = globSync('dist/assets/*.js')
-  // The pages, the map and the map's worker.
-  expect(files.length).toBeGreaterThan(2)
+  const files = globSync('dist/assets/*.{js,mjs}')
+  expect(files.join()).toMatch(/worker/)
   // Safari before 16.4 can't read a class's static block, and stops at the first one.
   expect(files.filter((file) => /\bstatic\s*\{/.test(readFileSync(file, 'utf8')))).toEqual([])
 })
