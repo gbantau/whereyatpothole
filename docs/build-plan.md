@@ -111,7 +111,7 @@ The owner approved [the mock-up](https://claude.ai/artifact/Wf9oE9fKTgTvUdENaCP3
 - [ ] `main` needs a pull request and passing tests. Secret scanning, push protection, dependency review and CodeQL are on, with no high or critical findings.
 - [ ] Each merge to `main` shows up on dev by itself. Prod waits for the owner's release approval, and the daily job ships only approved code there.
 - [ ] Dev has the headers in [security.md](security.md).
-- [ ] The heartbeat emails the owner when a run is missed.
+- [ ] An email reaches the owner when a run is missed.
 
 ### 7. Five real people
 

@@ -8,7 +8,10 @@ const start = (status: (url: string) => number) => {
   vi.stubGlobal('fetch', calls)
   return { calls, done: timer.scheduled({}, { GITHUB_KEY: 'made-up' }) as Promise<void> }
 }
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.useRealTimers()
+})
 
 test('the timer starts the data job and dev on main, and never accepts held numbers or starts a release', async () => {
   const { calls, done } = start(() => 204)
@@ -29,6 +32,34 @@ test('one refused start fails loudly in Cloudflare, without showing the key, and
       ? /^GitHub answered 403 for daily and 204 for dev$/
       : /^GitHub answered 204 for daily and 403 for dev$/)
     expect(calls).toHaveBeenCalledTimes(2)
+  }
+})
+
+// 9 in the morning in New Orleans.
+const morning = async (reply: () => Promise<Response>) => {
+  vi.useFakeTimers({ now: new Date('2026-12-28T15:00:00Z') })
+  const calls = vi.fn(reply)
+  vi.stubGlobal('fetch', calls)
+  const send = vi.fn(async (_message: Record<string, string>) => {})
+  await timer.scheduled({ cron: '0 15 * * *' }, { NUMBERS: 'https://numbers.test/summary.json', EMAIL: { send }, OWNER: 'owner@example.com' })
+  expect(calls.mock.calls).toEqual([['https://numbers.test/summary.json']]) // so it never starts a job
+  return send
+}
+
+test('no email when the numbers were checked today', async () => {
+  expect(await morning(async () => Response.json({ checkedAt: '2026-12-28' }))).not.toHaveBeenCalled()
+})
+
+test('one email to the owner when the numbers are old, unreadable or out of reach', async () => {
+  for (const [reply, says] of [
+    [async () => Response.json({ checkedAt: '2026-12-27' }), 'Last update: 2026-12-27.'],
+    [async () => new Response('<!doctype html>'), "Last update: couldn't be read."],
+    [async () => Response.json(null), "Last update: couldn't be read."],
+    [async () => { throw new Error('offline') }, "Last update: couldn't be read."],
+  ] as const) {
+    const send = await morning(reply)
+    expect(send).toHaveBeenCalledTimes(1)
+    expect(send.mock.calls[0]![0]).toMatchObject({ to: 'owner@example.com', from: 'hello@whereyatpothole.org', text: expect.stringContaining(says) })
   }
 })
 
