@@ -42,9 +42,8 @@ export const about: Page = {
       el('div', { class: 'card gold' }, el('h2', {}, said.machines), el('div', { class: 'list' }, ...said.steps.map(step)))),
     el('section', { class: 'in two' },
       el('div', { class: 'stack list' }, el('h2', {}, said.questions),
-        el('div', { class: 'stack asks' }, ...said.how.map(([question, answer]) => fold(question!, text(answer!)))),
-        text(said.community, 'sm')),
-      el('div', { class: 'card' }, ...titled(said.hello), link(`mailto:${said.hello[2]}`, said.hello[2]!), text(said.pothole, 'sm'))),
+        el('div', { class: 'stack asks' }, ...said.how.map(([question, answer]) => fold(question!, text(answer!))))),
+      el('div', { class: 'card' }, ...titled(said.hello), link(`mailto:${said.hello[2]}`, said.hello[2]!), text(said.pothole, 'sm'), text(said.community, 'sm'))),
   ],
   body: () => [],
 }
