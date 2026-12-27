@@ -4,9 +4,6 @@ import streetNotes from '../data/streets.json' with { type: 'json' }
 import { lastDay } from '../src/data.ts'
 import { distance } from '../src/search.ts'
 
-/** Blocks the owner looked up by hand, by request number. */
-const ANSWERS: Record<string, string> = places
-
 export type Row = Partial<Record<(typeof FIELDS)[number], string>>
 export type StreetRow = Partial<Record<'centerlineid' | 'fullnameabv' | 'fromleft' | 'toleft' | 'fromright' | 'toright', string>> & {
   the_geom?: { coordinates: Point[][] }
@@ -200,21 +197,17 @@ function locate(address: string | undefined, own: Point | null, streets: Streets
   const parts = text.replace(/^& /, '').split(' & ')
   const real = parts.flatMap((name) => known(name, streets) ?? [])
   const lines = (name: string) => pieces.filter((piece) => piece.name === name).map(({ line }) => line)
-  // A street renamed in part may no longer reach the corner.
-  const nearest = () => own && (real.map((name) => blockPin(NaN, name, own, streets)).find(Boolean) ?? null)
   if (parts.length === 2 && real.length === 2) {
     // The city's point is used only right at the corner. Farther off, or for an address looked up by hand, it can be someone's house.
     const near = cityText && own && real.every((name) => lines(name).some((line) => metersTo(line, own) <= 30))
-    const point = near ? own : crossing(lines(real[0]!), lines(real[1]!)) ?? nearest()
+    // A street renamed in part may no longer reach the corner.
+    const point = near ? own : crossing(lines(real[0]!), lines(real[1]!)) ?? (own && (real.map((name) => blockPin(NaN, name, own, streets)).find(Boolean) ?? null))
     return { place: real.map((name) => names.get(name)!).sort().join(' at '), kind: 'intersection' as const, point }
   }
   // Only a street, with no pin. One that starts with "&" often comes from the city's system, not from the person, so it says nothing.
   const only = real[0] && !text.startsWith('& ') ? { place: names.get(real[0])!, kind: 'block' as const, point: null } : { place: null, kind: null, point: null }
   return (own && locateByPoint(text, own, streets)) ?? only
 }
-
-/** Two points, 44 meters apart, that 311 uses for a report with no location. The district it adds comes from the point, not the report. */
-const isStandIn = ({ latitude, longitude }: Row) => meters([Number(longitude), Number(latitude)], [-90.04691, 30.03371]) < 50
 
 export function cityPoint({ latitude, longitude }: Row): Point | null {
   const [lat, lon] = [Number(latitude), Number(longitude)]
@@ -224,8 +217,10 @@ export function cityPoint({ latitude, longitude }: Row): Point | null {
 const round = (degrees: number) => Math.round(degrees * 1e5) / 1e5
 
 function toReport(row: Row, streets: Streets, today: string, toWaterBoard: Set<string>): Report {
-  const answer = ANSWERS[row.service_request!]
-  const lost = isStandIn(row)
+  // Blocks the owner looked up by hand, by request number.
+  const answer = (places as Record<string, string>)[row.service_request!]
+  // Two points, 44 meters apart, that 311 uses for a report with no location. The district it adds comes from the point, not the report.
+  const lost = meters([Number(row.longitude), Number(row.latitude)], [-90.04691, 30.03371]) < 50
   const { place, kind, point } = locate(answer ?? row.final_address, lost ? null : cityPoint(row), streets, !answer)
   const label = row.status ?? ''
   const open = row.request_status === 'Pending' || label === 'Reopen'
@@ -275,16 +270,14 @@ export const PROJECT_FIELDS = ['segmentid', 'project_name', 'current_phase', 'st
 export type ProjectRow = Partial<Record<(typeof PROJECT_FIELDS)[number], string>>
 /** A city street project with dates. A date is a day, or a quarter the way the city writes it. */
 export type Project = { name: string; phase: string; start: string; end: string }
-const QUARTER = /^(?:Jan-Mar|Apr-Jun|Jul-Sep|Oct-Dec) \d{4}$/
 const projectDate = (text = '') =>
-  QUARTER.test(text) ? text : text.replace(/^(\d\d)\/(\d\d)\/(\d{4})$/, '$3-$1-$2').match(/^\d{4}-\d\d-\d\d$/)?.[0]
-// The name is the city's own text, so anything like an email or a house number is left out.
-const isProjectName = (name = '') => /^[\w .,&()/#'-]{3,120}$/.test(name) && !/(?<![A-Z\d])\d{2,5} +[A-Z]/i.test(name)
+  /^(?:Jan-Mar|Apr-Jun|Jul-Sep|Oct-Dec) \d{4}$/.test(text) ? text : text.replace(/^(\d\d)\/(\d\d)\/(\d{4})$/, '$3-$1-$2').match(/^\d{4}-\d\d-\d\d$/)?.[0]
 
 /** A project row with nothing private and real dates, or null. */
 export function cleanProject({ project_name, current_phase: phase, startqtr, endqtr }: ProjectRow, today: string): Project | null {
   const [name, start, end] = [project_name?.replace(/\s+/g, ' ').trim(), projectDate(startqtr), projectDate(endqtr)]
-  if (!name || !isProjectName(name) || !start || !end) return null
+  // The name is the city's own text, so anything like an email or a house number is left out.
+  if (!name || !/^[\w .,&()/#'-]{3,120}$/.test(name) || /(?<![A-Z\d])\d{2,5} +[A-Z]/i.test(name) || !start || !end) return null
   // A plan whose end has passed is out of date. Late construction still shows, with the city's own dates.
   return phase === 'Construction' || (phase === 'Planned' && lastDay(end) >= today) ? { name, phase, start, end } : null
 }

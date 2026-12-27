@@ -30,16 +30,13 @@ export const notFound: Page = {
 
 const [, first = '', second = ''] = location.pathname.split('/')
 
+const plain: Record<string, Page> = { '': home, near, scoreboard, why }
 function route(): Page {
-  if (first === '') return home
   if (first === 'search') return results()
-  if (first === 'near') return near
   if (first === 'spot') return spotPage(second)
   if (first === 'report') return results(second)
   if (first === 'area') return areaPage(second) ?? notFound
-  if (first === 'scoreboard') return scoreboard
-  if (first === 'why') return why
-  return notFound
+  return Object.hasOwn(plain, first) ? plain[first]! : notFound
 }
 
 const nav = (path: string, text: string) =>

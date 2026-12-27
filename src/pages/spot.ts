@@ -22,6 +22,12 @@ const month = (date: string) => new Date(date).toLocaleDateString('en-US', { mon
 const madeOn = (report: Report) => (isAncient(report) ? words.spot.earlier : month(report.created))
 const shortId = ({ id }: Report) => `#${id.split('-').at(-1)}`
 
+const list = (...parts: (string | false | null | 0)[]) => parts.filter(Boolean).join(', ')
+
+/** When the city closed it. Some only say "Closed", so the page says there is no reason to show. */
+const closing = ({ detail, closed }: Report) =>
+  detail === 'Closed' ? list(closed && month(closed), words.spot.noReason) : fill(words.spot.closed, { month: closed ? month(closed) : '' }).trim()
+
 /** The project to watch: the first one still to end, or else the last that should have. */
 function projectHere({ place }: Spot, { projects = [], checkedAt }: City) {
   const here = projects.filter(({ places }) => places.includes(place!)).sort((a, b) => lastDay(a.end).localeCompare(lastDay(b.end)))
@@ -70,7 +76,7 @@ function tracker(lead: Report, asOf: string, summary: Summary, project: Project)
       !ancient && tiles(number(days)), el('strong', {}, label)),
     el('ol', {},
       stop('done', words.track.reported, madeOn(lead)),
-      stop(open ? ageKind(days) : closedKind(status), detail, updated ? fill(words.track.updated, { month: month(updated) }) : closed ? month(closed) : ''),
+      stop(open ? ageKind(days) : closedKind(status), detail, !open ? closing(lead) : updated ? fill(words.track.updated, { month: month(updated) }) : ''),
       sent && stop('next', words.track.resolved, words.track.stops),
       open && (project ? stop('next', words.track.project, fill(project.late ? words.track.wasDue : words.track.due, { month: project.due }))
         : stop('next', words.track.resolved, usually(district, summary)))),
@@ -80,11 +86,16 @@ function tracker(lead: Report, asOf: string, summary: Summary, project: Project)
 
 const line = (text: string, answer: Node | string) => el('li', {}, el('span', {}, text), el('span', {}, answer))
 
-/** Every report here, newest first, each with where it stands now. */
-const allReports = ({ reports, lead }: Spot) =>
-  fold(fill(words.spot.all, { count: reports.length }),
+/** The city's status words and how many reports have each, like "Closed: 2 Duplicate Request, 1 Resolved. " */
+const statuses = (text: string, reports: Report[]) => reports.length > 0 && fill(text, { list: list(...[...Map.groupBy(reports, ({ detail }) => detail)]
+  .map(([detail, { length }]) => `${number(length)} ${detail === 'Closed' ? words.spot.noReason : detail}`)) })
+
+/** Every status here, without a tap. It opens to each report, newest first. */
+const allReports = ({ reports, open, lead }: Spot) =>
+  fold(el('span', {}, fill(words.spot.all, { count: reports.length }), el('br'), el('span', { class: 'sm' },
+    statuses(words.spot.openNow, open), statuses(words.spot.closedAs, reports.filter(({ status }) => status !== 'open')))),
     el('ul', {}, ...reports.map((report) =>
-      line(`${report.detail}, ${report.closed ? month(report.closed) : fill(words.spot.made, { month: madeOn(report) })}`, cityPage(report.id, shortId(report))))),
+      line(list(report.detail, report.status !== 'open' && closing(report), !report.closed && fill(words.spot.made, { month: madeOn(report) })), cityPage(report.id, shortId(report))))),
     lead.kind === 'block' && el('p', { class: 'sm' }, words.spot.block))
 
 function aboutProject({ name, phase, start, end }: NonNullable<Project>, checkedAt: string) {
@@ -115,7 +126,7 @@ export function view(spot: Spot, city: City, summary: Summary, report?: Report) 
     el('div', { class: 'stack' },
       el('h1', {}, spotName(spot)),
       report && report !== lead && el('p', { class: 'sm' },
-        `${shortId(report)}: ${report.detail}. ${open.length ? words.spot.stillOpen : words.spot.noneOpen}`),
+        `${shortId(report)}: ${list(report.detail, closing(report))}. ${open.length ? words.spot.stillOpen : words.spot.noneOpen}`),
       tracker(lead, asOf, summary, project),
       other && el('p', { class: 'sm' }, other.status === 'open' ? words.spot.alsoOpen : fill(other.agency ? words.spot.alsoWater : words.spot.alsoSent, { month: month(other.closed ?? other.created) })),
       !isCounted(lead) && el('p', { class: 'sm' }, words.spot.older),
