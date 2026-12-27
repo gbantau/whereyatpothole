@@ -9,12 +9,12 @@
   "scripts": {
     "sample": "mkdir -p public/data && cp tests/fixtures/reports.json tests/fixtures/history.json tests/fixtures/summary.json public/data/",
     "dev": "npm run sample && vite",
-    "banned": "! git grep --untracked -nP 'innerHTML|outerHTML|insertAdjacentHTML|document\\.write|\\beval\\(|new Function|(?i:<script)(?![^>]*\\ssrc=)|\\sstyle=|\\son[a-z]+=' -- src pipeline scripts public index.html",
+    "banned": "! git grep --untracked -nP 'innerHTML|outerHTML|insertAdjacentHTML|document\\.write|\\beval\\(|new Function|(?i:<script)(?![^>]*\\ssrc=)|\\sstyle=|\\son[a-z]+=' -- src beta pipeline scripts public index.html",
     "data": "rm -rf public/data && node pipeline/run.ts",
     "owner": "node --disable-warning=ExperimentalWarning scripts/owner/serve.ts",
     "size": "node scripts/size.ts",
     "test": "vitest run",
-    "test:e2e": "npm run sample && vite build && playwright test",
+    "test:e2e": "npm run sample && VITE_BETA=browser-tests vite build && playwright test",
     "check": "tsc && npm run banned && npm test && npm run size"
   },
   "devDependencies": {

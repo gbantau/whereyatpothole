@@ -2,7 +2,7 @@
 import { cityPoint, meters } from '../../pipeline/clean.ts'
 import { current, type Spot } from '../data.ts'
 import { el, fill, link, out, tiles, words } from '../dom.ts'
-import { REPORT_URL, board, goSearch, keyedMap, listTitle, message, searchForm, spotList } from '../parts.ts'
+import { REPORT_URL, areaButtons, board, goSearch, keyedMap, listTitle, message, searchForm, spotList } from '../parts.ts'
 import { search, suggest } from '../search.ts'
 import type { Page } from '../main.ts'
 import { scoreCard } from './score.ts'
@@ -17,8 +17,7 @@ const front = el('section', { class: 'in split' }, el('div', { class: 'stack' },
 export const home: Page = {
   top: [front],
   reports: 'recent',
-  counts: true,
-  body: ({ counted, asOf }, summary, counts) => {
+  body: ({ counted, asOf }, summary) => {
     const title = el('h2', { 'aria-live': 'polite' })
     const { map, note, list, chips } = board(current(counted, asOf), current(counted, asOf, false), 5, (shown) => {
       title.textContent = listTitle(shown)
@@ -28,12 +27,10 @@ export const home: Page = {
       el('p', { class: 'sm' }, words.home.since),
     )
     front.append(chips, el('div', { class: 'stack' },
-      scoreCard(counts),
+      scoreCard(summary),
       title, list, note,
-      el('nav', { class: 'areas', 'aria-label': words.home.areas }, ...Object.entries(words.areas.names).map(([letter, name]) =>
-        link(`/area/${letter.toLowerCase()}`, name.split(', ').slice(0, 2).join(', ')))),
       link('/why', words.home.meet),
-    ), map)
+    ), map, areaButtons())
     return []
   },
 }

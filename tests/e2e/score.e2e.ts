@@ -3,39 +3,28 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from './site.ts'
 import type { Page } from '@playwright/test'
 
-const counts = JSON.parse(readFileSync('data/city-counts.json', 'utf8')) as { potholesFilled: object[] }
+const goal = JSON.parse(readFileSync('data/city-counts.json', 'utf8')).weeklyGoals.at(-1)
 const summary = JSON.parse(readFileSync('tests/fixtures/summary.json', 'utf8'))
-const cityReports = async (page: Page, filled: number, through: string, today = '2027-01-18') => {
-  const from = new Date(Date.parse(through) - 6 * 86_400_000).toISOString().slice(0, 10)
-  const week = { from, through, filled, published: through, source: 'https://example.org/count' }
-  await page.route('**/assets/city-counts*.json', (route) =>
-    route.fulfill({ json: { ...counts, potholesFilled: [...counts.potholesFilled, week] } }),
-  )
-  await page.clock.setFixedTime(`${today}T18:00:00Z`)
-}
 const tally = (page: Page) => page.locator('.tally')
-const JUDGING = /over!|to go|brass band|on the nose|The goal is/
-const GOLD = 'rgb(245, 184, 46)'
+const show = (page: Page, change: object) => page.route('**/data/summary.json', (route) => route.fulfill({ json: { ...summary, ...change } }))
 
-test('the front page shows the goal and one count, with its dates', async ({ page }) => {
-  await page.goto('/')
-  await expect(page.getByRole('heading', { name: "The city's goal: fill 1,500 potholes a week" })).toBeVisible()
-  await expect(tally(page)).toHaveCount(1)
-  await expect(tally(page)).toContainText('600 filled a week, on average')
-  await expect(page.locator('.navy').first()).toContainText('As of September 10, the city\'s last total.')
-  await expect(page.getByRole('img', { name: '600 a week is 40% of the goal' })).toBeVisible()
-  await expect(page.locator('main')).not.toContainText('No 2026 count')
-  const gap = await tally(page).evaluate((row) =>
-    row.querySelector('strong')!.getBoundingClientRect().left - row.querySelector('.tiles')!.getBoundingClientRect().right)
-  expect(gap).toBeGreaterThan(0)
-})
+for (const [before, words] of [[309, 'Up from 309 in the 90 days before.'], [1500, 'Down from 1,500 in the 90 days before.'], [414, 'Same as the 90 days before.']] as const) {
+  test(`S1: the front page shows places resolved, from 311 alone, after ${before} before`, async ({ page }) => {
+    await show(page, { city: { ...summary.city, fixed: 414, fixedBefore: before } })
+    await page.goto('/')
+    await expect(tally(page)).toHaveCount(1)
+    await expect(tally(page)).toContainText('414 locations resolved in the last 90 days')
+    await expect(page.locator('.card.navy')).toContainText(`${words} The city's 311 data, through December 23.`)
+    await expect(page.locator('main')).not.toContainText(/1,500 potholes|filled/)
+    const gap = await tally(page).evaluate((row) =>
+      row.querySelector('strong')!.getBoundingClientRect().left - row.querySelector('.tiles')!.getBoundingClientRect().right)
+    expect(gap).toBeGreaterThan(0)
+  })
+}
 
-test('the Scoreboard shows the goal, the city count with its date and source, and five numbers from 311', async ({ page }) => {
+test('the Scoreboard shows five numbers from 311, with their date and source', async ({ page }) => {
   await page.goto('/scoreboard')
-  await expect(page.getByRole('heading', { level: 1, name: "The city's goal: fill 1,500 potholes a week" })).toBeVisible()
-  await expect(page.locator('.goal')).toContainText('About 600 · city count, September 10')
-  await expect(page.getByRole('link', { name: 'city count, September 10' })).toHaveAttribute('href', /govdelivery\.com/)
-  await expect(page.getByRole('img', { name: '600 a week is 40% of the goal' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Scoreboard' })).toBeAttached()
   const { city } = summary.byReport
   // Two reports are old enough to judge, and neither was fixed.
   for (const [i, text] of [`${city.open} open reports`, `${city.made} new in Dec`, `${city.fixed} resolved in Dec`,
@@ -43,6 +32,12 @@ test('the Scoreboard shows the goal, the city count with its date and source, an
     await expect(tally(page).nth(i)).toContainText(text)
   await expect(page.getByRole('link', { name: "Source: the city's 311 data" }).first()).toHaveAttribute('href', 'https://data.nola.gov/d/2jgv-pqrq')
   await expect(page.locator('.board .sm')).toContainText(/Source: the city's 311 data .* as of December 23/)
+})
+
+test('the Scoreboard says so when our data does not load', async ({ page }) => {
+  await page.route('**/data/summary.json', (route) => route.abort())
+  await page.goto('/scoreboard')
+  await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible()
 })
 
 test('90 days reads as one in so many', async ({ page }) => {
@@ -114,42 +109,6 @@ test('the chart shows before scrolling in a small laptop window', async ({ page 
   expect(plot.y + plot.height).toBeLessThan(597)
 })
 
-for (const [filled, words] of [
-  [675, "675 filled. The goal is 1,500. Next week's a new week."],
-  [1300, '1,300 filled. 200 to go.'],
-  [1500, '1,500 on the nose.'],
-  [0, '0 filled.'],
-] as const) {
-  test(`a week of ${filled} says so, with its dates and source`, async ({ page }) => {
-    await cityReports(page, filled, '2027-01-16')
-    await page.goto('/scoreboard')
-    await expect(page.locator('.cheer')).toContainText(words)
-    await expect(page.locator('.goal')).toContainText(`${filled.toLocaleString('en-US')} · city count, January 16`)
-    await expect(page.getByRole('link', { name: 'city count' })).toHaveAttribute('href', 'https://example.org/count')
-    await expect(page.locator('.board')).not.toHaveCSS('background-color', GOLD)
-    await expect(page.locator('main')).not.toContainText('No 2027 count')
-  })
-}
-
-test('a beaten goal turns the score gold', async ({ page }) => {
-  await cityReports(page, 1800, '2027-01-16')
-  await page.goto('/')
-  await expect(page.locator('.card.gold')).toContainText("1,800 filled. That's 300 over! Somebody cue the brass band.")
-  await expect(page.locator('.card.gold')).toHaveCSS('background-color', GOLD)
-  await expect(tally(page).first()).toContainText("filled January 10 to January 16, by the city's count")
-  await expect(page.locator('.card.gold')).not.toContainText('last total')
-  await page.goto('/scoreboard')
-  await expect(page.locator('.board.gold')).toHaveCSS('background-color', GOLD)
-})
-
-test('S2: a week more than 14 days old gives way to the average, and nothing says behind, met or beat', async ({ page }) => {
-  await cityReports(page, 1800, '2027-01-03')
-  await page.goto('/scoreboard')
-  await expect(page.locator('.goal')).toContainText('About 600 · city count, September 10, 2026')
-  await expect(page.locator('main')).not.toContainText(JUDGING)
-  await expect(page.locator('main')).not.toContainText('No 2027 count')
-})
-
 test('a weekly number that ends in exactly a half rounds up', async ({ page }) => {
   // 1,159 fixed in 266 days is 30.5 a week.
   const half = { ...summary, asOf: '2026-12-20', sinceGoal: { from: '2026-03-30', fixed: 1159 } }
@@ -163,10 +122,7 @@ for (const day of ['2026-12-31', '2027-01-01', '2027-01-05']) {
     await page.clock.setFixedTime(`${day}T18:00:00Z`)
     for (const path of ['/', '/scoreboard']) {
       await page.goto(path)
-      await expect(page.locator('main')).toContainText(day < '2027' ? /September 10(?!, 2026)/ : 'September 10, 2026')
-      await expect(page.locator('.cheer')).toHaveText(day < '2027' ? [] : ['No 2027 count yet'])
-      await expect(page.locator('main')).not.toContainText(JUDGING)
-      if (path === '/') await expect(tally(page)).toContainText(day < '2027' ? '600 filled a week, on average' : '600 filled a week in 2026, on average')
+      await expect(page.locator('main')).toContainText(day < '2027' ? /December 23(?!, 2026)/ : 'December 23, 2026')
     }
     // The data still ends in December, so the month and quarter do too.
     await expect(tally(page).nth(1)).toContainText('new in Dec')
@@ -179,10 +135,10 @@ for (const day of ['2026-12-31', '2027-01-01', '2027-01-05']) {
 test('how we got these numbers opens to the arithmetic', async ({ page }) => {
   await page.goto('/scoreboard')
   await page.getByText('How we got these numbers').click()
-  await expect(page.getByText('19,092 potholes filled in 2026 as of September 10. We count about 14,100 of them, over 23.6 weeks. We leave out about 5,000 filled before the goal began.')).toBeVisible()
+  await expect(page.getByText(`The city's goal: fill ${goal.potholes.toLocaleString('en-US')} potholes a week, set March 30. 311 counts reports, not potholes filled, so we can't say if it's met.`)).toBeVisible()
   await expect(page.locator('details')).toContainText('Of the reports made since 2023, 3 were closed, 2 of them as Resolved.')
   await expect(page.locator('details')).toContainText('Still open: 1. Resolved since March 30: 0.')
-  await expect(page.locator('details').getByRole('link', { name: 'Fox 8' })).toHaveAttribute('href', /fox8live/)
+  await expect(page.locator('details').getByRole('link', { name: 'Source' })).toHaveAttribute('href', goal.source)
 })
 
 test('the Why page has the story, a credit for every photo, and no embeds', async ({ page }) => {

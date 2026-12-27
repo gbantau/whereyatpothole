@@ -157,6 +157,6 @@ export const spotPage = (name: string): Page => ({
     const spot = data.spots.find(({ path }) => path === `/spot/${name}`)
     if (spot) return [view(spot, data, summary)]
     setTitle(words.results.none)
-    return [message(words.results.none, el('p', {}, words.spot.none), out(REPORT_URL, words.nav.report, 'btn'), link('/', words.report.byStreet, 'btn line'))]
+    return [message(words.results.none, searchForm(), el('p', {}, words.spot.none), out(REPORT_URL, words.nav.report, 'btn'))]
   },
 })

@@ -17,7 +17,7 @@ The city already has a map of street work. What I have not found is an independe
 | How many repairs the machines will deliver in 2027 | Fox 8 asked; its story carried no answer | [Fox 8, December 22](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/) |
 | City infrastructure map | Live since summer 2026, searchable by address, covers several agencies | [GNO, Inc.](https://gnoinc.org/news/gno-inc-sunday-night-highlight-new-orleans-launches-infrastructure-map/) |
 
-The published target is weekly, not annual. The machines repave blocks rather than fill single holes, so the tracker needs two counters: potholes filled and blocks repaved.
+The published target is weekly, not annual. The machines repave blocks rather than fill single holes, so blocks repaved would need its own count. 311 has neither, so the site shows what 311 does have: places and reports resolved.
 
 ## Who it serves
 
@@ -86,7 +86,7 @@ Every waiting place's page also links to the city's map of planned street work. 
 
 **3. Check the score (Renee, Tony)**
 
-1. Sees the goal and one number beside it, potholes filled a week by the city's count, with its date.
+1. Sees how many places were resolved in the last 90 days, whether that is up or down, and the date.
 2. Opens Scoreboard for what is open, how long it has waited, each quarter and each district.
 3. Unfolds "How we got these numbers".
 
@@ -127,7 +127,7 @@ The owner chose this on December 26, 2026. The map, "Near me", the area pages, S
 
 ### Home
 
-Search first. Then the number of locations waiting, with "Near me" beside it, the color buttons, and the map. The color buttons are the key and the filter: one tap shows only that color, and a second tap brings all back. Each says how many places it has, on the map or not, so they add up to the number waiting. "Not on the map" opens a list of the places it can't show, including reports with no place we can name, each with its status and 311 number. After the map: the score (the goal and potholes filled a week, nothing else), the five longest waits with "See all", links to the five areas, and a way into the Why page. "See all" says how many of its places are Resolved.
+Search first. Then the number of locations waiting, with "Near me" beside it, the color buttons, and the map. The color buttons are the key and the filter: one tap shows only that color, and a second tap brings all back. Each says how many places it has, on the map or not, so they add up to the number waiting. "Not on the map" opens a list of the places it can't show, including reports with no place we can name, each with its status and 311 number. After the map: the score (places resolved in the last 90 days, against the 90 days before), the five longest waits with "See all", and a way into the Why page. "See all" says how many of its places are Resolved.
 
 ### The dots
 
@@ -143,6 +143,12 @@ Search first. Then the number of locations waiting, with "Near me" beside it, th
 Blue and gray places, and places resolved more than a year ago, show in search and on their own pages, not on the home or area maps. Words always say the same thing as the color.
 
 Every map has a key to its colors, always in view with it: on the map on a wide screen, and right above it on a phone. On the home and area pages the key is the color buttons. Blue and gray are in the key only when the map has them.
+
+### District buttons
+
+The home and area maps have five buttons, "District A" to "District E", each with its best known neighborhoods under it. On a wide screen they sit at the bottom of the map, and on a phone right below it. On an area page the one you are on is marked.
+
+With large text, a wide screen gets the phone's one column, so nothing covers the map.
 
 ### Street page
 
@@ -168,11 +174,11 @@ The matching places as a list, with their map. A misspelled street suggests clos
 
 ### Scoreboard
 
-The goal and the city's count on one line, five numbers from 311, then the quarters, the waits, the city's status and the districts. The chart shows before scrolling on a laptop. Potholes filled, reports or places resolved, and blocks repaved are never added together.
+Five numbers from 311, then the quarters, the waits, the city's status and the districts. The chart shows before scrolling on a laptop. Potholes filled, reports or places resolved, and blocks repaved are never added together.
 
 | Number | How it is worked out | Source |
 | --- | --- | --- |
-| Potholes filled a week | The city's newest 2026 total, minus what it filled before March 30, divided by the weeks from March 30 to the count's date. Rounded to the nearest 10 | City's published count |
+| Locations resolved in the last 90 days (front page) | Places with a report resolved in the 90 days to the newest data, against the 90 days before | 311 |
 | Places resolved a week (Scoreboard, in "How we got these numbers") | Places with a report resolved since March 30, divided by the weeks to the newest data | 311 |
 | Open reports | Every pothole report made from 2023 on that is still open. By how long it has waited: 30 days or less, more than 30 days, more than a year. By city status: Pending, Inspected, other | 311 |
 | New this month, resolved this month | Reports made, and reports closed as Resolved, since the 1st of the newest data's month | 311 |
@@ -182,9 +188,7 @@ The goal and the city's count on one line, five numbers from 311, then the quart
 | By district | Open, new, resolved and typical wait for each council district, in the usual order, never ranked. A few reports list no district | 311 |
 | Blocks repaved (on Why?) | "No city count yet" until the city publishes one | City |
 
-- **When the city shares a weekly count** no more than 14 days old, it replaces the average, with the words in [content.md](content.md). A week over 1,500 turns the score gold.
-- **On January 1** the score says "No 2027 count yet", gives the date of the last city count, and labels the average as 2026's.
-- There is no year goal. The city set a weekly one.
+- **The city's goal of 1,500 a week is not measured.** 311 counts reports, not potholes filled, and the owner doesn't want the city's own claimed totals on the site. "How we got these numbers" states the goal, links to it and says why.
 - "How we got these numbers" is folded, in plain words.
 - Corrections are listed at the bottom, or "none so far".
 
@@ -198,9 +202,6 @@ The rule for every failure is the same: show the last good data, say how old it 
 
 | Situation | What the site does |
 | --- | --- |
-| City beats the weekly goal | The score turns gold and shows "300 over" |
-| City reports zero | Shows 0, only when a source says zero |
-| No new count from the city | Shows the average so far and the date of the last count |
 | City corrects a past number | Updates it and notes the old figure on Scoreboard |
 | 311 feed is down or empty | Keeps yesterday’s map with a dated notice |
 | Feed changes format or drops many rows | Holds the update and alerts the site owner |
@@ -255,7 +256,7 @@ Letters are Outfit. Tiles are Barlow Semi Condensed. Both are hosted on our site
 
 ## Security and privacy
 
-No logins, no forms, no database and no personal data. The full plan is in [security.md](security.md).
+The public site has no logins, forms, database or personal data. The beta has one form, for testers' notes. The full plan is in [security.md](security.md).
 
 ## Running it as a public service
 
@@ -290,7 +291,7 @@ The MVP needs no partners, outreach or city approval process. It uses public dat
 | --- | --- | --- |
 | Pothole map | Built on the 311 dataset, which is public domain | Shows reports, not every pothole |
 | Repair status | 311 outcomes only | A crew may fix a hole nobody reported |
-| Goal counter | Reported potholes resolved from 311, plus published city totals entered by hand with a source | No exact daily count of potholes filled |
+| Score | Places and reports resolved, from 311 | No count of potholes filled, so the city's goal can't be measured |
 | Report button | Opens the city’s 311 form | The resident finishes the report there |
 
 **Launch version:** use 311 data only. It can show a daily count of reported potholes resolved. In 2026 through December 23 that was 1,413 reports of any age, or 1,047 counting only those made from 2023 on, as the site does. Show it on Scoreboard, never as progress toward the goal, because one report can cover several potholes and crews also fill unreported ones.
@@ -311,7 +312,7 @@ After launch, in this order:
 
 ## Open questions
 
-- [ ] Will the city keep the 1,500 goal in 2027? It has not been seen confirming it. A new goal is a one-line change in `data/city-counts.json`, with its start date.
+- [ ] Will the city keep the 1,500 goal in 2027? It has not been seen confirming it. A new goal is one more entry in `data/city-counts.json`, with its start date and source. Keep the first entry: counts "since the goal began" start from it.
 
 ## Sources
 

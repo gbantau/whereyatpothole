@@ -27,7 +27,8 @@ export type Spot = {
 
 /** A missing file comes back as a web page, so anything that isn't our data counts as failed. */
 export async function load<T>(file: 'summary' | 'reports' | 'history'): Promise<T> {
-  const data = await (await fetch(`/data/${file}.json`, { signal: AbortSignal.timeout(15_000) })).json()
+  const response = await fetch(`/data/${file}.json`, { signal: AbortSignal.timeout(15_000) })
+  const data = await response.json()
   if (data?.schema !== 1) throw new Error('not our data')
   return data
 }

@@ -88,10 +88,16 @@ const CHIPS = ['new', 'mid', 'old', 'fix'] as const
 /** A map and what its colors mean, for a page without color buttons. Blue and gray are there only if the map has them. */
 export const keyedMap = (...about: Parameters<typeof mapBox>) => [
   el('ul', { class: 'legend key', 'aria-label': words.map.key }, ...([...CHIPS, 'sent', 'other'] as const)
-    .filter((kind, i) => i < CHIPS.length || about[0].some((spot) => spot.kind === kind))
+    .filter((kind, i) => i < CHIPS.length || about[0].some((spot) => spot.kind === kind && spot.point))
     .map((kind) => el('li', {}, dot(kind), kind === 'fix' ? words.track.resolved : words.kinds[kind]))),
   mapBox(...about),
 ]
+
+/** The five council districts, at the bottom of the map. */
+export const areaButtons = (here?: string) =>
+  el('nav', { class: 'areas', 'aria-label': words.home.areas }, ...Object.entries(words.areas.names).sort().map(([letter, name]) =>
+    el('a', { href: `/area/${letter.toLowerCase()}`, ...(letter === here && { 'aria-current': 'page' }) },
+      el('small', {}, fill(words.areas.district, { letter })), ' ', name.split(', ').slice(0, 2).join(', '))))
 
 /** How many places the map can't show, and a pop-up that lists them. */
 function offMap(spots: Spot[]) {

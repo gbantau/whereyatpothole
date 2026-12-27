@@ -12,7 +12,7 @@
 }
 :root { --navy: #14213d; --blue: #17408b; --gold: #f5b82e; --orange: #ee5a1c; --purple: #6a3590; --green: #1c7a4b; --page: #f4f5f1; --gray: #d6d7d0; --soft: #4c5870; }
 * { box-sizing: border-box; min-width: 0; }
-body { margin: 0; background: var(--page); color: var(--navy); font: 1rem/1.4 Outfit, 'Helvetica Neue', Arial, sans-serif; overflow-wrap: anywhere; }
+body { container-type: inline-size; margin: 0; background: var(--page); color: var(--navy); font: 1rem/1.4 Outfit, 'Helvetica Neue', Arial, sans-serif; overflow-wrap: anywhere; }
 h1, h2, h3, p, ul, ol, figure { margin: 0; }
 h1 { font-size: 1.5rem; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
 h2 { font-size: 1.25rem; line-height: 1.15; font-weight: 800; text-wrap: balance; }
@@ -81,8 +81,10 @@ dialog { width: min(620px, 92vw); max-height: 85vh; padding: 0 20px 20px; border
 dialog::backdrop { background: #14213d99; }
 dialog .head { position: sticky; top: 0; padding-block: 16px; background: inherit; }
 .split > .map.off { height: auto; border-radius: 16px; padding: 24px; background: #fff; }
-.areas { display: flex; flex-wrap: wrap; gap: 0 18px; }
-.areas a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
+.areas { display: flex; flex-wrap: wrap; gap: 4px; }
+.areas a { display: grid; flex: 1 1 auto; align-content: center; min-height: 44px; padding: 4px 10px; border-radius: 8px; background: #fff; color: inherit; font-size: 0.875rem; line-height: 1.15; text-align: center; text-decoration: none; }
+.areas small { font-weight: 500; }
+.areas [aria-current] { background: var(--navy); color: #fff; }
 
 .photos { position: relative; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; }
 .photos > * { flex: 0 0 78%; scroll-snap-align: start; }
@@ -95,7 +97,7 @@ dialog .head { position: sticky; top: 0; padding-block: 16px; background: inheri
 .big { font-size: 1.6rem; line-height: 1.05; font-weight: 800; }
 .card .btn { justify-self: start; }
 .dk, .navy { background: var(--navy); color: #fff; }
-.lt, .gold .bar { background: #fff; }
+.lt { background: #fff; }
 .purple { background: var(--purple); color: #fff; }
 .gold { background: var(--gold); }
 .sm a, .navy .sm, .gold .sm, .navy a:not(.btn), .gold a:not(.btn) { color: inherit; }
@@ -116,20 +118,15 @@ body:has(.track) .top .btn { display: none; }
 .tally { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 1.25rem; line-height: 1.2; }
 .card .tally { gap: 12px; font-size: 1.05rem; }
 .tally strong { flex: 1 1 6em; max-width: 13em; text-wrap: balance; }
-.bar { height: 20px; margin-top: -6px; border-radius: 10px; background: #46536f; overflow: hidden; }
-.bar i { display: block; height: 100%; }
-.gold .bar i { background: var(--navy); }
 .ages { display: flex; gap: 2px; height: 7px; margin-top: 6px; }
 .stat strong { overflow-wrap: normal; }
 .dot.made, i.made { background: var(--gray); }
 i.pending, i.inspected, i.other { background: var(--soft); }
 .board { display: grid; gap: 10px; padding: 10px 18px 12px; }
-.board h1 { font-size: 1rem; letter-spacing: 0; line-height: 1.4; }
-.goal .bar { height: 14px; margin: 0; }
 .nums { display: grid; grid-template-columns: 1.3fr 1fr 1.1fr; gap: 12px; }
 .nums .tally { display: grid; align-content: start; gap: 4px; font-size: clamp(0.9rem, 1.9vw, 1rem); overflow-wrap: normal; }
 .nums .tiles { --tile: clamp(26px, 4.4vw, 34px); }
-.panels, .panel, .goal, figure { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 8px; }
+.panels, .panel, figure { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 8px; }
 .panel { padding: 12px 18px 16px; background: #fff; overflow-x: auto; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.9rem; }
 .legend li { display: flex; align-items: center; gap: 6px; }
@@ -171,8 +168,8 @@ footer { padding-block: 0 28px; }
   .plot { --high: 12.8em; --least: 12.5%; }
   .nums { grid-template-columns: 1.3fr 1fr 1.1fr 1fr 1.1fr; }
 }
-@media (min-width: 800px) {
-  .goal { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; }
+/* Wide enough for a panel beside the map, at the reader's own text size. Large text gets the phone's one column. */
+@container (min-width: 49rem) {
   .panels { grid-template-columns: minmax(0, 1fr) clamp(205px, 28vw - 20px, 390px); }
   h1 { font-size: 1.75rem; }
   .logo .tiles { display: flex; }
@@ -182,7 +179,10 @@ footer { padding-block: 0 28px; }
   .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .photos > * { flex: 1; }
   main .split { align-items: start; grid-template: auto 1fr / min(25rem, 47vw) minmax(0, 1fr); max-width: none; padding-block: 0; padding-right: 0; }
+  .split > * { grid-column: 1; }
   .split > .stack:first-child { padding-top: 16px; }
   .split:not(:has(> .off)) > .key { position: sticky; z-index: 1; top: 62px; grid-area: 1 / 2 / 3; place-self: start; margin: 10px 52px 0 10px; padding: var(--pad, 8px 12px); border-radius: 10px; background: #fff; box-shadow: 0 1px 4px #14213d55; }
   .split > .map { position: sticky; top: 52px; grid-area: 1 / 2 / 3; height: calc(100vh - 52px); border-radius: 0; }
+  .split:not(:has(> .off)) > .areas { position: sticky; z-index: 1; bottom: 48px; grid-area: 1 / 2 / 3; place-self: end center; margin: 0 10px 48px; }
+  .split > .areas a { padding: 4px 8px; box-shadow: 0 1px 4px #14213d55; }
 }
