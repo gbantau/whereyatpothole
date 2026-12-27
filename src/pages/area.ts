@@ -1,15 +1,15 @@
 // One of the five council districts: how it's doing, then every place that is waiting.
 import { current, niceDate } from '../data.ts'
-import { el, fill, link, number, words } from '../dom.ts'
-import { areaButtons, board, goSearch, listTitle, searchForm } from '../parts.ts'
+import { el, fill, link, words } from '../dom.ts'
+import { areaButtons, board, goSearch, listTitle, searchForm, suggestions } from '../parts.ts'
 import { search } from '../search.ts'
 import type { Page } from '../main.ts'
 import { findNumber } from './spot.ts'
 
 type District = keyof typeof words.areas.names
 
-const stat = (value: number, label: string, note: string) =>
-  el('div', { class: 'card stat' }, el('strong', { class: 'big' }, number(value)), el('strong', {}, label), el('span', { class: 'sm' }, note))
+const stat = (value: number | string, label: string, note: string) =>
+  el('div', { class: 'card stat' }, el('strong', { class: 'big' }, value.toLocaleString('en-US')), el('strong', {}, label), el('span', { class: 'sm' }, note))
 
 const trend = (now: number, before: number) =>
   fill(words.areas[now > before ? 'up' : now < before ? 'down' : 'same'], { count: before })
@@ -31,7 +31,7 @@ export function areaPage(letter: string): Page | undefined {
         title.textContent = !query ? listTitle(shown)
           : shown.length ? fill(shown.length === 1 ? words.results.one : words.results.count, { query, count: shown.length })
           : found.length ? words.results.hidden : words.areas.none
-        if (query && !found.length) list.append(link(`/search#q=${encodeURIComponent(query)}`, words.areas.city, 'btn line'))
+        if (query && !found.length) list.append(...suggestions(query, spots), link(`/search#q=${encodeURIComponent(query)}`, words.areas.city, 'btn line'))
       })
       const find = (typed: string) => {
         // A 311 number can be from anywhere in the city.
@@ -50,7 +50,7 @@ export function areaPage(letter: string): Page | undefined {
               stat(waiting, words.track.waiting, fill(words.areas.atGoal, { count: atGoal, date: niceDate(sinceGoal.from) })),
               stat(fixed, words.areas.fixed, trend(fixed, fixedBefore)),
               stat(made, words.areas.reported, trend(made, madeBefore)),
-              stat(typicalWait, words.score.wait, words.areas.waitNote),
+              stat(waiting ? typicalWait : '–', words.score.wait, words.areas[waiting ? 'waitNote' : 'noWait']),
             ),
             searchForm(find, words.search.area),
           ),

@@ -4,11 +4,9 @@ import type { PlacedProject } from '../pipeline/projects.ts'
 import type { Summary } from '../pipeline/summarize.ts'
 
 export type { Report, Summary }
-/** Data saved before December 26, 2026 has no projects. */
 export type Reports = { schema: 1; asOf: string; checkedAt: string; projects?: PlacedProject[]; reports: Report[] }
 /** What a page gets: the reports, the places they are about, and the places our totals count. */
 export type City = Reports & { spots: Spot[]; counted: Spot[] }
-/** The color of a spot's dot. */
 export type Kind = 'new' | 'mid' | 'old' | 'fix' | 'sent' | 'other'
 export type Spot = {
   key: string

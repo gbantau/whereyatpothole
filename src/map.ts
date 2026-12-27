@@ -61,7 +61,7 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, clo
   const map = new MapView({
     container: box,
     style: style(tiles, maxzoom),
-    ...(focus?.point ? { center: focus.point, zoom: 16 } : { bounds: [west, south, east, north], fitBoundsOptions: { padding: room(), maxZoom: 16 } }),
+    ...(!moved && history.state ? history.state : focus?.point ? { center: focus.point, zoom: 16 } : { bounds: [west, south, east, north], fitBoundsOptions: { padding: room(), maxZoom: 16 } }),
     attributionControl: { compact: true, customAttribution: CREDIT },
     cooperativeGestures: true,
     dragRotate: false,
@@ -71,7 +71,10 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, clo
   map.touchZoomRotate.disableRotation()
   map.keyboard.disableRotation()
   map.addControl(new NavigationControl({ showCompass: false }))
-  const tell = () => moved?.(pinned.filter(({ point }) => map.getBounds().contains(point!)))
+  // Going back to a page shows its map as it was left. Not on "Near me", because that would save where someone is.
+  const tell = () => moved
+    ? moved(pinned.filter(({ point }) => map.getBounds().contains(point!)))
+    : history.replaceState({ center: map.getCenter().toArray(), zoom: map.getZoom() }, '')
   map.on('moveend', tell)
   tell()
 

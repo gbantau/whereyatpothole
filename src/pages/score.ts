@@ -21,7 +21,6 @@ export function scoreCard({ city: { fixed, fixedBefore }, asOf }: Summary) {
   )
 }
 
-/** The month of a date, like "Dec". */
 export const monthOf = (date: string, month: 'short' | 'long' = 'short') =>
   new Date(date).toLocaleDateString('en-US', { month, timeZone: 'UTC' })
 
@@ -61,7 +60,6 @@ function chart({ byReport: { quarters, oldFixes } }: Summary) {
   )
 }
 
-/** Puts something at a point on a drawing, in percent from its top left. */
 function at<T extends HTMLElement>(left: number, top: number, node: T) {
   node.style.left = `${left}%`
   node.style.top = `${top}%`
@@ -121,7 +119,6 @@ function trend({ byReport: { backlog, pace: { recent: { made, closed, zero }, si
     el('p', { class: 'sm' }, fill(said.backlogNote, values), out(MACHINES, words.why.newsDate)))
 }
 
-/** A short list, each number with a bar beneath it. */
 function rows(title: string, names: string[][], values: Record<string, number>) {
   const most = Math.max(1, ...Object.values(values))
   return el('div', {}, el('h2', {}, title),

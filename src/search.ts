@@ -12,7 +12,6 @@ const ALIASES: [RegExp, string][] = [
   [/\b6th\b/, 'sixth'], [/\b7th\b/, 'seventh'], [/\b8th\b/, 'eighth'],
   [/\bmlk\b/, 'martin luther king'], [/\bdr (?=martin)/, ''],
   [/\bgen\b/, 'general'], [/\bdegaulle\b/, 'de gaulle'],
-  // Renamed streets.
   [/\bw(est)? robert e lee( blvd| boulevard)?\b/, 'zephyr ct'], [/\b(e(ast)? )?robert e lee\b/, 'allen toussaint'], [/\bjeff(erson)? davis\b/, 'norman c francis'], [/\bcaffin\b/, 'fats domino'], [/\bhaynes?\b/, 'lincoln beach'],
 ]
 
