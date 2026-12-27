@@ -151,8 +151,7 @@ export function missing(query: string) {
 }
 
 export const spotPage = (name: string): Page => ({
-  reports: true,
-  history: true,
+  reports: 'all',
   body: (data, summary) => {
     const spot = data.spots.find(({ path }) => path === `/spot/${name}`)
     if (spot) return [view(spot, data, summary)]
