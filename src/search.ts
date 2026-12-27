@@ -26,7 +26,6 @@ export const normalize = (text: string) =>
     .replace(TYPES, '')
 
 const streetsOf = (place: string) => place.replace(BLOCK, '').split(' at ')
-const blockOf = (place: string) => Number(BLOCK.exec(place)?.[1]?.replace('First', '0') ?? NaN)
 
 export function search(typed: string, spots: Spot[]) {
   const query = typed.replace(/^\s*first block( of)?\s+/i, '0 ')
@@ -44,7 +43,7 @@ export function search(typed: string, spots: Spot[]) {
   })
   // With a house number, show that block if we have it, or else the whole street.
   const hundred = Math.floor(Number(house?.[1]) / 100) * 100
-  const block = found.filter(({ place }) => blockOf(place!) === hundred)
+  const block = found.filter(({ place }) => Number(BLOCK.exec(place!)?.[1]?.replace('First', '0') ?? NaN) === hundred)
   return block.length ? block : found
 }
 

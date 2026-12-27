@@ -18,8 +18,8 @@ for (const [path, days, now, next, step, phone] of [
   ['/spot/1500-block-of-elysian-fields-ave', '283 days with Public Works', 'Pendingupdated Mar 2026', 'Resolved', 'Call 311', '311'],
   ['/spot/800-block-of-teche-st', '993 days with Public Works', 'Reopenupdated Jun 2024', 'Resolvedusually over a year', 'Call Freddie King III District C councilmember, 504-658-1030', '504-658-1030'],
   ['/spot/6000-block-of-bullard-ave', '52 days with Public Works', 'Reviewedupdated Dec 2026', 'Street projectdue Mar 2027', 'Check back in Mar 2027.', null],
-  ['/spot/100-block-of-n-hennessey-st', '94 days with the Sewerage & Water Board', 'Referred to External AgencySep 2026', 'Resolved311 stops tracking', 'Call the water board 504-529-2837', '504-529-2837'],
-  ['/spot/500-block-of-canal-st', '197 days with the property owner', 'Referred to Property OwnerJun 2026', 'Resolved311 stops tracking', 'Call 311', '311'],
+  ['/spot/100-block-of-n-hennessey-st', '94 days with the Sewerage & Water Board', 'Referred to External Agencyclosed Sep 2026', 'Resolved311 stops tracking', 'Call the water board 504-529-2837', '504-529-2837'],
+  ['/spot/500-block-of-canal-st', '197 days with the property owner', 'Referred to Property Ownerclosed Jun 2026', 'Resolved311 stops tracking', 'Call 311', '311'],
 ] as const) {
   test(`${path} shows who has it, three stops and one next step`, async ({ page }) => {
     await page.goto(path)
@@ -97,7 +97,7 @@ test("a street project is in the city's words, and never said to cover this poth
 
 test('a resolved place has two stops, and a way to disagree', async ({ page }) => {
   await page.goto('/spot/2600-block-of-nashville-ave')
-  await expect(stops(page)).toHaveText(['ReportedDec 2026', 'ResolvedDec 2026'])
+  await expect(stops(page)).toHaveText(['ReportedDec 2026', 'Resolvedclosed Dec 2026'])
   // Checked, never opened: it is the city's real form.
   await expect(page.getByRole('link', { name: 'Still a hole? Report it again' })).toHaveAttribute('href', 'https://nola311.org/service-request')
   await expect(page.locator('.tally')).toHaveCount(0)
@@ -105,8 +105,8 @@ test('a resolved place has two stops, and a way to disagree', async ({ page }) =
 })
 
 for (const [id, line, lead] of [
-  ['2026-1000003', '#1000003: Duplicate Request. This one is still open.', '#1000001'],
-  ['2026-1000006', '#1000006: Resolved. This one is still open.', '#1342799'],
+  ['2026-1000003', /#1000003: Duplicate Request, closed \w+\s\d{4}\. This one is still open\./, '#1000001'],
+  ['2026-1000006', /#1000006: Resolved, closed \w+\s\d{4}\. This one is still open\./, '#1342799'],
 ] as const) {
   test(`looking up ${id} says what happened to it, then follows what matters now`, async ({ page }) => {
     await page.goto(`/report/${id}`)
@@ -130,7 +130,7 @@ test('looking up a report that is open, or was sent on, follows that one', async
   await expect(page.locator('main')).toContainText('Another report went to the water board in Dec 2026.')
 })
 
-test('every report here is one tap away, newest first, with a link to the city when it has one', async ({ page }) => {
+test('each report here is one tap away, newest first, with a link to the city when it has one', async ({ page }) => {
   await at(page, [
     { id: '2022-1000001', created: '2022-12-31' }, { id: '202300000001', created: '2023-01-01' },
     { id: '2023-1000002', created: '2023-02-01', status: 'city_fixed', detail: 'Resolved', closed: '2023-03-04' },
@@ -138,8 +138,33 @@ test('every report here is one tap away, newest first, with a link to the city w
   await page.goto(CANAL)
   await expect(page.locator('details li').first()).toBeHidden()
   await page.getByText('All 3 reports here').click()
-  await expect(page.locator('details').first().getByRole('listitem')).toHaveText([/^Resolved, Mar\s2023#1000002/, /^Pending, reported Jan\s2023#202300000001/, /^Pending, reported Dec\s2022#1000001/])
+  await expect(page.locator('details').first().getByRole('listitem')).toHaveText([/^Resolved, closed Mar\s2023#1000002/, /^Pending, reported Jan\s2023#202300000001/, /^Pending, reported Dec\s2022#1000001/])
   await expect(page.locator('details').first().getByRole('link')).toHaveAttribute('href', /^https:\/\/opcd\.quickbase\.com\/.*\?rid=1000002$/)
+})
+
+test("every status is on the page before any tap, in the city's words, split by open and closed", async ({ page }) => {
+  const closed = (detail: string, status: Report['status'], id: number) => ({ id: `2026-100000${id}`, status, detail, created: '2026-01-01', closed: '2026-06-02' })
+  await at(page, [
+    { id: '2026-1000001', created: '2026-01-01', detail: 'Inspected' },
+    closed('Duplicate Request', 'duplicate', 2), closed('Duplicate Request', 'duplicate', 3), closed('Resolved', 'city_fixed', 4),
+    closed('Not Enough Information- Resubmittal Required', 'closed_other', 5), closed('Pending', 'closed_other', 6), closed('Closed', 'closed_other', 7),
+  ])
+  await page.goto(CANAL)
+  await expect(page.getByText('Open: 1 Inspected. Closed: 2 Duplicate Request, 1 Resolved, 1 Not Enough Information- Resubmittal Required, 1 Pending, 1 no reason shown.')).toBeVisible()
+  await page.getByText('All 7 reports here').click()
+  await expect(page.locator('details li', { hasText: '#1000006' })).toHaveText(/^Pending, closed Jun\s2026#/)
+})
+
+test('a place with one closed report says why it was closed, or that no reason is shown', async ({ page }) => {
+  for (const [detail, closed, text] of [
+    ['Captured by Project', '2026-06-02', 'Captured by Projectclosed Jun 2026'], ['Closed', '2026-06-02', 'ClosedJun 2026, no reason shown'], ['Closed', null, 'Closedno reason shown'], ['Unfounded', null, 'Unfoundedclosed'],
+  ] as const) {
+    await at(page, [{ id: '2026-1000001', status: 'closed_other', detail, created: '2026-01-01', closed }])
+    await page.goto(CANAL)
+    await expect(stops(page).nth(1)).toHaveText(text)
+    await expect(page.locator('.stack > details')).toHaveCount(0)
+    await page.unroute('**/data/reports.json')
+  }
 })
 
 test('other ways to push are folded, and none is sent from here', async ({ page }) => {
