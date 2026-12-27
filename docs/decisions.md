@@ -178,3 +178,4 @@ When something is unclear, the builder asks the owner first. If the choice is ea
 | 2026-12-27 | Owner: the mayor's video plays on the About page, in Instagram's own player, loaded only after a tap. This replaces the drawing that only opened Instagram | They want people to watch it on the page. Nobody's browser contacts Instagram unless they press play, and the page says what that means |
 | 2026-12-27 | A tapped dot's pop-up opens above it, and the map slides if needed so all of it shows | Near an edge, the color key or the district buttons it was cut off or hidden |
 | 2026-12-27 | Owner: new words for their story on the About page | Shorter. They approved these exact words |
+| 2026-12-27 | Owner: the video box shows a still frame from the video, not our drawing | They wanted it to look like the video from the start. The frame is saved on our site, so Instagram still loads only after a tap |
