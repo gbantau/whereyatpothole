@@ -25,7 +25,7 @@ export type Spot = {
 
 /** A missing file comes back as a web page, so anything that isn't our data counts as failed. */
 export async function load<T>(file: 'summary' | 'reports' | 'history'): Promise<T> {
-  const response = await fetch(`/data/${file}.json`, { signal: AbortSignal.timeout(15_000) })
+  const response = await fetch(`/data/${file}.json`, { signal: AbortSignal.timeout?.(15_000) })
   const data = await response.json()
   if (data?.schema !== 1) throw new Error('not our data')
   return data
@@ -52,7 +52,7 @@ export const closedKind = (status: Report['status']): Kind =>
   status === 'city_fixed' ? 'fix' : status === 'sent_elsewhere' ? 'sent' : 'other'
 
 function toSpot(key: string, list: Report[], asOf: string): Spot {
-  const reports = list.toSorted((a, b) => b.created.localeCompare(a.created))
+  const reports = [...list].sort((a, b) => b.created.localeCompare(a.created))
   const open = reports.filter(({ status }) => status === 'open').reverse()
   // A closing says nothing about a report made after it, even one the city then combined.
   const settled = reports
@@ -77,7 +77,9 @@ function toSpot(key: string, list: Report[], asOf: string): Spot {
 
 /** One spot for each place. A report with no listed place stands alone. Longest wait first, then the newest closed. */
 export function toSpots(reports: Report[], asOf: string) {
-  const groups = Map.groupBy(reports, ({ place, id }) => place ?? id)
+  // By hand, because iPhones only have Map.groupBy since iOS 17.4.
+  const groups = new Map<string, Report[]>()
+  for (const report of reports) groups.set(report.place ?? report.id, [...(groups.get(report.place ?? report.id) ?? []), report])
   return [...groups]
     .map(([key, list]) => toSpot(key, list, asOf))
     .sort((a, b) =>

@@ -61,7 +61,7 @@ form.addEventListener('submit', async (event) => {
   status.textContent = ''
   try {
     const note = { ...facts, kind: new FormData(form).get('kind'), text: text.value }
-    const reply = await fetch('/feedback', { method: 'POST', body: JSON.stringify(note), signal: AbortSignal.timeout(20_000) })
+    const reply = await fetch('/feedback', { method: 'POST', body: JSON.stringify(note), signal: AbortSignal.timeout?.(20_000) })
     const { number } = await reply.json()
     if (!number) throw new Error('no ticket')
     form.reset()

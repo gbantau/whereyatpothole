@@ -57,7 +57,7 @@ Say the machines "help", never that they fix potholes for good.
 
 ## Photos
 
-All by Infrogmation of New Orleans. Keep the credit, the license link and the word "cropped" where it applies.
+The owner's photo in the circle is their own, and not free to reuse. The three below are by Infrogmation of New Orleans. Keep the credit, the license link and the word "cropped" where it applies.
 
 | Photo | License | Changed? |
 | --- | --- | --- |
