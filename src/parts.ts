@@ -73,11 +73,11 @@ export function spotList(spots: Spot[], first = 50) {
 }
 
 /** The map loads after the page's words, so a slow or blocked map never holds up the answer. */
-export function mapBox(spots: Spot[], focus?: Spot) {
+export function mapBox(spots: Spot[], focus?: Spot, close?: Spot[], moved?: (shown: Spot[]) => void) {
   // Nothing to draw: say so rather than showing a map of somewhere else.
   if (focus ? !focus.point : !spots.some(({ point }) => point)) return el('p', { class: 'map off' }, words.spot.offMap)
   const box = el('div', { class: 'map', role: 'region', 'aria-label': words.map.label })
-  import('./map.ts').then(({ showMap }) => showMap(box, spots, focus)).catch(() => {
+  import('./map.ts').then(({ showMap }) => showMap(box, spots, focus, close, moved)).catch(() => {
     box.classList.add('off')
     box.replaceChildren(el('p', {}, words.map.failed))
   })
@@ -90,14 +90,12 @@ const CHIPS = ['new', 'mid', 'old', 'fix'] as const
 function offMap(spots: Spot[]) {
   if (!spots.length) return el('div')
   const title = fill(words.map.off, { count: spots.length })
-  const close = el('button', { class: 'btn line' }, words.map.locale['Popup.Close'])
-  const box = el('dialog', { 'aria-label': title }, el('div', { class: 'head' }, el('h2', {}, title), close),
+  const box = el('dialog', { 'aria-label': title }, el('div', { class: 'head' }, el('h2', {}, title), el('form', { method: 'dialog' }, el('button', { class: 'btn line' }, words.map.locale['Popup.Close']))),
     el('ul', { class: 'list' }, ...spots.map((spot) => el('li', { class: 'row' }, dot(spot.kind), el('span', {},
       el('strong', {}, link(spot.path, spotName(spot))),
       el('span', { class: 'sm' }, spotLine(spot, true), ' · ', cityPage(spot.lead.id, fill(words.report.number, { id: spot.lead.id }))))))))
   const open = el('button', { class: 'plain' }, title)
   open.addEventListener('click', () => box.showModal())
-  close.addEventListener('click', () => box.close())
   return el('div', {}, open, box)
 }
 

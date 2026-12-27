@@ -95,7 +95,6 @@ export function summarize(reports: Report[], checkedAt: string, goalFrom: string
   // A report we can't place might be a place we already count, so it is in none of these.
   const counted = reports.filter(isCounted)
   const named = toSpots(counted, asOf).filter(({ place }) => place)
-  const sinceGoal = addDays(goalFrom, -1)
   return {
     schema: 1,
     asOf,
@@ -103,7 +102,7 @@ export function summarize(reports: Report[], checkedAt: string, goalFrom: string
     city: standing(named, asOf, goalFrom),
     areas: Object.fromEntries(AREAS.map((area) => [area, standing(named.filter(({ lead }) => lead.district === area), asOf, goalFrom)])),
     usualWait: Object.fromEntries(AREAS.map((area) => [area, usualWait(counted.filter(({ district }) => district === area), asOf)])),
-    sinceGoal: { from: goalFrom, fixed: count(named, (spot) => fixedAfter(spot, sinceGoal)) },
+    sinceGoal: { from: goalFrom, fixed: count(named, (spot) => fixedAfter(spot, addDays(goalFrom, -1))) },
     byReport: {
       ...byReport(counted, asOf, goalFrom),
       older: count(reports, (report) => report.status === 'open' && !isCounted(report)),

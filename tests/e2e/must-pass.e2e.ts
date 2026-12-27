@@ -14,7 +14,7 @@ const TITLES = [
   ['/report/2026-9999999', words.report.missing],
   ['/report/nothing', 'nothing'],
   ['/area/b', words.areas.names.B],
-  ['/scoreboard', words.score.title],
+  ['/scoreboard', words.nav.scoreboard],
   ['/why', words.nav.why],
   ['/nothing-here', words.notFound],
 ]

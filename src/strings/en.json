@@ -58,7 +58,11 @@
     "alsoOpen": "Another report here is still open.",
     "alsoSent": "Another report was sent on in {month}.",
     "all": "All {count} reports here",
-    "made": "reported {month}"
+    "made": "reported {month}",
+    "closed": "closed {month}",
+    "noReason": "no reason shown",
+    "openNow": "Open: {list}. ",
+    "closedAs": "Closed: {list}."
   },
   "results": {
     "count": "{query}: {count} locations",
@@ -72,7 +76,9 @@
     "title": "Potholes near you",
     "privacy": "We use your location once, on your phone. We never save it.",
     "finding": "Finding you…",
-    "far": "Nothing waiting or recent within half a mile. These are the closest.",
+    "far": "Nothing waiting or recent within half a mile.",
+    "inView": "{count} on this map, closest to you first",
+    "empty": "Nothing waiting or recent here. Zoom out to see more.",
     "refused": "No problem. Type your street.",
     "why": "We can't tell where you are in New Orleans, so tell us instead."
   },
@@ -152,14 +158,12 @@
       "B": "Uptown, Central City, Garden District",
       "C": "Algiers, French Quarter, Bywater"
     },
-    "waiting": "waiting",
     "atGoal": "{count} when the goal began",
     "fixed": "resolved",
     "reported": "reported",
     "up": "Last 90 days, up from {count}",
     "down": "Last 90 days, down from {count}",
     "same": "Last 90 days, same as before",
-    "wait": "days, typical wait",
     "waitNote": "Half have waited longer",
     "longest": "Waiting longest",
     "all": "See all {count}",
@@ -187,7 +191,6 @@
       "streak": ["Three weeks under {goal}.", "{trend}"],
       "zero": ["0 filled.", ""]
     },
-    "title": "Scoreboard",
     "open": "open reports",
     "made": "new in {month}",
     "fixed": "resolved in {month}",

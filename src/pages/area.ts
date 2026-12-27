@@ -20,12 +20,12 @@ export function areaPage(letter: string): Page | undefined {
   if (!name) return undefined
   return {
     title: name,
-    reports: true,
+    reports: 'recent',
     body: ({ counted, asOf }, { areas }) => {
       const here = counted.filter(({ lead }) => lead.district === district)
       const spots = current(here, asOf)
       const { waiting, atGoal, fixed, fixedBefore, made, madeBefore, typicalWait } = areas[district]!
-      const title = el('h2')
+      const title = el('h2', { 'aria-live': 'polite' })
       let query = ''
       const { map, list, chips, show, note } = board(spots, current(here, asOf, false), 5, (shown, found, list) => {
         title.textContent = !query ? listTitle(shown)
@@ -41,17 +41,16 @@ export function areaPage(letter: string): Page | undefined {
         // On a phone the map sits between the search and its answer.
         if (query) list.scrollIntoView({ block: 'nearest' })
       }
-      title.setAttribute('aria-live', 'polite')
       return [
         el('section', { class: 'in split' },
           el('div', { class: 'stack' },
             el('h1', {}, name),
             el('p', { class: 'sm' }, words.home.since),
             el('div', { class: 'four' },
-              stat(waiting, words.areas.waiting, fill(words.areas.atGoal, { count: atGoal })),
+              stat(waiting, words.track.waiting, fill(words.areas.atGoal, { count: atGoal })),
               stat(fixed, words.areas.fixed, trend(fixed, fixedBefore)),
               stat(made, words.areas.reported, trend(made, madeBefore)),
-              stat(typicalWait, words.areas.wait, words.areas.waitNote),
+              stat(typicalWait, words.score.wait, words.areas.waitNote),
             ),
             searchForm(find, words.search.area),
             chips,
