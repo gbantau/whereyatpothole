@@ -17,24 +17,22 @@ const tally = (page: Page) => page.locator('.tally')
 const JUDGING = /over!|to go|brass band|on the nose|The goal is/
 const GOLD = 'rgb(245, 184, 46)'
 
-test('the front page shows the goal and two counts, each with its date', async ({ page }) => {
+test('the front page shows the goal and one count, with its dates', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'Goal: 1,500 filled a week' })).toBeVisible()
-  await expect(tally(page).first()).toContainText("600 filled a week, by the city's count")
-  await expect(tally(page).last()).toContainText('reported locations resolved a week')
-  await expect(page.locator('.navy').first()).toContainText('City count as of September 10.')
-  await expect(page.locator('.navy').first()).toContainText('as of December 23.')
+  await expect(page.getByRole('heading', { name: "The city's goal: fill 1,500 potholes a week" })).toBeVisible()
+  await expect(tally(page)).toHaveCount(1)
+  await expect(tally(page)).toContainText('600 filled a week, on average')
+  await expect(page.locator('.navy').first()).toContainText('As of September 10, the city\'s last total.')
   await expect(page.getByRole('img', { name: '600 a week is 40% of the goal' })).toBeVisible()
   await expect(page.locator('main')).not.toContainText('No 2026 count')
-  const gaps = await tally(page).evaluateAll((rows) => rows.map((row) =>
-    row.querySelector('strong')!.getBoundingClientRect().left - row.querySelector('.tiles')!.getBoundingClientRect().right))
-  expect(gaps).toHaveLength(2)
-  for (const gap of gaps) expect(gap).toBeGreaterThan(0)
+  const gap = await tally(page).evaluate((row) =>
+    row.querySelector('strong')!.getBoundingClientRect().left - row.querySelector('.tiles')!.getBoundingClientRect().right)
+  expect(gap).toBeGreaterThan(0)
 })
 
 test('the Scoreboard shows the goal, the city count with its date and source, and five numbers from 311', async ({ page }) => {
   await page.goto('/scoreboard')
-  await expect(page.getByRole('heading', { level: 1, name: 'Goal: 1,500 filled a week' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: "The city's goal: fill 1,500 potholes a week" })).toBeVisible()
   await expect(page.locator('.goal')).toContainText('About 600 · city count, September 10')
   await expect(page.getByRole('link', { name: 'city count, September 10' })).toHaveAttribute('href', /govdelivery\.com/)
   await expect(page.getByRole('img', { name: '600 a week is 40% of the goal' })).toBeVisible()
@@ -139,6 +137,7 @@ test('a beaten goal turns the score gold', async ({ page }) => {
   await expect(page.locator('.card.gold')).toContainText("1,800 filled. That's 300 over! Somebody cue the brass band.")
   await expect(page.locator('.card.gold')).toHaveCSS('background-color', GOLD)
   await expect(tally(page).first()).toContainText("filled January 10 to January 16, by the city's count")
+  await expect(page.locator('.card.gold')).not.toContainText('last total')
   await page.goto('/scoreboard')
   await expect(page.locator('.board.gold')).toHaveCSS('background-color', GOLD)
 })
@@ -155,8 +154,8 @@ test('a weekly number that ends in exactly a half rounds up', async ({ page }) =
   // 1,159 fixed in 266 days is 30.5 a week.
   const half = { ...summary, asOf: '2026-12-20', sinceGoal: { from: '2026-03-30', fixed: 1159 } }
   await page.route('**/data/summary.json', (route) => route.fulfill({ json: half }))
-  await page.goto('/')
-  await expect(tally(page).last()).toContainText('31 reported locations resolved a week')
+  await page.goto('/scoreboard')
+  await expect(page.locator('details')).toContainText('From March 30 to December 20, 1,159 places were resolved, about 31 a week.')
 })
 
 for (const day of ['2026-12-31', '2027-01-01', '2027-01-05']) {
@@ -167,6 +166,7 @@ for (const day of ['2026-12-31', '2027-01-01', '2027-01-05']) {
       await expect(page.locator('main')).toContainText(day < '2027' ? /September 10(?!, 2026)/ : 'September 10, 2026')
       await expect(page.locator('.cheer')).toHaveText(day < '2027' ? [] : ['No 2027 count yet'])
       await expect(page.locator('main')).not.toContainText(JUDGING)
+      if (path === '/') await expect(tally(page)).toContainText(day < '2027' ? '600 filled a week, on average' : '600 filled a week in 2026, on average')
     }
     // The data still ends in December, so the month and quarter do too.
     await expect(tally(page).nth(1)).toContainText('new in Dec')
