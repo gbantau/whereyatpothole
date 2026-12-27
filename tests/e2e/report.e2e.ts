@@ -13,6 +13,8 @@ test('R1: a number finds its report, with or without the year or a #', async ({ 
 
 test('a number pasted with labels and punctuation still finds its report', async ({ page }) => {
   for (const query of ['2026-1342799.', '2026–1342799', '2026/1342799', 'SR 1342799', '311 number 2026-1342799', 'Request #2026-1342799', 'No. 2026-1342799,', '311 # 2026-1342799', 'Request number: 2026-1342799', '311 2026-1342799']) {
+    // Leave the page first. Changing only the part after # would check the last answer again.
+    await page.goto('/')
     await page.goto(`/search#q=${encodeURIComponent(query)}`)
     await expect(page.locator('main')).toContainText('6000 block of Bullard Ave')
   }
