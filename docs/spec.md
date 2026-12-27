@@ -128,7 +128,7 @@ The owner chose this on December 26, 2026. The map, "Near me", the area pages, S
 
 ### Home
 
-Search first. Then the number of locations waiting, with "Near me" beside it, the color buttons, and the map. The color buttons are the key and the filter: one tap shows only that color, and a second tap brings all back. Each says how many places it has, on the map or not, so they add up to the number waiting. "Not on the map" opens a list of the places it can't show, including reports with no place we can name, each with its status and 311 number. After the map: the score (places resolved in the last 90 days, against the 90 days before), the five longest waits with "See all", and a way into the Why page. "See all" says how many of its places are Resolved.
+Search first. Then the number of locations waiting, with "Near me" beside it, the color buttons, and the map. The color buttons are the key and the filter: one tap shows only that color, and a second tap brings all back. Each says how many places it has, on the map or not, so they add up to the number waiting. "Not on the map" opens a list of the places it can't show, including reports with no place we can name, each with its status and 311 number. After the map: the score (places resolved in the last 90 days, against the 90 days before), the five longest waits with "See all", and a way into the About page. "See all" says how many of its places are Resolved.
 
 ### The dots
 

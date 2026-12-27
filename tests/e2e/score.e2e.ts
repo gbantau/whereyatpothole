@@ -266,6 +266,25 @@ test('the About page has the owner, every photo credit, and how to reach us', as
   await expect(page.locator('main')).not.toContainText('](')
 })
 
+test('a photo credit moves fully into view when a keyboard reaches it', async ({ page }) => {
+  await page.goto('/about')
+  const credits = page.locator('.photos a')
+  await expect(credits).toHaveCount(6)
+  for (const credit of await credits.all()) {
+    // Not the Tab key, because Safari skips links with it.
+    await credit.focus()
+    await expect(credit).toBeInViewport({ ratio: 1 })
+  }
+})
+
+test('with text at 200%, the photo circle still holds its words and nothing scrolls sideways', async ({ page }) => {
+  await page.goto('/about')
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
+  const spill = await page.locator('.face').evaluate((face) => [face.scrollWidth - face.clientWidth, face.scrollHeight - face.clientHeight])
+  expect(spill).toEqual([0, 0])
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+})
+
 test("the mayor's video is a picture that links to Instagram, and nothing loads from there", async ({ page, baseURL }) => {
   const elsewhere: string[] = []
   page.on('request', (request) => {

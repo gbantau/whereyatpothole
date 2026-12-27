@@ -10,7 +10,11 @@ The owner approved this copy on December 25, 2026.
 >
 > The city does what it does best: paying for repairs and figuring out how to do them better. My part, as a neighbor, is to make it easy for everyone to see how it's going.
 
-The page around it is "About". Beside the story are the owner's photo, "Gabriela, New Orleans" and a card for the mayor's December 21, 2026 post. The card's picture is our own drawing and opens the post on Instagram. It is a link only, never embedded. Below are "Other cities have potholes. We decorate ours." with three photos, and "In 2016 we threw one a party."
+The page around it is "About". The owner's photo and "Gabriela, New Orleans" sit above the story, and a "See how it's going" button leads to Scoreboard. Beside it is a card for the mayor's December 21, 2026 post:
+
+> **The post that got me going.** In December, the mayor showed off two new street machines. Was our long, weird history with potholes about to change? Watch it on Instagram.
+
+The card's picture is our own drawing and opens the post on Instagram. It is a link only, never embedded. Below are "Other cities have potholes. We decorate ours." with three photos, and "In 2016 we threw one a party."
 
 ## How a pothole is made
 

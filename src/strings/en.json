@@ -229,8 +229,7 @@
     ]
   },
   "about": {
-    "title": "Why this exists",
-    "name": "Gabriela, New Orleans",
+    "title": ["Why this exists", "Gabriela, New Orleans"],
     "face": "Photo coming soon",
     "text": [
       "I moved to New Orleans in July, and this city runs on community. I wanted to add something to it.",
