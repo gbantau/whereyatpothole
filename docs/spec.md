@@ -253,7 +253,7 @@ Letters are Outfit. Tiles are Barlow Semi Condensed. Both are hosted on our site
 
 ## Security and privacy
 
-No logins, no forms, no database and no personal data. The full plan is in [security.md](security.md).
+The public site has no logins, forms, database or personal data. The beta has one form, for testers' notes. The full plan is in [security.md](security.md).
 
 ## Running it as a public service
 

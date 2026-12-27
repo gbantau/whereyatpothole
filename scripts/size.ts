@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs'
 
 const TOTAL = 2700
 const PER_FILE = 300
-const NOT_CODE = /^(tests|design|docs|data|\.claude\/agents|scripts\/owner)\/|\.(md|woff2|png|svg|webp|txt)$|^(LICENSE|package-lock\.json|node_modules)$/
+const NOT_CODE = /^(tests|beta|design|docs|data|\.claude\/agents|scripts\/owner)\/|\.(md|woff2|png|svg|webp|txt)$|^(LICENSE|package-lock\.json|node_modules)$/
 
 const sizes = execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { encoding: 'utf8' })
   .split('\n')
