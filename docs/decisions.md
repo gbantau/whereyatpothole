@@ -173,4 +173,5 @@ When something is unclear, the builder asks the owner first. If the choice is ea
 | 2026-12-27 | An area with nothing waiting shows a dash and "Nothing is waiting", not "0 days, typical wait" | Missing is never 0. Scoreboard's district table already shows a dash |
 | 2026-12-27 | With very large text, Scoreboard's five numbers go in one or three columns, and their tiles grow with the words | The tiles stayed small, or were squeezed. Nothing changes at normal text size |
 | 2026-12-27 | To make room, comments that repeated the code below them, or another doc, are gone | The code was at its limit |
+| 2026-12-27 | Owner: their photo is in the circle on the About page | They picked it, and know this repository is public |
 | 2026-12-27 | The site works on phones back to iOS 15.4 and Chrome 106. `vite.config.ts` says so, and the build rewrites newer code to match | On iPhones older than iOS 17.4, every page with a list said the reports couldn't load. An iPhone 7 stops at iOS 15. Before iOS 16 there is no 15-second limit on loading, so "Try again" waits for the phone itself to give up |

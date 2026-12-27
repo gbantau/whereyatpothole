@@ -32,7 +32,7 @@ export const about: Page = {
   top: [
     el('section', { class: 'in two' },
       el('div', { class: 'stack' },
-        el('div', { class: 'tally' }, el('div', { class: 'face' }, said.face), el('div', {}, el('h1', {}, said.title[0]!), text(said.title[1]!, 'sm'))),
+        el('div', { class: 'tally' }, el('img', { class: 'face', src: PICTURES['../design/photos/gabriela.webp']!, alt: said.face, width: '390', height: '390' }), el('div', {}, el('h1', {}, said.title[0]!), text(said.title[1]!, 'sm'))),
         ...said.text.map((written) => text(written)), link('/scoreboard', said.going, 'btn')),
       el('div', { class: 'card navy' }, ...titled(said.post), video)),
     el('section', { class: 'in' }, el('h2', {}, said.headline),
