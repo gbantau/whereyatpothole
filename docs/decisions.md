@@ -167,3 +167,4 @@ When something is unclear, the builder asks the owner first. If the choice is ea
 | 2026-12-27 | Owner: make the About page more compact. The steps are short rows with small drawings, in two columns, and the questions sit beside the email address | The page is about a quarter shorter on a computer |
 | 2026-12-27 | Owner: the mayor's video is a drawing that opens Instagram, not Instagram's player | The player made about 40 requests to Instagram on each visit when tested, and we promise not to track anyone |
 | 2026-12-27 | The three photo credits, and links inside our own sentences, are now written in the words file as [text](address) | One small function replaced several lists of split-up sentences, which made room for the new page |
+| 2026-12-27 | Owner: no link to the code on the About page | It would show an account name beside their first name. The code stays public |
