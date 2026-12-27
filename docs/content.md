@@ -46,8 +46,6 @@ Say the machines "help", never that they fix potholes for good.
 > **Something dangerous?** Someone in danger: call 911. Road caving in, or water coming up: call 311 now.
 >
 > **Who pays for this?** I do. No ads, no donations, no city money.
->
-> **Can I see how it works?** Yes. All the code is public.
 
 ## Say hello
 

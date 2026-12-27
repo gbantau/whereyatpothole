@@ -266,8 +266,7 @@
       ["Status", "Pending, Inspected, Resolved and the rest are the city's own words, straight from its 311 data. We don't check the street."],
       ["Your privacy", "We leave out names and house numbers. We don't track you. The map comes from OpenFreeMap, which can see your internet address and the area you're viewing."],
       ["Something dangerous?", "Someone in danger: call 911. Road caving in, or water coming up: call 311 now."],
-      ["Who pays for this?", "I do. No ads, no donations, no city money."],
-      ["Can I see how it works?", "Yes. [All the code is public](https://github.com/gbantau/whereyatpothole)."]
+      ["Who pays for this?", "I do. No ads, no donations, no city money."]
     ],
     "hello": ["Say hello", "See a mistake? Have an idea? Work for the city? Email me. We list every correction.", "hello@whereyatpothole.org"],
     "pothole": "Got a pothole? I can't fix it, but [311 takes reports](https://nola311.org/service-request).",
