@@ -16,7 +16,7 @@ const { pathname, search, hash } = location
 const asked = pathname.match(/^\/(en|es|vi)(?=\/|$)/)?.[1] as Code | undefined
 export const page = asked ? pathname.slice(asked.length + 1) || '/' : pathname
 
-// A browser that blocks storage still gets the language in the address. It just isn't remembered.
+// A browser that blocks storage still gets the language in the address, until a link without one.
 let saved: string | null = null
 try {
   saved = localStorage.getItem(KEY)
@@ -31,9 +31,7 @@ function translate(from: Record<string, any>, to: Record<string, any>) {
     else from[key] = value
 }
 
-// The site's own links have no language in them, so a remembered one is added back here.
-if (!asked && code !== 'en') location.replace(`/${code}${page}${search}${hash}`)
-else {
-  translate(en, LANGUAGES[code].words)
-  document.documentElement.lang = code
-}
+// The site's own links have no language in them, so a remembered one is put back in the address, without loading again.
+if (!asked && code !== 'en') history.replaceState(history.state, '', `/${code}${page}${search}${hash}`)
+translate(en, LANGUAGES[code].words)
+document.documentElement.lang = code

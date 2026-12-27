@@ -56,13 +56,16 @@ test('the menu says which language it is, works by keyboard and closes', async (
   await expect(page.locator('.languages ul')).toBeHidden()
   await expect(button).toBeFocused()
   await button.click()
+  for (let i = 0; i < 4; i++) await page.keyboard.press('Tab')
+  await expect(page.locator('.languages ul')).toBeHidden()
+  await button.click()
   await page.locator('footer').click()
   await expect(page.locator('.languages ul')).toBeHidden()
 })
 
 for (const code of ['en', 'es', 'vi']) test(`the top bar is one row and nothing scrolls sideways in ${code}`, async ({ page }) => {
   await page.goto(`/${code}/`)
-  for (const width of [360, 375, 390, 800, 1280]) {
+  for (const width of [320, 360, 375, 390, 800, 1280]) {
     await page.setViewportSize({ width, height: 800 })
     for (const path of ['', 'scoreboard', 'about', 'area/c', 'near']) {
       await page.goto(`/${code}/${path}`)

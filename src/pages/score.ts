@@ -22,7 +22,7 @@ export function scoreCard({ city: { fixed, fixedBefore }, asOf }: Summary) {
 }
 
 export const monthOf = (date: string, month: 'short' | 'long' = 'short') =>
-  dates(date, { month })
+  dates(date, { month }).replace('Tháng', 'tháng')
 
 /** Five numbers from 311: right now, and this month so far. */
 function five({ byReport: { city, in90 }, asOf }: Summary) {

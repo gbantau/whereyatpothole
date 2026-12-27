@@ -27,6 +27,8 @@ const open = (yes: boolean) => {
 button.addEventListener('click', () => open(!!list.hidden))
 // A tap elsewhere or the Escape key closes it, like any menu.
 addEventListener('click', ({ target }) => menu.contains(target as Node) || open(false))
+// Tabbing past it closes it too.
+menu.addEventListener('focusout', ({ relatedTarget }) => relatedTarget && !menu.contains(relatedTarget as Node) && open(false))
 menu.addEventListener('keydown', ({ key }) => {
   if (key !== 'Escape') return
   open(false)
