@@ -89,7 +89,7 @@ test('"Near me": zooming out adds places to the map and its list, closest first'
   await same()
   // The map stays north up, by keyboard too. Turned, its corners would count places nobody can see.
   await page.getByRole('button', { name: 'Zoom in' }).click()
-  await page.waitForTimeout(500)
+  await expect(list).toHaveCount(5)
   await page.locator('.map canvas').focus()
   const flat = await rows(page)
   for (const key of ['Shift+ArrowRight', 'Shift+ArrowRight', 'Shift+ArrowRight', 'Shift+ArrowUp', 'Shift+ArrowUp']) {
