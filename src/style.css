@@ -89,7 +89,7 @@ dialog .head { position: sticky; top: 0; padding-block: 16px; background: inheri
 .stat { gap: 0; padding: 8px 12px; overflow-wrap: normal; }
 .big { font-size: 1.6rem; line-height: 1.05; font-weight: 800; }
 .dk, .navy, .dot.done, .chips [aria-pressed='true'], .areas [aria-current] { background: var(--navy); color: #fff; }
-.lt { justify-content: start; padding-left: 4px; background: #fff; }
+.lt { padding: 0; background: none; }
 .purple, .dot.old, i.old { background: var(--purple); color: #fff; }
 .gold, .dot.new, i.new { background: var(--gold); }
 .sm a, .navy .sm, .gold .sm, .navy a:not(.btn), .gold a:not(.btn) { color: inherit; }
