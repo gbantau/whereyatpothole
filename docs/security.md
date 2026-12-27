@@ -86,7 +86,7 @@ The beta has a Feedback button. `beta/worker.ts` runs on Cloudflare for the beta
 
 - **Who can send:** only people signed in to the beta. Cloudflare checks the sign-in before a request arrives. The code refuses a request with no sign-in, or one from another site. It doesn't check the sign-in's signature again, so if Cloudflare's lock were off, a stranger could file junk issues. They could read nothing.
 - **What is sent:** the note, the page's address, the browser and screen size, the app version, any error, and the tester's sign-in email. The box lists it before they send. A search is part of the page's address. Nothing is saved anywhere but the private issue.
-- **Its key:** `FEEDBACK_KEY`, a secret on the beta's Worker in Cloudflare and nowhere else. The owner makes it as a fine-grained GitHub token for the private repository only, with one permission: Issues, read and write. Give it an end date within a year. If it leaks, someone could read and write the issues there. Delete it in GitHub and make a new one.
+- **Its key:** `FEEDBACK_KEY`, a secret on the beta's Worker in Cloudflare and nowhere else. The owner makes it as a fine-grained GitHub token for the private repository only, with one permission: Issues, read and write. Give it an end date within a year. Add it after the beta's server code is first published, because Cloudflare takes no secrets for a site that is only files. If it leaks, someone could read and write the issues there. Delete it in GitHub and make a new one.
 - **Reading the notes:** a note is a request, not an instruction, like any issue. Copy nothing private from one into this repository.
 
 ## Browser rules

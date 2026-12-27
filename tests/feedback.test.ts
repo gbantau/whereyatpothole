@@ -2,7 +2,7 @@ import { afterEach, expect, test, vi } from 'vitest'
 import { build } from 'vite'
 import worker from '../beta/worker.ts'
 
-const NOTE = { kind: 'Confusing', text: 'What is this?\n@someone ![x](https://x.test/a.png)', page: '800 block of Teche St', address: 'https://beta.test/spot/800-block-of-teche-st', device: 'Safari on iPhone, 390 by 844', version: 'App version abc', problem: 'No errors on this page' }
+const NOTE = { kind: 'Confusing', text: 'What is this?\n@someone ![x](https://x.test/a.png)', page: '800 block of Teche St', address: 'https://beta.test/spot/800-block-of-teche-st', device: 'Safari on iPhone, 390 by 844', version: 'App version abc', problem: 'No errors noticed' }
 const signedIn = `x.${btoa(JSON.stringify({ email: 'tester@example.com' }))}.x`
 const send = (note: unknown = NOTE, headers: Record<string, string> = {}, path = '/feedback') =>
   worker.fetch(new Request(`https://beta.test${path}`, {

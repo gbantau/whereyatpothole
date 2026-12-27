@@ -1,6 +1,6 @@
 # Architecture
 
-One job runs each day, turns city data into small clean files, and publishes them with the site. Visitors only ever download files. There is no server to break into and no database to leak. No AI runs in the live site: see [agents.md](agents.md).
+One job runs each day, turns city data into small clean files, and publishes them with the site. Visitors only ever download files. The public site has no server to break into and no database to leak. No AI runs in the live site: see [agents.md](agents.md).
 
 ```mermaid
 flowchart LR
@@ -87,7 +87,7 @@ It also holds the counts the next run compares against: rows by status and by di
 ## How the site behaves
 
 - **Loading:** search shows first and works before any data arrives. Then the numbers and the list, then the map. The home page has the map, so it loads `reports.json` (about 160 KB compressed, keep it under 300) and the map code (about 430 KB). Scoreboard and Why? load only `summary.json`.
-- **Search** runs in the browser over `reports.json` and `history.json`. Nothing typed is sent anywhere.
+- **Search** runs in the browser over `reports.json` and `history.json`. Nothing typed is sent anywhere, unless a beta tester sends a note about it.
 - **Spots:** reports with the same `place` share a page that lists each one. The wait counts from the oldest report still open.
 - **Near me** uses the browser's location once, in memory. If refused, ask for a street.
 - **Map** is one component, `src/map.ts`, used by every page that has a map. It takes a list of spots and, for a street page, the one to center on. It loads after the page's words, so a slow or blocked map never holds up the answer.

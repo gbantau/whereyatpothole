@@ -13,9 +13,10 @@ test('a tester sends a note with the page filled in, and it survives a failed se
   await open.focus()
   await page.keyboard.press('Enter')
   const box = page.getByRole('dialog', { name: 'What’s going on?' })
-  await expect(box).toContainText('Page: Napoleon Ave at S Saratoga St')
+  await expect(box).toContainText('Napoleon Ave at S Saratoga St')
+  await expect(box).toContainText(SPOT)
   await expect(box).toContainText('city data from December 23')
-  await expect(box).toContainText('No errors on this page')
+  await expect(box).toContainText('No errors noticed')
   expect((await new AxeBuilder({ page }).include('dialog.note').analyze()).violations).toEqual([])
   const send = box.getByRole('button', { name: 'Send' })
   await send.click()
@@ -24,6 +25,10 @@ test('a tester sends a note with the page filled in, and it survives a failed se
   await box.getByLabel('Tell us what happened').fill('What does Reopen mean?')
   await send.click()
   await expect(box.getByRole('alert')).toContainText('didn’t send')
+  await expect(box.getByLabel('Tell us what happened')).toHaveValue('What does Reopen mean?')
+  // Closing the box keeps an unsent note.
+  await box.getByRole('button', { name: 'Close' }).click()
+  await open.click()
   await expect(box.getByLabel('Tell us what happened')).toHaveValue('What does Reopen mean?')
   await send.click()
   const done = page.getByRole('dialog', { name: 'Got it. That’s ticket 84.' })
@@ -43,4 +48,19 @@ test('a map that failed to load is in the note', async ({ page }) => {
   await expect(page.locator('.map.off')).toBeVisible()
   await page.getByRole('button', { name: 'Feedback' }).click()
   await expect(page.getByRole('dialog')).toContainText("The map didn't load")
+})
+
+test('the button never hides the last words on a page', async ({ page }) => {
+  for (const path of ['/', SPOT, '/scoreboard', '/why', '/area/b']) {
+    await page.goto(path)
+    await expect(page.locator('footer')).toContainText('December 23')
+    // Scrolls again each time, because the page grows while the map loads.
+    await expect.poll(() => page.evaluate(() => {
+      scrollTo(0, document.body.scrollHeight)
+      const last = document.createRange()
+      last.selectNodeContents(document.querySelector('footer')!.lastChild!)
+      const [words, button] = [last, document.querySelector('.feedback')!].map((part) => part.getBoundingClientRect())
+      return words!.bottom <= button!.top || words!.right <= button!.left
+    }), path).toBe(true)
+  }
 })
