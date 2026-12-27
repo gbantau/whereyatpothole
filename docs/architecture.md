@@ -28,7 +28,7 @@ flowchart LR
 | City goal | `data/city-counts.json` | The weekly goal, its start date and source. Edited by hand in a pull request |
 | Places looked up by hand | `data/places.json` | Blocks the owner found for reports we couldn't place, by request number. A block, never a house number |
 | Automation | `.github/workflows/` | `ci.yml` tests pull requests. `daily.yml` updates data and deploys approved code to prod. `dev.yml` deploys `main` to dev. `release.yml` waits for the owner, moves the `live` tag, then starts `daily.yml` |
-| Timer | `scripts/timer.js` | Starts `daily.yml` and `dev.yml` twice a day, from Cloudflare |
+| Timer | `scripts/timer.js` | Starts `daily.yml` and `dev.yml` twice a day, from Cloudflare. Emails the owner if the numbers aren't from today |
 
 ## Files the site reads
 
@@ -115,7 +115,7 @@ Rounding a house's coordinates can put the pin on the wrong street, because Upto
 3. Commit clean files to the `data` branch. Git history then becomes the record of what changed.
 4. Run everything, the data steps included, with the code at the `live` tag, not `main`. Otherwise an unapproved change to the cleaning rules could publish a name overnight. Until the first release there is no tag, so use `main` and don't deploy. If the tag points at anything not on `main`, or at a commit the owner never approved for release, stop.
    Set prod's secrets from [security.md](security.md) before the first release. A missing one fails the job and opens an issue.
-5. Build the site away from the Cloudflare key, deploy it to prod, load the live site and confirm its `checkedAt` is today. Only then signal the heartbeat. A release starts this same job, so new code never goes out with data the old code cleaned.
+5. Build the site away from the Cloudflare key, deploy it to prod, load the live site and confirm its `checkedAt` is today. A release starts this same job, so new code never goes out with data the old code cleaned.
 6. If any step fails, open a GitHub issue, unless the job already has one open, and leave the live site alone. An issue somebody else opens with the same title does not count.
 
 Only one deploy runs at a time, so a daily run and a release cannot overwrite each other. The limit goes on the deploy, not on the wait for approval, or a waiting release would block the daily job. GitHub keeps only one run waiting, so check that no daily run is in progress before releasing.
@@ -134,11 +134,12 @@ Warn, but still publish, if `asOf` has not moved for 5 days.
 
 ### The timer
 
-`scripts/timer.js` is a Cloudflare Worker of its own, named `whereyatpothole-timer`. It has no web address and is no part of the site. It asks GitHub to start `daily.yml` and `dev.yml`, and does nothing else. It is pasted in by hand in Cloudflare, so after changing the file, paste it again.
+`scripts/timer.js` is a Cloudflare Worker of its own, named `whereyatpothole-timer`. It has no web address and is no part of the site. It asks GitHub to start `daily.yml` and `dev.yml`, and each morning it checks that the numbers are from today. If they aren't, or can't be read, it emails the owner. It is pasted in by hand in Cloudflare, so after changing the file, paste it again.
 
-- Its Cron Trigger is `17 11,19 * * *`, in UTC.
+- Its Cron Triggers, in UTC, are `17 11,19 * * *` to start the jobs and `0 15 * * *` to check, which is 9 or 10 in the morning in New Orleans. The code knows the check by that exact text.
+- `NUMBERS` is the address of the `summary.json` it reads: the `data` branch on GitHub before launch, the live site after. `OWNER` is the owner's email, so it is set in Cloudflare and never written here. `EMAIL` is a Cloudflare email binding that can send only to that address.
 - Its one secret, `GITHUB_KEY`, is described in [security.md](security.md).
-- If GitHub refuses, the run shows as failed under the Worker's Cron Events. After the first release, the heartbeat also emails the owner if the data job doesn't run. Until then there is no email, so look at the runs by hand.
+- If GitHub refuses, or the email can't be sent, the run shows as failed under the Worker's Cron Events.
 
 **Dates:** the city's timestamps have no time zone. Treat them as New Orleans time and cut the date from the text. Do not convert them through UTC. "Today" and the current year on the site also mean New Orleans, wherever the visitor is.
 

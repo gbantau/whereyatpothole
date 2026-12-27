@@ -102,4 +102,4 @@ Give them the link and one sentence: "Find a pothole near your house and tell me
 - [ ] Search the published files for house numbers and names. None found.
 - [ ] No open high or critical security findings, and the code is under its size cap.
 - [ ] Rolling back in Cloudflare has been tried once.
-- [ ] The heartbeat email arrives when the job is skipped on purpose.
+- [ ] The missed-update email arrives when the numbers aren't from today.

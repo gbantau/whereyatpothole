@@ -115,10 +115,6 @@ jobs:
           done
           echo "The live site does not show the data checked $want"
           exit 1
-      - name: Signal the heartbeat
-        env:
-          HEARTBEAT_URL: ${{ secrets.HEARTBEAT_URL }}
-        run: curl -fsS --max-time 20 --retry 3 -o /dev/null "$HEARTBEAT_URL"
   report:
     needs: [code, data, build, deploy]
     # A job that runs out of time counts as cancelled, not failed.
