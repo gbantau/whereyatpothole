@@ -123,6 +123,7 @@ The [layout mock-up](https://claude.ai/artifact/2gz68vr1jZcunZZ27q9ok3) shows ev
 The owner chose this on December 26, 2026. The map, "Near me", the area pages, Scoreboard and the number waiting on the front page count reports made from January 1, 2023 on, however they were closed. The city's lookup site opened every 2023 report we tried and none from before.
 
 - Older reports are left out of those numbers. Scoreboard says how many are still open, and how many were resolved since the goal began.
+- The one exception is Scoreboard's backlog line, which counts every open report, whatever year it was made. A line of only newer reports would start at 0 in 2023 and climb by design. The page says how many older ones it adds.
 - Search and each place's own page keep them. A place's page says so when an older report leads it. Its wait counts from the oldest open report, so it can be longer than the map's.
 
 ### Home
@@ -154,7 +155,7 @@ Reports dated 2019 look like older records that were all given one date. The sit
 
 ### Area page
 
-Four numbers: locations waiting (and when the goal began), resolved in the last 90 days, reported in the last 90 days, and the typical wait. Then a street search for this area, the five longest waits, "See all", the color buttons with counts, and the map. Areas are never ranked.
+Four numbers: locations waiting (and on March 30, when the city set its goal), resolved in the last 90 days, reported in the last 90 days, and the typical wait. Then a street search for this area, the five longest waits, "See all", the color buttons with counts, and the map. Areas are never ranked.
 
 - **Phone:** numbers, search, color buttons, map, then the list. **Wide:** the same, with the map on the right.
 
@@ -166,7 +167,7 @@ The matching places as a list, with their map. A misspelled street suggests clos
 
 ### Scoreboard
 
-Five numbers from 311, then the quarters, the waits, the city's status and the districts. The chart shows before scrolling on a laptop. Potholes filled, reports or places resolved, and blocks repaved are never added together.
+Five numbers from 311, then the quarters with a ring of how reports were closed beside them, the backlog, and the districts with the waits and the city's status beside them. The quarterly chart shows before scrolling on a laptop. A color means one thing across all of them: green is Resolved, blue is closed another way, and gold, orange and purple are how long a report has waited. Potholes filled, reports or places resolved, and blocks repaved are never added together.
 
 | Number | How it is worked out | Source |
 | --- | --- | --- |
@@ -177,6 +178,11 @@ Five numbers from 311, then the quarters, the waits, the city's status and the d
 | Days, typical wait | The middle wait of the open reports, worked out as on the area pages | 311 |
 | Resolved in 90 days | Reports made 90 to 179 days ago, leaving out duplicates: how many were resolved within 90 days. Shown as "1 in 5" | 311 |
 | Each quarter | The last eight quarters, the current one so far. Reports made, resolved, and closed another way, each in the quarter it happened | 311 |
+| How reports were closed | Every report made from 2023 on and closed in those eight quarters, by the city's words: Resolved, Duplicate Request, Referred to External Agency, and all others together | 311 |
+| Backlog | Every open report of any age, at the end of each month from December 2022, and now. A report counts from the day it was made until the day it was closed | 311 |
+| Growing, steady or shrinking | Reports of any age made and closed, however they were closed, in the last 90 days, as whole numbers a week | 311 |
+| The year open reports reach 0 | Open reports, divided by how many more were closed than made a day in the last 90 days, counted on from the newest data. A second one uses the days since March 30. "No time soon" if the backlog isn't shrinking or it would take over ten years | 311 |
+| New machines announced | A line at December 22, 2026. It moves to the day they start work once the city gives one | [Fox 8](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/) |
 | By district | Open, new, resolved and typical wait for each council district, in the usual order, never ranked. A few reports list no district | 311 |
 | Blocks repaved (on Why?) | "No city count yet" until the city publishes one | City |
 

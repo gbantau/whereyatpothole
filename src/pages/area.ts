@@ -1,5 +1,5 @@
 // One of the five council districts: how it's doing, then every place that is waiting.
-import { current } from '../data.ts'
+import { current, niceDate } from '../data.ts'
 import { el, fill, link, number, words } from '../dom.ts'
 import { board, goSearch, listTitle, searchForm } from '../parts.ts'
 import { search } from '../search.ts'
@@ -21,7 +21,7 @@ export function areaPage(letter: string): Page | undefined {
   return {
     title: name,
     reports: 'recent',
-    body: ({ counted, asOf }, { areas }) => {
+    body: ({ counted, asOf }, { areas, sinceGoal }) => {
       const here = counted.filter(({ lead }) => lead.district === district)
       const spots = current(here, asOf)
       const { waiting, atGoal, fixed, fixedBefore, made, madeBefore, typicalWait } = areas[district]!
@@ -47,7 +47,7 @@ export function areaPage(letter: string): Page | undefined {
             el('h1', {}, name),
             el('p', { class: 'sm' }, words.home.since),
             el('div', { class: 'four' },
-              stat(waiting, words.track.waiting, fill(words.areas.atGoal, { count: atGoal })),
+              stat(waiting, words.track.waiting, fill(words.areas.atGoal, { count: atGoal, date: niceDate(sinceGoal.from) })),
               stat(fixed, words.areas.fixed, trend(fixed, fixedBefore)),
               stat(made, words.areas.reported, trend(made, madeBefore)),
               stat(typicalWait, words.score.wait, words.areas.waitNote),

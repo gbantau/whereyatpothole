@@ -49,6 +49,7 @@ Always write the full name, **Where Y'at Pothole?** No comma. Never shorten it t
 
 - **414 locations resolved in the last 90 days.** Then "Up from 309 in the 90 days before. The city's 311 data, through December 23."
 - Scoreboard says "reports", and "places" only where it explains the difference. Closed with any status but Resolved is "closed another way".
+- The backlog is **growing**, **steady** or **shrinking**, with the reports closed and made each week. It reaches 0 "in 2029", or "no time soon". Always say which pace a year comes from, because it moves a lot.
 
 ## When something goes wrong
 

@@ -1,10 +1,10 @@
 // The score, from 311 alone. It counts reports, not potholes filled, so nothing here is measured against the city's goal.
 import { weeklyGoals } from '../../data/city-counts.json'
-import { age, niceDate, type Summary } from '../data.ts'
+import { addDays, age, fullDate, niceDate, type Summary } from '../data.ts'
 import { bar, el, fill, link, number, out, tiles, words } from '../dom.ts'
 import { DATA_URL, dot } from '../parts.ts'
 import type { Page } from '../main.ts'
-import { fold } from './why.ts'
+import { MACHINES, fold } from './why.ts'
 
 const said = words.score
 
@@ -46,9 +46,8 @@ function chart({ byReport: { quarters, oldFixes } }: Summary) {
     return node
   }
   const { start, fixed, made } = quarters.at(-1)!
-  const month = monthOf(start, 'long')
   return el('div', { class: 'panel' },
-    el('h2', {}, fill(said.chart, { month, fixed, made })),
+    el('h2', {}, fill(said.chart, { month: monthOf(start, 'long'), year: start.slice(0, 4), fixed, made })),
     el('ul', { class: 'legend' }, ...said.legend.map(([kind, label]) => el('li', {}, dot(kind!), label))),
     el('ul', { class: 'plot' }, ...quarters.map(({ start, made, fixed, other }, i) =>
       el('li', {},
@@ -58,8 +57,68 @@ function chart({ byReport: { quarters, oldFixes } }: Summary) {
         said.quarters[Math.floor(Number(start.slice(5, 7)) / 3)]!, ' ', el('strong', {}, i < 7 ? start.slice(0, 4) : said.soFar),
         el('span', { class: 'hid' }, fill(said.quarter, { made, fixed, other })),
       ))),
-    el('p', { class: 'sm' }, fill(said.chartNote, { fixed, month, old: oldFixes })),
+    fixed > 0 && el('p', { class: 'sm' }, fill(said.chartNote, { fixed, old: oldFixes })),
   )
+}
+
+/** Puts something at a point on a drawing, in percent from its top left. */
+function at<T extends HTMLElement>(left: number, top: number, node: T) {
+  node.style.left = `${left}%`
+  node.style.top = `${top}%`
+  return node
+}
+
+/** A ring of how the city closed reports: Resolved in green, every other way in blue. */
+function closings({ byReport: { closings, quarters } }: Summary) {
+  const total = Object.values(closings).reduce((sum, value) => sum + value, 0)
+  const share = (way: string) => ((closings[way] ?? 0) / Math.max(1, total)) * 100
+  const ring = el('div', { class: 'ring', 'aria-hidden': 'true' },
+    el('strong', {}, `${100 - Math.round(share('Resolved'))}%`, el('span', {}, said.legend[2]![1]!)))
+  let from = 0
+  ring.style.background = `conic-gradient(${said.closings.map(([way]) => {
+    const [start, size] = [from, share(way!)]
+    from += size
+    const middle = ((start + size / 2) / 50) * Math.PI
+    if (size > 6) ring.append(at(50 + 39 * Math.sin(middle), 50 - 39 * Math.cos(middle), el('b', {}, `${Math.round(size)}%`)))
+    return `var(--${way === 'Resolved' ? 'green' : 'blue'}) ${start}% ${from - 0.6}%, #fff 0 ${from}%`
+  }).join()})`
+  return el('div', { class: 'panel side' }, el('h2', {}, said.closedHow), ring,
+    el('ul', { class: 'legend ways' }, ...said.closings.map(([way, label]) =>
+      el('li', {}, dot(way === 'Resolved' ? 'fixed' : 'sent'), label, ' ', el('strong', {}, `${Math.round(share(way!))}%`)))),
+    el('p', { class: 'sm' }, fill(said.closedNote, { total, month: monthOf(quarters[0]!.start, 'long'), year: quarters[0]!.start.slice(0, 4) })))
+}
+
+/** Are open reports piling up or going down, and when would they reach 0? */
+function trend({ byReport: { backlog, pace: { recent: { made, closed, zero }, sinceGoal }, older }, sinceGoal: { from }, asOf }: Summary) {
+  const [first, last] = [backlog[0]!, backlog.at(-1)!]
+  const most = backlog.reduce((high, month) => (month.open > high.open ? month : high))
+  // At least two years ahead, so the words beside today always have room.
+  const end = [zero ?? '', addDays(asOf, 730)].sort()[1]!
+  const x = (date: string) => (age(first.date, date) / age(first.date, end)) * 100
+  const y = (open: number) => 100 - (open / Math.max(1, most.open)) * 82
+  const line = (kind: string, points: { date: string; open: number }[]) => {
+    const node = el('i', { class: kind })
+    const edge = (side: string) => points.map(({ date, open }) => `${x(date)}% calc(${y(open)}% ${side} 2px)`)
+    node.style.clipPath = `polygon(${[...edge('-'), ...edge('+').reverse()].join()})`
+    return node
+  }
+  const when = (date: string | null) => (date ? fill(said.when, { year: date.slice(0, 4) }) : said.never)
+  const values = { made, closed, older, first: first.open, most: most.open, last: last.open, peak: niceDate(most.date),
+    year: `${zero?.slice(0, 4)}`, when: when(zero), goal: fullDate(from), goalWhen: when(sinceGoal.zero) }
+  const [start, peak, now, done] = said.marks.map((text) => fill(text, values))
+  return el('div', { class: 'panel wide' },
+    el('h2', {}, fill(said.backlog[1 + Math.sign(closed - made)]!, values)),
+    el('p', {}, fill(said.zero, values)),
+    el('div', { class: 'trend', role: 'img', 'aria-label': fill(said.line, values) },
+      line('', backlog), zero && line('guess', [last, { date: zero, open: 0 }]),
+      at(x('2026-12-22'), 0, el('b', { class: 'shown' }, said.machines)),
+      x(asOf) > 45 && at(0, y(first.open), el('b', { class: 'start' }, start!)),
+      age(most.date, asOf) > 180 && at(x(most.date), y(most.open), el('b', {}, peak!)),
+      at(x(asOf), y(last.open), el('b', { class: zero ? 'now' : 'ahead' }, now!)),
+      zero && at(x(zero) * 0.73 + x(asOf) * 0.27, 100, el('b', { class: 'end' }, done!)),
+      ...Array.from({ length: 14 }, (_, i) => `${2023 + i}`).filter((year, i) => x(year) < 97 && (x('2031') > 96 || i % 2 === 0)).map((year) => at(x(year), 100, el('span', {}, year))),
+      at(x(asOf), y(last.open), dot('done'))),
+    el('p', { class: 'sm' }, fill(said.backlogNote, values), out(MACHINES, words.why.newsDate)))
 }
 
 /** A short list, each number with a bar beneath it. */
@@ -73,7 +132,8 @@ function rows(title: string, names: string[][], values: Record<string, number>) 
 /** In the site's usual order, never ranked: more reports can just mean more people reporting. */
 function districts({ byReport: { areas }, asOf }: Summary) {
   const most = Math.max(1, ...Object.values(areas).map(({ open }) => open))
-  return el('div', { class: 'panel wide' }, el('h2', {}, said.byDistrict),
+  return el('div', { class: 'panel' }, el('h2', {}, said.byDistrict),
+    el('ul', { class: 'legend' }, ...said.ages.map(([kind, label]) => el('li', {}, dot(kind!), label))),
     el('table', {},
       el('thead', {}, el('tr', {}, ...said.columns.map((name) => el('th', { scope: 'col' }, fill(name, { month: monthOf(asOf) }))))),
       el('tbody', {}, ...Object.entries(words.areas.names).map(([area, name]) => {
@@ -111,9 +171,8 @@ export const scoreboard: Page = {
         el('h1', { class: 'hid' }, words.nav.scoreboard), five(summary),
         el('p', { class: 'sm' }, out(DATA_URL, words.footer.data), fill(said.asOf, { date: niceDate(summary.asOf) }), words.home.since)),
       el('div', { class: 'panels' },
-        chart(summary),
-        el('div', { class: 'panel lists' }, rows(said.waiting, said.ages, city.ages), rows(said.stage, said.stages, stages)),
-        districts(summary)),
+        chart(summary), closings(summary), trend(summary), districts(summary),
+        el('div', { class: 'panel side lists' }, rows(said.waiting, said.ages, city.ages), rows(said.stage, said.stages, stages))),
       el('section', { class: 'in' }, how(summary)),
     ]
   },
