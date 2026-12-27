@@ -77,7 +77,9 @@ function pace(reports: Report[], after: string, asOf: string) {
 /** Every open report, whatever year it was made: at the end of each month since 2022, and now. */
 function backlog(reports: Report[], asOf: string) {
   const months = Array.from({ length: 12 * (Number(asOf.slice(0, 4)) - 2022) }, (_, i) => new Date(Date.UTC(2023, i, 0)).toISOString().slice(0, 10))
-  return [...months.filter((date) => date < asOf), asOf].map((date) => ({ date, open: count(reports, (report) => openOn(report, date)) }))
+  // Some are closed after the newest one was made, so now is what is open, not what was open that day.
+  return [...months.filter((date) => date < asOf).map((date) => ({ date, open: count(reports, (report) => openOn(report, date)) })),
+    { date: asOf, open: count(reports, ({ status }) => status === 'open') }]
 }
 
 /** The city's words for most closings. */
@@ -117,7 +119,6 @@ export function summarize(reports: Report[], checkedAt: string, goalFrom: string
   // A report we can't place might be a place we already count, so it is in none of these.
   const counted = reports.filter(isCounted)
   const named = toSpots(counted, asOf).filter(({ place }) => place)
-  const sinceGoal = addDays(goalFrom, -1)
   return {
     schema: 1,
     asOf,
@@ -125,11 +126,11 @@ export function summarize(reports: Report[], checkedAt: string, goalFrom: string
     city: standing(named, asOf, goalFrom),
     areas: Object.fromEntries(AREAS.map((area) => [area, standing(named.filter(({ lead }) => lead.district === area), asOf, goalFrom)])),
     usualWait: Object.fromEntries(AREAS.map((area) => [area, usualWait(counted.filter(({ district }) => district === area), asOf)])),
-    sinceGoal: { from: goalFrom, fixed: count(named, (spot) => fixedAfter(spot, sinceGoal)) },
+    sinceGoal: { from: goalFrom, fixed: count(named, (spot) => fixedAfter(spot, addDays(goalFrom, -1))) },
     byReport: {
       ...byReport(counted, asOf, goalFrom),
       backlog: backlog(reports, asOf),
-      pace: { recent: pace(reports, addDays(asOf, -90), asOf), sinceGoal: pace(reports, sinceGoal, asOf) },
+      pace: { recent: pace(reports, addDays(asOf, -90), asOf), sinceGoal: pace(reports, addDays(goalFrom, -1), asOf) },
       older: count(reports, (report) => report.status === 'open' && !isCounted(report)),
       olderFixed: count(reports, (report) => report.status === 'city_fixed' && (report.closed ?? '') >= goalFrom && !isCounted(report)),
     },

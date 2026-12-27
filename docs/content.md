@@ -18,8 +18,6 @@ The page around it is "Why?". It opens with "Other cities have potholes. We deco
 >
 > **Status.** Pending, Inspected, Resolved and the rest are the city's own words, straight from its 311 data. We don't check the street.
 >
-> **Potholes filled.** It's the city's own number. We show it only when the city shares one, with the date and a link.
->
 > **Your privacy.** We leave out names and house numbers. We don't track you. The map comes from OpenFreeMap, which can see your internet address and the area you're viewing.
 >
 > **Something dangerous?** Someone in danger: call 911. Road caving in, or water coming up: call 311 now.
@@ -42,20 +40,6 @@ All by Infrogmation of New Orleans. Keep the credit, the license link and the wo
 
 Always write the full name, **Where Y'at Pothole?** No comma. Never shorten it to "Where Y'at", on the site, in links or on social media. Keep the cone in the logo, and don't copy the magazine's look.
 
-## Good and bad weeks
-
-Talk about streets, never people. Use these only when the count is current.
-
-| Week | Words |
-| --- | --- |
-| Beat the goal | **1,800 filled. That's 300 over!** Somebody cue the brass band. |
-| Met it | **1,500 on the nose.** Right on beat. |
-| Close, 80% or more | **1,300 filled. 200 to go.** So close, baby. |
-| Behind | **675 filled. The goal is 1,500.** Next week's a new week. |
-| Behind 3 weeks in a row | **Three weeks under 1,500.** Show the trend. No joke. |
-| City reports zero | **0 filled,** with the week's dates and the city's link. No joke. |
-| No weekly count | The average since the goal began, with the date of the city's last count |
-
 ## Link preview and search results
 
 - Title: Where Y'at Pothole?
@@ -63,8 +47,7 @@ Talk about streets, never people. Use these only when the count is current.
 
 ## The score
 
-- **The city's goal: fill 1,500 potholes a week.** Then "filled a week, on average" and "As of September 10, the city's last total."
-- January 1: **No 2027 count yet.** Last city count: September 10, 2026.
+- **414 locations resolved in the last 90 days.** Then "Up from 309 in the 90 days before. The city's 311 data, through December 23."
 - Scoreboard says "reports", and "places" only where it explains the difference. Closed with any status but Resolved is "closed another way".
 - The backlog is **growing**, **steady** or **shrinking**, with the reports closed and made each week. It reaches 0 "in 2029", or "no time soon". Always say which pace a year comes from, because it moves a lot.
 

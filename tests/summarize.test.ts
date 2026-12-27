@@ -156,6 +156,8 @@ test('the backlog has every month end since 2022, then today, and only what was 
   expect(backlog).toHaveLength(49)
   // Closed on the last day of a month, so not open at its end. With no closing date, never open.
   expect(backlog.filter(({ open }) => open)).toEqual([{ date: '2022-12-31', open: 1 }, { date: '2023-01-31', open: 1 }, { date: '2024-02-29', open: 1 }])
+  // Closed the day after the newest report was made, so not open now.
+  expect(alone(fixed('2026-12-01', '2026-12-24')).byReport.backlog.at(-1)).toEqual({ date: '2026-12-23', open: 0 })
   // Data that ends on a month's last day counts it once.
   expect(summarize([report({ created: '2023-01-31' })], '2023-02-01', GOAL).byReport.backlog.map(({ date }) => date)).toEqual(['2022-12-31', '2023-01-31'])
 })

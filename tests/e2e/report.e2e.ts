@@ -46,7 +46,7 @@ for (const [district, places] of Object.entries(PLACES)) {
 test('an area shows its four numbers against the time before', async ({ page }) => {
   await page.goto('/area/a')
   await expect(page.locator('.stat')).toHaveText([
-    '0waiting0 when the goal began', '1resolvedLast 90 days, up from 0', '1reportedLast 90 days, down from 2', '0days, typical waitHalf have waited longer',
+    '0waiting0 on March 30', '1resolvedLast 90 days, up from 0', '1reportedLast 90 days, down from 2', '0days, typical waitHalf have waited longer',
   ])
 })
 

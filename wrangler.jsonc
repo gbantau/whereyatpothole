@@ -8,7 +8,7 @@
   "env": {
     // whereyatpothole.org is connected in Cloudflare, not here. A key that can change domains can't be limited to one site.
     // The name decides the address, so it stays as it was.
-    "dev": { "name": "where-yat-pothole" },
+    "dev": { "name": "where-yat-pothole", "main": "beta/worker.ts", "assets": { "directory": "dist", "not_found_handling": "single-page-application", "run_worker_first": ["/feedback"] } },
     "prod": { "name": "whereyatpothole", "workers_dev": false }
   }
 }
