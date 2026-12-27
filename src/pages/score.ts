@@ -48,7 +48,7 @@ function chart({ byReport: { quarters, oldFixes } }: Summary) {
   return el('div', { class: 'panel' },
     el('h2', {}, fill(said.chart, { month: monthOf(start, 'long'), year: start.slice(0, 4), fixed, made })),
     el('ul', { class: 'legend' }, ...said.legend.map(([kind, label]) => el('li', {}, dot(kind!), label))),
-    el('ul', { class: 'plot' }, ...quarters.map(({ start, made, fixed, other }, i) =>
+    el('ul', { class: most > 999 ? 'plot long' : 'plot' }, ...quarters.map(({ start, made, fixed, other }, i) =>
       el('li', {},
         el('div', { class: 'cols', 'aria-hidden': 'true' },
           el('div', {}, part('made', made)),

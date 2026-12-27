@@ -698,3 +698,64 @@ test('text at 200% in a short, wide window keeps the credits and the zoom button
     expect(credits.y + credits.height).toBeLessThanOrEqual(450)
   }).toPass()
 })
+
+test('a pop-up opens whole, clear of the edges and the color key, wherever its dot is', async ({ page }) => {
+  await page.goto(SPOT)
+  await pins(page)
+  const canvas = page.locator('.map canvas')
+  for (const [x, y] of [[0.04, 0.5], [0.96, 0.5], [0.5, 0.08], [0.5, 0.92]] as const) {
+    await page.reload()
+    await page.evaluate(() => history.replaceState(null, ''))
+    await page.reload()
+    await pins(page)
+    await canvas.evaluate((map) => map.scrollIntoView({ block: 'center' }))
+    // Drag the dot from the middle of the map to near one edge, then tap it there.
+    const size = (await canvas.boundingBox())!
+    const middle = [size.x + size.width / 2, size.y + size.height / 2] as const
+    const to = [size.x + size.width * x, size.y + size.height * y] as const
+    await page.mouse.move(...middle)
+    await page.mouse.down()
+    await page.mouse.move(...to, { steps: 10 })
+    await page.waitForTimeout(300) // held still, so the map doesn't glide on
+    await page.mouse.up()
+    await page.mouse.click(...to)
+    await expect(async () => {
+      const [popup, map] = [await box(page, '.maplibregl-popup-content'), await box(page, '.map')]
+      expect(popup.x).toBeGreaterThanOrEqual(map.x)
+      expect(popup.y).toBeGreaterThanOrEqual(map.y)
+      expect(popup.x + popup.width).toBeLessThanOrEqual(map.x + map.width - 50)
+      expect(popup.y + popup.height).toBeLessThanOrEqual(map.y + map.height)
+      const key = await page.locator('.key').first().boundingBox()
+      if (key) expect(popup.y >= key.y + key.height || popup.x >= key.x + key.width || popup.y + popup.height <= key.y).toBe(true)
+    }).toPass({ timeout: 5_000 })
+  }
+})
+
+test('tapping a dot near the top of the screen moves only the map, and "Near me" keeps its list', async ({ page, context, viewport }) => {
+  await context.grantPermissions(['geolocation'])
+  // Beside the one place on Teche St, so the map opens with its dot in the middle.
+  await context.setGeolocation({ latitude: 29.94655, longitude: -90.04911 })
+  await page.goto('/near')
+  await expect(page.getByText('on this map, closest to you first')).toBeVisible({ timeout: 20_000 })
+  await pins(page)
+  const canvas = page.locator('.map canvas')
+  // On a phone, scroll until the top of the map is just below the top bar.
+  if (viewport!.width < 800) await canvas.evaluate((map) => scrollBy(0, map.getBoundingClientRect().top - 70))
+  const size = (await canvas.boundingBox())!
+  const middle = [size.x + size.width / 2, size.y + size.height / 2] as const
+  const to = [size.x + size.width * 0.6, size.y + 30] as const
+  await page.mouse.move(...middle)
+  await page.mouse.down()
+  await page.mouse.move(...to, { steps: 10 })
+  await page.waitForTimeout(300) // held still, so the map doesn't glide on
+  await page.mouse.up()
+  await page.waitForTimeout(500)
+  const scrolled = await page.evaluate(() => scrollY)
+  // A new list would not carry this mark.
+  await page.locator('a.row').first().evaluate((row) => row.setAttribute('data-same', ''))
+  await page.mouse.click(...to)
+  await expect(page.locator('.maplibregl-popup')).toBeVisible()
+  await page.waitForTimeout(800)
+  await expect(page.locator('a.row[data-same]')).toHaveCount(1)
+  expect(await page.evaluate(() => scrollY)).toBe(scrolled)
+})

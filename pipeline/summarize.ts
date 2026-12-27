@@ -13,7 +13,6 @@ const tally = (keys: (string | null)[]): Record<string, number> =>
 const openOn = ({ created, status, closed }: Report, date: string) =>
   created <= date && (status === 'open' || (!!closed && closed > date))
 
-/** How a set of places is doing now, against the day the goal began and the 90 days before. */
 function standing(spots: Spot[], asOf: string, goalFrom: string) {
   const [recent, before] = [addDays(asOf, -90), addDays(asOf, -180)]
   const made = (after: string, through: string) =>
@@ -140,7 +139,6 @@ export function summarize(reports: Report[], checkedAt: string, goalFrom: string
 }
 export type Summary = ReturnType<typeof summarize>
 
-/** Open reports, plus any made or closed since January 1 of last year. */
 export function published(reports: Report[], checkedAt: string) {
   const start = `${Number(checkedAt.slice(0, 4)) - 1}-01-01`
   return reports.filter((report) => report.status === 'open' || report.created >= start || (report.closed ?? '') >= start)

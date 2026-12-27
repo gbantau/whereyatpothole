@@ -1,4 +1,6 @@
 .feedback { position: fixed; right: 14px; bottom: 46px; z-index: 15; box-shadow: 0 2px 10px #14213d66; }
+/* A pop-up on the map goes first. */
+body:has(.maplibregl-popup) .feedback { display: none; }
 /* Room to scroll the last words out from under the button. */
 @container (max-width: 49rem) {
   body:has(.feedback) footer { padding-bottom: 106px; }

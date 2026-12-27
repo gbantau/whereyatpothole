@@ -26,7 +26,6 @@ export const notFound: Page = {
 
 const [, first = '', second = ''] = location.pathname.replace(/^\/(en|es|vi)(?=\/|$)/, '').split('/')
 
-/** What each address opens, by its first part. */
 const pages: Record<string, Page | undefined> = {
   '': home, near, scoreboard, about,
   search: results(), spot: spotPage(second), report: results(second), area: areaPage(second),

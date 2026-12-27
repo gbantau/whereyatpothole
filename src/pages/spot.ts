@@ -48,7 +48,6 @@ function usually(district: string | null, { usualWait }: Summary) {
 const callButton = (text: string, phone: string, job = '') => el('a', { href: `tel:${phone}`, class: 'btn' }, text, ' ', el('small', {}, job, el('span', {}, phone)))
 const councilPhone = (district: string) => `504-658-10${'ABCDE'.indexOf(district) + 1}0`
 
-/** The one thing to do now, by who has it and how long it has been. */
 function nextStep(lead: Report, days: number, project: Project) {
   const { status, detail, agency, district, created } = lead
   if (status === 'sent_elsewhere')
