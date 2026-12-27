@@ -223,6 +223,11 @@ test('the five districts are buttons at the bottom of the map, and the one you a
 
 test('on a phone held sideways, the key and the district buttons leave the map alone', async ({ page }) => {
   await page.setViewportSize({ width: 844, height: 390 })
+  await page.goto('/search#q=Napoleon')
+  await pins(page)
+  // The list follows the key, with no gap.
+  const [key, list] = [await box(page, '.key'), await box(page, '.list')]
+  expect(list.y - key.y - key.height).toBeLessThan(20)
   for (const path of ['/', '/area/b']) {
     await page.goto(path)
     await pins(page)
