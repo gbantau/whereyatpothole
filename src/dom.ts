@@ -22,7 +22,6 @@ export const number = (value: number) => value.toLocaleString('en-US')
 export const fill = (text: string, values: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (_, key: string) => values[key]!.toLocaleString('en-US'))
 
-/** The tab's name: the page's own words, then the site's. */
 export const setTitle = (title?: string) => {
   document.title = [title, words.name].filter(Boolean).join(' · ')
 }
@@ -41,7 +40,6 @@ export const link = (href: string, text: string, kind = '') => el('a', { href, c
 export const tiles = (text: string) =>
   el('span', { class: 'tiles', 'aria-hidden': 'true' }, ...[...text].map((letter) => el('span', { class: { ' ': 'gap', ',': 'comma' }[letter] ?? '' }, letter)))
 
-/** A colored length, from 0 to 100. */
 export function bar(kind: string, percent: number, side: 'width' | 'height' = 'width') {
   const node = el('i', { class: kind })
   node.style[side] = `${percent}%`

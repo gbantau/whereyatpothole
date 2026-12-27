@@ -307,3 +307,37 @@ test("the mayor's video is a picture that links to Instagram, and nothing loads 
   expect(elsewhere).toEqual([])
   await expect(page.locator('iframe')).toHaveCount(0)
 })
+
+test('the numbers on tiles grow with the text, whole and on the screen', async ({ page }) => {
+  const byReport = { ...BIG, city: { ...BIG.city, open: 3007, made: 156, fixed: 140, typicalWait: 791 }, in90: { due: 518, fixed: 99 } }
+  await page.route('**/data/summary.json', (route) => route.fulfill({ json: { ...summary, byReport } }))
+  for (const width of [390, 620, 1280]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/scoreboard')
+    const tiles = () => page.locator('.board .tiles').evaluateAll((all) => all.map((row) => {
+      const { width, height } = row.querySelector('span')!.getBoundingClientRect()
+      return { width, height, right: row.getBoundingClientRect().right }
+    }))
+    await expect(tally(page)).toHaveCount(5)
+    const before = await tiles()
+    await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
+    for (const [i, { width: across, height, right }] of (await tiles()).entries()) {
+      expect(height).toBeGreaterThan(before[i]!.height * 1.5)
+      expect(across).toBeGreaterThan(height * 0.75)
+      expect(right).toBeLessThanOrEqual(width)
+    }
+  }
+})
+
+test('scrolling the district table sideways keeps the district names in view', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await showBig(page)
+  await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
+  const panel = page.locator('.panel', { has: page.locator('table') })
+  await panel.evaluate((node) => { node.scrollLeft = 9999 })
+  expect(await panel.evaluate((node) => node.scrollLeft)).toBeGreaterThan(20)
+  const [name, edge] = [(await page.locator('tbody th').first().boundingBox())!, (await panel.boundingBox())!]
+  expect(name.x).toBeGreaterThanOrEqual(edge.x)
+  // Its own background, so the numbers slide under it.
+  await expect(page.locator('tbody th').first()).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+})

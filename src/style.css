@@ -37,7 +37,7 @@ section.one > * { max-width: 560px; }
 .top .in, main:has(.split, .panels) + footer, .panels + .in { max-width: none; }
 .top .in { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-block: 4px; }
 .logo .tiles { display: none; --tile: 19px; }
-.name .tiles { --tile: min(4.75vw, 21px); }
+.name .tiles { --tile: min(4.75vw, 1.3125rem); }
 .top .logo { gap: 8px; min-width: 34px; font-size: 1.2rem; font-weight: 800; }
 .top nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(8px, 2vw, 26px); }
 .top a { display: inline-flex; align-items: center; min-height: 44px; color: var(--navy); font-size: 0.97rem; font-weight: 500; text-decoration: none; }
@@ -52,7 +52,7 @@ section.one > * { max-width: 560px; }
 input { flex: 1 1 180px; min-height: 46px; padding: 0 14px; border: 2px solid var(--navy); border-radius: 10px; background: #fff; color: inherit; font: inherit; appearance: none; }
 input::placeholder { color: var(--soft); opacity: 1; }
 
-.tiles { display: flex; gap: 0.06em; color: var(--blue); font: 700 calc(var(--tile) * 0.78)/1 Tiles, 'Arial Narrow', Arial, sans-serif; --tile: 34px; }
+.tiles { display: flex; gap: 0.06em; color: var(--blue); font: 700 calc(var(--tile) * 0.78)/1 Tiles, 'Arial Narrow', Arial, sans-serif; --tile: 2.125rem; }
 .tiles span { display: grid; place-items: center; width: var(--tile); height: var(--tile); border-radius: 0.05em; background: #fcfcf8; box-shadow: inset 0 0 0 0.05em var(--blue), inset 0 0 0 0.09em #fcfcf8; }
 .tiles .comma { width: calc(var(--tile) * 0.42); }
 .tiles .gap { visibility: hidden; width: calc(var(--tile) / 2); }
@@ -117,9 +117,9 @@ body:has(.track) .top .btn { display: none; }
 .dot.made, i.made { background: var(--gray); }
 i.pending, i.inspected, i.other { background: var(--soft); }
 .board { display: grid; gap: 10px; padding: 10px 18px 12px; }
-.nums { display: grid; grid-template-columns: 1.3fr 1fr 1.1fr; gap: 12px; }
+.nums { display: grid; gap: 12px; }
 .nums .tally { display: grid; align-content: start; gap: 4px; font-size: clamp(0.9rem, 1.9vw, 1rem); overflow-wrap: normal; }
-.nums .tiles { --tile: clamp(26px, 4.4vw, 34px); }
+.nums .tiles { --tile: clamp(1.625rem, 4.4vw, 2.125rem); }
 .panel, figure { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 8px; }
 /* A narrow panel sits beside a wide one while there is room for both, whatever the text size. */
 .panels { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -163,7 +163,7 @@ i.pending, i.inspected, i.other { background: var(--soft); }
 .rows i { grid-column: 1 / -1; height: 7px; border-radius: 0 4px 4px 0; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 7px 0 7px 10px; border-bottom: 1px solid var(--gray); font-weight: 700; line-height: 1.2; text-align: right; vertical-align: top; overflow-wrap: normal; }
-th:first-child { width: 42%; padding-left: 0; text-align: left; }
+th:first-child { position: sticky; left: 0; width: 42%; padding-left: 0; background: #fff; text-align: left; }
 thead th { color: var(--soft); font-size: 0.9rem; font-weight: 500; vertical-align: bottom; }
 :is(section, .stack) > details { max-width: 760px; padding: 10px 18px; border-radius: 12px; background: #fff; }
 :is(section, .stack) > details summary { padding: 4px 0; font-weight: 700; cursor: pointer; }
@@ -174,9 +174,11 @@ summary .sm { font-weight: 400; }
 .photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 14px; object-fit: cover; }
 .notice { padding: 10px 18px; background: var(--gold); font-weight: 700; text-align: center; }
 footer { padding-block: 36px 28px; }
+.maplibregl-popup { z-index: 3; }
 .maplibregl-popup-content { padding: 14px 34px 14px 14px; border-radius: 12px; font: 1rem/1.3 Outfit, Arial, sans-serif; }
 .maplibregl-popup-close-button { min-width: 32px; min-height: 32px; font-size: 1.3rem; }
-@media (min-width: 620px) {
+@container (min-width: 20rem) { .nums { grid-template-columns: 1.3fr 1fr 1.1fr; } }
+@container (min-width: 38.75rem) {
   .plot { --high: 14.5em; --least: 12.5%; }
   .nums { grid-template-columns: 1.3fr 1fr 1.1fr 1fr 1.1fr; }
 }

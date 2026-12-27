@@ -168,3 +168,7 @@ When something is unclear, the builder asks the owner first. If the choice is ea
 | 2026-12-27 | Owner: the mayor's video is a drawing that opens Instagram, not Instagram's player | The player made about 40 requests to Instagram on each visit when tested, and we promise not to track anyone |
 | 2026-12-27 | The three photo credits, and links inside our own sentences, are now written in the words file as [text](address) | One small function replaced several lists of split-up sentences, which made room for the new page |
 | 2026-12-27 | Owner: no link to the code on the About page | It would show an account name beside their first name. The code stays public |
+| 2026-12-27 | Going back from a place's page shows the map as it was left. The browser keeps the view in its own history, never for "Near me" | People had to zoom out again each time. A saved "Near me" view would say where someone is |
+| 2026-12-27 | An area with nothing waiting shows a dash and "Nothing is waiting", not "0 days, typical wait" | Missing is never 0. Scoreboard's district table already shows a dash |
+| 2026-12-27 | With very large text, Scoreboard's five numbers go in one or three columns, and their tiles grow with the words | The tiles stayed small, or were squeezed. Nothing changes at normal text size |
+| 2026-12-27 | To make room, comments that repeated the code below them, or another doc, are gone | The code was at its limit |

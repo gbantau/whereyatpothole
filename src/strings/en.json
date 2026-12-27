@@ -167,6 +167,7 @@
     "down": "Last 90 days, down from {count}",
     "same": "Last 90 days, same as before",
     "waitNote": "Half have waited longer",
+    "noWait": "Nothing is waiting",
     "longest": "Waiting longest",
     "all": "See all {count}",
     "allMixed": "See all {count} (resolved: {fixed})",

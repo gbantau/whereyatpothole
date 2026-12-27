@@ -163,15 +163,17 @@ Reports dated 2019 look like older records that were all given one date. The sit
 
 ### Area page
 
-Four numbers: locations waiting (and on March 30, when the city set its goal), resolved in the last 90 days, reported in the last 90 days, and the typical wait. Then a street search for this area, the five longest waits, "See all", the color buttons with counts, and the map. Areas are never ranked.
+Four numbers: locations waiting (and on March 30, when the city set its goal), resolved in the last 90 days, reported in the last 90 days, and the typical wait. Then a street search for this area, the five longest waits, "See all", the color buttons with counts, and the map. Areas are never ranked. With nothing waiting, the typical wait is a dash and "Nothing is waiting". A new search starts with every color, an empty box brings the whole list back, and a misspelled street gets the same suggestions as on the front page.
 
 - **Phone:** numbers, search, color buttons, map, then the list. **Wide:** the same, with the map on the right.
 
 ### Search results and "Near me"
 
-The matching places as a list, with their map. A misspelled street suggests close matches. A street with no reports says so.
+The matching places as a list, with their map. A misspelled street suggests close matches. A street with no reports says so. An address with no search in it asks for a street or 311 number.
 
-"Near me" opens on the 10 closest places within half a mile, or the 5 closest if there are none. Its map has every place the front page's map has. Move the map or zoom out, and the list shows what is in view, closest to you first, and says how many.
+"Near me" opens on the 10 closest places within half a mile, or the 5 closest if there are none. Its map has every place the front page's map has. Move the map or zoom out, and the list shows what is in view, closest to you first, and says how many. After "See all", the list stays open when the map moves or the phone turns.
+
+Going back to a page shows its map as it was left. The browser keeps that view with the page in its own history, and nothing is sent. "Near me" keeps nothing, because its map says where someone is.
 
 ### Scoreboard
 
