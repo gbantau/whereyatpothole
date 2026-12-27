@@ -110,22 +110,25 @@ test('the top bar fits on one line where the map moves beside the details, scrol
   expect((await page.locator('.top').boundingBox())!.height).toBe(52)
 })
 
-test('the top bar is one row on a 375px phone', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 667 })
-  await page.goto('/about')
-  expect((await page.locator('.top').boundingBox())!.height).toBeLessThan(60)
-})
+for (const width of [360, 375])
+  test(`the top bar is one row on a ${width}px phone`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 667 })
+    await page.goto('/about')
+    expect((await page.locator('.top').boundingBox())!.height).toBeLessThan(60)
+  })
 
-test('going backward by keyboard never leaves a link under the top bar', async ({ page }) => {
+test('going backward by keyboard never leaves a link under the top bar, even a two-row one', async ({ page, viewport }) => {
+  if (viewport!.width < 800) await page.setViewportSize({ width: 320, height: 640 })
   await page.goto('/about')
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight))
   await page.locator('footer a').focus()
-  for (let step = 0; step < 6; step++) {
+  for (let step = 0; step < 30; step++) {
     await page.keyboard.press('Shift+Tab')
     const hidden = await page.evaluate(() => {
       const on = document.activeElement!
-      return !on.closest('.top') && on.getBoundingClientRect().top < document.querySelector('.top')!.getBoundingClientRect().bottom
+      const under = document.querySelector('.top')!.getBoundingClientRect().bottom - on.getBoundingClientRect().top
+      return on !== document.body && !on.closest('.top') && under > 0 ? `${on.tagName} ${on.textContent} by ${under}` : ''
     })
-    expect(hidden).toBe(false)
+    expect(hidden).toBe('')
   }
 })
