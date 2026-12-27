@@ -6,8 +6,7 @@ export const REPORT_URL = 'https://nola311.org/service-request'
 export const DATA_URL = 'https://data.nola.gov/d/2jgv-pqrq'
 
 /** A link to the city's own page for a report, with its notes. None we tried from before 2023 opened. */
-export const cityPage = (id: string, text: string) => (id >= '2023-' && id.includes('-')
-  ? out(`https://opcd.quickbase.com/nav/app/bn79jh4a4/table/bn8jze2s7/action/dr?rid=${id.split('-')[1]}`, text) : text)
+export const cityPage = (id: string, text: string) => (id >= '2023-' && id.includes('-') ? out(`https://opcd.quickbase.com/nav/app/bn79jh4a4/table/bn8jze2s7/action/dr?rid=${id.split('-')[1]}`, text) : text)
 
 /** A page with one short message. */
 export const message = (title: string, ...children: (Node | string | false)[]) =>

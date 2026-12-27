@@ -41,7 +41,7 @@ Someone who reported a pothole, or keeps dodging one. They want to know where it
 | --- | --- | --- |
 | Open, under 90 days | 267 | "No news by March? Call 311." |
 | Open, 90 days to a year | 442 | Call 311 |
-| Open, over a year | 1,053 | Call the council office |
+| Open, over a year | 1,053 | Call the district's councilmember, by name |
 | Open, on a street project still to end | In the rows above | "Check back in Mar 2027." |
 | Sent to the water board | In the row below | Call the water board |
 | Sent to another agency, not named | 456 | Call 311 to ask who |
@@ -85,12 +85,12 @@ It shows as "usually 9 months", or "usually over a year" past 365 days or when h
 | Reports dated 2019 | "Since 2019 or earlier, with Public Works", and no number of days. One that was sent on later counts from that day |
 | Map doesn't load | Everything else still works |
 
-## Phone numbers
+## Names and phone numbers
 
 Checked December 26, 2026. Check them again before each release.
 
 - Water board: 504-529-2837, from [its site](https://swbno.org/About/ContactUs) and [311's questions page](https://nola311.org/faq/)
-- [City Council](https://council.nola.gov/councilmembers/): A 504-658-1010, B 1020, C 1030, D 1040, E 1050
+- [City Council](https://council.nola.gov/councilmembers/): Aimee McCarron (A) 504-658-1010, Lesli Harris (B) 1020, Freddie King III (C) 1030, Eugene J. Green (D) 1040, Jason Hughes (E) 1050. The names are in `src/strings/en.json`
 
 ## Not included
 
