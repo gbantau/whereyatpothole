@@ -166,16 +166,15 @@
     "city": "Search the whole city"
   },
   "score": {
-    "goal": "Goal: {goal} filled a week",
-    "filled": "filled a week, by the city's count",
-    "filledIn": "filled a week in {year}, by the city's count",
+    "goal": "The city's goal: fill {goal} potholes a week",
+    "filled": "filled a week, on average",
+    "filledIn": "filled a week in {year}, on average",
     "filledWeek": "filled {from} to {through}, by the city's count",
-    "located": "reported locations resolved a week",
+    "averaged": "As of {through}, the city's last total.",
     "bar": "{filled} a week is {percent}% of the goal",
     "about": "About {filled}",
     "cityCount": "city count, {date}",
     "noCount": "No {year} count yet",
-    "count": "City count",
     "asOf": " as of {date}. ",
     "see": "See the scoreboard",
     "verdict": {
@@ -209,7 +208,7 @@
     "how": "How we got these numbers",
     "math": [
       ["{average} a week:", "the city's count is {total} potholes filled in {year} as of {date}. We count about {since} of them, over {weeks} weeks."],
-      ["Reports, not places:", "several neighbors can report one pothole, so the map, which counts places, shows fewer. On the front page, {perWeek} a week means {places} places resolved since {from}."],
+      ["Reports, not places:", "several neighbors can report one pothole, so the map, which counts places, shows fewer. From {from} to {through}, {places} places were resolved, about {perWeek} a week."],
       ["{month}:", "counted through {through}. Of the reports made since 2023, {closed} were closed, {fixed} of them as Resolved."],
       ["Open reports:", "{open} now, and {atGoal} when the goal began on {from}."],
       ["Before 2023:", "older reports aren't in these numbers. Still open: {older}. Resolved since {from}: {olderFixed}. Search still finds them, back to 2020."],
