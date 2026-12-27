@@ -10,7 +10,7 @@ flowchart LR
   D -->|yes| E[Save clean files to data branch]
   D -->|no| I[Hold, keep last good site, email owner]
   E --> F[Build prod from last approved code]
-  H[City totals, entered by hand] --> F
+  H[City goal, entered by hand] --> F
   F --> G[Cloudflare]
   N[New code: tests, QA, reviewer] --> O{Owner approves release?}
   O -->|yes, moves the live tag| F
@@ -25,7 +25,7 @@ flowchart LR
 | Data job | `pipeline/` | Fetch, clean, check and summarize. `clean.ts` is the only door out for city data |
 | Site | `src/` | Search, areas, street map, scoreboard, report lookup |
 | Clean data | `public/data/` | Files the site reads. Kept on the `data` branch, never on `main`, and never edited by hand. `npm run dev` and tests use `tests/fixtures/` instead |
-| City totals | `data/city-counts.json` | Published figures, each with a date and source. Edited by hand in a pull request |
+| City goal | `data/city-counts.json` | The weekly goal, its start date and source. Edited by hand in a pull request |
 | Places looked up by hand | `data/places.json` | Blocks the owner found for reports we couldn't place, by request number. A block, never a house number |
 | Automation | `.github/workflows/` | `ci.yml` tests pull requests. `daily.yml` updates data and deploys approved code to prod. `dev.yml` deploys `main` to dev. `release.yml` waits for the owner, moves the `live` tag, then starts `daily.yml` |
 | Timer | `scripts/timer.js` | Starts `daily.yml` and `dev.yml` twice a day, from Cloudflare |
@@ -161,7 +161,7 @@ See [security.md](security.md) for risks, setup, monitoring and what to do if so
 | TypeScript everywhere, no framework | One language and few dependencies to keep patched | The screens outgrow it |
 | Cloudflare Workers static assets | Requests for static files are free and unlimited | Pricing changes. Any static host works |
 | OpenFreeMap | Free, no key. No service guarantee | It is unreliable. Swapping means one style URL |
-| City totals entered by hand | The city publishes them in reports and news, not data | The city publishes a feed |
+| City goal entered by hand | The city publishes it in the news, not data | The city publishes a feed |
 | The city's street file, not the Census geocoder | One less outside service, no saved lookups, and it doubles as the list of allowed street names. The Census found slightly more blocks | Too many blocks lack a point |
 | Block-level locations | A house number next to a complaint can identify someone | Never |
 | Repository goes public at step 6b, not at launch | GitHub's free plan gives branch rules, release approval and environment secrets only to public repositories | The owner pays for GitHub Pro |

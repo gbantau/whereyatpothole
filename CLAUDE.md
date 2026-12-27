@@ -1,6 +1,6 @@
 # Where Y'at Pothole?
 
-Public, read-only website tracking New Orleans pothole reports against the city's goal of 1,500 filled a week. A static site plus one daily data job. No server, database, logins or personal data. Only the beta has a small piece of server code, which files testers' notes.
+Public, read-only website tracking New Orleans pothole reports and how many the city marks Resolved. A static site plus one daily data job. No server, database, logins or personal data. Only the beta has a small piece of server code, which files testers' notes.
 
 ## Write the least code that works
 
