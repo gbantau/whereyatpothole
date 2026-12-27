@@ -16,7 +16,7 @@ const stops = (page: Page) => page.locator('.track li')
 for (const [path, days, now, next, step, phone] of [
   ['/spot/napoleon-ave-at-s-saratoga-st', '64 days with Public Works', 'Inspectedupdated Nov 2026', 'Resolvedusually over a year', 'No news by January? Call 311.', null],
   ['/spot/1500-block-of-elysian-fields-ave', '283 days with Public Works', 'Pendingupdated Mar 2026', 'Resolved', 'Call 311', '311'],
-  ['/spot/800-block-of-teche-st', '993 days with Public Works', 'Reopenupdated Jun 2024', 'Resolvedusually over a year', 'Call council office 504-658-1030', '504-658-1030'],
+  ['/spot/800-block-of-teche-st', '993 days with Public Works', 'Reopenupdated Jun 2024', 'Resolvedusually over a year', 'Call Freddie King III District C councilmember, 504-658-1030', '504-658-1030'],
   ['/spot/6000-block-of-bullard-ave', '52 days with Public Works', 'Reviewedupdated Dec 2026', 'Street projectdue Mar 2027', 'Check back in Mar 2027.', null],
   ['/spot/100-block-of-n-hennessey-st', '94 days with the Sewerage & Water Board', 'Referred to External AgencySep 2026', 'Resolved311 stops tracking', 'Call the water board 504-529-2837', '504-529-2837'],
   ['/spot/500-block-of-canal-st', '197 days with the property owner', 'Referred to Property OwnerJun 2026', 'Resolved311 stops tracking', 'Call 311', '311'],
@@ -39,6 +39,20 @@ test('the next step changes on day 90 and after a year, and a place with no dist
     await at(page, [{ id: '2026-1000001', created, district }])
     await page.goto(CANAL)
     await expect(page.locator('.ask')).toContainText(step)
+    await page.unroute('**/data/reports.json')
+  }
+})
+
+test('after a year, the button names the councilmember for that district', async ({ page }) => {
+  // From https://council.nola.gov/councilmembers/, checked December 26, 2026.
+  for (const [district, name, phone] of [
+    ['A', 'Aimee McCarron', '504-658-1010'], ['B', 'Lesli Harris', '504-658-1020'], ['C', 'Freddie King III', '504-658-1030'],
+    ['D', 'Eugene J. Green', '504-658-1040'], ['E', 'Jason Hughes', '504-658-1050'],
+  ] as const) {
+    await at(page, [{ id: '2025-1000001', created: '2025-01-01', district }])
+    await page.goto(CANAL)
+    await expect(page.locator('.ask .btn')).toHaveText(`Call ${name} District ${district} councilmember, ${phone}`)
+    await expect(page.locator('.ask .btn')).toHaveAttribute('href', `tel:${phone}`)
     await page.unroute('**/data/reports.json')
   }
 })
@@ -164,6 +178,16 @@ test('no word or date is split when text is at 200%', async ({ page }) => {
     }
     return split
   }))).toEqual([])
+})
+
+test('the phone number on the button stays on one line when text is at 200%', async ({ page }) => {
+  await page.goto('/spot/800-block-of-teche-st')
+  await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
+  expect(await page.getByText('504-658-1030', { exact: true }).first().evaluate((phone) => {
+    const range = document.createRange()
+    range.selectNodeContents(phone)
+    return range.getClientRects().length
+  })).toBe(1)
 })
 
 test('data from before this page still works', async ({ page }) => {
