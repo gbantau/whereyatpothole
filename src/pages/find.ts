@@ -17,8 +17,7 @@ const front = el('section', { class: 'in split' }, el('div', { class: 'stack' },
 export const home: Page = {
   top: [front],
   reports: true,
-  counts: true,
-  body: ({ counted, asOf }, summary, counts) => {
+  body: ({ counted, asOf }, summary) => {
     const title = el('h2', { 'aria-live': 'polite' })
     const { map, note, list, chips } = board(current(counted, asOf), current(counted, asOf, false), 5, (shown) => {
       title.textContent = listTitle(shown)
@@ -29,7 +28,7 @@ export const home: Page = {
       chips,
     )
     front.append(el('div', { class: 'stack' },
-      scoreCard(counts),
+      scoreCard(summary),
       title, list, note,
       el('nav', { class: 'areas', 'aria-label': words.home.areas }, ...Object.entries(words.areas.names).map(([letter, name]) =>
         link(`/area/${letter.toLowerCase()}`, name.split(', ').slice(0, 2).join(', ')))),

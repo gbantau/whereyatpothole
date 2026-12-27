@@ -6,26 +6,5 @@
       "to": null,
       "source": "https://www.wdsu.com/article/new-orleans-mayor-filling-potholes/70883184"
     }
-  ],
-  "potholesFilled": [
-    {
-      "from": "2026-01-01",
-      "through": "2026-07-13",
-      "filled": 15115,
-      "filledBeforeGoalApprox": 5000,
-      "filledBeforeGoalSource": "https://www.fox8live.com/2026/07/15/public-works-department-falling-short-mayor-morenos-goal-1500-pothole-repairs-per-week/",
-      "published": "2026-07-15",
-      "source": "https://www.fox8live.com/2026/07/15/public-works-department-falling-short-mayor-morenos-goal-1500-pothole-repairs-per-week/"
-    },
-    {
-      "from": "2026-01-01",
-      "through": "2026-09-10",
-      "filled": 19092,
-      "filledBeforeGoalApprox": 5000,
-      "filledBeforeGoalSource": "https://www.fox8live.com/2026/07/15/public-works-department-falling-short-mayor-morenos-goal-1500-pothole-repairs-per-week/",
-      "published": "2026-09-10",
-      "source": "https://content.govdelivery.com/attachments/LANOLA/2026/09/10/file_attachments/3776672/2026.09.10%20Public%20Works%20Comittee.pdf"
-    }
-  ],
-  "blocksRepaved": []
+  ]
 }

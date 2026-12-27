@@ -1,49 +1,21 @@
-// The score: the city's own count, and what 311 says. The counts stay apart.
-import { age, niceDate, today, type Summary } from '../data.ts'
+// The score, from 311 alone. It counts reports, not potholes filled, so nothing here is measured against the city's goal.
+import { age, niceDate, type Summary } from '../data.ts'
 import { bar, el, fill, link, number, out, tiles, words } from '../dom.ts'
 import { DATA_URL, dot } from '../parts.ts'
-import { score, type Counts } from '../score.ts'
 import type { Page } from '../main.ts'
 import { fold } from './why.ts'
 
 const said = words.score
-type Score = ReturnType<typeof score>
 
 const row = (value: string, label: string) =>
   el('p', { class: 'tally' }, tiles(value), el('span', { class: 'hid' }, value), ' ', el('strong', {}, label))
 
-/** How the newest week went, or that this year has no count yet. */
-function cheer({ year, goal, week, weeks, verdict, noCount }: Score) {
-  if (noCount) return el('p', { class: 'cheer' }, el('strong', {}, fill(said.noCount, { year })))
-  if (!week || !verdict) return false
-  const { filled } = week
-  const values = { filled, goal, over: filled - goal, left: goal - filled, trend: weeks.slice(-3).map((count) => number(count.filled)).join(', ') }
-  const [headline, more] = said.verdict[verdict]
-  return el('p', { class: 'cheer' }, el('strong', {}, fill(headline!, values)), ' ', fill(more!, values))
-}
-
-const filledOf = ({ week, average }: Score) => week?.filled ?? average
-
-function goalBar(now: Score) {
-  const percent = Math.round((filledOf(now) / now.goal) * 100)
-  const label = fill(said.bar, { filled: filledOf(now), percent })
-  return el('div', { class: 'bar', role: 'img', 'aria-label': label }, bar('new', Math.min(100, percent)))
-}
-
-const color = ({ verdict }: Score) => (verdict === 'beat' ? 'gold' : 'navy')
-const goalWords = ({ goal }: Score) => fill(said.goal, { goal })
-
-/** On the front page: the goal and the city's count. Only that count measures the goal. */
-export function scoreCard(counts: Counts) {
-  const now = score(counts, today())
-  const { year, week, total, count } = now
-  const values = { year: total.through.slice(0, 4), from: niceDate(count.from), through: niceDate(count.through) }
-  return el('div', { class: `card ${color(now)}` },
-    el('h2', {}, goalWords(now)),
-    cheer(now),
-    row(number(filledOf(now)), fill(week ? said.filledWeek : total.through < year ? said.filledIn : said.filled, values)),
-    goalBar(now),
-    !week && el('p', {}, fill(said.averaged, values)),
+/** On the front page: places resolved, the same way the area pages count them. */
+export function scoreCard({ city: { fixed, fixedBefore }, asOf }: Summary) {
+  const trend = said[fixed > fixedBefore ? 'up' : fixed < fixedBefore ? 'down' : 'same']
+  return el('div', { class: 'card navy' },
+    row(number(fixed), said.places),
+    el('p', {}, fill(trend, { count: fixedBefore }), ' ', fill(said.through, { date: niceDate(asOf) })),
     link('/scoreboard', said.see),
   )
 }
@@ -113,39 +85,33 @@ function districts({ byReport: { areas }, asOf }: Summary) {
   )
 }
 
-function how(summary: Summary, { average, total, before, since, weeksCounted }: Score) {
+function how(summary: Summary) {
   const { byReport: { city, areas, atGoal, in90, older, olderFixed }, sinceGoal, asOf } = summary
   const inAreas = Object.values(areas).reduce((sum, { open }) => sum + open, 0)
   const values = {
     open: city.open, closed: city.closed, fixed: city.fixed, atGoal, older, olderFixed, inAreas, noArea: city.open - inAreas,
     due: in90.due, in90: in90.fixed, places: sinceGoal.fixed, perWeek: Math.round(sinceGoal.fixed / ((age(sinceGoal.from, asOf) + 1) / 7)),
-    average, before, total: total.filled, since: Math.round(since / 100) * 100, weeks: weeksCounted.toFixed(1),
-    from: niceDate(sinceGoal.from), date: niceDate(total.through), year: total.through.slice(0, 4),
-    month: monthOf(asOf, 'long'), through: niceDate(asOf),
+    from: niceDate(sinceGoal.from), month: monthOf(asOf, 'long'), through: niceDate(asOf),
   }
   const [first, ...rest] = said.math.map(([title, text]) => el('p', {}, el('strong', {}, fill(title!, values)), ' ', fill(text!, values)))
-  if (total.filledBeforeGoalSource) first!.append(fill(said.mathBefore, values), out(total.filledBeforeGoalSource, said.news))
+  first!.append(' ', out(said.goalSource, said.news))
   return fold(said.how, first!, ...rest)
 }
 
 export const scoreboard: Page = {
   title: words.score.title,
-  counts: true,
-  body: (_, summary, counts) => {
-    const now = score(counts, today())
+  numbers: true,
+  body: (_, summary) => {
     const { city, stages } = summary.byReport
     return [
-      el('section', { class: `board ${color(now)}` },
-        el('div', { class: 'goal' }, el('h1', {}, goalWords(now)), goalBar(now),
-          el('p', {}, el('strong', {}, fill(now.week ? '{filled}' : said.about, { filled: filledOf(now) })), ' · ',
-            out(now.count.source, fill(said.cityCount, { date: niceDate(now.count.through) })))),
-        cheer(now), five(summary),
+      el('section', { class: 'board navy' },
+        el('h1', { class: 'hid' }, said.title), five(summary),
         el('p', { class: 'sm' }, out(DATA_URL, words.footer.data), fill(said.asOf, { date: niceDate(summary.asOf) }), words.home.since)),
       el('div', { class: 'panels' },
         chart(summary),
         el('div', { class: 'panel lists' }, rows(said.waiting, said.ages, city.ages), rows(said.stage, said.stages, stages)),
         districts(summary)),
-      el('section', { class: 'in' }, how(summary, now)),
+      el('section', { class: 'in' }, how(summary)),
     ]
   },
 }

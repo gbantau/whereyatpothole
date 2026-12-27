@@ -1,6 +1,6 @@
 # Where Y'at Pothole?
 
-A free community website that shows New Orleans pothole reports street by street, and tracks repairs against the city's goal of 1,500 a week.
+A free community website that shows New Orleans pothole reports street by street, and tracks how many the city marks Resolved.
 
 Independent. Not affiliated with the City of New Orleans.
 
@@ -18,7 +18,7 @@ Independent. Not affiliated with the City of New Orleans.
 | [docs/data.md](docs/data.md) | The city data: fields, statuses, cleaning rules, known traps |
 | [docs/agents.md](docs/agents.md) | Which jobs and agents run the project, and who decides |
 | [docs/content.md](docs/content.md) | The words on the site |
-| [docs/weekly-task.md](docs/weekly-task.md) | The weekly check for new city counts |
+| [docs/weekly-task.md](docs/weekly-task.md) | The weekly check for a new city goal |
 | [docs/decisions.md](docs/decisions.md) | Choices made, so nobody asks twice |
 | [docs/build-plan.md](docs/build-plan.md) | Build steps, each with "done when" checks |
 | [data/city-counts.json](data/city-counts.json) | City Hall's published totals, entered by hand |
@@ -44,4 +44,4 @@ The code is [MIT](LICENSE). The fonts have their own license, in `design/fonts/`
 
 ## Sources
 
-Reports come from the City of New Orleans [311 dataset](https://data.nola.gov/resource/2jgv-pqrq) (public domain, CC0). City totals link to their source in `data/city-counts.json`.
+Reports come from the City of New Orleans [311 dataset](https://data.nola.gov/resource/2jgv-pqrq) (public domain, CC0). The city's goal and its source are in `data/city-counts.json`.

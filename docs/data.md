@@ -1,6 +1,6 @@
 # City data
 
-Every count at launch comes from one public dataset, plus city totals entered by hand. The city's street projects add words and dates, never a count. Checked by hand on December 25, 2026. The same day, the query, cleaning rules and street file below were tried against the live data in memory, printing counts only. The finished job then matched every total under "Numbers to test against".
+Every count at launch comes from one public dataset. The city's street projects add words and dates, never a count. Checked by hand on December 25, 2026. The same day, the query, cleaning rules and street file below were tried against the live data in memory, printing counts only. The finished job then matched every total under "Numbers to test against".
 
 ## 311 dataset
 
@@ -180,13 +180,12 @@ Of the 444, 373 were for reports over a year old.
 
 ## City totals
 
-`data/city-counts.json` is edited by hand. Each entry has `from`, `through`, `filled`, `published` and `source`. An entry of seven days or less is a week. The year total is the newest entry that starts January 1. Never add entries together.
+The site shows none of these. The owner wants numbers from 311 only (December 26, 2026). `data/city-counts.json` keeps only the weekly goal and its start date, which the daily job uses. What the city has published:
 
 - **19,092 filled in 2026,** from the [city's Public Works slides of September 10, 2026](https://content.govdelivery.com/attachments/LANOLA/2026/09/10/file_attachments/3776672/2026.09.10%20Public%20Works%20Comittee.pdf). The slides give no cutoff day, so we use their date.
-- About 5,000 came before the goal was set on March 30 ([Fox 8, July 15](https://www.fox8live.com/2026/07/15/public-works-department-falling-short-mayor-morenos-goal-1500-pothole-repairs-per-week/)). That leaves about 14,100 in 23.6 weeks, or about 600 a week. If the count really stopped a week or two sooner, it would be 630 to 660, so the label "as of September 10" matters.
-- The older count, 15,115 by July 13, stays in the file.
+- About 5,000 came before the goal was set on March 30 ([Fox 8, July 15](https://www.fox8live.com/2026/07/15/public-works-department-falling-short-mayor-morenos-goal-1500-pothole-repairs-per-week/)). That leaves about 14,100 in 23.6 weeks, or about 600 a week. If the count really stopped a week or two sooner, it would be 630 to 660, so it is a rough figure.
+- The older count was 15,115 by July 13.
 - There is no year goal. The city set a weekly one.
-- 2027 starts empty. Show "No 2027 count yet" until the city publishes one.
 - The city has not been seen confirming the 1,500 goal for 2027.
 - No published count of blocks repaved has been found.
 

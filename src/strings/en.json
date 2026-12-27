@@ -168,25 +168,13 @@
     "city": "Search the whole city"
   },
   "score": {
-    "goal": "The city's goal: fill {goal} potholes a week",
-    "filled": "filled a week, on average",
-    "filledIn": "filled a week in {year}, on average",
-    "filledWeek": "filled {from} to {through}, by the city's count",
-    "averaged": "As of {through}, the city's last total.",
-    "bar": "{filled} a week is {percent}% of the goal",
-    "about": "About {filled}",
-    "cityCount": "city count, {date}",
-    "noCount": "No {year} count yet",
+    "places": "locations resolved in the last 90 days",
+    "up": "Up from {count} in the 90 days before.",
+    "down": "Down from {count} in the 90 days before.",
+    "same": "Same as the 90 days before.",
+    "through": "The city's 311 data, through {date}.",
     "asOf": " as of {date}. ",
     "see": "See the scoreboard",
-    "verdict": {
-      "beat": ["{filled} filled. That's {over} over!", "Somebody cue the brass band."],
-      "met": ["{filled} on the nose.", "Right on beat."],
-      "close": ["{filled} filled. {left} to go.", "So close, baby."],
-      "behind": ["{filled} filled. The goal is {goal}.", "Next week's a new week."],
-      "streak": ["Three weeks under {goal}.", "{trend}"],
-      "zero": ["0 filled.", ""]
-    },
     "title": "Scoreboard",
     "open": "open reports",
     "made": "new in {month}",
@@ -209,7 +197,7 @@
     "news": "Fox 8",
     "how": "How we got these numbers",
     "math": [
-      ["{average} a week:", "the city's count is {total} potholes filled in {year} as of {date}. We count about {since} of them, over {weeks} weeks."],
+      ["The city's goal:", "fill 1,500 potholes a week, set {from}. 311 counts reports, not potholes filled, so we can't say if it's met."],
       ["Reports, not places:", "several neighbors can report one pothole, so the map, which counts places, shows fewer. From {from} to {through}, {places} places were resolved, about {perWeek} a week."],
       ["{month}:", "counted through {through}. Of the reports made since 2023, {closed} were closed, {fixed} of them as Resolved."],
       ["Open reports:", "{open} now, and {atGoal} when the goal began on {from}."],
@@ -221,7 +209,7 @@
       ["Resolved:", "the city's own status. We show every status the way the city does, and we don't check the street."],
       ["Corrections:", "none so far. When we get something wrong, we'll list it here."]
     ],
-    "mathBefore": " We leave out about {before} filled before the goal began. "
+    "goalSource": "https://www.fox8live.com/2026/03/30/new-orleans-prioritize-pothole-repairs-aims-fill-1500-per-week/"
   },
   "why": {
     "headline": "Other cities have potholes. We decorate ours.",
@@ -256,7 +244,6 @@
     "how": [
       ["Locations and reports", "They come from the city's 311 data, once a day. Several reports at one place count as one location. Totals start with reports made in 2023. They're not every pothole."],
       ["Status", "Pending, Inspected, Resolved and the rest are the city's own words, straight from its 311 data. We don't check the street."],
-      ["Potholes filled", "It's the city's own number. We show it only when the city shares one, with the date and a link."],
       ["Your privacy", "We leave out names and house numbers. We don't track you. The map comes from OpenFreeMap, which can see your internet address and the area you're viewing."],
       ["Something dangerous?", "Someone in danger: call 911. Road caving in, or water coming up: call 311 now."]
     ],
