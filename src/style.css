@@ -87,7 +87,7 @@ dialog .head { position: sticky; top: 0; padding-block: 16px; background: inheri
 .split > .stack ~ .stack { order: 1; }
 .four { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: 8px; }
 .asks { grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); align-items: start; gap: 6px; }
-.face { display: grid; place-items: center; flex: none; width: 6.5rem; height: 6.5rem; padding: 8px; border: 3px dashed var(--soft); border-radius: 50%; background: #fff; color: var(--soft); font-size: 0.9rem; text-align: center; }
+.face { flex: none; width: 6.5rem; height: 6.5rem; }
 .card { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; padding: 16px; border-radius: 14px; background: #fff; }
 .stat { gap: 0; padding: 8px 12px; overflow-wrap: normal; }
 .big { font-size: 1.6rem; line-height: 1.05; font-weight: 800; }

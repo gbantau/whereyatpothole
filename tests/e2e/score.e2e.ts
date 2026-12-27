@@ -252,7 +252,6 @@ test('the About page has the owner, every photo credit, and how to reach us', as
   await expect(page.getByRole('heading', { level: 1, name: 'Why this exists' })).toBeVisible()
   await expect(page.getByRole('heading', { level: 2 })).toHaveText(['The post that got me going', 'Other cities have potholes. We decorate ours.',
     'In 2016 we threw one a party.', 'How a pothole is made', 'How the new machines help', 'Good questions', 'Say hello'])
-  await expect(page.locator('.face')).toBeVisible()
   await expect(page.locator('main')).toContainText("not connected to the City of New Orleans or Where Y'at Magazine")
   await expect(page.locator('figure')).toHaveCount(3)
   for (const figure of await page.locator('figure').all()) {
@@ -277,11 +276,14 @@ test('a photo credit moves fully into view when a keyboard reaches it', async ({
   }
 })
 
-test('with text at 200%, the photo circle still holds its words', async ({ page }) => {
+test("the owner's photo loads, says who it is, and stays round with text at 200%", async ({ page }) => {
   await page.goto('/about')
+  const face = page.getByRole('img', { name: /^Gabriela, smiling/ })
+  await expect(face).toHaveJSProperty('naturalWidth', 390)
   await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
-  const spill = await page.locator('.face').evaluate((face) => [face.scrollWidth - face.clientWidth, face.scrollHeight - face.clientHeight])
-  expect(spill).toEqual([0, 0])
+  const box = (await face.boundingBox())!
+  expect(box.width).toBe(box.height)
+  expect(box.width).toBeGreaterThan(200)
 })
 
 test("the mayor's video is a picture that links to Instagram, and nothing loads from there", async ({ page, baseURL }) => {

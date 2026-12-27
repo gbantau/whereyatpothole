@@ -206,7 +206,7 @@ In this order: the owner's photo, first name and story beside the mayor's video.
 
 - The video is a drawing that opens Instagram in a new tab. Nothing loads from Instagram on our page.
 - Contact is an email address. There is no form.
-- The owner's photo is a circle that says "Photo coming soon" until they pick one. Replace it before the first public release.
+- The owner's photo is a circle cropped round their face, `design/photos/gabriela.webp`. It holds no hidden details, such as where it was taken.
 
 ## When things go wrong
 
