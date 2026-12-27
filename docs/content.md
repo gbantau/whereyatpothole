@@ -1,14 +1,14 @@
 # Words on the site
 
-The owner approved this copy on December 25, 2026.
+The owner approved this copy on December 25, 2026, and the story under "Why this exists" on December 27.
 
 ## Why this exists
 
-> I moved to New Orleans in July, and this city runs on community. I wanted to add something to it.
+> I bought a house in New Orleans in 2026. This city runs on community, and I wanted to add something to it.
 >
-> Potholes seemed like a good place to start. But when I went looking for how repairs were going, it was a lot to dig through. I work in tech, so I built this.
+> Potholes seemed like a good place to start. But when I tried to find out how repairs were going, I had to dig for it. I work in tech, so I built this.
 >
-> The city does what it does best: paying for repairs and figuring out how to do them better. My part, as a neighbor, is to make it easy for everyone to see how it's going.
+> The city fixes the streets. My part, as a neighbor, is making it easy for everyone to see how it's going.
 
 The page around it is "About". The owner's photo and "Gabriela, New Orleans" sit above the story, and a "See how it's going" button leads to Scoreboard. Beside it is a card for the mayor's December 21, 2026 post:
 
