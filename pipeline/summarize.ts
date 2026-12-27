@@ -64,6 +64,25 @@ function monthSoFar(reports: Report[], asOf: string) {
   }
 }
 
+/** Reports of any age made and closed after a day, each week, and when that pace would leave none open. Null if that is over ten years off, or never. */
+function pace(reports: Report[], after: string, asOf: string) {
+  const made = count(reports, ({ created }) => created > after)
+  const closed = count(reports, ({ status, closed }) => status !== 'open' && !!closed && closed > after)
+  const days = age(after, asOf)
+  const left = (count(reports, ({ status }) => status === 'open') / (closed - made)) * days
+  const weekly = (value: number) => Math.round((value / days) * 7)
+  return { made: weekly(made), closed: weekly(closed), zero: closed > made && left < 3650 ? addDays(asOf, Math.round(left)) : null }
+}
+
+/** Every open report, whatever year it was made: at the end of each month since 2022, and now. */
+function backlog(reports: Report[], asOf: string) {
+  const months = Array.from({ length: 12 * (Number(asOf.slice(0, 4)) - 2022) }, (_, i) => new Date(Date.UTC(2023, i, 0)).toISOString().slice(0, 10))
+  return [...months.filter((date) => date < asOf), asOf].map((date) => ({ date, open: count(reports, (report) => openOn(report, date)) }))
+}
+
+/** The city's words for most closings. */
+const WAYS = ['Resolved', 'Duplicate Request', 'Referred to External Agency']
+
 /** Every 311 number on Scoreboard. It counts reports. Everywhere else counts places. */
 function byReport(reports: Report[], asOf: string, goalFrom: string) {
   const fixes = reports.filter(({ status, closed }) => status === 'city_fixed' && closed)
@@ -78,6 +97,9 @@ function byReport(reports: Report[], asOf: string, goalFrom: string) {
       (status !== 'open' ? [] : detail === 'Pending' ? 'pending' : detail === 'Inspected' ? 'inspected' : 'other'))) },
     in90: { due: due.length, fixed: count(due, ({ status, created, closed }) => status === 'city_fixed' && !!closed && age(created, closed) <= 90) },
     oldFixes: count(recent, ({ created, closed }) => age(created, closed!) > 365),
+    // How reports were closed in the eight quarters below.
+    closings: tally(reports.filter(({ status, closed }) => status !== 'open' && !!closed && quarter(closed) > quarter(asOf) - 8)
+      .map(({ detail }) => (WAYS.includes(detail) ? detail : 'other'))),
     // The last eight quarters, this one included.
     quarters: Array.from({ length: 8 }, (_, i) => {
       const at = quarter(asOf) - 7 + i
@@ -106,6 +128,8 @@ export function summarize(reports: Report[], checkedAt: string, goalFrom: string
     sinceGoal: { from: goalFrom, fixed: count(named, (spot) => fixedAfter(spot, sinceGoal)) },
     byReport: {
       ...byReport(counted, asOf, goalFrom),
+      backlog: backlog(reports, asOf),
+      pace: { recent: pace(reports, addDays(asOf, -90), asOf), sinceGoal: pace(reports, sinceGoal, asOf) },
       older: count(reports, (report) => report.status === 'open' && !isCounted(report)),
       olderFixed: count(reports, (report) => report.status === 'city_fixed' && (report.closed ?? '') >= goalFrom && !isCounted(report)),
     },

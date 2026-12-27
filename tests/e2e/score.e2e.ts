@@ -62,8 +62,64 @@ test('the chart says every quarter in words, waits and city status match our dat
   await expect(page.locator('.plot li').first()).toContainText('Jan–Mar 2025')
   await expect(page.locator('.plot li').last()).toContainText('Oct–Dec so far')
   const { fixed } = quarters.at(-1)
-  await expect(page.locator('.plot + .sm')).toContainText(`Of the ${fixed} resolved since October, ${summary.byReport.oldFixes} were for`)
+  await expect(page.locator('.plot + .sm')).toContainText(`Of those ${fixed} resolved, ${summary.byReport.oldFixes} were for`)
   await expect(page.locator('.rows strong')).toHaveText([...Object.values(city.ages), ...Object.values(stages)].map(String))
+})
+
+// As big as the real numbers, as of December 23, 2026.
+const months = Array.from({ length: 48 }, (_, i) => ({ date: new Date(Date.UTC(2023, i, 0)).toISOString().slice(0, 10), open: i === 19 ? 3619 : 2701 + i * 10 }))
+const BIG = {
+  ...summary.byReport, older: 761, backlog: [...months, { date: '2026-12-23', open: 3007 }],
+  pace: { recent: { made: 44, closed: 69, zero: '2029-03-22' }, sinceGoal: { made: 43, closed: 52, zero: '2033-03-13' } },
+  closings: { Resolved: 1585, 'Duplicate Request': 1075, 'Referred to External Agency': 852, other: 69 },
+}
+const show = async (page: Page, over = {}) => {
+  await page.route('**/data/summary.json', (route) => route.fulfill({ json: { ...summary, byReport: { ...BIG, ...over } } }))
+  await page.goto('/scoreboard')
+}
+
+test('the backlog says if it is shrinking, when it could reach 0, and where that comes from', async ({ page }) => {
+  await show(page)
+  const panel = page.locator('.panel', { has: page.locator('.trend') })
+  await expect(panel.getByRole('heading')).toHaveText('Backlog shrinking: 69 closed a week, 44 new')
+  await expect(panel).toContainText('If the last 90 days keep up, open reports reach 0 in 2029.')
+  await expect(panel.getByRole('img')).toHaveAccessibleName('Open reports: 2,701 when 2023 began, 3,619 at the peak on July 31, 2024, 3,007 now.')
+  await expect(panel.locator('.trend b')).toHaveText(['New machines announced', '2,701 open', '3,619 peak', '3,007 now', '0 in 2029?'])
+  await expect(panel).toContainText('including 761 made before 2023')
+  await expect(panel).toContainText('since the goal began on March 30, open reports reach 0 in 2033.')
+  await expect(panel.getByRole('link', { name: 'Fox 8, December 22, 2026' })).toHaveAttribute('href', /fox8live/)
+})
+
+test('a growing or steady backlog says so, and gives no year', async ({ page }) => {
+  for (const [closed, words] of [[30, 'Backlog growing: 44 new a week, 30 closed'], [44, 'Backlog steady: 44 new a week, 44 closed'], [45, 'Backlog shrinking: 45 closed a week, 44 new']] as const) {
+    const pace = { made: 44, closed, zero: null }
+    await show(page, { pace: { recent: pace, sinceGoal: pace } })
+    const panel = page.locator('.panel', { has: page.locator('.trend') })
+    await expect(panel.getByRole('heading')).toHaveText(words)
+    await expect(panel).toContainText('open reports reach 0 no time soon.')
+    await expect(panel.locator('.guess, .end')).toHaveCount(0)
+  }
+})
+
+test('the ring shows how reports were closed, in the city\'s words and the chart\'s colors', async ({ page }) => {
+  await show(page)
+  await expect(page.locator('.ring')).toContainText('56%closed another way')
+  await expect(page.locator('.ring b')).toHaveText(['44%', '30%', '24%'])
+  await expect(page.locator('.ways li')).toHaveText(['Resolved 44%', 'Duplicate Request 30%', 'Referred to External Agency 24%', 'Other reasons 2%'])
+  await expect(page.locator('.ring ~ .sm')).toHaveText('3,581 reports closed since January 2025.')
+  const color = (selector: string) => page.locator(selector).first().evaluate((node) => getComputedStyle(node).backgroundColor)
+  expect(await color('.ways .fixed')).toBe(await color('.cols .fixed'))
+  expect(await color('.ways .sent')).toBe(await color('.cols .sent'))
+})
+
+test('the closings sit beside the chart, and the waits beside the districts', async ({ page }) => {
+  await page.setViewportSize({ width: 813, height: 597 })
+  await show(page)
+  await expect(page.locator('.panel h2')).toHaveText([/^Since October 2026: /, 'How reports were closed', /^Backlog/, 'By district', 'Time waiting', 'City status'])
+  const [chart, ring, , districts, waits] = await page.locator('.panel').evaluateAll((panels) => panels.map((panel) => panel.getBoundingClientRect().toJSON() as DOMRect))
+  expect([ring!.top, waits!.top]).toEqual([chart!.top, districts!.top])
+  expect(ring!.left).toBeGreaterThan(chart!.right)
+  await expect(page.locator('.panel', { has: page.locator('table') }).locator('.legend li')).toHaveText(['30 days or less', '30+ days', '1+ year'])
 })
 
 test('every district has its numbers and a way to its page', async ({ page }) => {
@@ -80,7 +136,7 @@ test('every district has its numbers and a way to its page', async ({ page }) =>
 })
 
 test('numbers as big as the real ones fit, with no two on top of each other, and with text at 200%', async ({ page }) => {
-  const byReport = structuredClone(summary.byReport)
+  const byReport = structuredClone(BIG)
   Object.assign(byReport.city, { open: 3007, made: 156, fixed: 140, typicalWait: 791 })
   for (const area of Object.values(byReport.areas)) Object.assign(area!, { open: 1834, made: 142, fixed: 127, typicalWait: 1938 })
   for (const quarter of byReport.quarters) Object.assign(quarter, { made: 274, fixed: 39, other: 252 })
@@ -93,7 +149,7 @@ test('numbers as big as the real ones fit, with no two on top of each other, and
       await page.evaluate((text) => (document.documentElement.style.fontSize = text), size)
       await page.evaluate(() => document.fonts.ready)
       const [sideways, clashes] = await page.evaluate(() => {
-        const boxes = [...document.querySelectorAll('.cols b')].map((label) => {
+        const boxes = [...document.querySelectorAll('.cols b, .trend b, .ring b, .ring strong')].map((label) => {
           const range = document.createRange()
           range.selectNodeContents(label)
           return range.getBoundingClientRect()

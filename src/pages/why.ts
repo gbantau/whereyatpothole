@@ -3,7 +3,7 @@ import { PICTURES, el, icon, link, out, words } from '../dom.ts'
 import type { Page } from '../main.ts'
 
 const POST = 'https://www.instagram.com/reel/DhOyNBQgNbw'
-const MACHINES = 'https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/'
+export const MACHINES = 'https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/'
 const PHOTOS = words.why.photos as [name: string, alt: string, caption: string, page: string, license: string, note: string][]
 
 /** A photo with its credit and license. */

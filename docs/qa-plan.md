@@ -63,6 +63,8 @@ Written before the build, so "done" is decided before anyone is tempted to call 
 | S5 | Scoreboard in an 813 by 597 window | The quarterly chart shows before scrolling |
 | S6 | Any count of locations | Equals the number of places in its list |
 | S7 | Open reports on Scoreboard | The waits add up to it, and so do the city statuses. Districts fall short only by reports with no district |
+| S8 | A backlog that shrinks, holds steady, grows, or would take over ten years | The first gives a year. The others say "no time soon" and draw no line to 0 |
+| S9 | The ring of closings | The same total as the chart's eight quarters, in the city's words and the chart's colors |
 | **Everywhere** | | |
 | E1 | 390px and 1280px wide, and text at 200% | No sideways scroll, nothing cut off. With 200% text on a phone, the district table may scroll inside its own box |
 | E2 | Keyboard only, and axe | The main task can be finished. No serious issues |

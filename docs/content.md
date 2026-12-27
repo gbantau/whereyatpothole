@@ -66,6 +66,7 @@ Talk about streets, never people. Use these only when the count is current.
 - **The city's goal: fill 1,500 potholes a week.** Then "filled a week, on average" and "As of September 10, the city's last total."
 - January 1: **No 2027 count yet.** Last city count: September 10, 2026.
 - Scoreboard says "reports", and "places" only where it explains the difference. Closed with any status but Resolved is "closed another way".
+- The backlog is **growing**, **steady** or **shrinking**, with the reports closed and made each week. It reaches 0 "in 2029", or "no time soon". Always say which pace a year comes from, because it moves a lot.
 
 ## When something goes wrong
 

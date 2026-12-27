@@ -99,7 +99,10 @@ test('the chart is the last eight quarters, each report in the quarter it was ma
 test('the totals leave out reports from before 2023, and say how many are still open', () => {
   const older = [report({ created: '2022-12-31', ...place(1) }), fixed('2022-12-31', '2026-12-20', place(20)), report({ created: '2019-07-01', place: null })]
   const now = summarize([...reports, ...older], '2026-12-25', GOAL)
-  expect(now.byReport).toEqual({ ...summary.byReport, older: 2, olderFixed: 1 })
+  // Only the backlog and its pace cover every open report.
+  expect(now.byReport).toEqual({ ...summary.byReport, older: 2, olderFixed: 1, backlog: now.byReport.backlog, pace: now.byReport.pace })
+  expect(now.byReport.backlog[0]).toEqual({ date: '2022-12-31', open: 3 })
+  expect(now.byReport.backlog.at(-1)).toEqual({ date: '2026-12-23', open: summary.byReport.city.open + 2 })
   expect([now.city, now.areas, now.sinceGoal]).toEqual([summary.city, summary.areas, summary.sinceGoal])
   // Tomorrow's check still covers everything.
   expect(now.check.total).toBe(reports.length + 3)
@@ -144,6 +147,48 @@ test('a quarter and a month change on their first day, and a reopened report is 
   // The closing report was also made and closed on December 23, as a duplicate.
   expect(last({ status: 'city_fixed', created: '2026-11-30', closed: '2026-12-01' }).city).toMatchObject({ made: 1, fixed: 1, closed: 2 })
   expect(last({ status: 'open', created: '2026-11-30', closed: '2026-12-01' }).city).toMatchObject({ open: 1, fixed: 0, closed: 1 })
+})
+
+test('the backlog has every month end since 2022, then today, and only what was open that day', () => {
+  const { backlog } = alone(fixed('2022-06-01', '2023-02-28'), fixed('2024-02-29', '2024-03-01'), report({ status: 'duplicate', created: '2021-01-01' })).byReport
+  expect(backlog.map(({ date }) => date).slice(0, 4)).toEqual(['2022-12-31', '2023-01-31', '2023-02-28', '2023-03-31'])
+  expect(backlog.slice(-2).map(({ date }) => date)).toEqual(['2026-11-30', '2026-12-23'])
+  expect(backlog).toHaveLength(49)
+  // Closed on the last day of a month, so not open at its end. With no closing date, never open.
+  expect(backlog.filter(({ open }) => open)).toEqual([{ date: '2022-12-31', open: 1 }, { date: '2023-01-31', open: 1 }, { date: '2024-02-29', open: 1 }])
+  // Data that ends on a month's last day counts it once.
+  expect(summarize([report({ created: '2023-01-31' })], '2023-02-01', GOAL).byReport.backlog.map(({ date }) => date)).toEqual(['2022-12-31', '2023-01-31'])
+})
+
+const several = (many: number, one: () => Report) => Array.from({ length: many }, one)
+test('the pace is reports of any age made and closed each week, and says when none would be left', () => {
+  const old = { created: '2021-05-01' }
+  const pace = (...list: Report[]) => alone(...list).byReport.pace
+  // 90 closed in 90 days, and the closing report was made and closed too. So 1 a day fewer, with 180 open.
+  expect(pace(...several(90, () => fixed(old.created, '2026-10-01')), ...several(180, () => report(old))).recent)
+    .toEqual({ made: 0, closed: 7, zero: '2027-06-21' })
+  // Day 90 counts, day 91 doesn't.
+  const closed = (day: string) => pace(...several(89, () => fixed(old.created, day)), report(old)).recent.closed
+  expect([closed('2026-09-25'), closed('2026-09-24')]).toEqual([7, 0])
+  // The goal's own first day counts: 269 days so far.
+  const goal = (day: string) => pace(...several(268, () => fixed(old.created, day)), report(old)).sinceGoal.closed
+  expect([goal('2026-03-30'), goal('2026-03-29')]).toEqual([7, 0])
+})
+
+test('no date for reaching 0 when the backlog grows, holds still, or would take over ten years', () => {
+  const zero = (closed: number, open: number) =>
+    alone(...several(closed, () => fixed('2021-05-01', '2026-10-01')), ...several(open, () => report({ created: '2021-05-01' }))).byReport.pace.recent.zero
+  expect([zero(0, 5), zero(1, 41), zero(1, 40)]).toEqual([null, null, '2036-10-31'])
+  expect(alone(report({ created: '2026-12-01' })).byReport.pace.recent.zero).toBeNull()
+})
+
+test('closings use the city\'s words, for the same eight quarters as the chart', () => {
+  const as = (detail: string, closed: string, status: Report['status'] = 'closed_other') => report({ status, detail, created: '2024-01-01', closed })
+  const { closings, quarters } = alone(as('Resolved', '2025-01-01', 'city_fixed'), as('Resolved', '2024-12-31', 'city_fixed'), as('Duplicate Request', '2026-01-01', 'duplicate'),
+    as('Referred to External Agency', '2026-01-01', 'sent_elsewhere'), as('Referred to Property Owner', '2026-01-01', 'sent_elsewhere'), as('Reopen', '2026-01-01', 'open')).byReport
+  // The other two: sent to the owner, and the closing report, whose words are just "Closed".
+  expect(closings).toEqual({ Resolved: 1, 'Duplicate Request': 1, 'Referred to External Agency': 1, other: 2 })
+  expect(quarters.reduce((total, { fixed, other }) => total + fixed + other, 0)).toBe(5)
 })
 
 test('fixes this quarter for reports over a year old are counted apart', () => {
