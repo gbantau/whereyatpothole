@@ -38,7 +38,7 @@ Written before the build, so "done" is decided before anyone is tempted to call 
 | D8 | Report created 11:30 pm December 31, New Orleans time | Counts in 2026 |
 | **Find my pothole** | | |
 | P1 | "Napoleon", "napoleon ave", "NAPOLEON AVENUE" | The same spots |
-| P2 | "Napolean" | Suggests Napoleon Ave |
+| P2 | "Napolean", on the front page and in an area | Suggests Napoleon Ave |
 | P3 | A street with no reports | Says so, and offers to report |
 | P4 | Location refused, or outside the city | Asks for a street |
 | P7 | Any street page | A street map centered on that spot, with dots that match the data and use the list's colors |
@@ -64,7 +64,7 @@ Written before the build, so "done" is decided before anyone is tempted to call 
 | S8 | A backlog that shrinks, holds steady, grows, or would take over ten years | The first gives a year. The others say "no time soon" and draw no line to 0 |
 | S9 | The ring of closings | The same total as the chart's eight quarters, in the city's words and the chart's colors |
 | **Everywhere** | | |
-| E1 | 390px and 1280px wide, and text at 200% | No sideways scroll, nothing cut off. With 200% text on a phone, the district table may scroll inside its own box |
+| E1 | 390px and 1280px wide, and text at 200% | No sideways scroll, nothing cut off. With 200% text on a phone, the district table may scroll inside its own box, with the district names staying in view |
 | E2 | Keyboard only, and axe | The main task can be finished. No serious issues |
 | E3 | City data 6 days old | A dated notice on every page |
 | E4 | `<img src=x onerror=alert(1)>` as a street or in city data | Shown as plain text |
