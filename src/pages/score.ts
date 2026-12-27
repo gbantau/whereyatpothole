@@ -102,13 +102,13 @@ function how(summary: Summary) {
 }
 
 export const scoreboard: Page = {
-  title: words.score.title,
+  title: words.nav.scoreboard,
   numbers: true,
   body: (_, summary) => {
     const { city, stages } = summary.byReport
     return [
       el('section', { class: 'board navy' },
-        el('h1', { class: 'hid' }, said.title), five(summary),
+        el('h1', { class: 'hid' }, words.nav.scoreboard), five(summary),
         el('p', { class: 'sm' }, out(DATA_URL, words.footer.data), fill(said.asOf, { date: niceDate(summary.asOf) }), words.home.since)),
       el('div', { class: 'panels' },
         chart(summary),
