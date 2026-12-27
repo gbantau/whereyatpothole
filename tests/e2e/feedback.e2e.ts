@@ -65,3 +65,17 @@ test('the button never hides the last words on a page', async ({ page }) => {
     }), path).toBe(true)
   }
 })
+
+test('beside the panel, the button covers no district button, color button or zoom button', async ({ page, viewport }) => {
+  test.skip(viewport!.width < 800, 'On a phone the page scrolls under it')
+  await page.setViewportSize({ width: 813, height: 597 })
+  for (const path of ['/', '/area/b']) {
+    await page.goto(path)
+    await expect(page.locator('.map[data-pins]')).toBeVisible({ timeout: 20_000 })
+    const button = (await page.locator('.feedback').boundingBox())!
+    for (const other of await page.locator('.areas, .key, .maplibregl-ctrl-group').all()) {
+      const { x, y, width, height } = (await other.boundingBox())!
+      expect(x + width <= button.x || button.x + button.width <= x || y + height <= button.y || button.y + button.height <= y).toBe(true)
+    }
+  }
+})

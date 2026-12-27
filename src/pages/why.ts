@@ -39,9 +39,9 @@ export const why: Page = {
     el('section', { class: 'in two' },
       el('div', { class: 'stack' }, el('h2', {}, words.why.title), ...words.why.text.map(paragraph), link('/scoreboard', words.why.going, 'btn')),
       el('div', { class: 'stack' },
-        el('div', { class: 'card navy' }, el('h2', {}, words.why.post[0]!), paragraph(words.why.post[1]!), out(POST, words.why.watch, 'btn lt')),
+        el('div', { class: 'stack card navy' }, el('h2', {}, words.why.post[0]!), paragraph(words.why.post[1]!), out(POST, words.why.watch, 'btn lt')),
         el('div', { class: 'card gold' }, el('h2', {}, words.why.machines),
-          el('div', { class: 'pair' }, ...words.why.steps.map(([drawing, title, text]) =>
+          el('div', { class: 'four' }, ...words.why.steps.map(([drawing, title, text]) =>
             el('div', { class: 'stack' }, icon(drawing!, 230), el('strong', {}, title!), el('span', { class: 'sm' }, text!)))),
           el('p', {}, words.why.blocks, out(MACHINES, words.why.newsDate)))),
     ),

@@ -1,12 +1,12 @@
 import './style.css'
 import { age, isCounted, load, niceDate, toSpots, today, type City, type Reports, type Summary } from './data.ts'
-import { el, fill, icon, link, out, setTitle, tiles, words } from './dom.ts'
+import { el, fill, icon, out, setTitle, tiles, words } from './dom.ts'
 import { areaPage } from './pages/area.ts'
 import { home, near, results } from './pages/find.ts'
 import { scoreboard } from './pages/score.ts'
 import { spotPage } from './pages/spot.ts'
 import { why } from './pages/why.ts'
-import { DATA_URL, REPORT_URL, message } from './parts.ts'
+import { DATA_URL, REPORT_URL, message, searchForm } from './parts.ts'
 
 export type Page = {
   /** The tab's name before any data arrives. The front page has only the site's. */
@@ -15,26 +15,21 @@ export type Page = {
   top?: Node[]
   /** The reports the page needs, if the totals aren't enough. "all" adds the older closed ones, back to 2020. */
   reports?: 'recent' | 'all'
-  /** Whether it is nothing without the totals. */
-  numbers?: boolean
   body: (data: City, summary: Summary) => Node[]
 }
 
 export const notFound: Page = {
   title: words.notFound,
-  top: [message(words.notFound, link('/', words.report.byStreet, 'btn'))],
+  top: [message(words.notFound, searchForm())],
   body: () => [],
 }
 
 const [, first = '', second = ''] = location.pathname.split('/')
 
-const plain: Record<string, Page> = { '': home, near, scoreboard, why }
-function route(): Page {
-  if (first === 'search') return results()
-  if (first === 'spot') return spotPage(second)
-  if (first === 'report') return results(second)
-  if (first === 'area') return areaPage(second) ?? notFound
-  return Object.hasOwn(plain, first) ? plain[first]! : notFound
+/** What each address opens, by its first part. */
+const pages: Record<string, Page | undefined> = {
+  '': home, near, scoreboard, why,
+  search: results(), spot: spotPage(second), report: results(second), area: areaPage(second),
 }
 
 const nav = (path: string, text: string) =>
@@ -46,7 +41,7 @@ const header = el('header', { class: 'top' }, el('div', { class: 'in' },
     out(REPORT_URL, words.nav.report, 'btn dk'),
   ),
 ))
-const { title, top = [], reports, numbers, body } = route()
+const { title, top = [], reports, body } = (Object.hasOwn(pages, first) && pages[first]) || notFound
 setTitle(title)
 const loading = el('p', { class: 'in', role: 'status' }, words.loading)
 const main = el('main', {}, ...top, loading)
@@ -69,8 +64,8 @@ try {
   dated.append(out(DATA_URL, words.footer.data), fill(words.footer.date, { date }))
   if (age(summary.asOf, today()) > 5) main.prepend(el('p', { class: 'notice' }, fill(words.stale, { date })))
 } catch {
-  // A page with no numbers still reads fine when our data doesn't load.
-  if (!reports && !numbers) loading.remove()
+  // A page that needs no numbers has said it all already.
+  if (top.length && !reports) loading.remove()
   else {
     const again = el('button', { class: 'btn' }, words.tryAgain)
     again.addEventListener('click', () => location.reload())

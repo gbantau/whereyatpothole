@@ -1,7 +1,7 @@
 // One place and its story. Looking up a 311 number opens the same page, with one line on what happened to that report.
 import { addDays, age, ageKind, closedKind, current, fullDate, isCounted, lastDay, niceDate, type City, type Report, type Spot, type Summary } from '../data.ts'
 import { el, fill, link, number, out, setTitle, tiles, words } from '../dom.ts'
-import { REPORT_URL, cityPage, daysWord, dot, isAncient, mapBox, message, spotName } from '../parts.ts'
+import { REPORT_URL, cityPage, daysWord, dot, isAncient, keyedMap, message, searchForm, spotName } from '../parts.ts'
 import type { Page } from '../main.ts'
 import { monthOf } from './score.ts'
 import { fold } from './why.ts'
@@ -124,6 +124,7 @@ export function view(spot: Spot, city: City, summary: Summary, report?: Report) 
   const other = unsettled(lead) && reports.find((another) => unsettled(another) && another.status !== lead.status)
   return el('section', { class: 'in split' },
     el('div', { class: 'stack' },
+      searchForm(),
       el('h1', {}, spotName(spot)),
       report && report !== lead && el('p', { class: 'sm' },
         `${shortId(report)}: ${list(report.detail, closing(report))}. ${open.length ? words.spot.stillOpen : words.spot.noneOpen}`),
@@ -134,7 +135,7 @@ export function view(spot: Spot, city: City, summary: Summary, report?: Report) 
       project && aboutProject(project, checkedAt),
       unsettled(lead) && otherWays(lead),
     ),
-    mapBox([...current(counted, asOf).filter(({ key }) => key !== spot.key), spot], spot),
+    ...keyedMap([...current(counted, asOf).filter(({ key }) => key !== spot.key), spot], spot),
   )
 }
 
@@ -146,7 +147,7 @@ export function missing(query: string) {
       el('li', { class: 'row' }, el('span', {}, el('strong', {}, title!), el('span', { class: 'sm' }, text!))))),
     out('https://nola311.org/service-request-status', words.report.check, 'btn'),
     link('tel:311', words.report.call, 'btn line'),
-    link('/', words.report.byStreet, 'btn line'),
+    searchForm(),
   )
 }
 
@@ -156,6 +157,6 @@ export const spotPage = (name: string): Page => ({
     const spot = data.spots.find(({ path }) => path === `/spot/${name}`)
     if (spot) return [view(spot, data, summary)]
     setTitle(words.results.none)
-    return [message(words.results.none, el('p', {}, words.spot.none), out(REPORT_URL, words.nav.report, 'btn'), link('/', words.report.byStreet, 'btn line'))]
+    return [message(words.results.none, searchForm(), out(REPORT_URL, words.nav.report, 'btn'))]
   },
 })

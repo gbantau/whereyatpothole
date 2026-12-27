@@ -1,7 +1,7 @@
 // One of the five council districts: how it's doing, then every place that is waiting.
 import { current, niceDate } from '../data.ts'
 import { el, fill, link, number, words } from '../dom.ts'
-import { board, goSearch, listTitle, searchForm } from '../parts.ts'
+import { areaButtons, board, goSearch, listTitle, searchForm } from '../parts.ts'
 import { search } from '../search.ts'
 import type { Page } from '../main.ts'
 import { findNumber } from './spot.ts'
@@ -53,10 +53,11 @@ export function areaPage(letter: string): Page | undefined {
               stat(typicalWait, words.score.wait, words.areas.waitNote),
             ),
             searchForm(find, words.search.area),
-            chips,
           ),
+          chips,
           el('div', { class: 'stack' }, title, list, note),
           map,
+          areaButtons(district),
         ),
       ]
     },

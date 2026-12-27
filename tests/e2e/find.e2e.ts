@@ -162,7 +162,7 @@ test('a color button shows only its color on the list and the map, and a second 
   await expect(page.locator('.map')).toHaveAttribute('data-drawn', FIXED)
   expect(await rows(page)).toEqual([FIXED])
   await expect(page.getByRole('heading', { name: 'Waiting longest' })).toHaveCount(0)
-  const fresh = page.getByRole('button', { name: 'New (2)' })
+  const fresh = page.getByRole('button', { name: 'Waiting up to 30 days (2)' })
   await fresh.click()
   await expect(fixed).toHaveAttribute('aria-pressed', 'false')
   expect(await rows(page)).toEqual(HOME.slice(-2))
@@ -175,7 +175,7 @@ test('a color button shows only its color on the list and the map, and a second 
 
 test('the color buttons say how many places each one shows', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('.chips button')).toHaveText(['New (2)', '30+ days (3)', '1+ year (1)', 'Resolved, past year (1)'])
+  await expect(page.locator('.chips button')).toHaveText(['Waiting up to 30 days (2)', '30+ days (3)', '1+ year (1)', 'Resolved, past year (1)'])
 })
 
 test('places the map cannot show open in a list, with their status and the city page', async ({ page }) => {
@@ -197,10 +197,51 @@ test('an empty search stays put', async ({ page }) => {
   await expect(page).toHaveURL(/\/$/)
 })
 
-test('home has the five areas, and leads to the Why page', async ({ page }) => {
+test('the five districts are buttons at the bottom of the map, and the one you are on is marked', async ({ page, viewport }) => {
+  const wide = viewport!.width >= 800
+  if (wide) await page.setViewportSize({ width: 813, height: 597 })
+  const buttons = page.getByRole('navigation', { name: 'Areas' }).getByRole('link')
+  for (const path of ['/', '/area/b']) {
+    await page.goto(path)
+    await pins(page)
+    await expect(buttons).toHaveText(['District A Lakeview, Carrollton', 'District B Uptown, Central City', 'District C Algiers, French Quarter', 'District D Gentilly, Seventh Ward', 'District E New Orleans East'])
+    await expect(async () => {
+      const [areas, key, map] = [await box(page, '.areas'), await box(page, '.key'), await box(page, '.map')]
+      const gap = areas.y - map.y - map.height
+      if (wide) expect(areas.y + areas.height).toBeLessThan(map.y + map.height)
+      else expect(gap).toBeGreaterThanOrEqual(0)
+      expect(gap).toBeLessThan(20)
+      // Together they leave at least two fifths of the map clear.
+      if (wide) expect(areas.y - key.y - key.height).toBeGreaterThan(map.height * 0.4)
+    }).toPass()
+    await expect(page.locator('.areas [aria-current]')).toHaveCount(path === '/' ? 0 : 1)
+  }
+  await expect(page.locator('.areas [aria-current=page]')).toHaveText('District B Uptown, Central City')
+  await buttons.nth(3).click()
+  await expect(page).toHaveURL(/\/area\/d$/)
+})
+
+test('on a phone held sideways, the key and the district buttons leave the map alone', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 })
+  for (const path of ['/', '/area/b']) {
+    await page.goto(path)
+    await pins(page)
+    const map = await box(page, '.map')
+    for (const part of ['.key', '.areas']) {
+      const { x, width } = await box(page, part)
+      expect(x + width).toBeLessThanOrEqual(map.x)
+    }
+  }
+})
+
+test('the page color fills a window taller than the page', async ({ page }) => {
+  await page.goto('/nope')
+  await expect(page.getByRole('searchbox')).toBeVisible()
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(244, 245, 241)')
+})
+
+test('home leads to the Why page', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('navigation', { name: 'Areas' }).getByRole('link')).toHaveText(
-    ['New Orleans East', 'Gentilly, Seventh Ward', 'Lakeview, Carrollton', 'Uptown, Central City', 'Algiers, French Quarter'])
   await page.getByRole('link', { name: 'Meet our potholes' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'We decorate ours' })).toBeVisible()
 })
@@ -274,12 +315,61 @@ test('the map shows before any scrolling, and on a laptop it stays beside the pa
   }
 })
 
-test('the zoom buttons and map credits never cover a dot', async ({ page, context }) => {
+test('every map has a key to its colors, in view with it, and it stays when the map is blocked', async ({ page, context, viewport }) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 29.9286, longitude: -90.0995 })
+  const waits = ['Waiting up to 30 days', '30+ days', '1+ year']
+  for (const path of ['/near', SPOT, '/search#q=Napoleon']) {
+    await page.goto(path)
+    await expect(page.getByRole('list', { name: 'What the colors mean' }).getByRole('listitem')).toHaveText([...waits, 'Resolved'])
+  }
+  // The smallest window with the map beside the panel, which is close to how the owner reads the site.
+  if (viewport!.width >= 800) await page.setViewportSize({ width: 813, height: 597 })
+  for (const path of ['/', '/area/b', '/near', SPOT]) {
+    await page.goto(path)
+    await pins(page)
+    // Beside or on the map, never somewhere else on the page.
+    await expect(async () => {
+      const [key, map] = [await box(page, '.key'), await box(page, '.map')]
+      expect(key.x).toBeGreaterThanOrEqual(map.x)
+      if (viewport!.width < 800) expect(map.y - key.y - key.height).toBeLessThan(20)
+      else expect(key.y).toBeGreaterThan(map.y)
+      // Two rows of buttons at most, so it leaves the map room.
+      expect(key.height).toBeLessThan(110)
+    }).toPass()
+  }
+  await context.route(TILES, (route) => route.abort())
   await page.goto('/')
-  await page.getByRole('button', { name: 'New (2)' }).click()
+  await expect(page.getByText("The map didn't load.")).toBeVisible({ timeout: 20_000 })
+  await page.getByRole('button', { name: '1+ year (1)' }).click()
+  await expect(page.locator('a.row')).toHaveCount(1)
+})
+
+test('the key adds blue and gray only for a map that has them', async ({ page }) => {
+  const key = page.locator('.key li')
+  for (const [place, name] of [['500-block-of-canal-st', 'Sent elsewhere'], ['7700-block-of-earhart-blvd', 'Closed another way']]) {
+    await page.goto(`/spot/${place}`)
+    await expect(key).toHaveCount(5)
+    await expect(key.last()).toHaveText(name!)
+  }
+})
+
+test('a place page has a search box, to look for the next one', async ({ page }) => {
+  await page.goto('/spot/nope')
+  await expect(page.getByRole('heading', { name: 'No reports here' })).toBeVisible()
+  await expect(page.getByRole('searchbox')).toBeVisible()
+  await page.goto(SPOT)
+  await page.getByRole('searchbox').fill('Teche')
+  await page.getByRole('searchbox').press('Enter')
+  await expect(page.getByRole('heading', { name: 'Teche: 1 location' })).toBeVisible()
+})
+
+test('the zoom buttons, map credits, key and district buttons never cover a dot', async ({ page, context }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Waiting up to 30 days (2)' }).click()
   await expect(page.locator('.map')).toHaveAttribute('data-drawn', HOME.at(-1)!)
   // The only gold on the map is the one new place, so look for it in a picture. Our pages don't allow this, an empty one does.
-  const picture = (await page.locator('.map').screenshot()).toString('base64')
+  const picture = (await page.locator('.map').screenshot({ mask: [page.locator('.key'), page.locator('.areas')] })).toString('base64')
   const empty = await context.newPage()
   const gold = await empty.evaluate(async (data) => {
     const image = new Image()
@@ -295,7 +385,7 @@ test('the zoom buttons and map credits never cover a dot', async ({ page, contex
   expect(gold).toBeGreaterThan(8)
 })
 
-test('a small laptop window with text at 200% still has a map, and room to say when it is blocked', async ({ page, viewport }) => {
+test('a small laptop window with text at 200% still has a map, nothing on top of it, and room to say when it is blocked', async ({ page, viewport }) => {
   test.skip(viewport!.width < 800, 'The phone layout has no panel beside the map')
   await page.setViewportSize({ width: 864, height: 541 })
   for (const blocked of [false, true]) {
@@ -304,8 +394,13 @@ test('a small laptop window with text at 200% still has a map, and room to say w
       await page.goto(path)
       await expect(page.locator(blocked ? '.map.off' : '.map[data-pins]')).toBeVisible({ timeout: 20_000 })
       await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
-      expect((await box(page, '.map')).width).toBeGreaterThan(400)
+      const map = await box(page, '.map')
+      expect(map.width).toBeGreaterThan(400)
+      // Large text gets one column, so the key can't cover the map or its pop-ups. A blocked map on a place's page has no key.
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+      if (blocked) continue
+      const key = await box(page, '.key')
+      expect(key.y + key.height).toBeLessThanOrEqual(map.y)
     }
   }
 })
@@ -323,6 +418,7 @@ test('P11: a report with no location is in the list, marked "Not on the map"', a
   expect(await pins(page)).toEqual(['Napoleon Ave at S Saratoga St'])
   await page.goto('/spot/4000-block-of-napoleon-ave')
   await expect(page.locator('.map.off')).toHaveText('Not on the map')
+  await expect(page.locator('.key')).toBeHidden()
 })
 
 test('a report made on the newest date says it is open', async ({ page }) => {

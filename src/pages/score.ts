@@ -163,7 +163,6 @@ function how(summary: Summary) {
 
 export const scoreboard: Page = {
   title: words.nav.scoreboard,
-  numbers: true,
   body: (_, summary) => {
     const { city, stages } = summary.byReport
     return [

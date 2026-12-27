@@ -128,7 +128,7 @@ The owner chose this on December 26, 2026. The map, "Near me", the area pages, S
 
 ### Home
 
-Search first. Then the number of locations waiting, with "Near me" beside it, the color buttons, and the map. The color buttons are the key and the filter: one tap shows only that color, and a second tap brings all back. Each says how many places it has, on the map or not, so they add up to the number waiting. "Not on the map" opens a list of the places it can't show, including reports with no place we can name, each with its status and 311 number. After the map: the score (places resolved in the last 90 days, against the 90 days before), the five longest waits with "See all", links to the five areas, and a way into the Why page. "See all" says how many of its places are Resolved.
+Search first. Then the number of locations waiting, with "Near me" beside it, the color buttons, and the map. The color buttons are the key and the filter: one tap shows only that color, and a second tap brings all back. Each says how many places it has, on the map or not, so they add up to the number waiting. "Not on the map" opens a list of the places it can't show, including reports with no place we can name, each with its status and 311 number. After the map: the score (places resolved in the last 90 days, against the 90 days before), the five longest waits with "See all", and a way into the Why page. "See all" says how many of its places are Resolved.
 
 ### The dots
 
@@ -143,9 +143,17 @@ Search first. Then the number of locations waiting, with "Near me" beside it, th
 
 Blue and gray places, and places resolved more than a year ago, show in search and on their own pages, not on the home or area maps. Words always say the same thing as the color.
 
+Every map has a key to its colors, always in view with it: on the map on a wide screen, and right above it on a phone. On the home and area pages the key is the color buttons. Blue and gray are in the key only when the map has them.
+
+### District buttons
+
+The home and area maps have five buttons, "District A" to "District E", each with its best known neighborhoods under it. On a wide screen they sit at the bottom of the map, and on a phone right below it. On an area page the one you are on is marked.
+
+With large text, a wide screen gets the phone's one column, so nothing covers the map. On a phone held sideways, the key and the buttons stay in the panel beside the map.
+
 ### Street page
 
-Works like tracking a package: how many days, who has it, three stops (reported, now, next) and one next step. One line gives every status here, open and closed, and opens to each report. The street project and other ways to push are folded. The full design is in [place-page.md](place-page.md). The map is centered on the place, which is ringed.
+Works like tracking a package: how many days, who has it, three stops (reported, now, next) and one next step. One line gives every status here, open and closed, and opens to each report. The street project and other ways to push are folded. A search box sits on top, to look for the next place. The full design is in [place-page.md](place-page.md). The map is centered on the place, which is ringed.
 
 A report that names only a street counts as one location with others on that street that name no block.
 

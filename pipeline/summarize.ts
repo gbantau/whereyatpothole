@@ -7,11 +7,8 @@ const count = <T>(list: T[], test: (item: T) => boolean) => list.filter(test).le
 const fixedAfter = (spot: Spot, date: string, through = '9999') =>
   spot.reports.some(({ status, closed }) => status === 'city_fixed' && !!closed && closed > date && closed <= through)
 
-function tally(keys: (string | null)[]) {
-  const counts: Record<string, number> = {}
-  for (const key of keys) counts[key ?? 'none'] = (counts[key ?? 'none'] ?? 0) + 1
-  return counts
-}
+const tally = (keys: (string | null)[]): Record<string, number> =>
+  Object.fromEntries([...Map.groupBy(keys, (key) => key ?? 'none')].map(([key, same]) => [key, same.length]))
 
 const openOn = ({ created, status, closed }: Report, date: string) =>
   created <= date && (status === 'open' || (!!closed && closed > date))

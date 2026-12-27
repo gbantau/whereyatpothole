@@ -2,7 +2,7 @@
 import { cityPoint, meters } from '../../pipeline/clean.ts'
 import { current, type Spot } from '../data.ts'
 import { el, fill, link, out, tiles, words } from '../dom.ts'
-import { REPORT_URL, board, goSearch, listTitle, mapBox, message, searchForm, spotList } from '../parts.ts'
+import { REPORT_URL, areaButtons, board, goSearch, keyedMap, listTitle, message, searchForm, spotList } from '../parts.ts'
 import { search, suggest } from '../search.ts'
 import type { Page } from '../main.ts'
 import { scoreCard } from './score.ts'
@@ -25,15 +25,12 @@ export const home: Page = {
     front.firstElementChild!.append(
       el('div', { class: 'head' }, el('h2', { class: 'big' }, fill(words.home.waiting, { count: summary.city.waiting })), link('/near', words.home.near, 'btn line')),
       el('p', { class: 'sm' }, words.home.since),
-      chips,
     )
-    front.append(el('div', { class: 'stack' },
+    front.append(chips, el('div', { class: 'stack' },
       scoreCard(summary),
       title, list, note,
-      el('nav', { class: 'areas', 'aria-label': words.home.areas }, ...Object.entries(words.areas.names).map(([letter, name]) =>
-        link(`/area/${letter.toLowerCase()}`, name.split(', ').slice(0, 2).join(', ')))),
       link('/why', words.home.meet),
-    ), map)
+    ), map, areaButtons())
     return []
   },
 }
@@ -51,7 +48,7 @@ export function results(query = new URLSearchParams(location.hash.slice(1)).get(
       const found = search(query, data.spots)
       if (found.length) {
         const count = fill(found.length === 1 ? words.results.one : words.results.count, { query, count: found.length })
-        return [el('section', { class: 'in split' }, el('div', { class: 'stack' }, el('h1', {}, count), form), el('div', { class: 'stack' }, ...spotList(found)), mapBox(found))]
+        return [el('section', { class: 'in split' }, el('div', { class: 'stack' }, el('h1', {}, count), form), el('div', { class: 'stack' }, ...spotList(found)), ...keyedMap(found))]
       }
       const close = suggest(query, data.spots)
       return [
@@ -81,7 +78,7 @@ export const near: Page = {
       const count = el('p', { class: 'sm', role: 'status' })
       const list = el('div', { class: 'stack' }, ...spotList(start))
       // The list follows the map: move it or zoom out, and the list shows what is in view.
-      const map = mapBox(sorted, undefined, start, (shown) => {
+      const map = keyedMap(sorted, undefined, start, (shown) => {
         count.textContent = shown.length ? fill(words.near.inView, { count: shown.length }) : words.near.empty
         // The closest rows come back in the same order, so someone tabbing through them keeps their place.
         const at = [...list.querySelectorAll('a')].findIndex((row) => row === document.activeElement)
@@ -89,7 +86,7 @@ export const near: Page = {
         list.querySelectorAll('a')[at]?.focus()
       })
       section.replaceWith(el('section', { class: 'in split' },
-        el('div', { class: 'stack' }, el('h1', {}, words.near.title), !close.length && el('p', {}, words.near.far), count), list, map))
+        el('div', { class: 'stack' }, el('h1', {}, words.near.title), !close.length && el('p', {}, words.near.far), count), list, ...map))
     }
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => show(cityPoint({ latitude: String(coords.latitude), longitude: String(coords.longitude) })), () => show(null), { timeout: 10_000 })

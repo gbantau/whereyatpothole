@@ -32,10 +32,12 @@
   },
   "kinds": {
     "label": "Show only",
-    "new": "New",
+    "new": "Waiting up to 30 days",
     "mid": "30+ days",
     "old": "1+ year",
-    "fix": "Resolved, past year"
+    "fix": "Resolved, past year",
+    "sent": "Sent elsewhere",
+    "other": "Closed another way"
   },
   "spot": {
     "waitingDays": "Waiting {days}",
@@ -51,7 +53,6 @@
     "projectNote": "The city's phase and dates, checked {date}, are for the whole project. It may not include this pothole, or fix it any sooner.",
     "offMap": "Not on the map",
     "unlisted": "Location not listed",
-    "none": "We have no pothole reports for that spot.",
     "stillOpen": "This one is still open.",
     "noneOpen": "Nothing here is still open.",
     "alsoWater": "Another report went to the water board in {month}.",
@@ -83,6 +84,7 @@
     "why": "We can't tell where you are in New Orleans, so tell us instead."
   },
   "map": {
+    "key": "What the colors mean",
     "label": "Street map of the potholes listed on this page",
     "failed": "The map didn't load. Everything else works.",
     "off": "{count} not on the map",
@@ -147,10 +149,10 @@
       ["Filed another way", "Listed as a different street problem."]
     ],
     "check": "Check it with 311",
-    "call": "Call 311 or 504-539-3266",
-    "byStreet": "Search by street"
+    "call": "Call 311 or 504-539-3266"
   },
   "areas": {
+    "district": "District {letter}",
     "names": {
       "E": "New Orleans East",
       "D": "Gentilly, Seventh Ward",
