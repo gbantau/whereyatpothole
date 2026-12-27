@@ -34,6 +34,7 @@ test.each([
   ['the sign-in is garbled', NOTE, { 'cf-access-jwt-assertion': 'a.b.c' }, 403],
   ['another site sends it', NOTE, { 'sec-fetch-site': 'cross-site' }, 403],
   ['the note is empty', { ...NOTE, text: '' }, {}, 400],
+  ['the note is only spaces', { ...NOTE, text: ' \n' }, {}, 400],
   ['the note is too long', { ...NOTE, text: 'x'.repeat(2001) }, {}, 400],
   ['a part is not text', { ...NOTE, page: { a: 1 } }, {}, 400],
   ['a part is missing', { text: 'x' }, {}, 400],

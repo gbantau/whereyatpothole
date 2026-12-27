@@ -5,7 +5,7 @@ test('a tester sends a note with the page filled in, and it survives a failed se
   const sent: Record<string, string>[] = []
   await page.route('**/feedback', (route) => {
     sent.push(route.request().postDataJSON())
-    return sent.length === 1 ? route.fulfill({ status: 502 }) : route.fulfill({ json: { number: 84 } })
+    return sent.length === 1 ? route.fulfill({ status: 500, json: {} }) : route.fulfill({ json: { number: 84 } })
   })
   await page.goto(SPOT)
   const open = page.getByRole('button', { name: 'Feedback' })
@@ -26,6 +26,7 @@ test('a tester sends a note with the page filled in, and it survives a failed se
   await send.click()
   await expect(box.getByRole('alert')).toContainText('didn’t send')
   await expect(box.getByLabel('Tell us what happened')).toHaveValue('What does Reopen mean?')
+  await expect(send).toBeFocused()
   // Closing the box keeps an unsent note.
   await box.getByRole('button', { name: 'Close' }).click()
   await open.click()

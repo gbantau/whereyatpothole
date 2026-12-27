@@ -1,6 +1,5 @@
 // The Feedback button and its box. Only the beta is built with it. Its words are here, not in en.json, so the public site doesn't carry them.
 import './box.css'
-import { load, niceDate, type Summary } from '../src/data.ts'
 import { el, words } from '../src/dom.ts'
 
 const KINDS = ['Something’s broken', 'Confusing', 'Idea']
@@ -41,20 +40,20 @@ function show(title: string, body: Node) {
   box.replaceChildren(el('div', { class: 'head' }, el('h2', { id: 'note-title', tabindex: '-1' }, title), close), body)
 }
 
-function ask(asOf?: string) {
+function ask() {
+  // The date in the footer, so it is the data this tab shows. Not there if the data didn't load.
+  const asOf = document.querySelector('footer a')?.nextSibling?.textContent?.replace(/^, |\. $/g, '')
   facts = {
     page: document.title.split(' · ')[0]!,
     address: location.href.slice(0, 2000),
     device: device(),
-    version: `App version ${VERSION}, ${asOf ? `city data from ${niceDate(asOf)}` : 'no city data'}`,
+    version: `App version ${VERSION}, ${asOf ? `city data from ${asOf}` : 'no city data'}`,
     problem: trouble().slice(0, 300),
   }
   about.replaceChildren(...Object.values(facts).map((fact) => el('li', {}, fact)), el('li', {}, 'Your sign-in email'))
   show('What’s going on?', form)
   if (!box.open) box.showModal()
 }
-
-const start = () => load<Summary>('summary').then(({ asOf }) => ask(asOf), () => ask())
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault()
@@ -64,15 +63,17 @@ form.addEventListener('submit', async (event) => {
     const note = { ...facts, kind: new FormData(form).get('kind'), text: text.value }
     const reply = await fetch('/feedback', { method: 'POST', body: JSON.stringify(note), signal: AbortSignal.timeout(20_000) })
     const { number } = await reply.json()
+    if (!number) throw new Error('no ticket')
     form.reset()
     const again = el('button', { class: 'btn' }, 'Send another')
-    again.addEventListener('click', start)
+    again.addEventListener('click', ask)
     show(`Got it. That’s ticket ${number}.`, el('div', { class: 'stack' }, el('p', {}, 'Thanks. No traffic cones needed.'), again))
     box.querySelector('h2')!.focus()
   } catch {
     status.textContent = 'That didn’t send. Try again, or copy your note and reload the page.'
   }
   send.disabled = text.readOnly = false
+  if (status.textContent) send.focus()
 })
-open.addEventListener('click', start)
+open.addEventListener('click', ask)
 document.body.append(open, box)
