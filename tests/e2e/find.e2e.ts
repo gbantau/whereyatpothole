@@ -245,10 +245,10 @@ test('the page color fills a window taller than the page', async ({ page }) => {
   await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(244, 245, 241)')
 })
 
-test('home leads to the Why page', async ({ page }) => {
+test('home leads to the About page', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: 'Meet our potholes' }).click()
-  await expect(page.getByRole('heading', { level: 1, name: 'We decorate ours' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'We decorate ours' })).toBeVisible()
 })
 
 test('a place with only older reports is in no total, but search and its own page keep it and say why', async ({ page }) => {
@@ -478,7 +478,7 @@ for (const path of ['/', SPOT]) {
 }
 
 test('E1: no sideways scroll, even with text at 200%', async ({ page }) => {
-  for (const path of ['/', SPOT, '/search#q=Napoleon', '/area/b', '/scoreboard', '/why']) {
+  for (const path of ['/', SPOT, '/search#q=Napoleon', '/area/b', '/scoreboard', '/about']) {
     await page.goto(path)
     await expect(page.locator('footer')).toBeVisible()
     await expect(page.locator('[role=status]').getByText('Loading')).toHaveCount(0)

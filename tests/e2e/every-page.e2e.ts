@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { readFileSync } from 'node:fs'
 import { SPOT, expect, test } from './site.ts'
 
-const PAGES = ['/', SPOT, '/search#q=Napoleon', '/near', '/search#q=2026-9999999', '/report/2026-1342799', '/area/b', '/scoreboard', '/why', '/nothing-here']
+const PAGES = ['/', SPOT, '/search#q=Napoleon', '/near', '/search#q=2026-9999999', '/report/2026-1342799', '/area/b', '/scoreboard', '/about', '/nothing-here']
 /** A place's next step replaces the top bar's report button. */
 const hasTracker = (path: string) => path === SPOT || path === '/report/2026-1342799'
 // From the security plan, not public/_headers, so loosening a rule means changing both on purpose.

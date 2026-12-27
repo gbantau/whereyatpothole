@@ -4,7 +4,7 @@ import { addDays, age, fullDate, niceDate, type Summary } from '../data.ts'
 import { bar, el, fill, link, number, out, tiles, words } from '../dom.ts'
 import { DATA_URL, dot } from '../parts.ts'
 import type { Page } from '../main.ts'
-import { MACHINES, fold } from './why.ts'
+import { fold, text } from './about.ts'
 
 const said = words.score
 
@@ -116,7 +116,7 @@ function trend({ byReport: { backlog, pace: { recent: { made, closed, zero }, si
       zero && at(x(zero) * 0.73 + x(asOf) * 0.27, 100, el('b', { class: 'end' }, done!)),
       ...Array.from({ length: 14 }, (_, i) => `${2023 + i}`).filter((year, i) => x(year) < 97 && (x('2031') > 96 || i % 2 === 0)).map((year) => at(x(year), 100, el('span', {}, year))),
       at(x(asOf), y(last.open), dot('done'))),
-    el('p', { class: 'sm' }, fill(said.backlogNote, values), out(MACHINES, words.why.newsDate)))
+    text(fill(said.backlogNote, values), 'sm'))
 }
 
 function rows(title: string, names: string[][], values: Record<string, number>) {

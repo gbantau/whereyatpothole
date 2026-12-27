@@ -4,7 +4,7 @@ import { el, fill, link, number, out, setTitle, tiles, words } from '../dom.ts'
 import { REPORT_URL, cityPage, daysWord, dot, isAncient, keyedMap, message, searchForm, spotName } from '../parts.ts'
 import type { Page } from '../main.ts'
 import { monthOf } from './score.ts'
-import { fold } from './why.ts'
+import { fold } from './about.ts'
 
 const WATER_BOARD = '504-529-2837'
 const OWNER = 'Referred to Property Owner'

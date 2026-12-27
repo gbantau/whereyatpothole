@@ -29,7 +29,7 @@ export const home: Page = {
     front.append(chips, el('div', { class: 'stack' },
       scoreCard(summary),
       title, list, note,
-      link('/why', words.home.meet),
+      link('/about', words.home.meet),
     ), map, areaButtons())
     return []
   },

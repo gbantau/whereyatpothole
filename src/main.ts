@@ -5,7 +5,7 @@ import { areaPage } from './pages/area.ts'
 import { home, near, results } from './pages/find.ts'
 import { scoreboard } from './pages/score.ts'
 import { spotPage } from './pages/spot.ts'
-import { why } from './pages/why.ts'
+import { about } from './pages/about.ts'
 import { DATA_URL, REPORT_URL, message, searchForm } from './parts.ts'
 
 export type Page = {
@@ -28,7 +28,7 @@ const [, first = '', second = ''] = location.pathname.split('/')
 
 /** What each address opens, by its first part. */
 const pages: Record<string, Page | undefined> = {
-  '': home, near, scoreboard, why,
+  '': home, near, scoreboard, about,
   search: results(), spot: spotPage(second), report: results(second), area: areaPage(second),
 }
 
@@ -37,7 +37,7 @@ const nav = (path: string, text: string) =>
 const header = el('header', { class: 'top' }, el('div', { class: 'in' },
   el('a', { class: 'logo', href: '/' }, icon('logo', 26), el('span', { class: 'hid' }, words.name), tiles(words.name.toUpperCase())),
   el('nav', {},
-    nav('', words.nav.map), nav('scoreboard', words.nav.scoreboard), nav('why', words.nav.why),
+    nav('', words.nav.map), nav('scoreboard', words.nav.scoreboard), nav('about', words.nav.about),
     out(REPORT_URL, words.nav.report, 'btn dk'),
   ),
 ))
