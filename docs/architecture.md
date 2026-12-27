@@ -137,7 +137,8 @@ Warn, but still publish, if `asOf` has not moved for 5 days.
 `scripts/timer.js` is a Cloudflare Worker of its own, named `whereyatpothole-timer`. It has no web address and is no part of the site. It asks GitHub to start `daily.yml` and `dev.yml`, and each morning it checks that the numbers are from today. If they aren't, or can't be read, it emails the owner. It is pasted in by hand in Cloudflare, so after changing the file, paste it again.
 
 - Its Cron Triggers, in UTC, are `17 11,19 * * *` to start the jobs and `0 15 * * *` to check, which is 9 or 10 in the morning in New Orleans. The code knows the check by that exact text.
-- `NUMBERS` is the address of the `summary.json` it reads: the `data` branch on GitHub before launch, the live site after. `OWNER` is the owner's email, so it is set in Cloudflare and never written here. `EMAIL` is a Cloudflare email binding that can send only to that address.
+- `NUMBERS` is the address of the `summary.json` it reads: the `data` branch on GitHub before launch, the live site after. `OWNER` is the owner's email, so it is set in Cloudflare and never written here. `EMAIL` is a Cloudflare email binding that can send only to that address. whereyatpothole.org has to be set up for email in Cloudflare, or nothing can be sent from hello@.
+- The same Worker starts the jobs and checks them. If it is deleted or pasted wrong, both stop, and nobody gets an email.
 - Its one secret, `GITHUB_KEY`, is described in [security.md](security.md).
 - If GitHub refuses, or the email can't be sent, the run shows as failed under the Worker's Cron Events.
 
