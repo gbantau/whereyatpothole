@@ -147,7 +147,7 @@ export function missing(query: string) {
       el('li', { class: 'row' }, el('span', {}, el('strong', {}, title!), el('span', { class: 'sm' }, text!))))),
     out('https://nola311.org/service-request-status', words.report.check, 'btn'),
     link('tel:311', words.report.call, 'btn line'),
-    link('/', words.report.byStreet, 'btn line'),
+    searchForm(),
   )
 }
 
@@ -157,6 +157,6 @@ export const spotPage = (name: string): Page => ({
     const spot = data.spots.find(({ path }) => path === `/spot/${name}`)
     if (spot) return [view(spot, data, summary)]
     setTitle(words.results.none)
-    return [message(words.results.none, searchForm(), el('p', {}, words.spot.none), out(REPORT_URL, words.nav.report, 'btn'))]
+    return [message(words.results.none, searchForm(), out(REPORT_URL, words.nav.report, 'btn'))]
   },
 })

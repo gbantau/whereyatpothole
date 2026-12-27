@@ -57,8 +57,94 @@ test('the chart says every quarter in words, waits and city status match our dat
   await expect(page.locator('.plot li').first()).toContainText('Jan–Mar 2025')
   await expect(page.locator('.plot li').last()).toContainText('Oct–Dec so far')
   const { fixed } = quarters.at(-1)
-  await expect(page.locator('.plot + .sm')).toContainText(`Of the ${fixed} resolved since October, ${summary.byReport.oldFixes} were for`)
+  await expect(page.locator('.plot + .sm')).toContainText(`Of those ${fixed} resolved, ${summary.byReport.oldFixes} were for`)
   await expect(page.locator('.rows strong')).toHaveText([...Object.values(city.ages), ...Object.values(stages)].map(String))
+})
+
+// As big as the real numbers, as of December 23, 2026.
+const months = Array.from({ length: 48 }, (_, i) => ({ date: new Date(Date.UTC(2023, i, 0)).toISOString().slice(0, 10), open: i === 19 ? 3619 : 2701 + i * 10 }))
+const BIG = {
+  ...summary.byReport, older: 761, backlog: [...months, { date: '2026-12-23', open: 3007 }],
+  pace: { recent: { made: 44, closed: 69, zero: '2029-03-22' }, sinceGoal: { made: 43, closed: 52, zero: '2033-03-13' } },
+  closings: { Resolved: 1585, 'Duplicate Request': 1075, 'Referred to External Agency': 852, other: 69 },
+}
+const showBig = async (page: Page, over = {}) => {
+  await page.route('**/data/summary.json', (route) => route.fulfill({ json: { ...summary, byReport: { ...BIG, ...over } } }))
+  await page.goto('/scoreboard')
+}
+
+test('the backlog says if it is shrinking, when it could reach 0, and where that comes from', async ({ page }) => {
+  await showBig(page)
+  const panel = page.locator('.panel', { has: page.locator('.trend') })
+  await expect(panel.getByRole('heading')).toHaveText('Backlog shrinking: 69 closed a week, 44 new')
+  await expect(panel).toContainText('If the last 90 days keep up, open reports reach 0 in 2029.')
+  await expect(panel.getByRole('img')).toHaveAccessibleName('Open reports: 2,701 when 2023 began, 3,619 at the highest month\'s end, July 31, 2024, 3,007 now.')
+  await expect(panel.locator('.trend b')).toHaveText(['New machines announced', '2,701 open', '3,619 peak', '3,007 now', '0 in 2029?'])
+  await expect(panel).toContainText('including 761 made before 2023')
+  await expect(panel).toContainText("since the city's weekly goal began on March 30, 2026, open reports reach 0 in 2033.")
+  await expect(panel.getByRole('link', { name: 'Fox 8, December 22, 2026' })).toHaveAttribute('href', /fox8live/)
+})
+
+test('the backlog is drawn: every month, the peak at its place, the way to 0, and the machines on their day', async ({ page }) => {
+  await showBig(page)
+  const drawn = (kind: string) => page.locator(`.trend i${kind}`).evaluate((line) =>
+    [...getComputedStyle(line).clipPath.matchAll(/([\d.]+)% calc\(([\d.]+)%/g)].map(([, x, y]) => [Number(x), Number(y)]))
+  const across = (date: string) => ((Date.parse(date) - Date.parse('2022-12-31')) / (Date.parse('2029-03-22') - Date.parse('2022-12-31'))) * 100
+  const [line, guess] = [await drawn(':not(.guess)'), await drawn('.guess')]
+  for (const kind of [':not(.guess)', '.guess']) {
+    const paint = await page.locator(`.trend i${kind}`).evaluate((node) => [getComputedStyle(node).background, node.clientHeight > 100])
+    expect(paint).toEqual([expect.stringContaining('rgb(20, 33, 61)'), true])
+  }
+  await expect(page.locator('.trend > span:not(.dot)')).toHaveText(['2023', '2024', '2025', '2026', '2027', '2028', '2029'])
+  // Once along the top of the line, and back along its bottom.
+  expect(line).toHaveLength(49 * 2)
+  const top = line.slice(0, 49)
+  expect(top.indexOf(top.toSorted(([, a], [, b]) => a! - b!)[0]!)).toBe(19)
+  expect(top[19]![0]).toBeCloseTo(across('2024-07-31'), 1)
+  // Twice as many open is twice as high.
+  expect((100 - top[19]![1]!) / (100 - top[48]![1]!)).toBeCloseTo(3619 / 3007, 2)
+  expect(guess[0]).toEqual(top[48])
+  expect(guess[1]).toEqual([100, 100])
+  expect(await page.locator('.shown').evaluate((node) => parseFloat((node as HTMLElement).style.left))).toBeCloseTo(across('2026-12-22'), 1)
+})
+
+test('a growing or steady backlog says so, and gives no year', async ({ page }) => {
+  for (const [closed, words] of [[30, 'Backlog growing: 44 new a week, 30 closed'], [44, 'Backlog steady: 44 new a week, 44 closed'], [45, 'Backlog shrinking: 45 closed a week, 44 new']] as const) {
+    const pace = { made: 44, closed, zero: null }
+    await showBig(page, { pace: { recent: pace, sinceGoal: pace } })
+    const panel = page.locator('.panel', { has: page.locator('.trend') })
+    await expect(panel.getByRole('heading')).toHaveText(words)
+    await expect(panel).toContainText('open reports reach 0 no time soon.')
+    await expect(panel.locator('.guess, .end')).toHaveCount(0)
+  }
+})
+
+test('the ring shows how reports were closed, in the city\'s words and the chart\'s colors', async ({ page }) => {
+  await showBig(page)
+  await expect(page.locator('.ring')).toContainText('56%Closed another way')
+  await expect(page.locator('.ring b')).toHaveText(['44%', '30%', '24%'])
+  await expect(page.locator('.ways li')).toHaveText(['Resolved 44%', 'Duplicate Request 30%', 'Referred to External Agency 24%', 'Other reasons 2%'])
+  await expect(page.locator('.ring ~ .sm')).toHaveText('Of the reports made since 2023, 3,581 were closed since January 2025.')
+  // The first of the eight quarters moves along with the data.
+  await showBig(page, { quarters: [{ ...BIG.quarters[0], start: '2025-04-01' }, ...BIG.quarters.slice(1)] })
+  await expect(page.locator('.ring ~ .sm')).toHaveText('Of the reports made since 2023, 3,581 were closed since April 2025.')
+  const slices = await page.locator('.ring').evaluate((ring) => getComputedStyle(ring).backgroundImage)
+  const GREEN = await page.locator('.cols .fixed').first().evaluate((node) => getComputedStyle(node).backgroundColor)
+  const BLUE = await page.locator('.cols .sent').first().evaluate((node) => getComputedStyle(node).backgroundColor)
+  const colored = [...slices.matchAll(/(rgb\([^)]*\)) ([\d.]+)%/g)].filter(([, color]) => color !== 'rgb(255, 255, 255)').map(([, color, at]) => [color, Math.round(Number(at))])
+  expect([slices, colored.filter(([color]) => color === GREEN), colored.filter(([color]) => color === BLUE).length]).toEqual([slices, [[GREEN, 0], [GREEN, 44]], 6])
+  const color = (selector: string) => page.locator(selector).first().evaluate((node) => getComputedStyle(node).backgroundColor)
+  for (const [i, chart] of [GREEN, BLUE, BLUE, BLUE].entries()) expect(await color(`.ways li:nth-child(${i + 1}) .dot`)).toBe(chart)
+})
+
+test('the closings sit beside the chart, and the waits beside the districts', async ({ page }) => {
+  await page.setViewportSize({ width: 813, height: 597 })
+  await showBig(page)
+  await expect(page.locator('.panel h2')).toHaveText([/^Since October 2026: /, 'How reports were closed', /^Backlog/, 'By district', 'Time waiting', 'City status'])
+  const [chart, ring, , districts, waits] = await page.locator('.panel').evaluateAll((panels) => panels.map((panel) => panel.getBoundingClientRect().toJSON() as DOMRect))
+  expect([ring!.top, waits!.top]).toEqual([chart!.top, districts!.top])
+  expect(ring!.left).toBeGreaterThan(chart!.right)
+  await expect(page.locator('.panel', { has: page.locator('table') }).locator('.legend li')).toHaveText(['30 days or less', '30+ days', '1+ year'])
 })
 
 test('every district has its numbers and a way to its page', async ({ page }) => {
@@ -74,8 +160,38 @@ test('every district has its numbers and a way to its page', async ({ page }) =>
   await expect(page).toHaveURL(/\/area\/[a-e]$/)
 })
 
+/** How far the page scrolls sideways, how many chart labels touch another, and how many words are cut off. On a phone, the district table may scroll in its own box. */
+const overlaps = (page: Page) => page.evaluate(() => {
+  const box = (label: Element) => {
+    const range = document.createRange()
+    range.selectNodeContents(label)
+    return range.getBoundingClientRect()
+  }
+  const boxes = [...document.querySelectorAll('.cols b, .trend b, .trend > span, .ring b, .ring strong')].map(box)
+  const over = boxes.filter((a, i) => boxes.some((b, j) => j > i &&
+    Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 4))
+  const cut = [...document.querySelectorAll('.ways strong, .rows strong, .trend b')].map(box).filter(({ left, right }) => left < 0 || right > innerWidth)
+  const table = document.querySelector('table')!.parentElement!
+  const hidden = innerWidth > 390 && table.scrollWidth > table.clientWidth ? 1 : 0
+  return [document.documentElement.scrollWidth - innerWidth, over.length, cut.length + hidden]
+})
+
+test('the words on the backlog never touch, however soon or late it reaches 0', async ({ page }) => {
+  for (const zero of ['2027-02-01', '2027-12-01', '2036-11-01', null]) {
+    const last = { date: '2026-12-23', open: zero ? 3007 : 3900 }
+    await showBig(page, { backlog: [...months, last], pace: { recent: { ...BIG.pace.recent, zero }, sinceGoal: BIG.pace.sinceGoal } })
+    for (const width of [390, 813])
+      for (const size of ['16px', '32px']) {
+        await page.setViewportSize({ width, height: 597 })
+        await page.evaluate((text) => (document.documentElement.style.fontSize = text), size)
+        await page.evaluate(() => document.fonts.ready)
+        expect([zero, width, size, ...(await overlaps(page))]).toEqual([zero, width, size, 0, 0, 0])
+      }
+  }
+})
+
 test('numbers as big as the real ones fit, with no two on top of each other, and with text at 200%', async ({ page }) => {
-  const byReport = structuredClone(summary.byReport)
+  const byReport = structuredClone(BIG)
   Object.assign(byReport.city, { open: 3007, made: 156, fixed: 140, typicalWait: 791 })
   for (const area of Object.values(byReport.areas)) Object.assign(area!, { open: 1834, made: 142, fixed: 127, typicalWait: 1938 })
   for (const quarter of byReport.quarters) Object.assign(quarter, { made: 274, fixed: 39, other: 252 })
@@ -87,17 +203,7 @@ test('numbers as big as the real ones fit, with no two on top of each other, and
     for (const size of ['16px', '32px']) {
       await page.evaluate((text) => (document.documentElement.style.fontSize = text), size)
       await page.evaluate(() => document.fonts.ready)
-      const [sideways, clashes] = await page.evaluate(() => {
-        const boxes = [...document.querySelectorAll('.cols b')].map((label) => {
-          const range = document.createRange()
-          range.selectNodeContents(label)
-          return range.getBoundingClientRect()
-        })
-        const over = boxes.filter((a, i) => boxes.some((b, j) => j > i &&
-          Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 4))
-        return [document.documentElement.scrollWidth - innerWidth, over.length]
-      })
-      expect([width, size, sideways, clashes]).toEqual([width, size, 0, 0])
+      expect([width, size, ...(await overlaps(page))]).toEqual([width, size, 0, 0, 0])
     }
   }
 })

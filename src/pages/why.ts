@@ -3,7 +3,7 @@ import { PICTURES, el, icon, link, out, words } from '../dom.ts'
 import type { Page } from '../main.ts'
 
 const POST = 'https://www.instagram.com/reel/DhOyNBQgNbw'
-const MACHINES = 'https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/'
+export const MACHINES = 'https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/'
 const PHOTOS = words.why.photos as [name: string, alt: string, caption: string, page: string, license: string, note: string][]
 
 /** A photo with its credit and license. */
@@ -39,9 +39,9 @@ export const why: Page = {
     el('section', { class: 'in two' },
       el('div', { class: 'stack' }, el('h2', {}, words.why.title), ...words.why.text.map(paragraph), link('/scoreboard', words.why.going, 'btn')),
       el('div', { class: 'stack' },
-        el('div', { class: 'card navy' }, el('h2', {}, words.why.post[0]!), paragraph(words.why.post[1]!), out(POST, words.why.watch, 'btn lt')),
+        el('div', { class: 'stack card navy' }, el('h2', {}, words.why.post[0]!), paragraph(words.why.post[1]!), out(POST, words.why.watch, 'btn lt')),
         el('div', { class: 'card gold' }, el('h2', {}, words.why.machines),
-          el('div', { class: 'pair' }, ...words.why.steps.map(([drawing, title, text]) =>
+          el('div', { class: 'four' }, ...words.why.steps.map(([drawing, title, text]) =>
             el('div', { class: 'stack' }, icon(drawing!, 230), el('strong', {}, title!), el('span', { class: 'sm' }, text!)))),
           el('p', {}, words.why.blocks, out(MACHINES, words.why.newsDate)))),
     ),

@@ -221,6 +221,25 @@ test('the five districts are buttons at the bottom of the map, and the one you a
   await expect(page).toHaveURL(/\/area\/d$/)
 })
 
+test('on a phone held sideways, the key and the district buttons leave the map alone', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 })
+  for (const path of ['/', '/area/b']) {
+    await page.goto(path)
+    await pins(page)
+    const map = await box(page, '.map')
+    for (const part of ['.key', '.areas']) {
+      const { x, width } = await box(page, part)
+      expect(x + width).toBeLessThanOrEqual(map.x)
+    }
+  }
+})
+
+test('the page color fills a window taller than the page', async ({ page }) => {
+  await page.goto('/nope')
+  await expect(page.getByRole('searchbox')).toBeVisible()
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(244, 245, 241)')
+})
+
 test('home leads to the Why page', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: 'Meet our potholes' }).click()
@@ -375,11 +394,13 @@ test('a small laptop window with text at 200% still has a map, nothing on top of
       await page.goto(path)
       await expect(page.locator(blocked ? '.map.off' : '.map[data-pins]')).toBeVisible({ timeout: 20_000 })
       await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
-      const [key, map] = [await box(page, '.key'), await box(page, '.map')]
+      const map = await box(page, '.map')
       expect(map.width).toBeGreaterThan(400)
-      // Large text gets one column, so the key can't cover the map or its pop-ups.
-      expect(key.y + key.height).toBeLessThanOrEqual(map.y)
+      // Large text gets one column, so the key can't cover the map or its pop-ups. A blocked map on a place's page has no key.
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+      if (blocked) continue
+      const key = await box(page, '.key')
+      expect(key.y + key.height).toBeLessThanOrEqual(map.y)
     }
   }
 })
@@ -397,6 +418,7 @@ test('P11: a report with no location is in the list, marked "Not on the map"', a
   expect(await pins(page)).toEqual(['Napoleon Ave at S Saratoga St'])
   await page.goto('/spot/4000-block-of-napoleon-ave')
   await expect(page.locator('.map.off')).toHaveText('Not on the map')
+  await expect(page.locator('.key')).toBeHidden()
 })
 
 test('a report made on the newest date says it is open', async ({ page }) => {

@@ -55,10 +55,8 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, clo
   const [[west, east], [south, north]] = [middle(0), middle(1)]
 
   // Room for the zoom buttons and the credits, and for the key and the district buttons when they sit on the map.
-  const tall = (name: string) => {
-    const on = box.parentElement!.querySelector<HTMLElement>(name)
-    return on && getComputedStyle(on).position === 'sticky' ? on.offsetHeight : 0
-  }
+  const tall = (name: string) =>
+    [...box.parentElement!.querySelectorAll<HTMLElement>(name)].find((on) => getComputedStyle(on).position === 'sticky')?.offsetHeight ?? 0
   const room = () => ({ top: 24 + tall('.key'), left: 24, right: 56, bottom: 72 + tall('.areas') })
   const map = new MapView({
     container: box,
