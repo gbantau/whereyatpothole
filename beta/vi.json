@@ -1,0 +1,123 @@
+{
+  "name": "Where Y'at Pothole?",
+  "loading": "Đang tải…",
+  "notFound": "Không tìm thấy trang đó",
+  "trouble": "Hiện không tải được các báo cáo.",
+  "tryAgain": "Thử lại",
+  "need311": "Cần 311? Gọi 311 hoặc 504-539-3266.",
+  "stale": "Báo cáo mới nhất của thành phố là ngày {date}.",
+  "newTab": " (mở trong thẻ mới)",
+  "footer": { "data": "Nguồn: dữ liệu 311 của thành phố", "date": ", {date}. ", "independent": "Không liên quan đến Thành phố New Orleans." },
+  "nav": { "map": "Bản đồ", "scoreboard": "Bảng điểm", "about": "Giới thiệu", "report": "Báo ổ gà" },
+  "search": { "label": "Tên đường hoặc số 311", "area": "Đường trong khu này", "button": "Tìm" },
+  "home": { "near": "Gần tôi", "waiting": "{count} địa điểm đang chờ", "since": "Báo cáo từ năm 2023.", "areas": "Khu vực", "meet": "Không phải dân ở đây? Làm quen với ổ gà của chúng tôi." },
+  "kinds": { "label": "Chỉ xem", "new": "Chờ đến 30 ngày", "mid": "Hơn 30 ngày", "old": "Hơn 1 năm", "fix": "Đã giải quyết, năm qua", "sent": "Chuyển nơi khác", "other": "Đóng theo cách khác" },
+  "spot": {
+    "waitingDays": "Đã chờ {days}", "waitingSince": "Chờ từ {month}", "since2019": "Từ năm 2019 hoặc trước đó", "earlier": "2019 hoặc trước đó", "days": "ngày", "day": "ngày", "fixedOn": "Resolved {date}",
+    "block": "Các báo cáo trong cùng một dãy nhà có thể là các ổ gà khác nhau.", "older": "Tổng số của chúng tôi tính từ các báo cáo năm 2023.",
+    "projectDates": "{phase}, từ {start} đến {end}", "projectNote": "Giai đoạn và ngày tháng của thành phố, kiểm tra ngày {date}, là cho cả dự án. Dự án có thể không gồm ổ gà này, hoặc không sửa sớm hơn.",
+    "offMap": "Không có trên bản đồ", "unlisted": "Không ghi vị trí", "stillOpen": "Báo cáo này vẫn còn mở.", "noneOpen": "Ở đây không còn báo cáo nào đang mở.",
+    "alsoWater": "Một báo cáo khác đã chuyển cho sở cấp nước vào {month}.", "alsoOpen": "Ở đây còn một báo cáo khác đang mở.", "alsoSent": "Một báo cáo khác đã được chuyển đi vào {month}.",
+    "all": "Tất cả {count} báo cáo ở đây", "made": "báo {month}", "closed": "đóng {month}", "noReason": "không ghi lý do", "openNow": "Đang mở: {list}. ", "closedAs": "Đã đóng: {list}."
+  },
+  "results": { "count": "{query}: {count} địa điểm", "one": "{query}: 1 địa điểm", "hidden": "Không có gì ở màu này", "none": "Không có báo cáo ở đây", "noneFor": "Không có gì cho \"{query}\".", "suggest": "Có phải bạn muốn tìm:" },
+  "near": {
+    "title": "Ổ gà gần bạn", "privacy": "Chúng tôi dùng vị trí của bạn một lần, ngay trên điện thoại. Không bao giờ lưu lại.", "finding": "Đang tìm bạn…", "far": "Không có gì đang chờ hoặc mới đây trong nửa dặm.",
+    "inView": "{count} trên bản đồ này, gần bạn nhất xếp trước", "empty": "Ở đây không có gì đang chờ hoặc mới đây. Thu nhỏ để xem thêm.", "refused": "Không sao. Hãy gõ tên đường.", "why": "Chúng tôi không biết bạn đang ở đâu tại New Orleans, nên hãy cho chúng tôi biết."
+  },
+  "map": {
+    "key": "Ý nghĩa các màu", "label": "Bản đồ đường phố với các ổ gà trong trang này", "failed": "Bản đồ không tải được. Mọi thứ khác vẫn dùng được.", "off": "{count} không có trên bản đồ",
+    "locale": { "Map.Title": "Bản đồ đường phố", "Popup.Close": "Đóng", "NavigationControl.ZoomIn": "Phóng to", "NavigationControl.ZoomOut": "Thu nhỏ", "AttributionControl.ToggleAttribution": "Nguồn bản đồ", "CooperativeGesturesHandler.WindowsHelpText": "Giữ Ctrl và cuộn để phóng to", "CooperativeGesturesHandler.MacHelpText": "Giữ ⌘ và cuộn để phóng to", "CooperativeGesturesHandler.MobileHelpText": "Dùng hai ngón tay để di chuyển bản đồ" }
+  },
+  "track": {
+    "with": { "Public Works": "do Sở Công Chánh phụ trách", "Sewerage & Water Board": "do Sở Cấp Thoát Nước phụ trách" },
+    "withOther": "do cơ quan khác phụ trách", "withOwner": "do chủ nhà đất phụ trách", "waiting": "đang chờ", "reported": "Đã báo", "resolved": "Resolved", "project": "Dự án đường", "updated": "cập nhật {month}",
+    "due": "dự kiến {month}", "wasDue": "trước đó dự kiến {month}", "overYear": "thường mất hơn một năm", "usualMonths": "thường mất {months} tháng", "usualDays": "thường mất {days} ngày", "stops": "311 ngừng theo dõi",
+    "call": "Gọi 311", "askWho": "Gọi 311 để hỏi ai phụ trách", "callWater": "Gọi sở cấp nước", "callCouncil": "Gọi {name}", "councilmember": "Nghị viên Khu {district}, ",
+    "council": ["Aimee McCarron", "Lesli Harris", "Freddie King III", "Eugene J. Green", "Jason Hughes"],
+    "again": "Vẫn còn hố? Báo lại", "checkBack": "Xem lại vào {month}.", "noNews": "Đến {month} chưa có tin? Gọi 311.", "about": "về"
+  },
+  "push": { "title": "Cách khác để thúc giục", "update": "Hỏi tin mới", "worse": "Tệ hơn rồi", "photo": "Gửi ảnh", "water": "Được bảo gọi sở cấp nước", "council": "Văn phòng nghị viên của bạn", "planned": "Công trình đường đã lên kế hoạch", "map": "Bản đồ của thành phố" },
+  "report": {
+    "number": "Số 311: {id}", "missing": "Chúng tôi chưa thấy số đó", "mayBe": "Bạn đã tìm {query}. Có thể là:",
+    "reasons": [["Quá mới", "Dữ liệu của thành phố có thể chậm vài ngày."], ["Đã gộp", "Gộp vào một báo cáo gần đó."], ["Thiếu vị trí", "Không đưa lên bản đồ được."], ["Ghi theo mục khác", "Được xếp vào vấn đề đường phố khác."]],
+    "check": "Kiểm tra với 311", "call": "Gọi 311 hoặc 504-539-3266"
+  },
+  "areas": {
+    "district": "Khu {letter}",
+    "names": { "E": "New Orleans East", "D": "Gentilly, Seventh Ward", "A": "Lakeview, Carrollton, Audubon", "B": "Uptown, Central City, Garden District", "C": "Algiers, French Quarter, Bywater" },
+    "atGoal": "{count} vào ngày {date}", "fixed": "đã giải quyết", "reported": "đã báo", "up": "90 ngày qua, tăng từ {count}", "down": "90 ngày qua, giảm từ {count}", "same": "90 ngày qua, không đổi",
+    "waitNote": "Một nửa đã chờ lâu hơn", "noWait": "Không có gì đang chờ", "longest": "Chờ lâu nhất", "all": "Xem tất cả {count}", "allMixed": "Xem tất cả {count} (đã giải quyết: {fixed})", "none": "Không có trên bản đồ này", "city": "Tìm trong cả thành phố"
+  },
+  "score": {
+    "places": "địa điểm đã giải quyết trong 90 ngày qua", "up": "Tăng từ {count} của 90 ngày trước đó.", "down": "Giảm từ {count} của 90 ngày trước đó.", "same": "Bằng 90 ngày trước đó.",
+    "through": "Dữ liệu 311 của thành phố, đến ngày {date}.", "asOf": " tính đến {date}. ", "see": "Xem bảng điểm", "open": "báo cáo đang mở", "made": "mới trong {month}", "fixed": "giải quyết trong {month}", "wait": "ngày, thời gian chờ thường gặp", "oneIn": "1 trên {count}", "in90": "giải quyết trong 90 ngày",
+    "chart": "Từ {month} {year}: {fixed} đã giải quyết, {made} mới",
+    "legend": [["made", "Đã báo"], ["fixed", "Đã giải quyết"], ["sent", "Đóng theo cách khác"]],
+    "quarters": ["Th1–3", "Th4–6", "Th7–9", "Th10–12"], "soFar": "đến nay",
+    "quarter": ": {made} đã báo, {fixed} đã giải quyết, {other} đóng theo cách khác",
+    "chartNote": "Trong {fixed} báo cáo đã giải quyết đó, {old} cái đã hơn một năm.",
+    "closedHow": "Các báo cáo được đóng ra sao",
+    "closings": [["Resolved", "Resolved"], ["Duplicate Request", "Duplicate Request"], ["Referred to External Agency", "Referred to External Agency"], ["other", "Lý do khác"]],
+    "closedNote": "Trong các báo cáo từ năm 2023, {total} cái đã đóng kể từ {month} {year}.",
+    "backlog": ["Tồn đọng tăng: {made} mới mỗi tuần, {closed} đã đóng", "Tồn đọng giữ nguyên: {made} mới mỗi tuần, {closed} đã đóng", "Tồn đọng giảm: {closed} đóng mỗi tuần, {made} mới"],
+    "zero": "Nếu giữ nhịp 90 ngày qua, số báo cáo đang mở về 0 {when}.", "when": "vào năm {year}", "never": "sau rất lâu nữa",
+    "line": "Báo cáo đang mở: {first} lúc đầu năm 2023, {most} ở cuối tháng cao nhất, {peak}, {last} hiện nay.",
+    "marks": ["{first} đang mở", "đỉnh {most}", "{last} hiện nay", "0 vào {year}?"],
+    "machines": "Công bố máy mới",
+    "backlogNote": "Mọi báo cáo đang mở, kể cả {older} cái lập trước năm 2023 mà các con số khác ở đây không tính. Đóng nghĩa là đã giải quyết hoặc đóng theo cách khác. Theo nhịp từ khi mục tiêu hằng tuần của thành phố bắt đầu ngày {goal}, số báo cáo đang mở về 0 {goalWhen}. Công bố máy mới: [Fox 8, ngày 22 tháng 12, 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)",
+    "waiting": "Thời gian chờ", "ages": [["new", "30 ngày trở xuống"], ["mid", "Hơn 30 ngày"], ["old", "Hơn 1 năm"]],
+    "stage": "Tình trạng theo thành phố", "stages": [["pending", "Pending"], ["inspected", "Inspected"], ["other", "Khác"]],
+    "byDistrict": "Theo khu", "columns": ["Khu", "Đang mở", "Mới trong {month}", "Giải quyết trong {month}", "Số ngày chờ thường gặp"],
+    "source": "Nguồn", "how": "Cách tính các con số này",
+    "math": [
+      ["Mục tiêu của thành phố:", "vá {goal} ổ gà mỗi tuần, đặt ngày {goalFrom}. 311 đếm báo cáo, không đếm ổ gà đã vá, nên chúng tôi không thể nói có đạt hay không."],
+      ["Báo cáo, không phải địa điểm:", "nhiều hàng xóm có thể báo cùng một ổ gà, nên bản đồ, vốn đếm địa điểm, hiện ít hơn. Từ {from} đến {through}, {places} địa điểm đã được giải quyết, khoảng {perWeek} mỗi tuần."],
+      ["{month}:", "tính đến {through}. Trong các báo cáo từ năm 2023, {closed} cái đã đóng, {fixed} cái trong đó là Resolved."],
+      ["Báo cáo đang mở:", "{open} hiện nay, và {atGoal} khi mục tiêu bắt đầu ngày {from}."],
+      ["Trước 2023:", "báo cáo cũ hơn không nằm trong các con số này. Còn mở: {older}. Giải quyết từ {from}: {olderFixed}. Tìm kiếm vẫn ra các báo cáo này, ngược về đến năm 2020."],
+      ["Tồn đọng:", "mọi báo cáo đang mở vào cuối mỗi tháng, bất kể lập năm nào. Đỉnh là con số cao nhất trong đó. Một số báo cáo đã đóng, gần như đều từ 2020 và 2021, không có ngày đóng, nên các tháng đầu có thể hơi thấp."],
+      ["Về 0:", "số báo cáo đang mở hôm nay, chia cho số đóng nhiều hơn số mới mỗi ngày. Đây là phỏng đoán rằng nhịp không đổi, không phải lời hứa."],
+      ["Thời gian chờ thường gặp:", "một nửa báo cáo đang mở đã chờ lâu hơn, một nửa ít hơn."],
+      ["Thường mất hơn một năm:", "trên trang của một địa điểm, là thời gian cho đến khi một nửa báo cáo của khu đó được giải quyết. Tính các báo cáo trong hai năm qua, không tính bản trùng."],
+      ["90 ngày:", "{due} báo cáo được lập cách đây 90 đến 179 ngày, không tính bản trùng. {in90} được giải quyết trong 90 ngày."],
+      ["Các khu:", "báo cáo đang mở của các khu cộng lại là {inAreas}. Còn {noArea} báo cáo không ghi khu. Nhiều báo cáo hơn có thể chỉ là nhiều người báo hơn."],
+      ["Resolved:", "là tình trạng do thành phố ghi. Chúng tôi giữ nguyên chữ tiếng Anh của thành phố, và không ra đường kiểm tra."],
+      ["Đính chính:", "đến nay chưa có. Khi sai, chúng tôi sẽ ghi ở đây."]
+    ]
+  },
+  "about": {
+    "title": ["Vì sao có trang này", "Gabriela, New Orleans"],
+    "face": "Gabriela đang cười, đội mũ lưỡi trai xanh lá và đeo kính râm trắng hình trái tim",
+    "text": [
+      "Tôi mua nhà ở New Orleans năm 2026. Thành phố này sống nhờ tình làng nghĩa xóm, và tôi muốn góp thêm một chút.",
+      "Ổ gà có vẻ là chỗ tốt để bắt đầu. Nhưng khi muốn biết việc sửa đường đến đâu rồi, tôi phải đào mãi mới ra. Tôi làm trong ngành công nghệ, nên tôi làm trang này.",
+      "Thành phố sửa đường. Phần của tôi, một người hàng xóm, là giúp mọi người dễ thấy việc đó tiến triển ra sao."
+    ],
+    "going": "Xem tiến triển",
+    "post": ["Bài đăng khiến tôi bắt tay vào làm", "Tháng 12, thị trưởng ra mắt hai máy làm đường mới. Lịch sử dài và kỳ lạ của chúng ta với ổ gà sắp đổi khác chăng?", "Phát video", "Video của thị trưởng, trên Instagram", "Video từ Instagram, nơi có thể thấy lượt ghé của bạn nếu bạn phát. Không chạy? [Mở ở đó](https://www.instagram.com/reel/DhOyNBQgNbw)."],
+    "headline": "Thành phố khác có ổ gà. Chúng tôi trang trí ổ gà của mình.",
+    "photos": [
+      ["cart", "Một xe đẩy hàng màu đỏ và hai cọc tiêu kẹt trong một ổ gà sâu", "Xe đẩy miễn phí. Lowerline Street, 2015", "Ảnh: [Infrogmation of New Orleans](https://www.flickr.com/photos/29350288@N06/16725636035), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)"],
+      ["flamingo", "Một con hồng hạc nhựa và một cái xô trong ổ gà ngập nước", "Hồng hạc dọn đến. Broadmoor, 2006", "Ảnh: [Infrogmation of New Orleans](https://commons.wikimedia.org/wiki/File:BroadmoorFlamingoForLandrieuPothole2.jpg), [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/), đã cắt"],
+      ["ladder", "Một cái thang với hai con gấu kim tuyến đứng trong ổ gà đầy vỏ hàu", "Nhớ mang theo thang. Lakeview, 2008", "Ảnh: [Infrogmation of New Orleans](https://www.flickr.com/photos/29350288@N06/3044258135), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), đã cắt"]
+    ],
+    "party": ["Năm 2016 chúng tôi mở tiệc cho một cái.", "Canal Street sụp. Thế là ngày 5 tháng 5, người ta ăn mừng Sinkhole de Mayo."],
+    "made": "Ổ gà hình thành thế nào",
+    "causes": [["sinks", "1. Đất lún", "Chúng ta xây trên đầm lầy đã rút nước. Đường võng và nứt."], ["leaks", "2. Nước lọt vào", "Mưa từ trên, ống rò từ dưới. Đất bị cuốn đi."], ["drives", "3. Xe chạy qua", "Bên dưới chẳng còn gì. Rắc."], ["waited", "4. Chờ sửa", "Hàng chục năm."]],
+    "sources": "Nguồn: [WWNO](https://www.wwno.org/coastal-desk/2016-08-01/sinkholes-a-part-of-daily-life-in-new-orleans), [cơ quan đường bộ Maryland](https://www.roads.maryland.gov/OC/Potholes.pdf)",
+    "machines": "Máy mới giúp gì",
+    "steps": [["mill", "1. Cào", "Cạo bỏ lớp mặt đã mòn."], ["overlay", "2. Phủ", "Trải nhựa mới lên trên."], ["", "Cái khó", "Lớp mặt mới không sửa được ống rò bên dưới."], ["", "Đến nay", "Một dãy nhà mất khoảng một tuần. Số dãy đã xong: thành phố chưa công bố. [Fox 8, ngày 22 tháng 12, 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)"]],
+    "questions": "Câu hỏi hay",
+    "how": [
+      ["Địa điểm và báo cáo", "Lấy từ dữ liệu 311 của thành phố, mỗi ngày một lần. Nhiều báo cáo tại một chỗ tính là một địa điểm. Tổng số tính từ báo cáo năm 2023. Đây không phải là mọi ổ gà."],
+      ["Tình trạng", "Pending, Inspected, Resolved và các chữ khác là lời của thành phố, lấy thẳng từ dữ liệu 311. Chúng tôi không ra đường kiểm tra."],
+      ["Quyền riêng tư", "Chúng tôi bỏ tên và số nhà. Chúng tôi không theo dõi bạn. Bản đồ lấy từ OpenFreeMap, nơi có thể thấy địa chỉ internet và khu vực bạn đang xem. Video của thị trưởng chỉ tải từ Instagram khi bạn bấm phát. Lúc đó Instagram có thể thấy lượt ghé của bạn và có thể dùng cookie."],
+      ["Có gì nguy hiểm?", "Có người gặp nguy: gọi 911. Đường đang sụp hoặc nước trào lên: gọi 311 ngay."],
+      ["Ai trả tiền?", "Tôi. Không quảng cáo, không quyên góp, không tiền của thành phố."]
+    ],
+    "hello": ["Chào một tiếng", "Thấy lỗi? Có ý kiến? Làm việc cho thành phố? Gửi email cho tôi. Mọi đính chính đều được ghi lại.", "hello@whereyatpothole.org"],
+    "pothole": "Gặp ổ gà? Tôi không sửa được, nhưng [311 nhận báo cáo](https://nola311.org/service-request).",
+    "community": "Dự án cộng đồng miễn phí, không liên quan đến Thành phố New Orleans hay tạp chí Where Y'at."
+  }
+}

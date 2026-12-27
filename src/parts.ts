@@ -1,5 +1,5 @@
 // Pieces shared by the pages.
-import { load, niceDate, type Kind, type Report, type Spot } from './data.ts'
+import { lang, load, niceDate, type Kind, type Report, type Spot } from './data.ts'
 import { el, fill, link, number, out, words } from './dom.ts'
 import { suggest } from './search.ts'
 
@@ -42,7 +42,7 @@ export const isAncient = ({ created }: Report) => created < '2020-01-01'
 
 export const spotName = ({ place }: Spot) => place ?? words.spot.unlisted
 
-const monthYear = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+const monthYear = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' })
 
 /** One line under a spot's name: how long it has waited, or how it was closed. */
 export function spotLine({ open, lead, kind, days, point }: Spot, onMap = !!point) {

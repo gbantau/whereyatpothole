@@ -34,8 +34,9 @@ export async function load<T>(file: 'summary' | 'reports' | 'history'): Promise<
 export const age = (from: string, to: string) => Math.max(0, Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000))
 // Made once and reused. Making one for each date froze phones on a long list.
 const local = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' })
-const thisYear = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' })
-const otherYear = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' })
+export const lang = globalThis.document?.documentElement.lang || 'en'
+const thisYear = new Intl.DateTimeFormat(lang, { month: 'long', day: 'numeric', timeZone: 'UTC' })
+const otherYear = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' })
 export const today = () => local.format(new Date())
 export const addDays = (date: string, days: number) => new Date(Date.parse(date) + days * 86_400_000).toISOString().slice(0, 10)
 export const yearBefore = (date: string) => `${Number(date.slice(0, 4)) - 1}${date.slice(4)}`

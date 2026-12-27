@@ -1,5 +1,5 @@
 // One place and its story. Looking up a 311 number opens the same page, with one line on what happened to that report.
-import { addDays, age, ageKind, closedKind, current, fullDate, isCounted, lastDay, niceDate, type City, type Report, type Spot, type Summary } from '../data.ts'
+import { addDays, age, ageKind, closedKind, current, fullDate, isCounted, lang, lastDay, niceDate, type City, type Report, type Spot, type Summary } from '../data.ts'
 import { el, fill, link, number, out, setTitle, tiles, words } from '../dom.ts'
 import { REPORT_URL, cityPage, daysWord, dot, isAncient, keyedMap, message, searchForm, spotName } from '../parts.ts'
 import type { Page } from '../main.ts'
@@ -18,7 +18,7 @@ export function findNumber(query: string, reports: Report[]) {
 }
 
 // With a space that never breaks, so the year stays with its month.
-const month = (date: string) => new Date(date).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).replace(' ', '\u00a0')
+const month = (date: string) => new Date(date).toLocaleDateString(lang, { month: 'short', year: 'numeric', timeZone: 'UTC' }).replace(' ', '\u00a0')
 const madeOn = (report: Report) => (isAncient(report) ? words.spot.earlier : month(report.created))
 const shortId = ({ id }: Report) => `#${id.split('-').at(-1)}`
 
