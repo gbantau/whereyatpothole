@@ -1,69 +1,69 @@
 {
  "schema": 1,
- "asOf": "2026-12-23",
- "checkedAt": "2026-12-26",
+ "asOf": "2026-12-26",
+ "checkedAt": "2026-12-27",
  "city": {
-  "waiting": 1761,
+  "waiting": 1764,
   "atGoal": 1862,
-  "typicalWait": 566,
-  "fixed": 414,
-  "fixedBefore": 309,
-  "made": 428,
-  "madeBefore": 458
+  "typicalWait": 569,
+  "fixed": 413,
+  "fixedBefore": 311,
+  "made": 426,
+  "madeBefore": 446
  },
  "areas": {
   "A": {
-   "waiting": 508,
+   "waiting": 510,
    "atGoal": 523,
    "typicalWait": 736,
-   "fixed": 110,
-   "fixedBefore": 88,
-   "made": 123,
-   "madeBefore": 132
+   "fixed": 109,
+   "fixedBefore": 90,
+   "made": 124,
+   "madeBefore": 126
   },
   "B": {
-   "waiting": 320,
+   "waiting": 321,
    "atGoal": 306,
-   "typicalWait": 400,
+   "typicalWait": 393,
    "fixed": 77,
    "fixedBefore": 69,
-   "made": 92,
-   "madeBefore": 88
+   "made": 90,
+   "madeBefore": 89
   },
   "C": {
    "waiting": 374,
    "atGoal": 397,
-   "typicalWait": 531,
+   "typicalWait": 534,
    "fixed": 64,
    "fixedBefore": 54,
    "made": 74,
-   "madeBefore": 103
+   "madeBefore": 100
   },
   "D": {
    "waiting": 378,
    "atGoal": 387,
-   "typicalWait": 581,
+   "typicalWait": 584,
    "fixed": 81,
    "fixedBefore": 52,
-   "made": 96,
-   "madeBefore": 91
+   "made": 95,
+   "madeBefore": 88
   },
   "E": {
    "waiting": 179,
    "atGoal": 248,
-   "typicalWait": 534,
+   "typicalWait": 537,
    "fixed": 82,
    "fixedBefore": 46,
    "made": 42,
-   "madeBefore": 44
+   "madeBefore": 43
   }
  },
  "usualWait": {
   "A": 581,
   "B": 288,
-  "C": 682,
-  "D": 562,
-  "E": 523
+  "C": null,
+  "D": 545,
+  "E": 525
  },
  "sinceGoal": {
   "from": "2026-03-30",
@@ -71,50 +71,50 @@
  },
  "byReport": {
   "city": {
-   "open": 2246,
+   "open": 2249,
    "ages": {
-    "new": 171,
-    "mid": 907,
-    "old": 1168
+    "new": 159,
+    "mid": 921,
+    "old": 1169
    },
-   "typicalWait": 406,
-   "made": 156,
+   "typicalWait": 407,
+   "made": 159,
    "fixed": 107,
    "closed": 184
   },
   "areas": {
    "A": {
-    "open": 666,
+    "open": 668,
     "ages": {
-     "new": 56,
-     "mid": 241,
+     "new": 49,
+     "mid": 250,
      "old": 369
     },
     "typicalWait": 446,
-    "made": 42,
+    "made": 44,
     "fixed": 26,
     "closed": 40
    },
    "B": {
-    "open": 399,
+    "open": 400,
     "ages": {
-     "new": 30,
+     "new": 31,
      "mid": 192,
      "old": 177
     },
-    "typicalWait": 306,
-    "made": 33,
+    "typicalWait": 309,
+    "made": 34,
     "fixed": 17,
     "closed": 30
    },
    "C": {
     "open": 499,
     "ages": {
-     "new": 27,
-     "mid": 223,
-     "old": 249
+     "new": 24,
+     "mid": 225,
+     "old": 250
     },
-    "typicalWait": 365,
+    "typicalWait": 368,
     "made": 24,
     "fixed": 24,
     "closed": 46
@@ -122,11 +122,11 @@
    "D": {
     "open": 466,
     "ages": {
-     "new": 40,
-     "mid": 175,
+     "new": 38,
+     "mid": 177,
      "old": 251
     },
-    "typicalWait": 468,
+    "typicalWait": 471,
     "made": 39,
     "fixed": 26,
     "closed": 45
@@ -134,11 +134,11 @@
    "E": {
     "open": 214,
     "ages": {
-     "new": 17,
-     "mid": 76,
+     "new": 16,
+     "mid": 77,
      "old": 121
     },
-    "typicalWait": 460,
+    "typicalWait": 463,
     "made": 17,
     "fixed": 14,
     "closed": 23
@@ -146,15 +146,21 @@
   },
   "atGoal": 2207,
   "stages": {
-   "pending": 1224,
+   "pending": 1227,
    "inspected": 940,
    "other": 82
   },
   "in90": {
-   "due": 518,
-   "fixed": 99
+   "due": 499,
+   "fixed": 96
   },
   "oldFixes": 373,
+  "closings": {
+   "Resolved": 1585,
+   "Referred to External Agency": 852,
+   "Duplicate Request": 1075,
+   "other": 69
+  },
   "quarters": [
    {
     "start": "2025-01-01",
@@ -200,33 +206,243 @@
    },
    {
     "start": "2026-10-01",
-    "made": 526,
+    "made": 529,
     "fixed": 444,
     "other": 219
    }
   ],
+  "backlog": [
+   {
+    "date": "2022-12-31",
+    "open": 2701
+   },
+   {
+    "date": "2023-01-31",
+    "open": 2834
+   },
+   {
+    "date": "2023-02-28",
+    "open": 2790
+   },
+   {
+    "date": "2023-03-31",
+    "open": 2758
+   },
+   {
+    "date": "2023-04-30",
+    "open": 2777
+   },
+   {
+    "date": "2023-05-31",
+    "open": 2691
+   },
+   {
+    "date": "2023-06-30",
+    "open": 2761
+   },
+   {
+    "date": "2023-07-31",
+    "open": 2782
+   },
+   {
+    "date": "2023-08-31",
+    "open": 2865
+   },
+   {
+    "date": "2023-09-30",
+    "open": 3052
+   },
+   {
+    "date": "2023-10-31",
+    "open": 3172
+   },
+   {
+    "date": "2023-11-30",
+    "open": 3082
+   },
+   {
+    "date": "2023-12-31",
+    "open": 3190
+   },
+   {
+    "date": "2024-01-31",
+    "open": 3237
+   },
+   {
+    "date": "2024-02-29",
+    "open": 3374
+   },
+   {
+    "date": "2024-03-31",
+    "open": 3333
+   },
+   {
+    "date": "2024-04-30",
+    "open": 3366
+   },
+   {
+    "date": "2024-05-31",
+    "open": 3430
+   },
+   {
+    "date": "2024-06-30",
+    "open": 3545
+   },
+   {
+    "date": "2024-07-31",
+    "open": 3619
+   },
+   {
+    "date": "2024-08-31",
+    "open": 3362
+   },
+   {
+    "date": "2024-09-30",
+    "open": 3367
+   },
+   {
+    "date": "2024-10-31",
+    "open": 3278
+   },
+   {
+    "date": "2024-11-30",
+    "open": 3253
+   },
+   {
+    "date": "2024-12-31",
+    "open": 3176
+   },
+   {
+    "date": "2025-01-31",
+    "open": 3160
+   },
+   {
+    "date": "2025-02-28",
+    "open": 3145
+   },
+   {
+    "date": "2025-03-31",
+    "open": 3129
+   },
+   {
+    "date": "2025-04-30",
+    "open": 3227
+   },
+   {
+    "date": "2025-05-31",
+    "open": 3263
+   },
+   {
+    "date": "2025-06-30",
+    "open": 3202
+   },
+   {
+    "date": "2025-07-31",
+    "open": 3189
+   },
+   {
+    "date": "2025-08-31",
+    "open": 3153
+   },
+   {
+    "date": "2025-09-30",
+    "open": 3144
+   },
+   {
+    "date": "2025-10-31",
+    "open": 2999
+   },
+   {
+    "date": "2025-11-30",
+    "open": 3073
+   },
+   {
+    "date": "2025-12-31",
+    "open": 3127
+   },
+   {
+    "date": "2026-01-31",
+    "open": 3188
+   },
+   {
+    "date": "2026-02-28",
+    "open": 3305
+   },
+   {
+    "date": "2026-03-31",
+    "open": 3397
+   },
+   {
+    "date": "2026-04-30",
+    "open": 3406
+   },
+   {
+    "date": "2026-05-31",
+    "open": 3372
+   },
+   {
+    "date": "2026-06-30",
+    "open": 3478
+   },
+   {
+    "date": "2026-07-31",
+    "open": 3527
+   },
+   {
+    "date": "2026-08-31",
+    "open": 3423
+   },
+   {
+    "date": "2026-09-30",
+    "open": 3340
+   },
+   {
+    "date": "2026-10-31",
+    "open": 3106
+   },
+   {
+    "date": "2026-11-30",
+    "open": 3070
+   },
+   {
+    "date": "2026-12-26",
+    "open": 3010
+   }
+  ],
+  "pace": {
+   "recent": {
+    "made": 43,
+    "closed": 69,
+    "zero": "2029-03-19"
+   },
+   "sinceGoal": {
+    "made": 43,
+    "closed": 52,
+    "zero": "2033-05-02"
+   }
+  },
   "older": 761,
   "olderFixed": 366
  },
  "check": {
-  "total": 17211,
+  "total": 17214,
   "status": {
-   "open": 3007,
+   "open": 3010,
    "city_fixed": 6298,
    "sent_elsewhere": 1408,
    "closed_other": 827,
    "duplicate": 5671
   },
   "district": {
-   "B": 4834,
+   "B": 4835,
    "E": 1474,
-   "A": 5175,
+   "A": 5177,
    "D": 2824,
    "C": 2789,
    "none": 115
   },
   "has": {
-   "mapPoint": 17090,
+   "mapPoint": 17093,
    "closingDate": 14184
   },
   "notListed": 100
