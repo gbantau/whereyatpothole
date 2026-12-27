@@ -6,8 +6,6 @@ import type { Page } from '../main.ts'
 import { monthOf } from './score.ts'
 import { fold } from './why.ts'
 
-const STATUS_URL = 'https://nola311.org/service-request-status'
-const PLANNED_URL = 'https://nola.gov/icc/'
 const WATER_BOARD = '504-529-2837'
 const OWNER = 'Referred to Property Owner'
 
@@ -41,7 +39,7 @@ function usually(district: string | null, { usualWait }: Summary) {
   return days < 60 ? fill(words.track.usualDays, { days }) : fill(words.track.usualMonths, { months: Math.round(days / 30.4) })
 }
 
-const callButton = (text: string, phone: string) => el('a', { href: `tel:${phone}`, class: 'btn' }, text, ' ', el('small', {}, phone))
+const callButton = (text: string, phone: string, job = '') => el('a', { href: `tel:${phone}`, class: 'btn' }, text, ' ', el('small', {}, job, el('span', {}, phone)))
 const councilPhone = (district: string) => `504-658-10${'ABCDE'.indexOf(district) + 1}0`
 
 /** The one thing to do now, by who has it and how long it has been. */
@@ -51,7 +49,8 @@ function nextStep(lead: Report, days: number, project: Project) {
     return agency ? callButton(words.track.callWater, WATER_BOARD) : link('tel:311', detail === OWNER ? words.track.call : words.track.askWho, 'btn')
   if (status !== 'open') return out(REPORT_URL, words.track.again, 'btn')
   if (project && !project.late) return fill(words.track.checkBack, { month: project.due })
-  if (days > 365 && district) return callButton(words.track.callCouncil, councilPhone(district))
+  if (days > 365 && district)
+    return callButton(fill(words.track.callCouncil, { name: words.track.council['ABCDE'.indexOf(district)]! }), councilPhone(district), fill(words.track.councilmember, { district }))
   if (days >= 90) return link('tel:311', words.track.call, 'btn')
   return fill(words.track.noNews, { month: monthOf(addDays(created, 90), 'long') })
 }
@@ -101,7 +100,7 @@ const otherWays = ({ district }: Report) =>
     line(words.push.worse, out(REPORT_URL, words.push.photo)),
     line(words.push.water, link(`tel:${WATER_BOARD}`, WATER_BOARD)),
     ...(district ? [line(words.push.council, link(`tel:${councilPhone(district)}`, councilPhone(district)))] : []),
-    line(words.push.planned, out(PLANNED_URL, words.push.map))))
+    line(words.push.planned, out('https://nola.gov/icc/', words.push.map))))
 
 export function view(spot: Spot, city: City, summary: Summary, report?: Report) {
   const { counted, asOf, checkedAt } = city
@@ -134,7 +133,7 @@ export function missing(query: string) {
     el('p', {}, fill(words.report.mayBe, { query })),
     el('ul', { class: 'list' }, ...words.report.reasons.map(([title, text]) =>
       el('li', { class: 'row' }, el('span', {}, el('strong', {}, title!), el('span', { class: 'sm' }, text!))))),
-    out(STATUS_URL, words.report.check, 'btn'),
+    out('https://nola311.org/service-request-status', words.report.check, 'btn'),
     link('tel:311', words.report.call, 'btn line'),
     link('/', words.report.byStreet, 'btn line'),
   )
