@@ -71,7 +71,7 @@ function closings({ byReport: { closings, quarters } }: Summary) {
   const total = Object.values(closings).reduce((sum, value) => sum + value, 0)
   const share = (way: string) => ((closings[way] ?? 0) / Math.max(1, total)) * 100
   const ring = el('div', { class: 'ring', 'aria-hidden': 'true' },
-    el('strong', {}, `${100 - Math.round(share('Resolved'))}%`, el('span', {}, said.legend[2]![1]!)))
+    at(50, 50, el('strong', {}, `${100 - Math.round(share('Resolved'))}%`, el('span', {}, said.legend[2]![1]!))))
   let from = 0
   ring.style.background = `conic-gradient(${said.closings.map(([way]) => {
     const [start, size] = [from, share(way!)]

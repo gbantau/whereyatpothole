@@ -74,10 +74,11 @@ Written before the build, so "done" is decided before anyone is tempted to call 
 | E9 | Any link to another site | Opens a new tab and says so |
 | E6 | Slow phone connection | Search is usable within 3 seconds |
 | E10 | As many reports as the real city data, all made up | Search, the full list and the map still work. Each search answers within 3 seconds, or 5 if the front page is still drawing its map |
+| E11 | A phone from 2015 | Every page and its map work without the newest browser features |
 
 ## Devices
 
-Playwright runs Chromium and WebKit at phone size, and Chromium, Firefox and WebKit at laptop size. Before launch, try it by hand on one real iPhone and one real Android phone.
+Playwright runs Chromium and WebKit at phone size, and Chromium, Firefox and WebKit at laptop size. The oldest phones we support run iOS 15.4 (iPhone 6s and 7, from 2015 and 2016) or Chrome 106. E11 takes the newer features away, because Playwright has only new browsers. On December 27, 2026 every page also worked in real browsers that old, but the map was only drawn in Chrome's: our old Safari engine had no WebGL 2, so it showed "The map didn't load" and the list. Before launch, try it by hand on one real iPhone and one real Android phone.
 
 ## Bugs
 

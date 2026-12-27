@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
-import { readFileSync } from 'node:fs'
+import { globSync, readFileSync } from 'node:fs'
 import { SPOT, expect, test } from './site.ts'
 
 const PAGES = ['/', SPOT, '/search#q=Napoleon', '/near', '/search#q=2026-9999999', '/report/2026-1342799', '/area/b', '/scoreboard', '/about', '/nothing-here']
@@ -45,6 +45,34 @@ for (const path of PAGES) {
     for (const link of links) expect(link).toEqual(['_blank', 'noopener', true])
   })
 }
+
+test('E11: every page and its map work without the newest browser features', async ({ page }) => {
+  // The oldest phones we support, on iOS 15.4 and Chrome 106, have none of these.
+  await page.addInitScript(() => {
+    const missing: [object, string[]][] = [
+      [Map, ['groupBy']], [Object, ['groupBy']], [Promise, ['withResolvers', 'try']], [AbortSignal, ['timeout', 'any']], [Array, ['fromAsync']],
+      [Array.prototype, ['toSorted', 'toReversed', 'toSpliced', 'with']], [Set.prototype, ['union', 'intersection', 'difference']],
+    ]
+    for (const [owner, names] of missing) for (const name of names) Reflect.deleteProperty(owner, name)
+  })
+  test.slow()
+  for (const path of PAGES) {
+    await page.goto('about:blank')
+    await page.goto(path)
+    expect(await page.evaluate(() => 'groupBy' in Map || 'timeout' in AbortSignal || 'toSorted' in Array.prototype)).toBe(false)
+    await expect(page.locator('footer')).toContainText('December 23')
+    await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0)
+    if (await page.locator('.map').count()) await expect(page.locator('.map')).toHaveAttribute('data-pins', /./, { timeout: 20_000 })
+  }
+})
+
+test('E11: the built files hold no code an older phone would refuse to read', () => {
+  const files = globSync('dist/assets/*.js')
+  // The pages, the map and the map's worker.
+  expect(files.length).toBeGreaterThan(2)
+  // Safari before 16.4 can't read a class's static block, and stops at the first one.
+  expect(files.filter((file) => /\bstatic\s*\{/.test(readFileSync(file, 'utf8')))).toEqual([])
+})
 
 test('E3: data more than 5 days old gets a dated notice on every page', async ({ page }) => {
   await page.clock.setFixedTime('2026-12-28T18:00:00Z')
