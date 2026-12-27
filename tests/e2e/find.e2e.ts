@@ -68,6 +68,8 @@ test('"Near me" shows the closest spots and their map', async ({ page, context }
   const you = page.getByRole('img', { name: 'You are here' })
   await expect(you).toBeInViewport()
   await expect(you).toHaveCSS('pointer-events', 'none')
+  // Small enough that a pothole right under your feet still shows its color around it.
+  await expect(you).toHaveCSS('width', '16px')
 })
 
 test('"Near me": zooming out adds places to the map and its list, closest first', async ({ page, context }) => {
