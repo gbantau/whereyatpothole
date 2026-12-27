@@ -75,6 +75,7 @@
   },
   "near": {
     "title": "Potholes near you",
+    "you": "You are here",
     "privacy": "We use your location once, on your phone. We never save it.",
     "finding": "Finding you…",
     "far": "Nothing waiting or recent within half a mile.",
