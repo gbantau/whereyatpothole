@@ -36,7 +36,7 @@ export const about: Page = {
       el('div', { class: 'stack' },
         el('div', { class: 'tally' }, el('img', { src: PICTURES['../design/photos/gabriela.webp']!, alt: said.face, width: '104', height: '104' }), el('div', {}, el('h1', {}, said.title[0]!), text(said.title[1]!, 'sm'))),
         ...said.text.map((written) => text(written)), link('/scoreboard', said.going, 'btn')),
-      el('div', { class: 'card navy' }, ...titled(said.post), play, text(said.post[4]!, 'sm'))),
+      el('div', { class: 'card navy' }, ...titled(said.post), text(said.post[4]!, 'sm'), play)),
     el('section', { class: 'in' }, el('h2', {}, said.headline),
       el('div', { class: 'photos' }, ...said.photos.map(photo), el('div', { class: 'card purple' }, ...titled(said.party)))),
     el('section', { class: 'in two' },
