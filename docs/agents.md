@@ -79,7 +79,7 @@ QA and the reviewer start fresh. They get the owner's request, not the builder's
 One Claude Code scheduled task, once a week, using [weekly-task.md](weekly-task.md). It does three things, then stops:
 
 1. Fixes the daily job, if an issue says it broke.
-2. Looks for a newer count or goal from the city, and proposes it with a link.
+2. Looks for a new goal or a count of blocks repaved from the city, and proposes it with a link.
 3. Fixes any open security alert. If there is none, builds the oldest issue the owner opened and labeled `approved`.
 
 If there is nothing to do, it stops at once.

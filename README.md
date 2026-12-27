@@ -21,7 +21,7 @@ Independent. Not affiliated with the City of New Orleans.
 | [docs/weekly-task.md](docs/weekly-task.md) | The weekly check for a new city goal |
 | [docs/decisions.md](docs/decisions.md) | Choices made, so nobody asks twice |
 | [docs/build-plan.md](docs/build-plan.md) | Build steps, each with "done when" checks |
-| [data/city-counts.json](data/city-counts.json) | City Hall's published totals, entered by hand |
+| [data/city-counts.json](data/city-counts.json) | The city's weekly goal, entered by hand |
 
 ## Run it
 

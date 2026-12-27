@@ -17,7 +17,7 @@ The city already has a map of street work. What I have not found is an independe
 | How many repairs the machines will deliver in 2027 | Fox 8 asked; its story carried no answer | [Fox 8, December 22](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/) |
 | City infrastructure map | Live since summer 2026, searchable by address, covers several agencies | [GNO, Inc.](https://gnoinc.org/news/gno-inc-sunday-night-highlight-new-orleans-launches-infrastructure-map/) |
 
-The published target is weekly, not annual. The machines repave blocks rather than fill single holes, so the tracker needs two counters: potholes filled and blocks repaved.
+The published target is weekly, not annual. The machines repave blocks rather than fill single holes, so blocks repaved would need its own count. 311 has neither, so the site shows what 311 does have: places and reports resolved.
 
 ## Who it serves
 
@@ -302,7 +302,7 @@ After launch, in this order:
 
 ## Open questions
 
-- [ ] Will the city keep the 1,500 goal in 2027? It has not been seen confirming it. A new goal is a one-line change in `data/city-counts.json`, with its start date.
+- [ ] Will the city keep the 1,500 goal in 2027? It has not been seen confirming it. A new goal is one more entry in `data/city-counts.json`, with its start date and source. Keep the first entry: counts "since the goal began" start from it.
 
 ## Sources
 

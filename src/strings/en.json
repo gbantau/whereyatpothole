@@ -194,10 +194,10 @@
     "stages": [["pending", "Pending"], ["inspected", "Inspected"], ["other", "Other"]],
     "byDistrict": "By district",
     "columns": ["District", "Open", "New in {month}", "Resolved in {month}", "Days, typical wait"],
-    "news": "Fox 8",
+    "source": "Source",
     "how": "How we got these numbers",
     "math": [
-      ["The city's goal:", "fill 1,500 potholes a week, set {from}. 311 counts reports, not potholes filled, so we can't say if it's met."],
+      ["The city's goal:", "fill {goal} potholes a week, set {goalFrom}. 311 counts reports, not potholes filled, so we can't say if it's met."],
       ["Reports, not places:", "several neighbors can report one pothole, so the map, which counts places, shows fewer. From {from} to {through}, {places} places were resolved, about {perWeek} a week."],
       ["{month}:", "counted through {through}. Of the reports made since 2023, {closed} were closed, {fixed} of them as Resolved."],
       ["Open reports:", "{open} now, and {atGoal} when the goal began on {from}."],
@@ -208,8 +208,7 @@
       ["Districts:", "their open reports add up to {inAreas}. Another {noArea} list no district. More reports can just mean more people reporting."],
       ["Resolved:", "the city's own status. We show every status the way the city does, and we don't check the street."],
       ["Corrections:", "none so far. When we get something wrong, we'll list it here."]
-    ],
-    "goalSource": "https://www.fox8live.com/2026/03/30/new-orleans-prioritize-pothole-repairs-aims-fill-1500-per-week/"
+    ]
   },
   "why": {
     "headline": "Other cities have potholes. We decorate ours.",

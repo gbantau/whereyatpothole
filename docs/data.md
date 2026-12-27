@@ -180,7 +180,7 @@ Of the 444, 373 were for reports over a year old.
 
 ## City totals
 
-The site shows none of these. The owner wants numbers from 311 only (December 26, 2026). `data/city-counts.json` keeps only the weekly goal and its start date, which the daily job uses. What the city has published:
+The site shows none of these. The owner wants numbers from 311 only (December 26, 2026). `data/city-counts.json` keeps only the weekly goals. Scoreboard states the newest one, and the daily job counts from the first one's start date. What the city has published:
 
 - **19,092 filled in 2026,** from the [city's Public Works slides of September 10, 2026](https://content.govdelivery.com/attachments/LANOLA/2026/09/10/file_attachments/3776672/2026.09.10%20Public%20Works%20Comittee.pdf). The slides give no cutoff day, so we use their date.
 - About 5,000 came before the goal was set on March 30 ([Fox 8, July 15](https://www.fox8live.com/2026/07/15/public-works-department-falling-short-mayor-morenos-goal-1500-pothole-repairs-per-week/)). That leaves about 14,100 in 23.6 weeks, or about 600 a week. If the count really stopped a week or two sooner, it would be 630 to 660, so it is a rough figure.

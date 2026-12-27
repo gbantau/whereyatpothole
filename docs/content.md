@@ -18,8 +18,6 @@ The page around it is "Why?". It opens with "Other cities have potholes. We deco
 >
 > **Status.** Pending, Inspected, Resolved and the rest are the city's own words, straight from its 311 data. We don't check the street.
 >
-> **Potholes filled.** It's the city's own number. We show it only when the city shares one, with the date and a link.
->
 > **Your privacy.** We leave out names and house numbers. We don't track you. The map comes from OpenFreeMap, which can see your internet address and the area you're viewing.
 >
 > **Something dangerous?** Someone in danger: call 911. Road caving in, or water coming up: call 311 now.

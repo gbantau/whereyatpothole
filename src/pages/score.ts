@@ -1,4 +1,5 @@
 // The score, from 311 alone. It counts reports, not potholes filled, so nothing here is measured against the city's goal.
+import { weeklyGoals } from '../../data/city-counts.json'
 import { age, niceDate, type Summary } from '../data.ts'
 import { bar, el, fill, link, number, out, tiles, words } from '../dom.ts'
 import { DATA_URL, dot } from '../parts.ts'
@@ -88,13 +89,15 @@ function districts({ byReport: { areas }, asOf }: Summary) {
 function how(summary: Summary) {
   const { byReport: { city, areas, atGoal, in90, older, olderFixed }, sinceGoal, asOf } = summary
   const inAreas = Object.values(areas).reduce((sum, { open }) => sum + open, 0)
+  const goal = weeklyGoals.at(-1)!
   const values = {
+    goal: goal.potholes, goalFrom: niceDate(goal.from),
     open: city.open, closed: city.closed, fixed: city.fixed, atGoal, older, olderFixed, inAreas, noArea: city.open - inAreas,
     due: in90.due, in90: in90.fixed, places: sinceGoal.fixed, perWeek: Math.round(sinceGoal.fixed / ((age(sinceGoal.from, asOf) + 1) / 7)),
     from: niceDate(sinceGoal.from), month: monthOf(asOf, 'long'), through: niceDate(asOf),
   }
   const [first, ...rest] = said.math.map(([title, text]) => el('p', {}, el('strong', {}, fill(title!, values)), ' ', fill(text!, values)))
-  first!.append(' ', out(said.goalSource, said.news))
+  first!.append(' ', out(goal.source, said.source))
   return fold(said.how, first!, ...rest)
 }
 

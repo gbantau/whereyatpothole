@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from './site.ts'
 import type { Page } from '@playwright/test'
 
+const goal = JSON.parse(readFileSync('data/city-counts.json', 'utf8')).weeklyGoals.at(-1)
 const summary = JSON.parse(readFileSync('tests/fixtures/summary.json', 'utf8'))
 const tally = (page: Page) => page.locator('.tally')
 const show = (page: Page, change: object) => page.route('**/data/summary.json', (route) => route.fulfill({ json: { ...summary, ...change } }))
@@ -134,10 +135,10 @@ for (const day of ['2026-12-31', '2027-01-01', '2027-01-05']) {
 test('how we got these numbers opens to the arithmetic', async ({ page }) => {
   await page.goto('/scoreboard')
   await page.getByText('How we got these numbers').click()
-  await expect(page.getByText("The city's goal: fill 1,500 potholes a week, set March 30. 311 counts reports, not potholes filled, so we can't say if it's met.")).toBeVisible()
+  await expect(page.getByText(`The city's goal: fill ${goal.potholes.toLocaleString('en-US')} potholes a week, set March 30. 311 counts reports, not potholes filled, so we can't say if it's met.`)).toBeVisible()
   await expect(page.locator('details')).toContainText('Of the reports made since 2023, 3 were closed, 2 of them as Resolved.')
   await expect(page.locator('details')).toContainText('Still open: 1. Resolved since March 30: 0.')
-  await expect(page.locator('details').getByRole('link', { name: 'Fox 8' })).toHaveAttribute('href', /fox8live/)
+  await expect(page.locator('details').getByRole('link', { name: 'Source' })).toHaveAttribute('href', goal.source)
 })
 
 test('the Why page has the story, a credit for every photo, and no embeds', async ({ page }) => {
