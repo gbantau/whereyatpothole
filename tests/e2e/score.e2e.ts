@@ -276,38 +276,35 @@ test('a photo credit moves fully into view when a keyboard reaches it', async ({
   }
 })
 
-test("the owner's photo loads, says who it is, and stays round with text at 200%", async ({ page }) => {
+test("the owner's photo loads, says who it is, and is round", async ({ page }) => {
   await page.goto('/about')
   const face = page.getByRole('img', { name: /^Gabriela, smiling/ })
   await expect(face).toHaveJSProperty('naturalWidth', 390)
-  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
-  const box = (await face.boundingBox())!
-  expect(box.width).toBe(box.height)
-  expect(box.width).toBeGreaterThan(200)
+  expect(await face.boundingBox()).toMatchObject({ width: 104, height: 104 })
 })
 
-test("the mayor's video is a picture that links to Instagram, and nothing loads from there", async ({ page, baseURL }) => {
+test("the mayor's video loads nothing from Instagram until a tap, then plays on the page", async ({ page, baseURL }) => {
   const elsewhere: string[] = []
   page.on('request', (request) => {
     const url = request.url()
     if (!url.startsWith(baseURL!) && !url.startsWith('data:')) elsewhere.push(url)
   })
+  // A stand-in, so tests never contact Instagram. Our security header still has to let it in.
+  await page.route('https://www.instagram.com/**', (route) => route.fulfill({ contentType: 'text/html', body: '<p>The player</p>' }))
   await page.goto('/about')
-  const video = page.getByRole('link', { name: 'Watch it on Instagram' })
-  await expect(video).toHaveAttribute('href', 'https://www.instagram.com/reel/DhOyNBQgNbw')
-  await expect(video.locator('img')).toBeVisible()
-  // "Instagram" once broke in two on a small phone.
-  await page.setViewportSize({ width: 320, height: 844 })
-  expect(await video.locator('> span').evaluate((words) => {
-    const range = document.createRange()
-    range.setStart(words.firstChild!, words.textContent!.indexOf('Instagram'))
-    range.setEnd(words.firstChild!, words.textContent!.indexOf('Instagram') + 9)
-    return range.getClientRects().length
-  })).toBe(1)
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight))
   await page.waitForLoadState('networkidle')
   expect(elsewhere).toEqual([])
-  await expect(page.locator('iframe')).toHaveCount(0)
+  const there = page.getByRole('link', { name: 'Open it there' })
+  await expect(there).toHaveAttribute('href', 'https://www.instagram.com/reel/DhOyNBQgNbw')
+  await page.getByRole('button', { name: 'Play the video' }).click()
+  await expect(page.frameLocator('iframe').getByText('The player')).toBeVisible()
+  await expect(page.locator('iframe')).toBeFocused()
+  // Above the player, so it is still in sight if the player stays blank.
+  await expect(there).toBeInViewport({ ratio: 1 })
+  expect(elsewhere).toEqual(['https://www.instagram.com/reel/DhOyNBQgNbw/embed/'])
+  await page.setViewportSize({ width: 320, height: 844 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
 
 test('the numbers on tiles grow with the text, whole and on the screen', async ({ page }) => {

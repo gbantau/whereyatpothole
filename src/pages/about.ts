@@ -23,18 +23,20 @@ const photo = ([name, alt, title, credit]: string[]) =>
     el('img', { class: 'photo', src: PICTURES[`../design/photos/${name}.webp`]!, alt: alt!, width: '900', height: '675', loading: 'lazy' }),
     el('figcaption', {}, el('strong', {}, title!), text(credit!, 'sm')))
 
-// A drawing, not Instagram's player, so nothing loads from Instagram until someone taps.
-const video = out('https://www.instagram.com/reel/DhOyNBQgNbw', said.post[2]!, 'btn lt')
-video.replaceChildren(icon('video', 320), el('span', {}, ...video.childNodes))
+// Nothing loads from Instagram until someone taps. The sandbox stops its player from taking over the page.
+const play = el('button', { class: 'btn lt' }, icon('video', 320), said.post[2]!)
+const player = el('iframe', { src: 'https://www.instagram.com/reel/DhOyNBQgNbw/embed/', title: said.post[3]!, width: '360', height: '595', allow: 'fullscreen', sandbox: 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox' })
+play.onclick = () => play.replaceWith(player)
+player.onload = () => player.focus({ preventScroll: true })
 
 export const about: Page = {
   title: words.nav.about,
   top: [
     el('section', { class: 'in two' },
       el('div', { class: 'stack' },
-        el('div', { class: 'tally' }, el('img', { class: 'face', src: PICTURES['../design/photos/gabriela.webp']!, alt: said.face, width: '390', height: '390' }), el('div', {}, el('h1', {}, said.title[0]!), text(said.title[1]!, 'sm'))),
+        el('div', { class: 'tally' }, el('img', { src: PICTURES['../design/photos/gabriela.webp']!, alt: said.face, width: '104', height: '104' }), el('div', {}, el('h1', {}, said.title[0]!), text(said.title[1]!, 'sm'))),
         ...said.text.map((written) => text(written)), link('/scoreboard', said.going, 'btn')),
-      el('div', { class: 'card navy' }, ...titled(said.post), video)),
+      el('div', { class: 'card navy' }, ...titled(said.post), text(said.post[4]!, 'sm'), play)),
     el('section', { class: 'in' }, el('h2', {}, said.headline),
       el('div', { class: 'photos' }, ...said.photos.map(photo), el('div', { class: 'card purple' }, ...titled(said.party)))),
     el('section', { class: 'in two' },

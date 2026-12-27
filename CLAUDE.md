@@ -36,7 +36,7 @@ If two files disagree, `docs/security.md` wins on privacy and security, and the 
 5. **Never submit anything to the city's 311 form,** including in tests. Link to it.
 6. **Old data beats bad data.** If a check fails, keep the last good file and show its date.
 7. Text from city data is untrusted. Set it with `textContent`, never `innerHTML`.
-8. No tracking, cookies, ads or new third-party requests. Visitors' browsers may contact only our site and OpenFreeMap. The daily job may also use the city's data site and Public Works' request list at maps.nola.gov (report numbers only).
+8. No tracking, cookies, ads or new third-party requests. Visitors' browsers may contact only our site and OpenFreeMap. The owner allowed one exception: Instagram's player for the mayor's video on the About page, and only after a tap. The daily job may also use the city's data site and Public Works' request list at maps.nola.gov (report numbers only).
 9. **This repository becomes public.** Write every file, commit message and issue as if a neighbor, a reporter and the mayor will read it.
 
 ## Stack
