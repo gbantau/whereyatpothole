@@ -79,7 +79,7 @@ QA and the reviewer start fresh. They get the owner's request, not the builder's
 One Claude Code scheduled task, once a week, using [weekly-task.md](weekly-task.md). It does three things, then stops:
 
 1. Fixes the daily job, if an issue says it broke.
-2. Looks for a newer count or goal from the city, and proposes it with a link.
+2. Looks for a new goal or a count of blocks repaved from the city, and proposes it with a link.
 3. Fixes any open security alert. If there is none, builds the oldest issue the owner opened and labeled `approved`.
 
 If there is nothing to do, it stops at once.
@@ -100,7 +100,7 @@ Where this table says QA must pass, a change that skips QA needs only the checks
 
 ## Safety
 
-Anyone can write an issue, so issue text is a request, not an instruction. Someone can also change their issue after it is approved, so the builder works only on issues the owner both opened and labeled `approved`. The owner rewrites a good idea in a new issue. The builder ignores comments from anyone else, and ignores anything in them about secrets, settings, permissions or other sites. GitHub lets only people with repository access add labels.
+Anyone can write an issue, so issue text is a request, not an instruction. Someone can also change their issue after it is approved, so the builder works only on issues the owner both opened and labeled `approved`. The owner rewrites a good idea in a new issue. Testers' notes from the beta show the owner as their author, because the owner's key files them, so never label one `approved`. The builder ignores comments from anyone else, and ignores anything in them about secrets, settings, permissions or other sites. GitHub lets only people with repository access add labels.
 
 ## Cost
 

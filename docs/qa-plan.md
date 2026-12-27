@@ -6,7 +6,7 @@ Written before the build, so "done" is decided before anyone is tempted to call 
 
 | Level | Who | When | What |
 | --- | --- | --- | --- |
-| Unit tests | Builder | Every change | Address cleaning, statuses, dates, counts, goal wording |
+| Unit tests | Builder | Every change | Address cleaning, statuses, dates, counts |
 | Data checks | Daily job | Every day | Real data, before it can go live |
 | Browser tests | Builder writes, GitHub runs | Every change | The four journeys, failure cases, accessibility |
 | Exploratory | QA agent | Every step or approved issue that can change the site or its data | Doing the job as each persona, then trying to break it |
@@ -56,10 +56,8 @@ Written before the build, so "done" is decided before anyone is tempted to call 
 | R2 | One request for each status | Its status and one next step, on its street page |
 | R3 | A number that doesn't exist | Likely reasons, and a link to 311 |
 | **Score** | | |
-| S1 | 675, 1,500 and 1,800 in a week | Behind, met, and 300 over |
-| S2 | A weekly count 15 days old | The average instead. No "behind", "met" or "beat" |
-| S3 | City says zero, and no count at all | "0", and the average with its date. Never swapped |
-| S4 | January 1 with no 2027 count | "No 2027 count yet", the last count's date, and the average labeled 2026 |
+| S1 | Places resolved, more, fewer or the same as the 90 days before | "Up from", "Down from" or "Same as", with the data's date |
+| S4 | December 31, January 1 and January 5 | Every number still makes sense |
 | S5 | Scoreboard in an 813 by 597 window | The quarterly chart shows before scrolling |
 | S6 | Any count of locations | Equals the number of places in its list |
 | S7 | Open reports on Scoreboard | The waits add up to it, and so do the city statuses. Districts fall short only by reports with no district |
