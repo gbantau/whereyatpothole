@@ -3,9 +3,9 @@ const WORKFLOWS = 'https://api.github.com/repos/gbantau/whereyatpothole/actions/
 export default {
   async scheduled({ cron }, { GITHUB_KEY, NUMBERS, EMAIL, OWNER }) {
     if (cron === '0 15 * * *') {
-      const { checkedAt } = await fetch(NUMBERS).then((reply) => reply.json()).catch(() => ({}))
+      const { checkedAt } = (await fetch(NUMBERS).then((reply) => reply.json()).catch(() => null)) ?? {}
       if (checkedAt === new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' })) return
-      return EMAIL.send({ from: 'hello@whereyatpothole.org', to: OWNER, subject: "The pothole numbers weren't updated today", text: `Last update: ${checkedAt ?? "couldn't be read"}. See what happened: https://github.com/gbantau/whereyatpothole/actions/workflows/daily.yml` })
+      return EMAIL.send({ from: 'hello@whereyatpothole.org', to: OWNER, subject: 'No pothole numbers today', text: `Last update: ${checkedAt ?? "couldn't be read"}. https://github.com/gbantau/whereyatpothole/actions/workflows/daily.yml` })
     }
     const headers = { authorization: `Bearer ${GITHUB_KEY}`, 'user-agent': 'whereyatpothole' }
     const start = (name) => fetch(`${WORKFLOWS}/${name}.yml/dispatches`, { method: 'POST', headers, body: '{"ref":"main"}' })

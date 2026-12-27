@@ -54,6 +54,7 @@ test('one email to the owner when the numbers are old, unreadable or out of reac
   for (const [reply, says] of [
     [async () => Response.json({ checkedAt: '2026-12-27' }), 'Last update: 2026-12-27.'],
     [async () => new Response('<!doctype html>'), "Last update: couldn't be read."],
+    [async () => Response.json(null), "Last update: couldn't be read."],
     [async () => { throw new Error('offline') }, "Last update: couldn't be read."],
   ] as const) {
     const send = await morning(reply)
