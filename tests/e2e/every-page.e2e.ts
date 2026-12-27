@@ -109,3 +109,23 @@ test('the top bar fits on one line where the map moves beside the details, scrol
   await expect(page.locator('.logo .tiles')).toBeVisible()
   expect((await page.locator('.top').boundingBox())!.height).toBe(52)
 })
+
+test('the top bar is one row on a 375px phone', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 })
+  await page.goto('/about')
+  expect((await page.locator('.top').boundingBox())!.height).toBeLessThan(60)
+})
+
+test('going backward by keyboard never leaves a link under the top bar', async ({ page }) => {
+  await page.goto('/about')
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight))
+  await page.locator('footer a').focus()
+  for (let step = 0; step < 6; step++) {
+    await page.keyboard.press('Shift+Tab')
+    const hidden = await page.evaluate(() => {
+      const on = document.activeElement!
+      return !on.closest('.top') && on.getBoundingClientRect().top < document.querySelector('.top')!.getBoundingClientRect().bottom
+    })
+    expect(hidden).toBe(false)
+  }
+})

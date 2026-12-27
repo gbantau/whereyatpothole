@@ -31,7 +31,7 @@ test('the Scoreboard shows five numbers from 311, with their date and source', a
     `${city.typicalWait} days, typical wait`, '0 resolved in 90 days'].entries())
     await expect(tally(page).nth(i)).toContainText(text)
   await expect(page.getByRole('link', { name: "Source: the city's 311 data" }).first()).toHaveAttribute('href', 'https://data.nola.gov/d/2jgv-pqrq')
-  await expect(page.locator('.board .sm')).toContainText(/Source: the city's 311 data .* as of December 23/)
+  await expect(page.locator('.board .sm')).toContainText(/Source: the city's 311 data\s.* as of December 23/)
 })
 
 test('the Scoreboard says so when our data does not load', async ({ page }) => {
@@ -339,4 +339,15 @@ test('scrolling the district table sideways keeps the district names in view', a
   expect(name.x).toBeGreaterThanOrEqual(edge.x)
   // Its own background, so the numbers slide under it.
   await expect(page.locator('tbody th').first()).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+})
+
+test('a number in the thousands fits its bar on a small phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 })
+  const quarters = summary.byReport.quarters.map((quarter: object) => ({ ...quarter, made: 2888, fixed: 1204, other: 1688 }))
+  await show(page, { byReport: { ...summary.byReport, quarters } })
+  await page.goto('/scoreboard')
+  await expect(page.locator('.cols b').first()).toBeVisible()
+  const spills = await page.locator('.cols i b:not(.out)').evaluateAll((all) =>
+    all.filter((b) => b.textContent!.length > 3 && b.getBoundingClientRect().width > b.parentElement!.getBoundingClientRect().width).length)
+  expect(spills).toBe(0)
 })

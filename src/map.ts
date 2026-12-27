@@ -130,6 +130,10 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, clo
     const spot = pinned.filter(({ key }) => keys.includes(key)).sort((a, b) => away(a) - away(b))[0]
     if (!spot) return
     const text = el('div', {}, el('a', { href: spot.path }, spotName(spot)), el('p', {}, spotLine(spot)))
-    new Popup({ offset: 12, padding: { ...room(), left: 0, right: 0 } }).setLngLat(spot.point!).setDOMContent(text).addTo(map)
+    const popup = new Popup({ offset: 12, anchor: 'bottom' }).setLngLat(spot.point!).setDOMContent(text).addTo(map)
+    // Then the map slides until the whole pop-up is clear of the edges, the key and the buttons.
+    const on = popup.getElement().getBoundingClientRect(), frame = box.getBoundingClientRect(), { top, right, bottom } = room()
+    const slide = (before: number, after: number) => Math.min(before, Math.max(0, after))
+    map.panBy([slide(on.left - frame.left - 8, on.right - frame.right + right), slide(on.top - frame.top - top, on.bottom - frame.bottom + bottom)])
   })
 }
