@@ -159,6 +159,7 @@ thead th { color: var(--soft); font-size: 0.9rem; font-weight: 500; vertical-ali
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 :is(section, .stack) > details { max-width: 760px; padding: 10px 18px; border-radius: 12px; background: #fff; }
 :is(section, .stack) > details summary { padding: 4px 0; font-weight: 700; cursor: pointer; }
+summary .sm { font-weight: 400; }
 :is(section, .stack) > details p { margin-top: 10px; }
 :is(section, .stack) > details li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; border-top: 1px solid var(--gray); }
 :is(section, .stack) > details li > :first-child { flex: 1 1 10em; }

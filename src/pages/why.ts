@@ -19,7 +19,7 @@ function credited([name, alt, text, page, version, note]: (typeof PHOTOS)[number
 }
 
 /** A question that opens to its answer. */
-export const fold = (title: string, ...answer: (Node | false)[]) => el('details', {}, el('summary', {}, title), ...answer)
+export const fold = (title: Node | string, ...answer: (Node | false)[]) => el('details', {}, el('summary', {}, title), ...answer)
 
 const paragraph = (text: string) => el('p', {}, text)
 
