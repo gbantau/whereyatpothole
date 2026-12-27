@@ -192,7 +192,7 @@ function how(summary: Summary, { average, total, before, since, weeksCounted }: 
 }
 
 export const scoreboard: Page = {
-  title: words.score.title,
+  title: words.nav.scoreboard,
   counts: true,
   body: (_, summary, counts) => {
     const now = score(counts, today())
