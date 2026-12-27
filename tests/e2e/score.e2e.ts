@@ -292,6 +292,7 @@ test("the mayor's video loads nothing from Instagram until a tap, then plays on 
   // A stand-in, so tests never contact Instagram. Our security header still has to let it in.
   await page.route('https://www.instagram.com/**', (route) => route.fulfill({ contentType: 'text/html', body: '<p>The player</p>' }))
   await page.goto('/about')
+  await expect(page.getByRole('img', { name: 'Play the video' })).toHaveJSProperty('naturalWidth', 900)
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight))
   await page.waitForLoadState('networkidle')
   expect(elsewhere).toEqual([])

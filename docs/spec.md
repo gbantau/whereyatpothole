@@ -204,7 +204,7 @@ Five numbers from 311, then the quarters with a ring of how reports were closed 
 
 In this order: the owner's photo, first name and story beside the mayor's video. Pothole history in photos. How a pothole is made. How the new street machines help, and what they can't fix. Then questions, such as how we count and who pays, and how to reach us. The words are in [content.md](content.md).
 
-- The video is a drawing with a play button. A tap swaps in Instagram's own player. Nothing loads from Instagram before that, and the page says so. A link above it opens the post on Instagram instead, for anyone whose player stays blank.
+- The video is a still frame from it, saved on our site, with a play button drawn on it. A tap swaps in Instagram's own player. Nothing loads from Instagram before that, and the page says so. A link above it opens the post on Instagram instead, for anyone whose player stays blank.
 - Contact is an email address. There is no form.
 - The owner's photo is a circle cropped round their face, `design/photos/gabriela.webp`. It holds no hidden details, such as where it was taken.
 
