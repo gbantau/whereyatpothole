@@ -5,7 +5,9 @@
 }
 /* Below the zoom buttons and the key, because the district buttons have the bottom of the map. */
 @container (min-width: 49rem) {
-  body:has(.map:not(.off) + .areas) .feedback { top: 170px; bottom: auto; }
+  @media (min-height: 500px) {
+    body:has(.map:not(.off) + .areas) .feedback { top: 170px; bottom: auto; }
+  }
 }
 .note { width: min(460px, 94vw); max-height: 94vh; }
 .note label { display: grid; gap: 6px; }

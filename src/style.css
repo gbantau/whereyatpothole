@@ -10,9 +10,9 @@
   font-display: swap;
   src: url('../design/fonts/barlow-semi-condensed-latin-700-normal.woff2') format('woff2');
 }
-:root { --navy: #14213d; --blue: #17408b; --gold: #f5b82e; --orange: #ee5a1c; --purple: #6a3590; --green: #1c7a4b; --page: #f4f5f1; --gray: #d6d7d0; --soft: #4c5870; }
+:root { --navy: #14213d; --blue: #17408b; --gold: #f5b82e; --orange: #ee5a1c; --purple: #6a3590; --green: #1c7a4b; --page: #f4f5f1; --gray: #d6d7d0; --soft: #4c5870; background: var(--page); }
 * { box-sizing: border-box; min-width: 0; }
-body { container-type: inline-size; margin: 0; background: var(--page); color: var(--navy); font: 1rem/1.4 Outfit, 'Helvetica Neue', Arial, sans-serif; overflow-wrap: anywhere; }
+body { container-type: inline-size; margin: 0; color: var(--navy); font: 1rem/1.4 Outfit, 'Helvetica Neue', Arial, sans-serif; overflow-wrap: anywhere; }
 h1, h2, h3, p, ul, ol, figure { margin: 0; }
 h1 { font-size: 1.5rem; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
 h2 { font-size: 1.25rem; line-height: 1.15; font-weight: 800; text-wrap: balance; }
@@ -181,8 +181,11 @@ footer { padding-block: 0 28px; }
   main .split { align-items: start; grid-template: auto 1fr / min(25rem, 47vw) minmax(0, 1fr); max-width: none; padding-block: 0; padding-right: 0; }
   .split > * { grid-column: 1; }
   .split > .stack:first-child { padding-top: 16px; }
-  .split:not(:has(> .off)) > .key { position: sticky; z-index: 1; top: 62px; grid-area: 1 / 2 / 3; place-self: start; margin: 10px 52px 0 10px; padding: var(--pad, 8px 12px); border-radius: 10px; background: #fff; box-shadow: 0 1px 4px #14213d55; }
   .split > .map { position: sticky; top: 52px; grid-area: 1 / 2 / 3; height: calc(100vh - 52px); border-radius: 0; }
-  .split:not(:has(> .off)) > .areas { position: sticky; z-index: 1; bottom: 48px; grid-area: 1 / 2 / 3; place-self: end center; margin: 0 10px 48px; }
   .split > .areas a { padding: 4px 8px; box-shadow: 0 1px 4px #14213d55; }
+  /* A phone held sideways is too short for them, so there they stay in the panel. */
+  @media (min-height: 500px) {
+    .split:not(:has(> .off)) > .key { position: sticky; z-index: 1; top: 62px; grid-area: 1 / 2 / 3; place-self: start; margin: 10px 52px 0 10px; padding: var(--pad, 8px 12px); border-radius: 10px; background: #fff; box-shadow: 0 1px 4px #14213d55; }
+    .split:not(:has(> .off)) > .areas { position: sticky; z-index: 1; bottom: 48px; grid-area: 1 / 2 / 3; place-self: end center; margin: 0 10px 48px; }
+  }
 }
