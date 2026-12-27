@@ -66,6 +66,10 @@ test('E11: every page and its map work without the newest browser features', asy
   }
 })
 
+test('E11: the top bar uses no unit that iOS 15 would drop', () => {
+  expect(readFileSync('src/style.css', 'utf8').match(/^\.top .*\dcq[a-z]+.*$/gm)).toBeNull()
+})
+
 test('E11: the built files hold no code an older phone would refuse to read', () => {
   const files = globSync('dist/assets/*.{js,mjs}')
   expect(files.join()).toMatch(/worker/)
@@ -114,6 +118,8 @@ for (const width of [360, 375])
   test(`the top bar is one row on a ${width}px phone`, async ({ page }) => {
     await page.setViewportSize({ width, height: 667 })
     await page.goto('/about')
+    // Measured in the site's own font. The stand-in shown while it loads is wider.
+    await page.evaluate(() => document.fonts.load('500 16px Outfit'))
     expect((await page.locator('.top').boundingBox())!.height).toBeLessThan(60)
   })
 
