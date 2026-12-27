@@ -178,7 +178,7 @@ test('other ways to push are folded, and none is sent from here', async ({ page 
 test('reports dated 2019 never claim a number of days or a month', async ({ page }) => {
   await page.goto('/report/2019-900001')
   await expect(page.locator('.tally')).toHaveText('Since 2019 or earlier, with Public Works')
-  await expect(page.locator('main')).not.toContainText(/\d days|May/)
+  await expect(page.locator('main .stack')).not.toContainText(/\d days|May/)
 })
 
 test('a report dated 2019 but sent on later counts from the day it was sent', async ({ page }) => {

@@ -32,10 +32,12 @@
   },
   "kinds": {
     "label": "Show only",
-    "new": "New",
+    "new": "Waiting up to 30 days",
     "mid": "30+ days",
     "old": "1+ year",
-    "fix": "Resolved, past year"
+    "fix": "Resolved, past year",
+    "sent": "Sent elsewhere",
+    "other": "Closed another way"
   },
   "spot": {
     "waitingDays": "Waiting {days}",
@@ -83,6 +85,7 @@
     "why": "We can't tell where you are in New Orleans, so tell us instead."
   },
   "map": {
+    "key": "What the colors mean",
     "label": "Street map of the potholes listed on this page",
     "failed": "The map didn't load. Everything else works.",
     "off": "{count} not on the map",

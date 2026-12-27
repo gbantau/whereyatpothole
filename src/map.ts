@@ -54,11 +54,12 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, clo
   }
   const [[west, east], [south, north]] = [middle(0), middle(1)]
 
+  // Room for the zoom buttons, the credits and, on a wide screen, the key. So none covers a dot.
+  const top = innerWidth < 800 ? 24 : 96
   const map = new MapView({
     container: box,
     style: style(tiles, maxzoom),
-    // Room for the zoom buttons and the credits, so neither covers a dot.
-    ...(focus?.point ? { center: focus.point, zoom: 16 } : { bounds: [west, south, east, north], fitBoundsOptions: { padding: { top: 24, left: 24, right: 56, bottom: 72 }, maxZoom: 16 } }),
+    ...(focus?.point ? { center: focus.point, zoom: 16 } : { bounds: [west, south, east, north], fitBoundsOptions: { padding: { top, left: 24, right: 56, bottom: 72 }, maxZoom: 16 } }),
     attributionControl: { compact: true, customAttribution: CREDIT },
     cooperativeGestures: true,
     dragRotate: false,
@@ -124,6 +125,6 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, clo
     const spot = pinned.filter(({ key }) => keys.includes(key)).sort((a, b) => away(a) - away(b))[0]
     if (!spot) return
     const text = el('div', {}, el('a', { href: spot.path }, spotName(spot)), el('p', {}, spotLine(spot)))
-    new Popup({ offset: 12 }).setLngLat(spot.point!).setDOMContent(text).addTo(map)
+    new Popup({ offset: 12, padding: { top, left: 0, right: 0, bottom: 0 } }).setLngLat(spot.point!).setDOMContent(text).addTo(map)
   })
 }

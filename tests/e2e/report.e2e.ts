@@ -60,7 +60,7 @@ test('searching an area shows only its own streets, and says when there are none
   await expect(page.getByRole('heading', { name: 'Louisiana: 1 location' })).toBeVisible()
   await expect(page.locator('a.row')).toHaveCount(1)
   // The totals follow the search.
-  await expect(page.locator('.chips button')).toHaveText(['New (1)', '30+ days (0)', '1+ year (0)', 'Resolved, past year (0)'])
+  await expect(page.locator('.chips button')).toHaveText(['Waiting up to 30 days (1)', '30+ days (0)', '1+ year (0)', 'Resolved, past year (0)'])
   // So do the map and, on a phone, the screen: the answer sits below the map.
   await expect(page.locator('.map')).toHaveAttribute('data-drawn', 'Louisiana Ave at St Charles Ave', { timeout: 20_000 })
   await expect(page.locator('a.row').first()).toBeInViewport({ ratio: 1 })
@@ -70,13 +70,13 @@ test('searching an area shows only its own streets, and says when there are none
   // A color button keeps the search.
   await page.getByRole('button', { name: 'Resolved' }).click()
   await expect(page.getByRole('heading', { name: 'Nothing in this color' })).toBeVisible()
-  await page.getByRole('button', { name: 'New' }).click()
+  await page.getByRole('button', { name: 'Waiting up to 30 days' }).click()
   await expect(page.locator('a.row strong')).toHaveText(['Louisiana Ave at St Charles Ave'])
   await expect(page.getByRole('link', { name: 'Search the whole city' })).toHaveCount(0)
   await find('Bullard')
   await expect(page.getByRole('heading', { name: 'Not on this map' })).toBeVisible()
   await expect(page.locator('a.row')).toHaveCount(0)
-  await page.getByRole('button', { name: 'New' }).click()
+  await page.getByRole('button', { name: 'Waiting up to 30 days' }).click()
   await page.getByRole('link', { name: 'Search the whole city' }).click()
   await expect(page.getByRole('heading', { name: 'Bullard: 1 location' })).toBeVisible()
   await page.goto('/area/b')

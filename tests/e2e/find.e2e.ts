@@ -162,7 +162,7 @@ test('a color button shows only its color on the list and the map, and a second 
   await expect(page.locator('.map')).toHaveAttribute('data-drawn', FIXED)
   expect(await rows(page)).toEqual([FIXED])
   await expect(page.getByRole('heading', { name: 'Waiting longest' })).toHaveCount(0)
-  const fresh = page.getByRole('button', { name: 'New (2)' })
+  const fresh = page.getByRole('button', { name: 'Waiting up to 30 days (2)' })
   await fresh.click()
   await expect(fixed).toHaveAttribute('aria-pressed', 'false')
   expect(await rows(page)).toEqual(HOME.slice(-2))
@@ -175,7 +175,7 @@ test('a color button shows only its color on the list and the map, and a second 
 
 test('the color buttons say how many places each one shows', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('.chips button')).toHaveText(['New (2)', '30+ days (3)', '1+ year (1)', 'Resolved, past year (1)'])
+  await expect(page.locator('.chips button')).toHaveText(['Waiting up to 30 days (2)', '30+ days (3)', '1+ year (1)', 'Resolved, past year (1)'])
 })
 
 test('places the map cannot show open in a list, with their status and the city page', async ({ page }) => {
@@ -274,12 +274,45 @@ test('the map shows before any scrolling, and on a laptop it stays beside the pa
   }
 })
 
-test('the zoom buttons and map credits never cover a dot', async ({ page, context }) => {
+test('every map has a key to its colors, in view with it, and it stays when the map is blocked', async ({ page, context, viewport }) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 29.9286, longitude: -90.0995 })
+  const waits = ['Waiting up to 30 days', '30+ days', '1+ year']
+  for (const path of ['/near', SPOT, '/search#q=Napoleon']) {
+    await page.goto(path)
+    await expect(page.getByRole('list', { name: 'What the colors mean' }).getByRole('listitem')).toHaveText([...waits, 'Resolved'])
+  }
+  for (const path of ['/', '/area/b', '/near', SPOT]) {
+    await page.goto(path)
+    await pins(page)
+    // Beside or on the map, never somewhere else on the page.
+    await expect(async () => {
+      const [key, map] = [await box(page, '.key'), await box(page, '.map')]
+      expect(key.x).toBeGreaterThanOrEqual(map.x)
+      if (viewport!.width < 800) expect(map.y - key.y - key.height).toBeLessThan(20)
+      else expect(key.y).toBeGreaterThan(map.y)
+    }).toPass()
+  }
+  await context.route(TILES, (route) => route.abort())
   await page.goto('/')
-  await page.getByRole('button', { name: 'New (2)' }).click()
+  await expect(page.getByText("The map didn't load.")).toBeVisible({ timeout: 20_000 })
+  await page.getByRole('button', { name: '1+ year (1)' }).click()
+  await expect(page.locator('a.row')).toHaveCount(1)
+})
+
+test('a place page has a search box, to look for the next one', async ({ page }) => {
+  await page.goto(SPOT)
+  await page.getByRole('searchbox').fill('Teche')
+  await page.getByRole('searchbox').press('Enter')
+  await expect(page.getByRole('heading', { name: 'Teche: 1 location' })).toBeVisible()
+})
+
+test('the zoom buttons, map credits and key never cover a dot', async ({ page, context }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Waiting up to 30 days (2)' }).click()
   await expect(page.locator('.map')).toHaveAttribute('data-drawn', HOME.at(-1)!)
   // The only gold on the map is the one new place, so look for it in a picture. Our pages don't allow this, an empty one does.
-  const picture = (await page.locator('.map').screenshot()).toString('base64')
+  const picture = (await page.locator('.map').screenshot({ mask: [page.locator('.key')] })).toString('base64')
   const empty = await context.newPage()
   const gold = await empty.evaluate(async (data) => {
     const image = new Image()

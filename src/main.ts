@@ -30,13 +30,10 @@ export const notFound: Page = {
 
 const [, first = '', second = ''] = location.pathname.split('/')
 
-const plain: Record<string, Page> = { '': home, near, scoreboard, why }
-function route(): Page {
-  if (first === 'search') return results()
-  if (first === 'spot') return spotPage(second)
-  if (first === 'report') return results(second)
-  if (first === 'area') return areaPage(second) ?? notFound
-  return Object.hasOwn(plain, first) ? plain[first]! : notFound
+/** What each address opens, by its first part. */
+const pages: Record<string, Page | undefined> = {
+  '': home, near, scoreboard, why,
+  search: results(), spot: spotPage(second), report: results(second), area: areaPage(second),
 }
 
 const nav = (path: string, text: string) =>
@@ -48,7 +45,7 @@ const header = el('header', { class: 'top' }, el('div', { class: 'in' },
     out(REPORT_URL, words.nav.report, 'btn dk'),
   ),
 ))
-const { title, top = [], reports, counts, body } = route()
+const { title, top = [], reports, counts, body } = (Object.hasOwn(pages, first) && pages[first]) || notFound
 setTitle(title)
 const loading = el('p', { class: 'in', role: 'status' }, words.loading)
 const main = el('main', {}, ...top, loading)

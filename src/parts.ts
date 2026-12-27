@@ -17,8 +17,7 @@ export const goSearch = (query: string) => {
 }
 
 export function searchForm(find = goSearch, label = words.search.label, value = '') {
-  const input = el('input', { type: 'search', 'aria-label': label, placeholder: label, autocomplete: 'off', maxlength: '100' })
-  input.value = value
+  const input = el('input', { type: 'search', 'aria-label': label, placeholder: label, autocomplete: 'off', maxlength: '100', value })
   // A head start on the largest file, while they type. If it fails, the results page loads it again.
   if (find === goSearch) input.addEventListener('focus', () => void load('history').catch(() => {}), { once: true })
   const form = el('form', { class: 'search', role: 'search', 'aria-label': label }, input, el('button', { class: 'btn' }, words.search.button))
@@ -86,6 +85,14 @@ export function mapBox(spots: Spot[], focus?: Spot, close?: Spot[], moved?: (sho
 
 const CHIPS = ['new', 'mid', 'old', 'fix'] as const
 
+/** A map and what its colors mean, for a page without color buttons. Blue and gray are there only if the map has them. */
+export const keyedMap = (...about: Parameters<typeof mapBox>) => [
+  el('ul', { class: 'legend key', 'aria-label': words.map.key }, ...([...CHIPS, 'sent', 'other'] as const)
+    .filter((kind, i) => i < CHIPS.length || about[0].some((spot) => spot.kind === kind))
+    .map((kind) => el('li', {}, dot(kind), kind === 'fix' ? words.track.resolved : words.kinds[kind]))),
+  mapBox(...about),
+]
+
 /** How many places the map can't show, and a pop-up that lists them. */
 function offMap(spots: Spot[]) {
   if (!spots.length) return el('div')
@@ -128,7 +135,7 @@ export function board(spots: Spot[], unnamed: Spot[], first: number, after?: (sh
     })
     return chip
   })
-  const chips = el('div', { class: 'chips', role: 'group', 'aria-label': words.kinds.label }, ...buttons)
+  const chips = el('div', { class: 'legend key chips', role: 'group', 'aria-label': words.kinds.label }, ...buttons)
   show()
   return { map, list, chips, show, note: offMap([...unnamed, ...spots.filter(({ point }) => !point)]) }
 }

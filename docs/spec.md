@@ -142,9 +142,11 @@ Search first. Then the number of locations waiting, with "Near me" beside it, th
 
 Blue and gray places, and places resolved more than a year ago, show in search and on their own pages, not on the home or area maps. Words always say the same thing as the color.
 
+Every map has a key to its colors, always in view with it: on the map on a wide screen, and right above it on a phone. On the home and area pages the key is the color buttons. Blue and gray are in the key only when the map has them.
+
 ### Street page
 
-Works like tracking a package: how many days, who has it, three stops (reported, now, next) and one next step. One line gives every status here, open and closed, and opens to each report. The street project and other ways to push are folded. The full design is in [place-page.md](place-page.md). The map is centered on the place, which is ringed.
+Works like tracking a package: how many days, who has it, three stops (reported, now, next) and one next step. One line gives every status here, open and closed, and opens to each report. The street project and other ways to push are folded. A search box sits on top, to look for the next place. The full design is in [place-page.md](place-page.md). The map is centered on the place, which is ringed.
 
 A report that names only a street counts as one location with others on that street that name no block.
 
