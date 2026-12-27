@@ -47,7 +47,6 @@ function usualWait(reports: Report[], asOf: string) {
 
 const quarter = (date: string) => Number(date.slice(0, 4)) * 4 + Math.floor((Number(date.slice(5, 7)) - 1) / 3)
 
-/** How a set of reports is doing now, and so far this month. */
 function monthSoFar(reports: Report[], asOf: string) {
   const month = asOf.slice(0, 7)
   const waits = reports.filter(({ status }) => status === 'open').map(({ created }) => age(created, asOf)).sort((a, b) => a - b)
@@ -79,7 +78,6 @@ function backlog(reports: Report[], asOf: string) {
     { date: asOf, open: count(reports, ({ status }) => status === 'open') }]
 }
 
-/** The city's words for most closings. */
 const WAYS = ['Resolved', 'Duplicate Request', 'Referred to External Agency']
 
 /** Every 311 number on Scoreboard. It counts reports. Everywhere else counts places. */
@@ -99,7 +97,6 @@ function byReport(reports: Report[], asOf: string, goalFrom: string) {
     // How reports were closed in the eight quarters below.
     closings: tally(reports.filter(({ status, closed }) => status !== 'open' && !!closed && quarter(closed) > quarter(asOf) - 8)
       .map(({ detail }) => (WAYS.includes(detail) ? detail : 'other'))),
-    // The last eight quarters, this one included.
     quarters: Array.from({ length: 8 }, (_, i) => {
       const at = quarter(asOf) - 7 + i
       const closed = count(reports, (report) => report.status !== 'open' && !!report.closed && quarter(report.closed) === at)

@@ -562,3 +562,125 @@ test('only search, a place and a 311 number load the older reports', async ({ pa
     expect([path, loads]).toEqual([path, more])
   }
 })
+
+const searchHere = async (page: Page, query: string) => {
+  await page.getByRole('searchbox').fill(query)
+  await page.getByRole('searchbox').press('Enter')
+}
+
+test('an area search starts with every color, and an empty box brings the whole list back', async ({ page }) => {
+  await page.goto('/area/b')
+  await expect(page.locator('a.row').first()).toBeVisible()
+  const all = await rows(page)
+  const old = page.getByRole('button', { name: '1+ year' })
+  await searchHere(page, 'Napoleon')
+  await old.click()
+  await expect(page.getByRole('heading', { name: 'Nothing in this color' })).toBeVisible()
+  await searchHere(page, 'Louisiana')
+  await expect(page.getByRole('heading', { name: 'Louisiana: 1 location' })).toBeVisible()
+  await expect(old).toHaveAttribute('aria-pressed', 'false')
+  expect(await rows(page)).toEqual(['Louisiana Ave at St Charles Ave'])
+  // What the X in the box does.
+  await page.getByRole('searchbox').fill('')
+  await expect(page.getByRole('heading', { name: 'Waiting longest' })).toBeVisible()
+  expect(await rows(page)).toEqual(all)
+})
+
+test('P2: an area search suggests close spellings too', async ({ page }) => {
+  await page.goto('/area/b')
+  await searchHere(page, 'Napolean')
+  await expect(page.getByText('Did you mean:')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Search the whole city' })).toBeVisible()
+  await page.getByRole('link', { name: 'Napoleon Ave', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Napoleon Ave: 2 locations' })).toBeVisible()
+  await page.goto('/area/b')
+  await searchHere(page, 'Zimpel')
+  await expect(page.getByRole('link', { name: 'Search the whole city' })).toBeVisible()
+  await expect(page.getByText('Did you mean:')).toHaveCount(0)
+})
+
+test('an area with nothing waiting has no typical wait', async ({ page }) => {
+  await page.goto('/area/d')
+  await expect(page.locator('.stat').last()).toHaveText('–days, typical waitNothing is waiting')
+  await page.goto('/area/b')
+  await expect(page.locator('.stat').last()).toHaveText(/^\d+days, typical waitHalf have waited longer$/)
+})
+
+test('a search address with no words asks for a street', async ({ page }) => {
+  for (const path of ['/search', '/search#q=', '/report/']) {
+    await page.goto('about:blank')
+    await page.goto(path)
+    await expect(page.getByRole('heading', { name: 'Street or 311 number' })).toBeVisible()
+    await expect(page.locator('main').getByRole('searchbox')).toBeVisible()
+    await expect(page.getByText('Loading…')).toHaveCount(0)
+    await expect(page.locator('main')).not.toContainText('Nothing for')
+  }
+})
+
+test('going back from a place shows the map as it was left', async ({ page }) => {
+  await page.goto('/')
+  await pins(page)
+  const drawn = async () => (await page.locator('.map').getAttribute('data-drawn'))!.split('|').length
+  const all = await drawn()
+  await page.getByRole('button', { name: 'Zoom in' }).click()
+  await page.waitForTimeout(600)
+  await page.getByRole('button', { name: 'Zoom in' }).click()
+  await expect.poll(drawn).toBeLessThan(all)
+  await page.waitForTimeout(600)
+  const left = await page.locator('.map').getAttribute('data-drawn')
+  await page.locator('a.row').first().click()
+  await expect(page.locator('.track')).toBeVisible()
+  await page.goBack()
+  await pins(page)
+  await expect(page.locator('.map')).toHaveAttribute('data-drawn', left!)
+  // A fresh visit starts with the whole city.
+  await page.goto('about:blank')
+  await page.goto('/')
+  await pins(page)
+  expect(await drawn()).toBe(all)
+})
+
+test('"Near me" keeps "See all" open when the window changes, and never saves where someone is', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 29.9286, longitude: -90.0995 })
+  // Twelve more made-up places around the corner.
+  await page.route('**/data/reports.json', async (route) => {
+    const data = await (await route.fetch()).json()
+    const one = data.reports.find(({ place }: { place: string }) => place === 'Napoleon Ave at S Saratoga St')
+    const more = Array.from({ length: 12 }, (_, i) => ({ ...one, id: `2026-19000${10 + i}`, place: `${i + 1}00 block of Napoleon Ave`, lat: one.lat + i * 0.0001 }))
+    await route.fulfill({ json: { ...data, reports: [...data.reports, ...more] } })
+  })
+  await page.goto('/near')
+  await expect(page.getByText('on this map, closest to you first')).toBeVisible({ timeout: 20_000 })
+  await expect(page.locator('a.row')).toHaveCount(10)
+  await page.getByRole('button', { name: /^See all/ }).click()
+  const { width, height } = page.viewportSize()!
+  await page.setViewportSize({ width: width - 40, height: height - 40 })
+  await page.waitForTimeout(1000)
+  expect(await page.locator('a.row').count()).toBeGreaterThan(10)
+  await expect(page.getByRole('button', { name: /^See all/ })).toHaveCount(0)
+  expect(await page.evaluate(() => history.state)).toBeNull()
+})
+
+test('a pop-up sits on top of the zoom buttons and the credits', async ({ page }) => {
+  await page.goto(SPOT)
+  await pins(page)
+  await page.locator('.map canvas').click()
+  await expect(page.locator('.maplibregl-popup')).toBeVisible()
+  const layer = (selector: string) => page.locator(selector).first().evaluate((node) => Number(getComputedStyle(node).zIndex))
+  for (const corner of ['.maplibregl-ctrl-top-right', '.maplibregl-ctrl-bottom-right'])
+    expect(await layer('.maplibregl-popup')).toBeGreaterThan(await layer(corner))
+})
+
+test('text at 200% in a short, wide window keeps the credits and the zoom buttons in view', async ({ page, viewport }) => {
+  test.skip(viewport!.width < 800, 'A phone is never this wide')
+  await page.setViewportSize({ width: 1600, height: 450 })
+  await page.goto('/')
+  await pins(page)
+  await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
+  await expect(async () => {
+    const [top, zoom, credits] = [await box(page, 'header'), await box(page, '.maplibregl-ctrl-zoom-in'), await box(page, '.maplibregl-ctrl-attrib')]
+    expect(zoom.y).toBeGreaterThan(top.y + top.height)
+    expect(credits.y + credits.height).toBeLessThanOrEqual(450)
+  }).toPass()
+})

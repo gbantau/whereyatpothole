@@ -1,6 +1,7 @@
 // Pieces shared by the pages.
 import { load, niceDate, type Kind, type Report, type Spot } from './data.ts'
 import { el, fill, link, number, out, words } from './dom.ts'
+import { suggest } from './search.ts'
 
 export const REPORT_URL = 'https://nola311.org/service-request'
 export const DATA_URL = 'https://data.nola.gov/d/2jgv-pqrq'
@@ -8,7 +9,6 @@ export const DATA_URL = 'https://data.nola.gov/d/2jgv-pqrq'
 /** A link to the city's own page for a report, with its notes. None we tried from before 2023 opened. */
 export const cityPage = (id: string, text: string) => (id >= '2023-' && id.includes('-') ? out(`https://opcd.quickbase.com/nav/app/bn79jh4a4/table/bn8jze2s7/action/dr?rid=${id.split('-')[1]}`, text) : text)
 
-/** A page with one short message. */
 export const message = (title: string, ...children: (Node | string | false)[]) =>
   el('section', { class: 'in one' }, el('h1', {}, title), ...children)
 
@@ -21,11 +21,18 @@ export function searchForm(find = goSearch, label = words.search.label, value = 
   // A head start on the largest file, while they type. If it fails, the results page loads it again.
   if (find === goSearch) input.addEventListener('focus', () => void load('history').catch(() => {}), { once: true })
   const form = el('form', { class: 'search', role: 'search', 'aria-label': label }, input, el('button', { class: 'btn' }, words.search.button))
+  // Clearing it brings back an area's whole list. The other searches ignore an empty box.
+  input.addEventListener('input', () => input.value || find(''))
   form.addEventListener('submit', (event) => {
     event.preventDefault()
     find(input.value.trim())
   })
   return form
+}
+
+export function suggestions(query: string, spots: Spot[]) {
+  const close = suggest(query, spots).map((street) => link(`/search#q=${encodeURIComponent(street)}`, street, 'btn line'))
+  return close.length ? [el('p', {}, words.results.suggest), ...close] : []
 }
 
 export const daysWord = (days: number) => (days === 1 ? words.spot.day : words.spot.days)
@@ -93,7 +100,6 @@ export const keyedMap = (...about: Parameters<typeof mapBox>) => [
   mapBox(...about),
 ]
 
-/** The five council districts, at the bottom of the map. */
 export const areaButtons = (here?: string) =>
   el('nav', { class: 'areas', 'aria-label': words.home.areas }, ...Object.entries(words.areas.names).sort().map(([letter, name]) =>
     el('a', { href: `/area/${letter.toLowerCase()}`, ...(letter === here && { 'aria-current': 'page' }) },
@@ -116,27 +122,27 @@ function offMap(spots: Spot[]) {
 export const listTitle = ([first]: Spot[]) =>
   !first ? words.results.hidden : first.kind === 'fix' ? words.kinds.fix : words.areas.longest
 
-/** Color buttons that are the key and the filter: one tap shows only that color, a second tap brings all back. For a map and the list that says the same things. */
+/** Color buttons that are the key and the filter: one tap shows only that color, a second tap or a new list brings all back. For a map and the list that says the same things. */
 export function board(spots: Spot[], unnamed: Spot[], first: number, after?: (shown: Spot[], found: Spot[], list: HTMLElement) => void) {
   let only: Kind | undefined
   const map = mapBox(spots)
   const list = el('div', { class: 'stack' })
   const totals = CHIPS.map(() => el('span'))
   let found = spots
-  const show = (next = found) => {
-    found = next
+  const show = (next?: Spot[]) => {
+    if (next) [found, only] = [next, undefined]
     const shown = found.filter(({ kind }) => !only || kind === only)
     list.replaceChildren(...spotList(shown, first))
     CHIPS.forEach((chip, i) => { totals[i]!.textContent = ` (${number(found.filter(({ kind }) => kind === chip).length)})` })
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(CHIPS[i] === only)))
     after?.(shown, found, list)
     map.dataset.shown = shown.map(({ key }) => key).join('|')
     map.dispatchEvent(new Event('filter'))
   }
   const buttons = CHIPS.map((kind, i) => {
-    const chip = el('button', { 'aria-pressed': 'false' }, dot(kind), el('span', {}, words.kinds[kind], totals[i]!))
+    const chip = el('button', {}, dot(kind), el('span', {}, words.kinds[kind], totals[i]!))
     chip.addEventListener('click', () => {
       only = only === kind ? undefined : kind
-      for (const button of buttons) button.setAttribute('aria-pressed', String(!!only && button === chip))
       show()
     })
     return chip

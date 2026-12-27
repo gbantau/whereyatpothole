@@ -2,8 +2,8 @@
 import { cityPoint, meters } from '../../pipeline/clean.ts'
 import { current, type Spot } from '../data.ts'
 import { el, fill, link, out, tiles, words } from '../dom.ts'
-import { REPORT_URL, areaButtons, board, goSearch, keyedMap, listTitle, message, searchForm, spotList } from '../parts.ts'
-import { search, suggest } from '../search.ts'
+import { REPORT_URL, areaButtons, board, goSearch, keyedMap, listTitle, message, searchForm, spotList, suggestions } from '../parts.ts'
+import { search } from '../search.ts'
 import type { Page } from '../main.ts'
 import { scoreCard } from './score.ts'
 import { findNumber, missing, view } from './spot.ts'
@@ -38,6 +38,7 @@ export const home: Page = {
 /** What a search finds, or one report's own address. */
 export function results(query = new URLSearchParams(location.hash.slice(1)).get('q') ?? ''): Page {
   const form = searchForm(goSearch, words.search.label, query)
+  if (!query) return { title: words.search.label, top: [message(words.search.label, form)], body: () => [] }
   return {
     title: query,
     reports: 'all',
@@ -50,13 +51,11 @@ export function results(query = new URLSearchParams(location.hash.slice(1)).get(
         const count = fill(found.length === 1 ? words.results.one : words.results.count, { query, count: found.length })
         return [el('section', { class: 'in split' }, el('div', { class: 'stack' }, el('h1', {}, count), form), el('div', { class: 'stack' }, ...spotList(found)), ...keyedMap(found))]
       }
-      const close = suggest(query, data.spots)
       return [
         message(words.results.none,
           form,
           el('p', {}, fill(words.results.noneFor, { query })),
-          close.length > 0 && el('p', {}, words.results.suggest),
-          ...close.map((street) => link(`/search#q=${encodeURIComponent(street)}`, street, 'btn line')),
+          ...suggestions(query, data.spots),
           out(REPORT_URL, words.nav.report, 'btn'),
         ),
       ]
@@ -77,12 +76,12 @@ export const near: Page = {
       const start = close.length ? close : sorted.slice(0, 5)
       const count = el('p', { class: 'sm', role: 'status' })
       const list = el('div', { class: 'stack' }, ...spotList(start))
-      // The list follows the map: move it or zoom out, and the list shows what is in view.
+      // The list follows the map: move it or zoom out, and the list shows what is in view. After "See all", it stays open.
       const map = keyedMap(sorted, undefined, start, (shown) => {
         count.textContent = shown.length ? fill(words.near.inView, { count: shown.length }) : words.near.empty
         // The closest rows come back in the same order, so someone tabbing through them keeps their place.
         const at = [...list.querySelectorAll('a')].findIndex((row) => row === document.activeElement)
-        list.replaceChildren(...spotList(shown, 10))
+        list.replaceChildren(...spotList(shown, list.querySelectorAll('li').length > 10 ? shown.length : 10))
         list.querySelectorAll('a')[at]?.focus()
       })
       section.replaceWith(el('section', { class: 'in split' },
