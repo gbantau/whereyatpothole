@@ -91,6 +91,11 @@ test('the backlog is drawn: every month, the peak at its place, the way to 0, an
     [...getComputedStyle(line).clipPath.matchAll(/([\d.]+)% calc\(([\d.]+)%/g)].map(([, x, y]) => [Number(x), Number(y)]))
   const across = (date: string) => ((Date.parse(date) - Date.parse('2022-12-31')) / (Date.parse('2029-03-22') - Date.parse('2022-12-31'))) * 100
   const [line, guess] = [await drawn(':not(.guess)'), await drawn('.guess')]
+  for (const kind of [':not(.guess)', '.guess']) {
+    const paint = await page.locator(`.trend i${kind}`).evaluate((node) => [getComputedStyle(node).background, node.clientHeight > 100])
+    expect(paint).toEqual([expect.stringContaining('rgb(20, 33, 61)'), true])
+  }
+  await expect(page.locator('.trend > span:not(.dot)')).toHaveText(['2023', '2024', '2025', '2026', '2027', '2028', '2029'])
   // Once along the top of the line, and back along its bottom.
   expect(line).toHaveLength(49 * 2)
   const top = line.slice(0, 49)
@@ -116,21 +121,20 @@ test('a growing or steady backlog says so, and gives no year', async ({ page }) 
 
 test('the ring shows how reports were closed, in the city\'s words and the chart\'s colors', async ({ page }) => {
   await showBig(page)
-  await expect(page.locator('.ring')).toContainText('56%closed another way')
+  await expect(page.locator('.ring')).toContainText('56%Closed another way')
   await expect(page.locator('.ring b')).toHaveText(['44%', '30%', '24%'])
   await expect(page.locator('.ways li')).toHaveText(['Resolved 44%', 'Duplicate Request 30%', 'Referred to External Agency 24%', 'Other reasons 2%'])
-  await expect(page.locator('.ring ~ .sm')).toHaveText('3,581 reports closed since January 2025.')
+  await expect(page.locator('.ring ~ .sm')).toHaveText('Of the reports made since 2023, 3,581 were closed since January 2025.')
   // The first of the eight quarters moves along with the data.
   await showBig(page, { quarters: [{ ...BIG.quarters[0], start: '2025-04-01' }, ...BIG.quarters.slice(1)] })
-  await expect(page.locator('.ring ~ .sm')).toHaveText('3,581 reports closed since April 2025.')
+  await expect(page.locator('.ring ~ .sm')).toHaveText('Of the reports made since 2023, 3,581 were closed since April 2025.')
   const slices = await page.locator('.ring').evaluate((ring) => getComputedStyle(ring).backgroundImage)
   const GREEN = await page.locator('.cols .fixed').first().evaluate((node) => getComputedStyle(node).backgroundColor)
   const BLUE = await page.locator('.cols .sent').first().evaluate((node) => getComputedStyle(node).backgroundColor)
   const colored = [...slices.matchAll(/(rgb\([^)]*\)) ([\d.]+)%/g)].filter(([, color]) => color !== 'rgb(255, 255, 255)').map(([, color, at]) => [color, Math.round(Number(at))])
   expect([slices, colored.filter(([color]) => color === GREEN), colored.filter(([color]) => color === BLUE).length]).toEqual([slices, [[GREEN, 0], [GREEN, 44]], 6])
   const color = (selector: string) => page.locator(selector).first().evaluate((node) => getComputedStyle(node).backgroundColor)
-  expect(await color('.ways .fixed')).toBe(await color('.cols .fixed'))
-  expect(await color('.ways .sent')).toBe(await color('.cols .sent'))
+  for (const [i, chart] of [GREEN, BLUE, BLUE, BLUE].entries()) expect(await color(`.ways li:nth-child(${i + 1}) .dot`)).toBe(chart)
 })
 
 test('the closings sit beside the chart, and the waits beside the districts', async ({ page }) => {
@@ -156,18 +160,20 @@ test('every district has its numbers and a way to its page', async ({ page }) =>
   await expect(page).toHaveURL(/\/area\/[a-e]$/)
 })
 
-/** How far the page scrolls sideways, how many chart labels touch another, and how many words in the narrow column are cut off. */
+/** How far the page scrolls sideways, how many chart labels touch another, and how many words are cut off. On a phone, the district table may scroll in its own box. */
 const overlaps = (page: Page) => page.evaluate(() => {
   const box = (label: Element) => {
     const range = document.createRange()
     range.selectNodeContents(label)
     return range.getBoundingClientRect()
   }
-  const boxes = [...document.querySelectorAll('.cols b, .trend b, .ring b, .ring strong')].map(box)
+  const boxes = [...document.querySelectorAll('.cols b, .trend b, .trend > span, .ring b, .ring strong')].map(box)
   const over = boxes.filter((a, i) => boxes.some((b, j) => j > i &&
     Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 4))
   const cut = [...document.querySelectorAll('.ways strong, .rows strong, .trend b')].map(box).filter(({ left, right }) => left < 0 || right > innerWidth)
-  return [document.documentElement.scrollWidth - innerWidth, over.length, cut.length]
+  const table = document.querySelector('table')!.parentElement!
+  const hidden = innerWidth > 390 && table.scrollWidth > table.clientWidth ? 1 : 0
+  return [document.documentElement.scrollWidth - innerWidth, over.length, cut.length + hidden]
 })
 
 test('the words on the backlog never touch, however soon or late it reaches 0', async ({ page }) => {

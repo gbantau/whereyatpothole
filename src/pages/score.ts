@@ -46,9 +46,8 @@ function chart({ byReport: { quarters, oldFixes } }: Summary) {
     return node
   }
   const { start, fixed, made } = quarters.at(-1)!
-  const month = monthOf(start, 'long')
   return el('div', { class: 'panel' },
-    el('h2', {}, fill(said.chart, { month, year: start.slice(0, 4), fixed, made })),
+    el('h2', {}, fill(said.chart, { month: monthOf(start, 'long'), year: start.slice(0, 4), fixed, made })),
     el('ul', { class: 'legend' }, ...said.legend.map(([kind, label]) => el('li', {}, dot(kind!), label))),
     el('ul', { class: 'plot' }, ...quarters.map(({ start, made, fixed, other }, i) =>
       el('li', {},
@@ -71,11 +70,10 @@ function at<T extends HTMLElement>(left: number, top: number, node: T) {
 
 /** A ring of how the city closed reports: Resolved in green, every other way in blue. */
 function closings({ byReport: { closings, quarters } }: Summary) {
-  const since = quarters[0]!.start
   const total = Object.values(closings).reduce((sum, value) => sum + value, 0)
   const share = (way: string) => ((closings[way] ?? 0) / Math.max(1, total)) * 100
   const ring = el('div', { class: 'ring', 'aria-hidden': 'true' },
-    el('strong', {}, `${100 - Math.round(share('Resolved'))}%`, el('span', {}, said.another)))
+    el('strong', {}, `${100 - Math.round(share('Resolved'))}%`, el('span', {}, said.legend[2]![1]!)))
   let from = 0
   ring.style.background = `conic-gradient(${said.closings.map(([way]) => {
     const [start, size] = [from, share(way!)]
@@ -84,10 +82,10 @@ function closings({ byReport: { closings, quarters } }: Summary) {
     if (size > 6) ring.append(at(50 + 39 * Math.sin(middle), 50 - 39 * Math.cos(middle), el('b', {}, `${Math.round(size)}%`)))
     return `var(--${way === 'Resolved' ? 'green' : 'blue'}) ${start}% ${from - 0.6}%, #fff 0 ${from}%`
   }).join()})`
-  return el('div', { class: 'panel' }, el('h2', {}, said.closedHow), ring,
+  return el('div', { class: 'panel side' }, el('h2', {}, said.closedHow), ring,
     el('ul', { class: 'legend ways' }, ...said.closings.map(([way, label]) =>
       el('li', {}, dot(way === 'Resolved' ? 'fixed' : 'sent'), label, ' ', el('strong', {}, `${Math.round(share(way!))}%`)))),
-    el('p', { class: 'sm' }, fill(said.closedNote, { total, month: monthOf(since, 'long'), year: since.slice(0, 4) })))
+    el('p', { class: 'sm' }, fill(said.closedNote, { total, month: monthOf(quarters[0]!.start, 'long'), year: quarters[0]!.start.slice(0, 4) })))
 }
 
 /** Are open reports piling up or going down, and when would they reach 0? */
@@ -118,7 +116,7 @@ function trend({ byReport: { backlog, pace: { recent: { made, closed, zero }, si
       age(most.date, asOf) > 180 && at(x(most.date), y(most.open), el('b', {}, peak!)),
       at(x(asOf), y(last.open), el('b', { class: zero ? 'now' : 'ahead' }, now!)),
       zero && at(x(zero) * 0.73 + x(asOf) * 0.27, 100, el('b', { class: 'end' }, done!)),
-      ...Array.from({ length: 7 }, (_, i) => `${2023 + i * 2}`).filter((year) => x(year) < 97).map((year) => at(x(year), 100, el('span', {}, year))),
+      ...Array.from({ length: 14 }, (_, i) => `${2023 + i}`).filter((year, i) => x(year) < 97 && (x('2031') > 96 || i % 2 === 0)).map((year) => at(x(year), 100, el('span', {}, year))),
       at(x(asOf), y(last.open), dot('done'))),
     el('p', { class: 'sm' }, fill(said.backlogNote, values), out(MACHINES, words.why.newsDate)))
 }
@@ -174,7 +172,7 @@ export const scoreboard: Page = {
         el('p', { class: 'sm' }, out(DATA_URL, words.footer.data), fill(said.asOf, { date: niceDate(summary.asOf) }), words.home.since)),
       el('div', { class: 'panels' },
         chart(summary), closings(summary), trend(summary), districts(summary),
-        el('div', { class: 'panel lists' }, rows(said.waiting, said.ages, city.ages), rows(said.stage, said.stages, stages))),
+        el('div', { class: 'panel side lists' }, rows(said.waiting, said.ages, city.ages), rows(said.stage, said.stages, stages))),
       el('section', { class: 'in' }, how(summary)),
     ]
   },
