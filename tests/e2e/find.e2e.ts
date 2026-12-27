@@ -607,7 +607,7 @@ test('an area with nothing waiting has no typical wait', async ({ page }) => {
 })
 
 test('a search address with no words asks for a street', async ({ page }) => {
-  for (const path of ['/search', '/search#q=', '/report/']) {
+  for (const path of ['/search', '/search#q=', '/search#q=%20', '/report/']) {
     await page.goto('about:blank')
     await page.goto(path)
     await expect(page.getByRole('heading', { name: 'Street or 311 number' })).toBeVisible()
@@ -620,24 +620,26 @@ test('a search address with no words asks for a street', async ({ page }) => {
 test('going back from a place shows the map as it was left', async ({ page }) => {
   await page.goto('/')
   await pins(page)
-  const drawn = async () => (await page.locator('.map').getAttribute('data-drawn'))!.split('|').length
-  const all = await drawn()
+  const drawn = async () => (await page.locator('.map').getAttribute('data-drawn'))!.split('|').filter(Boolean)
+  const view = () => page.evaluate(() => history.state as { center: number[]; zoom: number })
+  const [all, opening] = [await drawn(), await view()]
   await page.getByRole('button', { name: 'Zoom in' }).click()
-  await page.waitForTimeout(600)
-  await page.getByRole('button', { name: 'Zoom in' }).click()
-  await expect.poll(drawn).toBeLessThan(all)
-  await page.waitForTimeout(600)
-  const left = await page.locator('.map').getAttribute('data-drawn')
+  // One step in, and settled, with some of the dots but not all.
+  await expect.poll(async () => (await view()).zoom).toBeGreaterThan(opening.zoom + 0.9)
+  await expect.poll(async () => (await drawn()).length).toBeLessThan(all.length)
+  const [left, there] = [await drawn(), await view()]
+  expect(left.length).toBeGreaterThan(0)
   await page.locator('a.row').first().click()
   await expect(page.locator('.track')).toBeVisible()
   await page.goBack()
   await pins(page)
-  await expect(page.locator('.map')).toHaveAttribute('data-drawn', left!)
+  expect(await drawn()).toEqual(left)
+  expect(await view()).toEqual(there)
   // A fresh visit starts with the whole city.
   await page.goto('about:blank')
   await page.goto('/')
   await pins(page)
-  expect(await drawn()).toBe(all)
+  expect(await drawn()).toEqual(all)
 })
 
 test('"Near me" keeps "See all" open when the window changes, and never saves where someone is', async ({ page, context }) => {
@@ -647,17 +649,29 @@ test('"Near me" keeps "See all" open when the window changes, and never saves wh
   await page.route('**/data/reports.json', async (route) => {
     const data = await (await route.fetch()).json()
     const one = data.reports.find(({ place }: { place: string }) => place === 'Napoleon Ave at S Saratoga St')
-    const more = Array.from({ length: 12 }, (_, i) => ({ ...one, id: `2026-19000${10 + i}`, place: `${i + 1}00 block of Napoleon Ave`, lat: one.lat + i * 0.0001 }))
+    const more = Array.from({ length: 12 }, (_, i) => ({ ...one, id: `2026-19000${10 + i}`, place: `${i + 1}00 block of Napoleon Ave`, lat: one.lat + i * 0.0003 }))
     await route.fulfill({ json: { ...data, reports: [...data.reports, ...more] } })
   })
   await page.goto('/near')
   await expect(page.getByText('on this map, closest to you first')).toBeVisible({ timeout: 20_000 })
+  // The map opens on the closest ten.
+  await page.getByRole('button', { name: 'Zoom out' }).click()
+  await page.waitForTimeout(500)
   await expect(page.locator('a.row')).toHaveCount(10)
   await page.getByRole('button', { name: /^See all/ }).click()
   const { width, height } = page.viewportSize()!
   await page.setViewportSize({ width: width - 40, height: height - 40 })
   await page.waitForTimeout(1000)
   expect(await page.locator('a.row').count()).toBeGreaterThan(10)
+  // Even after a view with only a few places.
+  for (const [name, size] of [['Zoom in', 'few'], ['Zoom out', 'many']] as const) {
+    for (let i = 0; i < 3; i++) {
+      await page.getByRole('button', { name }).click()
+      await page.waitForTimeout(500)
+    }
+    if (size === 'few') await expect.poll(() => page.locator('a.row').count()).toBeLessThan(10)
+    else await expect.poll(() => page.locator('a.row').count()).toBeGreaterThan(10)
+  }
   await expect(page.getByRole('button', { name: /^See all/ })).toHaveCount(0)
   expect(await page.evaluate(() => history.state)).toBeNull()
 })

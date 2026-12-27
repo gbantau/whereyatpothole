@@ -56,7 +56,6 @@ export function spotLine({ open, lead, kind, days, point }: Spot, onMap = !!poin
 
 export const dot = (kind: string) => el('span', { class: `dot ${kind}`, 'aria-hidden': 'true' })
 
-/** The first few spots, and a button for the rest. */
 export function spotList(spots: Spot[], first = 50) {
   const row = (spot: Spot) =>
     el('li', {}, el('a', { class: 'row', href: spot.path },

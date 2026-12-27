@@ -35,10 +35,9 @@ export const home: Page = {
   },
 }
 
-/** What a search finds, or one report's own address. */
 export function results(query = new URLSearchParams(location.hash.slice(1)).get('q') ?? ''): Page {
   const form = searchForm(goSearch, words.search.label, query)
-  if (!query) return { title: words.search.label, top: [message(words.search.label, form)], body: () => [] }
+  if (!query.trim()) return { title: words.search.label, top: [message(words.search.label, form)], body: () => [] }
   return {
     title: query,
     reports: 'all',
@@ -76,12 +75,14 @@ export const near: Page = {
       const start = close.length ? close : sorted.slice(0, 5)
       const count = el('p', { class: 'sm', role: 'status' })
       const list = el('div', { class: 'stack' }, ...spotList(start))
+      let first = 10
+      list.addEventListener('click', ({ target }) => { if (target instanceof HTMLButtonElement) first = Infinity })
       // The list follows the map: move it or zoom out, and the list shows what is in view. After "See all", it stays open.
       const map = keyedMap(sorted, undefined, start, (shown) => {
         count.textContent = shown.length ? fill(words.near.inView, { count: shown.length }) : words.near.empty
         // The closest rows come back in the same order, so someone tabbing through them keeps their place.
         const at = [...list.querySelectorAll('a')].findIndex((row) => row === document.activeElement)
-        list.replaceChildren(...spotList(shown, list.querySelectorAll('li').length > 10 ? shown.length : 10))
+        list.replaceChildren(...spotList(shown, first))
         list.querySelectorAll('a')[at]?.focus()
       })
       section.replaceWith(el('section', { class: 'in split' },
