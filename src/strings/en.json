@@ -211,7 +211,6 @@
     "stages": [["pending", "Pending"], ["inspected", "Inspected"], ["other", "Other"]],
     "byDistrict": "By district",
     "columns": ["District", "Open", "New in {month}", "Resolved in {month}", "Days, typical wait"],
-    "source": "Source",
     "how": "How we got these numbers",
     "math": [
       ["{perWeek} places resolved a week", "(last 90 days)."],
