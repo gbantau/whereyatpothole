@@ -3,7 +3,6 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from './site.ts'
 import type { Page } from '@playwright/test'
 
-const goal = JSON.parse(readFileSync('data/city-counts.json', 'utf8')).weeklyGoals.at(-1)
 const summary = JSON.parse(readFileSync('tests/fixtures/summary.json', 'utf8'))
 const tally = (page: Page) => page.locator('.tally')
 const show = (page: Page, change: object) => page.route('**/data/summary.json', (route) => route.fulfill({ json: { ...summary, ...change } }))
@@ -81,7 +80,7 @@ test('the backlog says if it is shrinking, when it could reach 0, and where that
   await expect(panel.getByRole('img')).toHaveAccessibleName('Open reports: 2,701 when 2023 began, 3,619 at the highest month\'s end, July 31, 2024, 3,007 now.')
   await expect(panel.locator('.trend b')).toHaveText(['New machines announced', '2,701 open', '3,619 peak', '3,007 now', '0 in 2029?'])
   await expect(panel).toContainText('including 761 made before 2023')
-  await expect(panel).toContainText("since the city's weekly goal began on March 30, 2026, open reports reach 0 in 2033.")
+  await expect(panel).toContainText("since March 30, 2026, open reports reach 0 in 2033.")
   await expect(panel.getByRole('link', { name: 'Fox 8, December 22, 2026' })).toHaveAttribute('href', /fox8live/)
 })
 
@@ -215,12 +214,12 @@ test('the chart shows before scrolling in a small laptop window', async ({ page 
   expect(plot.y + plot.height).toBeLessThan(597)
 })
 
-test('a weekly number that ends in exactly a half rounds up', async ({ page }) => {
-  // 1,159 fixed in 266 days is 30.5 a week.
-  const half = { ...summary, asOf: '2026-12-20', sinceGoal: { from: '2026-03-30', fixed: 1159 } }
+test('the weekly number is the last 90 days, and an exact half rounds up', async ({ page }) => {
+  // 225 places in 90 days is 17.5 a week.
+  const half = { ...summary, city: { ...summary.city, fixed: 225 } }
   await page.route('**/data/summary.json', (route) => route.fulfill({ json: half }))
   await page.goto('/scoreboard')
-  await expect(page.locator('details')).toContainText('From March 30 to December 20, 1,159 places were resolved, about 31 a week.')
+  await expect(page.locator('details')).toContainText('18 places resolved a week (last 90 days).')
 })
 
 for (const day of ['2026-12-31', '2027-01-01', '2027-01-05']) {
@@ -241,10 +240,9 @@ for (const day of ['2026-12-31', '2027-01-01', '2027-01-05']) {
 test('how we got these numbers opens to the arithmetic', async ({ page }) => {
   await page.goto('/scoreboard')
   await page.getByText('How we got these numbers').click()
-  await expect(page.getByText(`The city's goal: fill ${goal.potholes.toLocaleString('en-US')} potholes a week, set March 30. 311 counts reports, not potholes filled, so we can't say if it's met.`)).toBeVisible()
+  await expect(page.locator('details')).not.toContainText(/goal|1,500/)
   await expect(page.locator('details')).toContainText('Of the reports made since 2023, 3 were closed, 2 of them as Resolved.')
   await expect(page.locator('details')).toContainText('Still open: 1. Resolved since March 30: 0.')
-  await expect(page.locator('details').getByRole('link', { name: 'Source' })).toHaveAttribute('href', goal.source)
 })
 
 test('the About page has the owner, every photo credit, and how to reach us', async ({ page }) => {

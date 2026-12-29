@@ -122,7 +122,7 @@ The [layout mock-up](https://claude.ai/artifact/2gz68vr1jZcunZZ27q9ok3) shows ev
 
 The owner chose this on December 26, 2026. The map, "Near me", the area pages, Scoreboard and the number waiting on the front page count reports made from January 1, 2023 on, however they were closed. The city's lookup site opened every 2023 report we tried and none from before.
 
-- Older reports are left out of those numbers. Scoreboard says how many are still open, and how many were resolved since the goal began.
+- Older reports are left out of those numbers. Scoreboard says how many are still open, and how many were resolved since March 30, when the city set its goal.
 - The one exception is Scoreboard's backlog line, which counts every open report, whatever year it was made. A line of only newer reports would start at 0 in 2023 and climb by design. The page says how many older ones it adds.
 - Search and each place's own page keep them. A place's page says so when an older report leads it. Its wait counts from the oldest open report, so it can be longer than the map's.
 
@@ -196,7 +196,7 @@ Five numbers from 311, then the quarters with a ring of how reports were closed 
 | By district | Open, new, resolved and typical wait for each council district, in the usual order, never ranked. A few reports list no district | 311 |
 | Blocks repaved (on About) | "No city count yet" until the city publishes one | City |
 
-- **The city's goal of 1,500 a week is not measured.** 311 counts reports, not potholes filled, and the owner doesn't want the city's own claimed totals on the site. "How we got these numbers" states the goal, links to it and says why.
+- **The city's goal of 1,500 a week is not on the site.** 311 counts reports, not potholes filled, and the owner doesn't want the city's own claimed totals there. "How we got these numbers" on Scoreboard gives places resolved a week over the last 90 days instead.
 - "How we got these numbers" is folded, in plain words.
 - Corrections are listed at the bottom, or "none so far".
 
