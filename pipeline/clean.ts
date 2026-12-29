@@ -93,7 +93,6 @@ function middle(line: Point[], left = lengthOf(line) / 2): Point {
   return line[0]!
 }
 
-/** The city's street file: every real street name, and the middle of each block. */
 export function readStreets(rows: StreetRow[]): Streets {
   const names = new Map(streetNotes.missing.map((name) => [simple(name), name]))
   const longest = new Map<string, Point[]>()

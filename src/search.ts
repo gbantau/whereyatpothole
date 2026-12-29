@@ -60,7 +60,6 @@ export function distance(a: string, b: string) {
   return rows[a.length]![b.length]!
 }
 
-/** Street names within two letters of what was typed. */
 export function suggest(query: string, spots: Spot[]) {
   const word = normalize(query.replace(/^\s*\d+\s+/, ''))
   const streets = new Set(spots.flatMap(({ place }) => (place ? streetsOf(place) : [])))
