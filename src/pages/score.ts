@@ -1,5 +1,4 @@
-// The score, from 311 alone. It counts reports, not potholes filled, so nothing here is measured against the city's goal.
-import { weeklyGoals } from '../../data/city-counts.json'
+// The score, from 311 alone. It counts reports, not potholes filled.
 import { addDays, age, dates, fullDate, niceDate, type Summary } from '../data.ts'
 import { bar, el, fill, link, number, out, tiles, words } from '../dom.ts'
 import { DATA_URL, dot } from '../parts.ts'
@@ -98,7 +97,7 @@ function trend({ byReport: { backlog, pace: { recent: { made, closed, zero }, si
   }
   const when = (date: string | null) => (date ? fill(said.when, { year: date.slice(0, 4) }) : said.never)
   const values = { made, closed, older, first: first.open, most: most.open, last: last.open, peak: niceDate(most.date),
-    year: `${zero?.slice(0, 4)}`, when: when(zero), goal: fullDate(from), goalWhen: when(sinceGoal.zero) }
+    year: `${zero?.slice(0, 4)}`, when: when(zero), since: fullDate(from), goalWhen: when(sinceGoal.zero) }
   const [start, peak, now, done] = said.marks.map((text) => fill(text, values))
   return el('div', { class: 'panel wide' },
     el('h2', {}, fill(said.backlog[1 + Math.sign(closed - made)]!, values)),
@@ -142,16 +141,12 @@ function districts({ byReport: { areas }, asOf }: Summary) {
 function how(summary: Summary) {
   const { byReport: { city, areas, atGoal, in90, older, olderFixed }, sinceGoal, asOf } = summary
   const inAreas = Object.values(areas).reduce((sum, { open }) => sum + open, 0)
-  const goal = weeklyGoals.at(-1)!
   const values = {
-    goal: goal.potholes, goalFrom: niceDate(goal.from),
+    perWeek: Math.round((summary.city.fixed * 7) / 90),
     open: city.open, closed: city.closed, fixed: city.fixed, atGoal, older, olderFixed, inAreas, noArea: city.open - inAreas,
-    due: in90.due, in90: in90.fixed, places: sinceGoal.fixed, perWeek: Math.round(sinceGoal.fixed / ((age(sinceGoal.from, asOf) + 1) / 7)),
-    from: niceDate(sinceGoal.from), month: monthOf(asOf, 'long'), through: niceDate(asOf),
+    due: in90.due, in90: in90.fixed, from: niceDate(sinceGoal.from), month: monthOf(asOf, 'long'), through: niceDate(asOf),
   }
-  const [first, ...rest] = said.math.map(([title, text]) => el('p', {}, el('strong', {}, fill(title!, values)), ' ', fill(text!, values)))
-  first!.append(' ', out(goal.source, said.source))
-  return fold(said.how, first!, ...rest)
+  return fold(said.how, ...said.math.map(([title, text]) => el('p', {}, el('strong', {}, fill(title!, values)), ' ', fill(text!, values))))
 }
 
 export const scoreboard: Page = {

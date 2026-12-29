@@ -103,7 +103,7 @@ Every waiting place's page also links to the city's map of planned street work. 
 
 - **In scope:** a public, read-only mobile website built on city data.
 - **Out of scope for January 1:** Spanish and Vietnamese (next, in January), accounts, comments, photo uploads, direct 311 submission and a native app.
-- **Tone:** neutral. Show the target, the result and the source, and let people judge.
+- **Tone:** neutral. Show the result and the source, and let people judge.
 
 ## What each page does
 
@@ -122,7 +122,7 @@ The [layout mock-up](https://claude.ai/artifact/2gz68vr1jZcunZZ27q9ok3) shows ev
 
 The owner chose this on December 26, 2026. The map, "Near me", the area pages, Scoreboard and the number waiting on the front page count reports made from January 1, 2023 on, however they were closed. The city's lookup site opened every 2023 report we tried and none from before.
 
-- Older reports are left out of those numbers. Scoreboard says how many are still open, and how many were resolved since the goal began.
+- Older reports are left out of those numbers. Scoreboard says how many are still open, and how many were resolved since March 30, when the city set its goal.
 - The one exception is Scoreboard's backlog line, which counts every open report, whatever year it was made. A line of only newer reports would start at 0 in 2023 and climb by design. The page says how many older ones it adds.
 - Search and each place's own page keep them. A place's page says so when an older report leads it. Its wait counts from the oldest open report, so it can be longer than the map's.
 
@@ -182,7 +182,7 @@ Five numbers from 311, then the quarters with a ring of how reports were closed 
 | Number | How it is worked out | Source |
 | --- | --- | --- |
 | Locations resolved in the last 90 days (front page) | Places with a report resolved in the 90 days to the newest data, against the 90 days before | 311 |
-| Places resolved a week (Scoreboard, in "How we got these numbers") | Places with a report resolved since March 30, divided by the weeks to the newest data | 311 |
+| Places resolved a week (Scoreboard, in "How we got these numbers") | The front page's 90-day count, divided by the weeks in 90 days | 311 |
 | Open reports | Every pothole report made from 2023 on that is still open. By how long it has waited: 30 days or less, more than 30 days, more than a year. By city status: Pending, Inspected, other | 311 |
 | New this month, resolved this month | Reports made, and reports closed as Resolved, since the 1st of the newest data's month | 311 |
 | Days, typical wait | The middle wait of the open reports, worked out as on the area pages | 311 |
@@ -196,7 +196,7 @@ Five numbers from 311, then the quarters with a ring of how reports were closed 
 | By district | Open, new, resolved and typical wait for each council district, in the usual order, never ranked. A few reports list no district | 311 |
 | Blocks repaved (on About) | "No city count yet" until the city publishes one | City |
 
-- **The city's goal of 1,500 a week is not measured.** 311 counts reports, not potholes filled, and the owner doesn't want the city's own claimed totals on the site. "How we got these numbers" states the goal, links to it and says why.
+- **The city's goal of 1,500 a week is not on the site.** 311 counts reports, not potholes filled, and the owner doesn't want the city's own claimed totals there. "How we got these numbers" on Scoreboard gives places resolved a week over the last 90 days instead.
 - "How we got these numbers" is folded, in plain words.
 - Corrections are listed at the bottom, or "none so far".
 
