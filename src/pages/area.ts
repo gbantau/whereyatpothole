@@ -1,4 +1,3 @@
-// One of the five council districts: how it's doing, then every place that is waiting.
 import { current, niceDate } from '../data.ts'
 import { el, fill, link, words } from '../dom.ts'
 import { areaButtons, board, goSearch, listTitle, searchForm, suggestions } from '../parts.ts'

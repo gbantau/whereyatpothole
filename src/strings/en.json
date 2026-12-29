@@ -31,7 +31,7 @@
     "meet": "Not from here? Meet our potholes."
   },
   "kinds": {
-    "label": "Show only",
+    "label": "Show or hide by color",
     "new": "Waiting up to 30 days",
     "mid": "30+ days",
     "old": "1+ year",
@@ -69,7 +69,7 @@
   "results": {
     "count": "{query}: {count} locations",
     "one": "{query}: 1 location",
-    "hidden": "Nothing in this color",
+    "hidden": "Nothing in the colors showing",
     "none": "No reports here",
     "noneFor": "Nothing for \"{query}\".",
     "suggest": "Did you mean:"
@@ -259,7 +259,7 @@
     "steps": [
       ["mill", "1. Mill", "Grind off the worn top layer."],
       ["overlay", "2. Overlay", "Pave fresh asphalt on top."],
-      ["", "The catch", "A new top can't fix a leaky pipe underneath."],
+      ["", "The catch", "A new top can't fix a leaky pipe underneath. Some bigger road projects replace pipes too. [See what's planned near you](https://nola.gov/icc/). See water leaking out of the street? Call the water board: [504-52-WATER](tel:504-529-2837)."],
       ["", "So far", "One block takes about a week. Blocks done: no city count yet. [Fox 8, December 22, 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)"]
     ],
     "questions": "Good questions",
@@ -267,7 +267,7 @@
       ["Locations and reports", "They come from the city's 311 data, once a day. Several reports at one place count as one location. Totals start with reports made in 2023. They're not every pothole."],
       ["Status", "Pending, Inspected, Resolved and the rest are the city's own words, straight from its 311 data. We don't check the street."],
       ["Your privacy", "We leave out names and house numbers. We don't track you. The map comes from OpenFreeMap, which can see your internet address and the area you're viewing. The mayor's video loads from Instagram only if you press play. Then Instagram can see your visit, and may use cookies."],
-      ["Something dangerous?", "Someone in danger: call 911. Road caving in, or water coming up: call 311 now."],
+      ["Something dangerous?", "Someone in danger: call 911. Road caving in: call 311 now. Water leaking out of the street: call the water board at [504-52-WATER](tel:504-529-2837)."],
       ["Who pays for this?", "I do. No ads, no donations, no city money."]
     ],
     "hello": ["Say hello", "See a mistake? Have an idea? Work for the city? Email me. We list every correction.", "hello@whereyatpothole.org"],

@@ -1,9 +1,7 @@
-// Which of the city's street projects each waiting place is on. clean.ts cleans the city's text.
 import { cleanProject, meters, simple, type Piece, type Project, type ProjectRow, type Report, type Streets } from './clean.ts'
 
 export type PlacedProject = Project & { places: string[] }
 
-/** The street pieces a place is on: its block, or every piece that ends at its corner. */
 function piecesAt({ place, kind, lat, lon }: Report, pieces: Piece[]) {
   const [, first, street] = place?.match(/^(First|\d+) block of (.+)$/) ?? []
   if (street) return pieces.filter(({ name, hundred }) => name === simple(street) && hundred === (Number(first) || 0) / 100)

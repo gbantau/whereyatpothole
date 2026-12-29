@@ -258,6 +258,12 @@ test('the About page has the owner, every photo credit, and how to reach us', as
   }
   await expect(page.locator('.card.gold')).toContainText("A new top can't fix a leaky pipe underneath.")
   await expect(page.locator('.card.gold')).toContainText('no city count yet')
+  await expect(page.locator('.card.gold').getByRole('link', { name: "See what's planned near you" })).toHaveAttribute('href', 'https://nola.gov/icc/')
+  // Water leaks go to the water board, which 311 doesn't reach. Only a road caving in goes to 311.
+  await expect(page.locator('details', { hasText: 'Something dangerous?' })).toContainText('Road caving in: call 311 now. Water leaking out of the street: call the water board at 504-52-WATER.')
+  const water = page.locator('a', { hasText: '504-52-WATER' })
+  await expect(water).toHaveCount(2)
+  for (const call of await water.all()) await expect(call).toHaveAttribute('href', 'tel:504-529-2837')
   await expect(page.getByRole('link', { name: 'hello@whereyatpothole.org' })).toHaveAttribute('href', 'mailto:hello@whereyatpothole.org')
   // A link written into our words must never show its brackets.
   await expect(page.locator('main')).not.toContainText('](')

@@ -128,7 +128,7 @@ The owner chose this on December 26, 2026. The map, "Near me", the area pages, S
 
 ### Home
 
-Search first. Then the number of locations waiting, with "Near me" beside it, the color buttons, and the map. The color buttons are the key and the filter: one tap shows only that color, and a second tap brings all back. Each says how many places it has, on the map or not, so they add up to the number waiting. "Not on the map" opens a list of the places it can't show, including reports with no place we can name, each with its status and 311 number. After the map: the score (places resolved in the last 90 days, against the 90 days before), the five longest waits with "See all", and a way into the About page. "See all" says how many of its places are Resolved.
+Search first. Then the number of locations waiting, with "Near me" beside it, the color buttons, and the map. The color buttons are the key and the filter: a tap hides that color, a second tap brings it back, and a hidden color is crossed out. "Near me" works the same way. Search results and a place's page have a plain key. Each says how many places it has, on the map or not, so they add up to the number waiting. "Not on the map" opens a list of the places it can't show, including reports with no place we can name, each with its status and 311 number. After the map: the score (places resolved in the last 90 days, against the 90 days before), the five longest waits with "See all", and a way into the About page. "See all" says how many of its places are Resolved.
 
 ### The dots
 
@@ -143,7 +143,7 @@ Search first. Then the number of locations waiting, with "Near me" beside it, th
 
 Blue and gray places, and places resolved more than a year ago, show in search and on their own pages, not on the home or area maps. Words always say the same thing as the color.
 
-Every map has a key to its colors, always in view with it: on the map on a wide screen, and right above it on a phone. On the home and area pages the key is the color buttons. Blue and gray are in the key only when the map has them.
+Every map has a key to its colors, always in view with it: on the map on a wide screen, and right above it on a phone. On the home, area and "Near me" pages the key is the color buttons. Blue and gray are in the key only when the map has them.
 
 ### District buttons
 
