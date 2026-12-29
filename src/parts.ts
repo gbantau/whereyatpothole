@@ -77,7 +77,6 @@ export function spotList(spots: Spot[], first = 50) {
 
 /** The map loads after the page's words, so a slow or blocked map never holds up the answer. */
 export function mapBox(spots: Spot[], focus?: Spot, close?: Spot[], moved?: (shown: Spot[]) => void, here?: [number, number]) {
-  // Nothing to draw: say so rather than showing a map of somewhere else.
   if (focus ? !focus.point : !spots.some(({ point }) => point)) return el('p', { class: 'map off' }, words.spot.offMap)
   const box = el('div', { class: 'map', role: 'region', 'aria-label': words.map.label })
   import('./map.ts').then(({ showMap }) => showMap(box, spots, focus, close, moved, here)).catch(() => {
@@ -89,7 +88,6 @@ export function mapBox(spots: Spot[], focus?: Spot, close?: Spot[], moved?: (sho
 
 const CHIPS = ['new', 'mid', 'old', 'fix'] as const
 
-/** A map and what its colors mean, for a page without color buttons. Blue and gray are there only if the map has them. */
 export const keyedMap = (...about: Parameters<typeof mapBox>) => [
   el('ul', { class: 'legend key', 'aria-label': words.map.key }, ...([...CHIPS, 'sent', 'other'] as const)
     .filter((kind, i) => i < CHIPS.length || about[0].some((spot) => spot.kind === kind && spot.point))

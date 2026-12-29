@@ -18,7 +18,6 @@ export function el<K extends keyof HTMLElementTagNameMap>(
 
 export const number = (value: number) => value.toLocaleString('en-US')
 
-/** Puts values into a sentence. A number gets its comma here. */
 export const fill = (text: string, values: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (_, key: string) => values[key]!.toLocaleString('en-US'))
 
@@ -35,7 +34,6 @@ export const out = (href: string, text: string, kind = '') =>
 
 export const link = (href: string, text: string, kind = '') => el('a', { href, class: kind }, text)
 
-/** Letters or numbers on street tiles. A label says the same thing for screen readers. */
 export const tiles = (text: string) =>
   el('span', { class: 'tiles', 'aria-hidden': 'true' }, ...[...text].map((letter) => el('span', { class: { ' ': 'gap', ',': 'comma' }[letter] ?? '' }, letter)))
 

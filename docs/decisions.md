@@ -180,3 +180,4 @@ When something is unclear, the builder asks the owner first. If the choice is ea
 | 2026-12-27 | Owner: new words for their story on the About page | Shorter. They approved these exact words |
 | 2026-12-27 | Owner: the video box shows a still frame from the video, not our drawing | They wanted it to look like the video from the start. The frame is saved on our site, so Instagram still loads only after a tap |
 | 2026-12-27 | Owner: "Near me" shows a dot where you are | They asked to see it. It looks like a phone's own dot, with a soft ring, so it is not mistaken for a dark blue "sent" pothole |
+| 2026-12-28 | Owner: the "Near me" dot follows you as you walk. The line under the title now says "We use your location to show what's near. We never save it." | They wanted it to find their way around downtown. "Once" was no longer true, and the map service can tell roughly which streets the map shows |
