@@ -104,10 +104,10 @@
     ],
     "party": ["En 2016 le hicimos una fiesta a uno.", "Canal Street se hundió. Así que el 5 de mayo la gente celebró el «Sinkhole de Mayo» (sinkhole: socavón)."],
     "made": "Cómo nace un bache",
-    "causes": [["sinks", "El suelo se hunde"], ["leaks", "Entra el agua"], ["drives", "Le pasamos por encima"], ["waited", "Espera. Por décadas."]],
+    "causes": [["sinks", "El suelo se hunde"], ["leaks", "Entra el agua"], ["drives", "Le pasamos por encima"], ["waited", "Y ahí se queda. Décadas."]],
     "sources": "Fuentes: [WWNO](https://www.wwno.org/coastal-desk/2016-08-01/sinkholes-a-part-of-daily-life-in-new-orleans), [la agencia de carreteras de Maryland](https://www.roads.maryland.gov/OC/Potholes.pdf)",
     "machines": ["Las máquinas nuevas: raspan la capa de arriba y ponen asfalto nuevo.", "Como una semana por cuadra. La ciudad todavía no publica cuántas cuadras van. [Fox 8, 22 de diciembre de 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)"],
-    "catch": ["El detalle: una capa nueva no arregla un tubo que gotea.", "¿Sale agua de la calle? Llame al [504-52-WATER](tel:504-529-2837). Algunas obras más grandes sí cambian los tubos. [Vea lo que está planeado cerca de usted](https://nola.gov/icc/)"],
+    "catch": ["El detalle: una capa nueva no arregla un tubo que gotea.", "¿Sale agua de la calle? Llame al [504-52-WATER](tel:504-529-2837).", "Algunas obras más grandes sí cambian los tubos. [Vea lo que está planeado cerca de usted](https://nola.gov/icc/)"],
     "questions": "Buenas preguntas",
     "how": [
       ["Lugares y reportes", "Salen de los datos del 311 de la ciudad, una vez al día. Varios reportes en un mismo sitio cuentan como un lugar. Los totales empiezan con los reportes de 2023. No son todos los baches."],

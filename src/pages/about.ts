@@ -1,4 +1,4 @@
-// Who runs the site, how a pothole is made, and how to reach us. The words are in docs/content.md.
+// Who runs the site, how a pothole happens, and how to reach us. The words are in docs/content.md.
 import { PICTURES, el, icon, link, out, words } from '../dom.ts'
 import type { Page } from '../main.ts'
 
@@ -38,8 +38,8 @@ export const about: Page = {
     el('section', { class: 'in' }, el('h2', {}, said.made),
       el('ol', { class: 'causes' }, ...said.causes.map(([drawing, title]) => el('li', { class: 'card' }, icon(drawing!, 84), title!))),
       el('div', { class: 'card gold two' },
-        el('div', { class: 'stack' }, el('div', { class: 'drawings' }, icon('mill', 84), icon('overlay', 84)), ...titled(said.machines)),
-        el('div', { class: 'stack' }, ...titled(said.catch))),
+        el('div', { class: 'stack' }, el('div', { class: 'drawings' }, icon('mill', 84), icon('overlay', 84)), el('h2', {}, said.machines[0]!), text(said.machines[1]!, 'sm')),
+        el('div', { class: 'stack' }, el('h2', {}, said.catch[0]!), ...said.catch.slice(1).map((written) => text(written)))),
       text(said.sources, 'sm')),
     el('section', { class: 'in two' },
       el('div', { class: 'stack list' }, el('h2', {}, said.questions),

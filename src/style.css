@@ -88,7 +88,7 @@ dialog .head { position: sticky; top: 0; padding-block: 16px; background: inheri
 .asks { grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); align-items: start; gap: 6px; }
 .card { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; padding: 16px; border-radius: 14px; background: #fff; }
 .stat { gap: 0; padding: 8px 12px; overflow-wrap: normal; }
-.causes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(4.6em, 100%), 1fr)); gap: 4px; font-size: clamp(0.8rem, 2.6cqw, 1rem); }
+.causes { display: grid; grid-template-columns: repeat(auto-fit, minmax(clamp(22%, (18.4em - 100%) * 999, 40%), 1fr)); gap: 4px; font-size: clamp(0.8rem, 2.6cqw, 1rem); }
 .causes li { justify-items: center; padding: 10px 4px; font-weight: 800; line-height: 1.15; text-align: center; }
 a[href^='tel:'] { white-space: nowrap; }
 .drawings { display: none; }
