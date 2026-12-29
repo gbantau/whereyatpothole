@@ -22,7 +22,7 @@
   },
   "results": { "count": "{query}: {count} địa điểm", "one": "{query}: 1 địa điểm", "hidden": "Không có gì ở màu này", "none": "Không có báo cáo ở đây", "noneFor": "Không có gì cho \"{query}\".", "suggest": "Có phải bạn muốn tìm:" },
   "near": {
-    "title": "Ổ gà gần bạn", "privacy": "Chúng tôi dùng vị trí của bạn một lần, ngay trên điện thoại. Không bao giờ lưu lại.", "finding": "Đang tìm bạn…", "far": "Trong vòng nửa dặm không có báo cáo nào đang chờ hoặc mới gần đây.",
+    "title": "Ổ gà gần bạn", "you": "Bạn đang ở đây", "privacy": "Chúng tôi dùng vị trí của bạn một lần, ngay trên điện thoại. Không bao giờ lưu lại.", "finding": "Đang tìm bạn…", "far": "Trong vòng nửa dặm không có báo cáo nào đang chờ hoặc mới gần đây.",
     "inView": "{count} địa điểm trên bản đồ này, gần bạn nhất xếp trước", "empty": "Ở đây không có báo cáo nào đang chờ hoặc mới gần đây. Thu nhỏ để xem thêm.", "refused": "Không sao. Hãy gõ tên đường.", "why": "Chúng tôi không biết bạn đang ở đâu tại New Orleans, nên hãy cho chúng tôi biết."
   },
   "map": {
