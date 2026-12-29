@@ -5,7 +5,6 @@ const TYPES = /\s(st|street|ave|avenue|blvd|boulevard|rd|road|dr|drive|ct|court|
 const DIRECTIONS = /\b(north|south|east|west)\b/g
 const BLOCK = /^(First|\d+) block of /
 
-/** What people type, and how the city's street file spells it. */
 const ALIASES: [RegExp, string][] = [
   [/ new orleans\b.*/, ''],
   [/\b1st\b/, 'first'], [/\b2nd\b/, 'second'], [/\b3rd\b/, 'third'], [/\b4th\b/, 'fourth'], [/\b5th\b/, 'fifth'],
@@ -15,7 +14,6 @@ const ALIASES: [RegExp, string][] = [
   [/\bw(est)? robert e lee( blvd| boulevard)?\b/, 'zephyr ct'], [/\b(e(ast)? )?robert e lee\b/, 'allen toussaint'], [/\bjeff(erson)? davis\b/, 'norman c francis'], [/\bcaffin\b/, 'fats domino'], [/\bhaynes?\b/, 'lincoln beach'],
 ]
 
-/** Ignores case, punctuation, street type and spelled-out directions. */
 export const normalize = (text: string) =>
   ALIASES.reduce((name, [typed, spelled]) => name.replace(typed, spelled), text.normalize('NFD').toLowerCase().replace(/[.,'\u0300-\u036f]/g, ''))
     .replace(/\bsaint\b/g, 'st')
@@ -46,7 +44,6 @@ export function search(typed: string, spots: Spot[]) {
   return block.length ? block : found
 }
 
-/** How many letters are wrong, missing or added. Two swapped count as one. */
 export function distance(a: string, b: string) {
   const rows = [Array.from({ length: b.length + 1 }, (_, i) => i)]
   for (let i = 1; i <= a.length; i++) {

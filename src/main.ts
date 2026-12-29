@@ -9,9 +9,7 @@ import { about } from './pages/about.ts'
 import { DATA_URL, REPORT_URL, message, searchForm } from './parts.ts'
 
 export type Page = {
-  /** The tab's name before any data arrives. The front page has only the site's. */
   title?: string
-  /** Shown at once, before any data arrives. */
   top?: Node[]
   /** The reports the page needs, if the totals aren't enough. "all" adds the older closed ones, back to 2020. */
   reports?: 'recent' | 'all'

@@ -70,8 +70,8 @@ test('searching an area shows only its own streets, and says when there are none
   await expect(page.getByRole('dialog')).toContainText('4000 block of Napoleon Ave')
   await page.getByRole('button', { name: 'Close' }).click()
   // A color button keeps the search.
-  await page.getByRole('button', { name: 'Resolved' }).click()
-  await expect(page.getByRole('heading', { name: 'Nothing in this color' })).toBeVisible()
+  await page.getByRole('button', { name: 'Waiting up to 30 days' }).click()
+  await expect(page.getByRole('heading', { name: 'Nothing in the colors showing' })).toBeVisible()
   await page.getByRole('button', { name: 'Waiting up to 30 days' }).click()
   await expect(page.locator('a.row strong')).toHaveText(['Louisiana Ave at St Charles Ave'])
   await expect(page.getByRole('link', { name: 'Search the whole city' })).toHaveCount(0)

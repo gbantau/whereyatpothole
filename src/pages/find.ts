@@ -1,13 +1,12 @@
 import { cityPoint, meters } from '../../pipeline/clean.ts'
 import { current, type Spot } from '../data.ts'
 import { el, fill, link, out, tiles, words } from '../dom.ts'
-import { REPORT_URL, areaButtons, board, goSearch, keyedMap, listTitle, message, searchForm, spotList, suggestions } from '../parts.ts'
+import { REPORT_URL, areaButtons, board, colorKey, goSearch, keyedMap, listTitle, mapBox, message, searchForm, showPins, spotList, suggestions } from '../parts.ts'
 import { search } from '../search.ts'
 import type { Page } from '../main.ts'
 import { scoreCard } from './score.ts'
 import { findNumber, missing, view } from './spot.ts'
 
-/** Shown at once, so search works before any data arrives. The rest joins it. */
 const front = el('section', { class: 'in split' }, el('div', { class: 'stack' },
   el('h1', { class: 'name', 'aria-label': words.name }, tiles(words.name.toUpperCase())),
   searchForm(),
@@ -77,19 +76,30 @@ export const near: Page = {
       let first = 10
       list.addEventListener('click', ({ target }) => { if (target instanceof HTMLButtonElement) first = Infinity })
       // The list follows the map and you, and is redrawn only when its order changes, so a tap isn't lost. "See all" stays open.
-      let drawn = ''
-      const map = keyedMap(sorted, undefined, start, (shown) => {
-        count.textContent = shown.length ? fill(words.near.inView, { count: shown.length }) : words.near.empty
-        // Someone tabbing through the rows stays on the same place, wherever it sorts now.
-        const order = shown.sort((a, b) => away(a) - away(b)).map(({ path }) => path).join()
+      let inView = start
+      let drawn: string | undefined
+      const hidden = new Set<string>()
+      const wanted = (spots: Spot[]) => spots.filter(({ kind }) => !hidden.has(kind))
+      const draw = () => {
+        const shown = wanted(inView).sort((a, b) => away(a) - away(b))
+        count.textContent = map.classList.contains('off') ? '' : shown.length ? fill(words.near.inView, { count: shown.length }) : inView.length ? words.results.hidden : words.near.empty
+        const order = shown.map(({ path }) => path).join()
         if (order === drawn) return
         drawn = order
         const at = [...list.querySelectorAll('a')].find((row) => row === document.activeElement)?.pathname
         list.replaceChildren(...spotList(shown, first))
         ;[...list.querySelectorAll('a')].find((row) => row.pathname === at)?.focus()
+      }
+      const map = mapBox(sorted, undefined, start, (shown) => {
+        inView = shown
+        draw()
       }, here)
+      const key = colorKey(hidden, () => {
+        showPins(map, wanted(sorted))
+        draw()
+      }, (kind) => words.kinds[kind])
       section.replaceWith(el('section', { class: 'in split' },
-        el('div', { class: 'stack' }, el('h1', {}, words.near.title), !close.length && el('p', {}, words.near.far), count), list, ...map))
+        el('div', { class: 'stack' }, el('h1', {}, words.near.title), !close.length && el('p', {}, words.near.far), count), key, list, map))
     }
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => show(cityPoint({ latitude: String(coords.latitude), longitude: String(coords.longitude) })), () => show(null), { timeout: 10_000 })
