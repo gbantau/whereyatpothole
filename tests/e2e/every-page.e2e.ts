@@ -97,7 +97,7 @@ test('the top bar sits in the same place on every page that has all of it', asyn
     await page.goto(path)
     await expect(page.locator('footer')).toBeVisible()
     await page.evaluate(() => document.fonts.ready)
-    spots.add(await page.locator('header a').evaluateAll((links) =>
+    spots.add(await page.locator('header a:not(.languages a)').evaluateAll((links) =>
       links.map((a) => [a.textContent, ...[a.getBoundingClientRect()].flatMap(({ x, y, width }) => [x, y, width].map(Math.round))].join(' ')).join(', ')))
   }
   expect([...spots]).toHaveLength(1)

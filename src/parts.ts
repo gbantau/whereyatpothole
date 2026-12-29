@@ -1,4 +1,4 @@
-import { load, niceDate, type Kind, type Report, type Spot } from './data.ts'
+import { dates, load, niceDate, type Kind, type Report, type Spot } from './data.ts'
 import { el, fill, link, number, out, words } from './dom.ts'
 import { suggest } from './search.ts'
 
@@ -41,13 +41,12 @@ export const isAncient = ({ created }: Report) => created < '2020-01-01'
 
 export const spotName = ({ place }: Spot) => place ?? words.spot.unlisted
 
-const monthYear = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 
 export function spotLine({ open, lead, kind, days, point }: Spot, onMap = !!point) {
   const line = !open.length
     ? kind === 'fix' && lead.closed ? fill(words.spot.fixedOn, { date: niceDate(lead.closed) }) : lead.detail
     : isAncient(lead) ? words.spot.since2019
-    : kind === 'old' ? fill(words.spot.waitingSince, { month: monthYear.format(new Date(lead.created)) })
+    : kind === 'old' ? fill(words.spot.waitingSince, { month: dates(lead.created, { month: 'long', year: 'numeric' }) })
     : fill(words.spot.waitingDays, { days: `${number(days)} ${daysWord(days)}` })
   return onMap ? line : `${line} · ${words.spot.offMap}`
 }

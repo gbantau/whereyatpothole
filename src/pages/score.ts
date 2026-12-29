@@ -1,6 +1,6 @@
 // The score, from 311 alone. It counts reports, not potholes filled, so nothing here is measured against the city's goal.
 import { weeklyGoals } from '../../data/city-counts.json'
-import { addDays, age, fullDate, niceDate, type Summary } from '../data.ts'
+import { addDays, age, dates, fullDate, niceDate, type Summary } from '../data.ts'
 import { bar, el, fill, link, number, out, tiles, words } from '../dom.ts'
 import { DATA_URL, dot } from '../parts.ts'
 import type { Page } from '../main.ts'
@@ -21,7 +21,7 @@ export function scoreCard({ city: { fixed, fixedBefore }, asOf }: Summary) {
 }
 
 export const monthOf = (date: string, month: 'short' | 'long' = 'short') =>
-  new Date(date).toLocaleDateString('en-US', { month, timeZone: 'UTC' })
+  dates(date, { month }).replace('Tháng', 'tháng')
 
 function five({ byReport: { city, in90 }, asOf }: Summary) {
   const month = monthOf(asOf)
