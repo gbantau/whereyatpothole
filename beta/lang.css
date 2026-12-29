@@ -16,8 +16,9 @@
   header.top nav { column-gap: 6px; }
   header.top a { font-size: 0.9rem; }
 }
-/* The smallest phones. */
-@media (max-width: 339px) {
+/* The smallest phones. Some browsers draw words wider, so leave room to spare. */
+@media (max-width: 359px) {
   header.top nav { column-gap: 3px; }
+  header.top a { font-size: 0.84rem; }
   .languages button { min-width: 28px; }
 }
