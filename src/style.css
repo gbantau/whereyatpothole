@@ -10,7 +10,7 @@
   font-display: swap;
   src: url('../design/fonts/barlow-semi-condensed-latin-700-normal.woff2') format('woff2');
 }
-:root { --navy: #14213d; --blue: #17408b; --gold: #f5b82e; --orange: #ee5a1c; --purple: #6a3590; --green: #1c7a4b; --page: #f4f5f1; --gray: #d6d7d0; --soft: #4c5870; background: var(--page); }
+:root { --navy: #14213d; --blue: #17408b; --gold: #f5b82e; --orange: #ee5a1c; --purple: #6a3590; --green: #1c7a4b; --page: #f4f5f1; --gray: #d6d7d0; --soft: #4c5870; background: var(--page); scroll-padding-top: clamp(4rem, (22.4rem - 100vw) * 100, 6.5rem); }
 * { box-sizing: border-box; min-width: 0; }
 body { container-type: inline-size; margin: 0; color: var(--navy); font: 1rem/1.4 Outfit, 'Helvetica Neue', Arial, sans-serif; overflow-wrap: anywhere; }
 h1, h2, h3, p, ul, ol, figure { margin: 0; }
@@ -35,14 +35,14 @@ section.one > * { max-width: 560px; }
 
 .top { position: sticky; top: 0; z-index: 20; background: var(--gray); }
 .top .in, main:has(.split, .panels) + footer, .panels + .in { max-width: none; }
-.top .in { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-block: 4px; }
+.top .in { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px clamp(6px, 100vw - 365px, 18px); }
 .logo .tiles { display: none; --tile: 19px; }
 .name .tiles { --tile: min(4.75vw, 1.3125rem); }
-.top .logo { gap: 8px; min-width: 34px; font-size: 1.2rem; font-weight: 800; }
-.top nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(8px, 2vw, 26px); }
+.top .logo { gap: 8px; min-width: 26px; font-size: 1.2rem; font-weight: 800; }
+.top nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(6px, min(2vw, 100vw - 354px), 26px); }
 .top a { display: inline-flex; align-items: center; min-height: 44px; color: var(--navy); font-size: 0.97rem; font-weight: 500; text-decoration: none; }
 .top nav a[aria-current] { text-decoration: underline 3px var(--orange); text-underline-offset: 7px; }
-.top nav .btn { padding: 0 8px; color: #fff; font-size: 0.94rem; font-weight: 700; }
+.top nav .btn { padding: 0 clamp(4px, 100vw - 368px, 8px); color: #fff; font-size: 0.94rem; font-weight: 700; }
 .top .btn [aria-hidden] { display: none; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 4px 16px; border: 0; border-radius: 10px; background: var(--gold); color: var(--navy); font-weight: 700; text-decoration: none; }
@@ -95,7 +95,6 @@ dialog .head { position: sticky; top: 0; padding-block: 16px; background: inheri
 .gold, .dot.new, i.new { background: var(--gold); }
 .sm a, .navy .sm, .gold .sm, .navy a:not(.btn), .gold a:not(.btn) { color: inherit; }
 
-/* Where a report is: made, now, next. */
 .track ol { display: flex; flex-wrap: wrap; row-gap: 12px; }
 .track li { position: relative; display: grid; flex: 1 1 5.2em; align-content: start; padding-right: 8px; font-size: 0.875rem; line-height: 1.25; }
 .track li:last-child { flex-grow: 1.7; padding-right: 0; }
@@ -124,9 +123,10 @@ i.pending, i.inspected, i.other { background: var(--soft); }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.9rem; }
 .legend li { display: flex; align-items: center; gap: 6px; }
 .chips, .areas { display: flex; flex-wrap: wrap; gap: 4px; --pad: 2px; }
-.plot { --high: 6.8em; --least: 25%; display: grid; grid-template-columns: repeat(auto-fit, minmax(max(4.6em, var(--least)), 1fr)); gap: 10px 0; font-size: 0.875rem; line-height: 1.2; text-align: center; overflow-wrap: normal; }
+.plot { --high: 6.8em; --least: 25%; display: grid; grid-template-columns: repeat(auto-fit, minmax(max(4.6em, var(--least), var(--bar, 0px) * 2.1), 1fr)); gap: 10px 0; font-size: 0.875rem; line-height: 1.2; text-align: center; overflow-wrap: normal; }
 .cols { display: flex; justify-content: center; gap: 1px; height: calc(var(--high) + 1.4em); padding-top: 1.4em; border-bottom: 2px solid var(--navy); line-height: 1; }
-.cols div { display: flex; flex-direction: column; justify-content: flex-end; flex: none; width: clamp(1.85em, 38%, 3.3em); }
+.cols div { display: flex; flex-direction: column; justify-content: flex-end; flex: none; width: clamp(var(--bar, 1.85em), 38%, 3.3em); }
+.long { font-size: min(0.875rem, 3.6cqw); --bar: 2.6em; }
 .cols i { position: relative; display: grid; place-items: center; color: #fff; font-style: normal; }
 .cols i:first-child { border-radius: 4px 4px 0 0; }
 .cols i + i { border-top: 2px solid #fff; }

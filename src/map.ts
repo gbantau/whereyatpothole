@@ -72,8 +72,8 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, clo
   map.keyboard.disableRotation()
   map.addControl(new NavigationControl({ showCompass: false }))
   // Going back to a page shows its map as it was left. Not on "Near me", because that would save where someone is.
-  const tell = () => moved
-    ? moved(pinned.filter(({ point }) => map.getBounds().contains(point!)))
+  const tell = (event?: object) => moved
+    ? (event && 'popup' in event) || moved(pinned.filter(({ point }) => map.getBounds().contains(point!)))
     : history.replaceState({ center: map.getCenter().toArray(), zoom: map.getZoom() }, '')
   map.on('moveend', tell)
   tell()
@@ -131,6 +131,12 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, clo
     const spot = pinned.filter(({ key }) => keys.includes(key)).sort((a, b) => away(a) - away(b))[0]
     if (!spot) return
     const text = el('div', {}, el('a', { href: spot.path }, spotName(spot)), el('p', {}, spotLine(spot)))
-    new Popup({ offset: 12, padding: { ...room(), left: 0, right: 0 } }).setLngLat(spot.point!).setDOMContent(text).addTo(map)
+    const popup = new Popup({ offset: 12, anchor: 'bottom', focusAfterOpen: false }).setLngLat(spot.point!).setDOMContent(text).addTo(map)
+    // Focused without scrolling, because it may be off the screen until the map slides.
+    text.querySelector('a')!.focus({ preventScroll: true })
+    const on = popup.getElement().getBoundingClientRect(), frame = box.getBoundingClientRect(), { top, right, bottom } = room()
+    const roof = Math.max(frame.top, document.querySelector('.top')!.getBoundingClientRect().bottom) + top
+    const slide = (before: number, after: number) => Math.min(before, Math.max(0, after))
+    map.panBy([slide(on.left - frame.left - 8, on.right - frame.right + right), slide(on.top - roof, on.bottom - frame.bottom + bottom)], {}, { popup: true })
   })
 }

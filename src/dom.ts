@@ -29,9 +29,8 @@ export const setTitle = (title?: string) => {
 export const icon = (name: string, size: number) =>
   el('img', { src: PICTURES[`../design/icons/${name}.svg`]!, alt: '', width: String(size) })
 
-/** A link to another site. It opens a new tab, and says so. */
 export const out = (href: string, text: string, kind = '') =>
-  el('a', { href, target: '_blank', rel: 'noopener', class: kind }, text, ' ',
+  el('a', { href, target: '_blank', rel: 'noopener', class: kind }, text, '\u00a0',
     el('span', { 'aria-hidden': 'true' }, '↗'), el('span', { class: 'hid' }, words.newTab))
 
 export const link = (href: string, text: string, kind = '') => el('a', { href, class: kind }, text)

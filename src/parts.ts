@@ -43,7 +43,6 @@ export const spotName = ({ place }: Spot) => place ?? words.spot.unlisted
 
 const monthYear = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 
-/** One line under a spot's name: how long it has waited, or how it was closed. */
 export function spotLine({ open, lead, kind, days, point }: Spot, onMap = !!point) {
   const line = !open.length
     ? kind === 'fix' && lead.closed ? fill(words.spot.fixedOn, { date: niceDate(lead.closed) }) : lead.detail

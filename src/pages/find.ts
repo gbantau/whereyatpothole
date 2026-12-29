@@ -1,4 +1,3 @@
-// The front page, search results and "Near me".
 import { cityPoint, meters } from '../../pipeline/clean.ts'
 import { current, type Spot } from '../data.ts'
 import { el, fill, link, out, tiles, words } from '../dom.ts'

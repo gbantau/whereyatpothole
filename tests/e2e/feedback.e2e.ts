@@ -79,3 +79,13 @@ test('beside the panel, the button covers no district button, color button or zo
     }
   }
 })
+
+test('the button steps aside while a pop-up is open on the map', async ({ page }) => {
+  await page.goto(SPOT)
+  await expect(page.locator('.map[data-pins]')).toBeVisible({ timeout: 20_000 })
+  await page.locator('.map canvas').click()
+  await expect(page.locator('.maplibregl-popup')).toBeVisible()
+  await expect(page.locator('.feedback')).toBeHidden()
+  await page.locator('.maplibregl-popup-close-button').click()
+  await expect(page.locator('.feedback')).toBeVisible()
+})
