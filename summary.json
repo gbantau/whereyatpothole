@@ -1,123 +1,123 @@
 {
  "schema": 1,
- "asOf": "2026-12-26",
- "checkedAt": "2026-12-28",
+ "asOf": "2026-12-28",
+ "checkedAt": "2026-12-29",
  "city": {
-  "waiting": 1764,
+  "waiting": 1768,
   "atGoal": 1862,
-  "typicalWait": 569,
-  "fixed": 413,
-  "fixedBefore": 311,
-  "made": 426,
-  "madeBefore": 446
+  "typicalWait": 571,
+  "fixed": 415,
+  "fixedBefore": 309,
+  "made": 424,
+  "madeBefore": 449
  },
  "areas": {
   "A": {
-   "waiting": 510,
+   "waiting": 513,
    "atGoal": 523,
-   "typicalWait": 736,
+   "typicalWait": 717,
    "fixed": 109,
    "fixedBefore": 90,
-   "made": 124,
-   "madeBefore": 126
+   "made": 126,
+   "madeBefore": 124
   },
   "B": {
-   "waiting": 321,
+   "waiting": 322,
    "atGoal": 306,
-   "typicalWait": 393,
+   "typicalWait": 405,
    "fixed": 77,
-   "fixedBefore": 69,
+   "fixedBefore": 68,
    "made": 90,
-   "madeBefore": 89
+   "madeBefore": 91
   },
   "C": {
-   "waiting": 374,
+   "waiting": 376,
    "atGoal": 397,
-   "typicalWait": 534,
-   "fixed": 64,
+   "typicalWait": 531,
+   "fixed": 65,
    "fixedBefore": 54,
-   "made": 74,
-   "madeBefore": 100
+   "made": 76,
+   "madeBefore": 98
   },
   "D": {
-   "waiting": 378,
+   "waiting": 377,
    "atGoal": 387,
-   "typicalWait": 584,
+   "typicalWait": 586,
    "fixed": 81,
-   "fixedBefore": 52,
-   "made": 95,
-   "madeBefore": 88
+   "fixedBefore": 51,
+   "made": 92,
+   "madeBefore": 91
   },
   "E": {
-   "waiting": 179,
+   "waiting": 178,
    "atGoal": 248,
-   "typicalWait": 537,
-   "fixed": 82,
+   "typicalWait": 546,
+   "fixed": 83,
    "fixedBefore": 46,
-   "made": 42,
-   "madeBefore": 43
+   "made": 39,
+   "madeBefore": 45
   }
  },
  "usualWait": {
   "A": 581,
   "B": 288,
-  "C": null,
+  "C": 682,
   "D": 545,
-  "E": 525
+  "E": 523
  },
  "sinceGoal": {
   "from": "2026-03-30",
-  "fixed": 878
+  "fixed": 880
  },
  "byReport": {
   "city": {
-   "open": 2249,
+   "open": 2257,
    "ages": {
-    "new": 159,
-    "mid": 921,
-    "old": 1169
+    "new": 152,
+    "mid": 937,
+    "old": 1168
    },
    "typicalWait": 407,
-   "made": 159,
-   "fixed": 107,
-   "closed": 184
+   "made": 173,
+   "fixed": 111,
+   "closed": 191
   },
   "areas": {
    "A": {
-    "open": 668,
+    "open": 673,
     "ages": {
-     "new": 49,
-     "mid": 250,
+     "new": 44,
+     "mid": 260,
      "old": 369
     },
-    "typicalWait": 446,
-    "made": 44,
+    "typicalWait": 445,
+    "made": 49,
     "fixed": 26,
     "closed": 40
    },
    "B": {
-    "open": 400,
+    "open": 403,
     "ages": {
-     "new": 31,
-     "mid": 192,
-     "old": 177
+     "new": 29,
+     "mid": 196,
+     "old": 178
     },
-    "typicalWait": 309,
-    "made": 34,
+    "typicalWait": 308,
+    "made": 36,
     "fixed": 17,
     "closed": 30
    },
    "C": {
-    "open": 499,
+    "open": 502,
     "ages": {
-     "new": 24,
-     "mid": 225,
-     "old": 250
+     "new": 27,
+     "mid": 227,
+     "old": 248
     },
-    "typicalWait": 368,
-    "made": 24,
-    "fixed": 24,
-    "closed": 46
+    "typicalWait": 356,
+    "made": 29,
+    "fixed": 25,
+    "closed": 48
    },
    "D": {
     "open": 466,
@@ -126,40 +126,40 @@
      "mid": 177,
      "old": 251
     },
-    "typicalWait": 471,
-    "made": 39,
-    "fixed": 26,
-    "closed": 45
+    "typicalWait": 473,
+    "made": 41,
+    "fixed": 27,
+    "closed": 47
    },
    "E": {
-    "open": 214,
+    "open": 211,
     "ages": {
-     "new": 16,
+     "new": 13,
      "mid": 77,
      "old": 121
     },
-    "typicalWait": 463,
+    "typicalWait": 473,
     "made": 17,
-    "fixed": 14,
-    "closed": 23
+    "fixed": 16,
+    "closed": 26
    }
   },
   "atGoal": 2207,
   "stages": {
    "pending": 1227,
-   "inspected": 940,
-   "other": 82
+   "inspected": 947,
+   "other": 83
   },
   "in90": {
-   "due": 499,
-   "fixed": 96
+   "due": 502,
+   "fixed": 94
   },
-  "oldFixes": 373,
+  "oldFixes": 374,
   "closings": {
-   "Resolved": 1585,
+   "Resolved": 1587,
    "Referred to External Agency": 852,
-   "Duplicate Request": 1075,
-   "other": 69
+   "Duplicate Request": 1078,
+   "other": 70
   },
   "quarters": [
    {
@@ -195,20 +195,20 @@
    {
     "start": "2026-04-01",
     "made": 518,
-    "fixed": 195,
-    "other": 137
+    "fixed": 194,
+    "other": 138
    },
    {
     "start": "2026-07-01",
     "made": 582,
-    "fixed": 369,
+    "fixed": 368,
     "other": 244
    },
    {
     "start": "2026-10-01",
-    "made": 529,
-    "fixed": 444,
-    "other": 219
+    "made": 543,
+    "fixed": 448,
+    "other": 222
    }
   ],
   "backlog": [
@@ -390,60 +390,60 @@
    },
    {
     "date": "2026-08-31",
-    "open": 3423
+    "open": 3424
    },
    {
     "date": "2026-09-30",
-    "open": 3340
+    "open": 3341
    },
    {
     "date": "2026-10-31",
-    "open": 3106
+    "open": 3107
    },
    {
     "date": "2026-11-30",
-    "open": 3070
+    "open": 3071
    },
    {
-    "date": "2026-12-26",
-    "open": 3010
+    "date": "2026-12-28",
+    "open": 3018
    }
   ],
   "pace": {
    "recent": {
     "made": 43,
-    "closed": 69,
-    "zero": "2029-03-19"
+    "closed": 70,
+    "zero": "2029-02-27"
    },
    "sinceGoal": {
     "made": 43,
     "closed": 52,
-    "zero": "2033-05-02"
+    "zero": "2033-07-21"
    }
   },
   "older": 761,
   "olderFixed": 366
  },
  "check": {
-  "total": 17214,
+  "total": 17228,
   "status": {
-   "open": 3010,
-   "city_fixed": 6298,
+   "open": 3018,
+   "city_fixed": 6300,
    "sent_elsewhere": 1408,
-   "closed_other": 827,
-   "duplicate": 5671
+   "closed_other": 828,
+   "duplicate": 5674
   },
   "district": {
-   "B": 4835,
+   "B": 4837,
    "E": 1474,
-   "A": 5177,
-   "D": 2824,
-   "C": 2789,
+   "A": 5182,
+   "D": 2826,
+   "C": 2794,
    "none": 115
   },
   "has": {
-   "mapPoint": 17093,
-   "closingDate": 14184
+   "mapPoint": 17107,
+   "closingDate": 14190
   },
   "notListed": 100
  }

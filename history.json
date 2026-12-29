@@ -1,4 +1,4 @@
-{"schema":1,"asOf":"2026-12-26","checkedAt":"2026-12-28","reports":[
+{"schema":1,"asOf":"2026-12-28","checkedAt":"2026-12-29","reports":[
 {"id":"101000009643","district":"B","place":"2200 block of Dufossat St","kind":"block","lat":29.93451,"lon":-90.1103,"status":"city_fixed","detail":"Resolved","created":"2019-01-02","closed":"2021-12-07"},
 {"id":"101000009710","district":"B","place":"1600 block of Constance St","kind":"block","lat":29.93178,"lon":-90.07201,"status":"city_fixed","detail":"Resolved","created":"2019-01-02","closed":"2022-08-11"},
 {"id":"2019-436046","district":"B","place":"2500 block of S d'Orgenois St","kind":"block","lat":29.95067,"lon":-90.0977,"status":"city_fixed","detail":"Resolved","created":"2019-01-02","closed":"2023-02-28"},
