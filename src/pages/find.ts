@@ -79,10 +79,10 @@ export const near: Page = {
       // The list follows the map: move it or zoom out, and the list shows what is in view. After "See all", it stays open.
       const map = keyedMap(sorted, undefined, start, (shown) => {
         count.textContent = shown.length ? fill(words.near.inView, { count: shown.length }) : words.near.empty
-        // The closest rows come back in the same order, so someone tabbing through them keeps their place.
-        const at = [...list.querySelectorAll('a')].findIndex((row) => row === document.activeElement)
-        list.replaceChildren(...spotList(shown, first))
-        list.querySelectorAll('a')[at]?.focus()
+        // Someone tabbing through the rows stays on the same place, wherever it sorts now.
+        const at = [...list.querySelectorAll('a')].find((row) => row === document.activeElement)?.pathname
+        list.replaceChildren(...spotList(shown.sort((a, b) => away(a) - away(b)), first))
+        ;[...list.querySelectorAll('a')].find((row) => row.pathname === at)?.focus()
       }, here)
       section.replaceWith(el('section', { class: 'in split' },
         el('div', { class: 'stack' }, el('h1', {}, words.near.title), !close.length && el('p', {}, words.near.far), count), list, ...map))
