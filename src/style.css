@@ -98,6 +98,7 @@ a[href^='tel:'] { white-space: nowrap; }
 .purple, .dot.old, i.old { background: var(--purple); color: #fff; }
 .gold, .dot.new, i.new { background: var(--gold); }
 .sm a, .navy .sm, .gold .sm, .navy a:not(.btn), .gold a:not(.btn) { color: inherit; }
+.gold a { display: inline-block; }
 
 .track ol { display: flex; flex-wrap: wrap; row-gap: 12px; }
 .track li { position: relative; display: grid; flex: 1 1 5.2em; align-content: start; padding-right: 8px; font-size: 0.875rem; line-height: 1.25; }
