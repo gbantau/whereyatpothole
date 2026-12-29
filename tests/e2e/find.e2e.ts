@@ -83,6 +83,9 @@ test('"Near me": the dot follows you, and the map slides only if you would walk 
   // A short walk moves the dot and leaves the map where it was.
   await context.setGeolocation({ latitude: 29.9286, longitude: -90.0990 })
   await expect.poll(async () => (await spot()).x).toBeGreaterThan(start.x + 5)
+  // The list re-sorts as you go, even while the map stays put.
+  await context.setGeolocation({ latitude: 29.9254, longitude: -90.0942 })
+  await expect(page.locator('a.row').first()).toContainText('Louisiana Ave at St Charles Ave')
   // A long one slides the map along, and the list is closest to where you are now.
   await context.setGeolocation({ latitude: 29.9361, longitude: -90.1119 })
   await expect(page.locator('a.row').first()).toContainText('2600 block of Nashville Ave')

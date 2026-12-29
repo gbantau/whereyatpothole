@@ -82,6 +82,7 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, clo
       const seen = map.getBounds().contains(here)
       here.splice(0, 2, coords.longitude, coords.latitude)
       you.setLngLat(here)
+      tell()
       if (seen && !map.getBounds().contains(here)) map.panTo(here)
     }, null, { enableHighAccuracy: true })
   }

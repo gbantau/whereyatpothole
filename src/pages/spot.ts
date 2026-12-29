@@ -89,7 +89,6 @@ const line = (text: string, answer: Node | string) => el('li', {}, el('span', {}
 const statuses = (text: string, reports: Report[]) => reports.length > 0 && fill(text, { list: list(...[...new Set(reports.map(({ detail }) => detail))]
   .map((detail) => `${number(reports.filter((report) => report.detail === detail).length)} ${detail === 'Closed' ? words.spot.noReason : detail}`)) })
 
-/** Every status here, without a tap. It opens to each report, newest first. */
 const allReports = ({ reports, open, lead }: Spot) =>
   fold(el('span', {}, fill(words.spot.all, { count: reports.length }), el('br'), el('span', { class: 'sm' },
     statuses(words.spot.openNow, open), statuses(words.spot.closedAs, reports.filter(({ status }) => status !== 'open')))),

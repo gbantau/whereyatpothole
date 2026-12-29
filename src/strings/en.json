@@ -76,7 +76,7 @@
   "near": {
     "title": "Potholes near you",
     "you": "You are here",
-    "privacy": "We use your location only on your phone. We never save it.",
+    "privacy": "We use your location to show what's near. We never save it.",
     "finding": "Finding you…",
     "far": "Nothing waiting or recent within half a mile.",
     "inView": "{count} on this map, closest to you first",
