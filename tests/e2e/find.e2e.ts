@@ -64,6 +64,12 @@ test('"Near me" shows the closest spots and their map', async ({ page, context }
   await page.getByRole('link', { name: 'Near me' }).click()
   await expect(page.locator('a.row').first()).toContainText('Napoleon Ave at S Saratoga St')
   await expect(page.getByText('on this map, closest to you first')).toBeVisible({ timeout: 20_000 })
+  // A dot marks where you are, and a tap goes through it to a pothole underneath.
+  const you = page.getByRole('img', { name: 'You are here' })
+  await expect(you).toBeInViewport()
+  await expect(you).toHaveCSS('pointer-events', 'none')
+  // Small enough that a pothole right under your feet still shows its color around it.
+  await expect(you).toHaveCSS('width', '16px')
 })
 
 test('"Near me": zooming out adds places to the map and its list, closest first', async ({ page, context }) => {
@@ -441,6 +447,13 @@ test('"Near me" says when nothing is close', async ({ page, context }) => {
   await context.setGeolocation({ latitude: 30.15, longitude: -89.75 })
   await page.goto('/near')
   await expect(page.getByText('Nothing waiting or recent within half a mile.')).toBeVisible()
+  // The map stretches to hold both the closest potholes and you.
+  await expect(page.getByRole('img', { name: 'You are here' })).toBeVisible({ timeout: 20_000 })
+  const [dot, map] = await Promise.all([page.locator('.you').boundingBox(), page.locator('.map').boundingBox()])
+  expect(dot!.x).toBeGreaterThanOrEqual(map!.x)
+  expect(dot!.x + dot!.width).toBeLessThanOrEqual(map!.x + map!.width)
+  expect(dot!.y).toBeGreaterThanOrEqual(map!.y)
+  expect(dot!.y + dot!.height).toBeLessThanOrEqual(map!.y + map!.height)
 })
 
 test('P12: on the front page, search works before any data arrives', async ({ page }) => {

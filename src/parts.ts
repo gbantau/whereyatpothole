@@ -1,4 +1,3 @@
-// Pieces shared by the pages.
 import { load, niceDate, type Kind, type Report, type Spot } from './data.ts'
 import { el, fill, link, number, out, words } from './dom.ts'
 import { suggest } from './search.ts'
@@ -77,11 +76,11 @@ export function spotList(spots: Spot[], first = 50) {
 }
 
 /** The map loads after the page's words, so a slow or blocked map never holds up the answer. */
-export function mapBox(spots: Spot[], focus?: Spot, close?: Spot[], moved?: (shown: Spot[]) => void) {
+export function mapBox(spots: Spot[], focus?: Spot, close?: Spot[], moved?: (shown: Spot[]) => void, here?: [number, number]) {
   // Nothing to draw: say so rather than showing a map of somewhere else.
   if (focus ? !focus.point : !spots.some(({ point }) => point)) return el('p', { class: 'map off' }, words.spot.offMap)
   const box = el('div', { class: 'map', role: 'region', 'aria-label': words.map.label })
-  import('./map.ts').then(({ showMap }) => showMap(box, spots, focus, close, moved)).catch(() => {
+  import('./map.ts').then(({ showMap }) => showMap(box, spots, focus, close, moved, here)).catch(() => {
     box.classList.add('off')
     box.replaceChildren(el('p', {}, words.map.failed))
   })
@@ -103,7 +102,6 @@ export const areaButtons = (here?: string) =>
     el('a', { href: `/area/${letter.toLowerCase()}`, ...(letter === here && { 'aria-current': 'page' }) },
       el('small', {}, fill(words.areas.district, { letter })), ' ', name.split(', ').slice(0, 2).join(', '))))
 
-/** How many places the map can't show, and a pop-up that lists them. */
 function offMap(spots: Spot[]) {
   if (!spots.length) return el('div')
   const title = fill(words.map.off, { count: spots.length })
@@ -116,7 +114,6 @@ function offMap(spots: Spot[]) {
   return el('div', {}, open, box)
 }
 
-/** What a list that opens with the longest wait is called, whatever color is picked. */
 export const listTitle = ([first]: Spot[]) =>
   !first ? words.results.hidden : first.kind === 'fix' ? words.kinds.fix : words.areas.longest
 

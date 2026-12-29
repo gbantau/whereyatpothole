@@ -83,7 +83,7 @@ export const near: Page = {
         const at = [...list.querySelectorAll('a')].findIndex((row) => row === document.activeElement)
         list.replaceChildren(...spotList(shown, first))
         list.querySelectorAll('a')[at]?.focus()
-      })
+      }, here)
       section.replaceWith(el('section', { class: 'in split' },
         el('div', { class: 'stack' }, el('h1', {}, words.near.title), !close.length && el('p', {}, words.near.far), count), list, ...map))
     }
