@@ -1,0 +1,24 @@
+.languages { position: relative; flex: none; }
+.languages button { display: flex; align-items: center; justify-content: center; min-width: 32px; min-height: 44px; font-size: 0.875rem; font-weight: 800; white-space: nowrap; cursor: pointer; border: 0; padding: 0; background: none; color: inherit; font-family: inherit; }
+.languages ul[hidden] { display: none; }
+.languages ul { list-style: none; margin: 0; position: absolute; top: 48px; right: 0; z-index: 30; width: 170px; padding: 6px; border-radius: 12px; background: #fff; box-shadow: 0 6px 24px #14213d55; }
+.languages ul a { display: flex; width: 100%; padding: 0 10px; }
+.languages ul a[aria-current] { font-weight: 800; text-decoration: none; }
+.languages ul a[aria-current]::after { content: '✓' / ''; margin-left: auto; }
+.top .narrow { display: none; }
+@media (max-width: 599px) {
+  .top .wider { display: none; }
+  .top .narrow { display: inline; }
+}
+/* The button needs room where the logo tiles first appear. */
+@media (min-width: 600px) and (max-width: 899px) {
+  header.top .in { padding-inline: 10px; }
+  header.top nav { column-gap: 6px; }
+  header.top a { font-size: 0.9rem; }
+}
+/* The smallest phones. Some browsers draw words wider, so leave room to spare. */
+@media (max-width: 359px) {
+  header.top nav { column-gap: 3px; }
+  header.top a { font-size: 0.84rem; }
+  .languages button { min-width: 28px; }
+}

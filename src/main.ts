@@ -22,7 +22,7 @@ export const notFound: Page = {
   body: () => [],
 }
 
-const [, first = '', second = ''] = location.pathname.split('/')
+const [, first = '', second = ''] = (import.meta.env.VITE_BETA ? location.pathname.replace(/^\/(en|es|vi)(?=\/|$)/, '') : location.pathname).split('/')
 
 const pages: Record<string, Page | undefined> = {
   '': home, near, scoreboard, about,
@@ -46,7 +46,6 @@ const dated = el('span')
 document.body.append(header, main, el('footer', { class: 'in sm' }, dated, words.footer.independent))
 // Only the part after # changes when searching from the results page.
 addEventListener('hashchange', () => location.reload())
-if (import.meta.env.VITE_BETA) void import('../beta/box.ts') // left out of the public site's build
 
 try {
   const [summary, older, data] = await Promise.all([

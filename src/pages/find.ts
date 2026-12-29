@@ -82,7 +82,7 @@ export const near: Page = {
       const wanted = (spots: Spot[]) => spots.filter(({ kind }) => !hidden.has(kind))
       const draw = () => {
         const shown = wanted(inView).sort((a, b) => away(a) - away(b))
-        count.textContent = shown.length ? fill(words.near.inView, { count: shown.length }) : inView.length ? words.results.hidden : words.near.empty
+        count.textContent = map.classList.contains('off') ? '' : shown.length ? fill(words.near.inView, { count: shown.length }) : inView.length ? words.results.hidden : words.near.empty
         const order = shown.map(({ path }) => path).join()
         if (order === drawn) return
         drawn = order

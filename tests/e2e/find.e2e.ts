@@ -806,6 +806,17 @@ test('tapping a dot near the top of the screen moves only the map, and "Near me"
   expect(await page.evaluate(() => scrollY)).toBe(scrolled)
 })
 
+test('"Near me" with the map blocked: a tap on a color filters the list and never speaks of a map', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 29.9286, longitude: -90.0995 })
+  await context.route(TILES, (route) => route.abort())
+  await page.goto('/near')
+  await expect(page.getByText("The map didn't load.")).toBeVisible({ timeout: 20_000 })
+  await page.getByRole('button', { name: 'Waiting up to 30 days' }).click()
+  await expect(page.locator('a.row .dot.new')).toHaveCount(0)
+  await expect(page.getByText('on this map')).toHaveCount(0)
+})
+
 test('"Near me": a tap on a color hides it from the map and the list, also after the map moves', async ({ page, context }) => {
   await context.grantPermissions(['geolocation'])
   await context.setGeolocation({ latitude: 29.9286, longitude: -90.0995 })

@@ -179,6 +179,7 @@ When something is unclear, the builder asks the owner first. If the choice is ea
 | 2026-12-27 | A tapped dot's pop-up opens above it, and the map slides if needed so all of it shows | Near an edge, the color key or the district buttons it was cut off or hidden |
 | 2026-12-27 | Owner: new words for their story on the About page | Shorter. They approved these exact words |
 | 2026-12-27 | Owner: the video box shows a still frame from the video, not our drawing | They wanted it to look like the video from the start. The frame is saved on our site, so Instagram still loads only after a tap |
+| 2026-12-27 | Owner: Spanish and Vietnamese go on the beta once one agent has reviewed each. A small "EN" button in the top bar opens the three names, and phones show shorter top-bar words | They picked this over footer links. Whether the languages are in the first public release is not decided |
 | 2026-12-27 | Owner: "Near me" shows a dot where you are | They asked to see it. It looks like a phone's own dot, with a soft ring, so it is not mistaken for a dark blue "sent" pothole |
 | 2026-12-28 | Owner: a tap on a color hides it, a second tap brings it back, on the front page, area pages and "Near me". It used to show only that color | A tester asked to hide resolved ones, and one rule everywhere beats two |
 | 2026-12-28 | Owner: "The catch" points to the city's street work map and the water board's number, and "Something dangerous?" sends water leaks to the water board, not 311 | 311's site says the water board isn't connected to NOLA 311 |

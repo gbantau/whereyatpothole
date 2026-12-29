@@ -150,6 +150,8 @@ Warn, but still publish, if `asOf` has not moved for 5 days.
 
 The beta alone has a Feedback button, in `beta/`. `box.ts` is the box, and is built in only when `VITE_BETA` holds the commit being published. `worker.ts` files each note as a private issue. How it is kept safe is in [security.md](security.md#testers-feedback).
 
+The beta alone also has Spanish and Vietnamese. It is built with `beta/vite.config.ts`, which starts at `beta/lang.ts` instead of `src/main.ts`. `choose.ts` picks the language from the address (`/es/`, `/vi/`, `/en/`), or else the one the device remembers, and lays its words over the English ones. The public build uses neither.
+
 ## Security
 
 See [security.md](security.md) for risks, setup, monitoring and what to do if something goes wrong.

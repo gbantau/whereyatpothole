@@ -1,5 +1,5 @@
 // One place and its story. Looking up a 311 number opens the same page, with one line on what happened to that report.
-import { addDays, age, ageKind, closedKind, current, fullDate, isCounted, lastDay, niceDate, type City, type Report, type Spot, type Summary } from '../data.ts'
+import { addDays, age, ageKind, closedKind, current, fullDate, isCounted, dates, lastDay, niceDate, type City, type Report, type Spot, type Summary } from '../data.ts'
 import { el, fill, link, number, out, setTitle, tiles, words } from '../dom.ts'
 import { REPORT_URL, cityPage, daysWord, dot, isAncient, keyedMap, message, searchForm, spotName } from '../parts.ts'
 import type { Page } from '../main.ts'
@@ -17,7 +17,7 @@ export function findNumber(query: string, reports: Report[]) {
 }
 
 // With a space that never breaks, so the year stays with its month.
-const month = (date: string) => new Date(date).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).replace(' ', '\u00a0')
+const month = (date: string) => dates(date, { month: 'short', year: 'numeric' }).replace(' ', '\u00a0')
 const madeOn = (report: Report) => (isAncient(report) ? words.spot.earlier : month(report.created))
 const shortId = ({ id }: Report) => `#${id.split('-').at(-1)}`
 
@@ -25,7 +25,7 @@ const list = (...parts: (string | false | null | 0)[]) => parts.filter(Boolean).
 
 /** When the city closed it. Some only say "Closed", so the page says there is no reason to show. */
 const closing = ({ detail, closed }: Report) =>
-  detail === 'Closed' ? list(closed && month(closed), words.spot.noReason) : fill(words.spot.closed, { month: closed ? month(closed) : '' }).trim()
+  detail === 'Closed' ? list(closed && month(closed), words.spot.noReason) : closed ? fill(words.spot.closed, { month: month(closed) }) : words.spot.undated
 
 function projectHere({ place }: Spot, { projects = [], checkedAt }: City) {
   const here = projects.filter(({ places }) => places.includes(place!)).sort((a, b) => lastDay(a.end).localeCompare(lastDay(b.end)))

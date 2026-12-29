@@ -51,10 +51,13 @@ test('any other address is not found, and a refusal from GitHub is reported as a
   expect((await send()).status).toBe(502)
 })
 
-test.each([['', false], ['abc', true]])('the build has the box only when it is for the beta: "%s"', async (beta, there) => {
-  vi.stubEnv('VITE_BETA', beta)
-  const { output } = await build({ logLevel: 'silent', build: { write: false } }) as { output: { fileName: string; code?: string; source?: unknown }[] }
+test.each([['vite.config.ts', false], ['beta/vite.config.ts', true]])('only the beta build has the box and the other languages: %s', async (configFile, there) => {
+  vi.stubEnv('VITE_BETA', there ? 'abc' : '')
+  const { output } = await build({ configFile, logLevel: 'silent', build: { write: false } }) as { output: { fileName: string; code?: string; source?: unknown }[] }
   expect(output.length).toBeGreaterThan(5)
-  expect(output.some(({ code, source }) => `${code ?? source}`.includes('/feedback') || `${code ?? source}`.includes('.feedback'))).toBe(there)
+  const has = (text: string) => output.some(({ code, source }) => `${code ?? source}`.includes(text))
+  expect(has('/feedback') || has('.feedback')).toBe(there)
+  expect(has('Marcador')).toBe(there)
+  expect(has('Số liệu')).toBe(there)
   vi.unstubAllEnvs()
 }, 60_000)
