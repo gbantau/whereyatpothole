@@ -58,6 +58,6 @@ test.each([['vite.config.ts', false], ['beta/vite.config.ts', true]])('only the 
   const has = (text: string) => output.some(({ code, source }) => `${code ?? source}`.includes(text))
   expect(has('/feedback') || has('.feedback')).toBe(there)
   expect(has('Marcador')).toBe(there)
-  expect(has('Bảng điểm')).toBe(there)
+  expect(has('Số liệu')).toBe(there)
   vi.unstubAllEnvs()
 }, 60_000)

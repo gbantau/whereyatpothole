@@ -61,6 +61,7 @@
     "all": "All {count} reports here",
     "made": "reported {month}",
     "closed": "closed {month}",
+    "undated": "closed",
     "noReason": "no reason shown",
     "openNow": "Open: {list}. ",
     "closedAs": "Closed: {list}."

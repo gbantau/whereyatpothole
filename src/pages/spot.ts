@@ -26,7 +26,7 @@ const list = (...parts: (string | false | null | 0)[]) => parts.filter(Boolean).
 
 /** When the city closed it. Some only say "Closed", so the page says there is no reason to show. */
 const closing = ({ detail, closed }: Report) =>
-  detail === 'Closed' ? list(closed && month(closed), words.spot.noReason) : fill(words.spot.closed, { month: closed ? month(closed) : '' }).trim()
+  detail === 'Closed' ? list(closed && month(closed), words.spot.noReason) : closed ? fill(words.spot.closed, { month: month(closed) }) : words.spot.undated
 
 /** The project to watch: the first one still to end, or else the last that should have. */
 function projectHere({ place }: Spot, { projects = [], checkedAt }: City) {
