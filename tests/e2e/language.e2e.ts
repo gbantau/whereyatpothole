@@ -77,3 +77,10 @@ for (const code of ['en', 'es', 'vi']) test(`the top bar is one row and nothing 
     }
   }
 })
+
+test('the privacy answer says the device remembers a language', async ({ page }) => {
+  for (const [code, words] of [['en', 'your device remembers it'], ['es', 'su dispositivo lo recuerda'], ['vi', 'sẽ ghi nhớ']]) {
+    await page.goto(`/${code}/about`)
+    await expect(page.locator('main')).toContainText(words!)
+  }
+})
