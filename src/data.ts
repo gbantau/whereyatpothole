@@ -5,7 +5,6 @@ import type { Summary } from '../pipeline/summarize.ts'
 
 export type { Report, Summary }
 export type Reports = { schema: 1; asOf: string; checkedAt: string; projects?: PlacedProject[]; reports: Report[] }
-/** What a page gets: the reports, the places they are about, and the places our totals count. */
 export type City = Reports & { spots: Spot[]; counted: Spot[] }
 export type Kind = 'new' | 'mid' | 'old' | 'fix' | 'sent' | 'other'
 export type Spot = {

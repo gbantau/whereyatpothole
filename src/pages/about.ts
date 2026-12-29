@@ -4,13 +4,11 @@ import type { Page } from '../main.ts'
 
 const said = words.about
 
-/** A question that opens to its answer. */
 export const fold = (title: Node | string, ...answer: (Node | false)[]) => el('details', {}, el('summary', {}, title), ...answer)
 
-/** A paragraph of our own words, where [these words](https://...) are a link. */
 export const text = (written: string, kind = '') => el('p', { class: kind }, ...written.split(/(\[.+?\]\(.+?\))/).map((part) => {
   const [, name, href] = part.match(/^\[(.+)\]\((.+)\)$/) ?? []
-  return href ? out(href, name!) : part
+  return !href ? part : href.startsWith('tel:') ? link(href, name!) : out(href, name!)
 }))
 
 const titled = ([title, written]: string[]) => [el('h2', {}, title!), text(written!)]

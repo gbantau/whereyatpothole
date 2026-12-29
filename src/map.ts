@@ -1,4 +1,3 @@
-// The one map, used by every page that has one. The list beside it says the same things in words.
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { Map as MapView, Marker, NavigationControl, Popup, setWorkerUrl, type StyleSpecification } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
@@ -15,7 +14,6 @@ const CREDIT = [
   ['https://www.openstreetmap.org/copyright', 'Data from OpenStreetMap'],
 ].map(([href, name]) => `<a target="_blank" rel="noopener" href="${href}">${name}<span class="hid">${words.newTab}</span></a>`).join(' ')
 
-/** Our own short style: land, water, streets and street names in the site's colors. */
 const style = (tiles: string[], maxzoom: number): StyleSpecification => ({
   version: 8,
   glyphs: `${HOST}/fonts/{fontstack}/{range}.pbf`,

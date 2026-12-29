@@ -157,26 +157,25 @@ test('home counts the places waiting, and its list shows the same ones', async (
   expect(await rows(page)).toEqual([...HOME, FIXED])
 })
 
-test('a color button shows only its color on the list and the map, and a second tap brings all back', async ({ page }) => {
+test('a tap on a color button hides that color from the list and the map, and a second tap brings it back', async ({ page }) => {
   await page.goto('/')
   await pins(page)
-  await expect(page.locator('.map')).toHaveAttribute('data-drawn', new RegExp(FIXED))
+  const everyPin = [...HOME.filter((place) => place !== '4000 block of Napoleon Ave'), FIXED].sort().join('|')
+  await expect(page.locator('.map')).toHaveAttribute('data-drawn', everyPin)
   const fixed = page.getByRole('button', { name: 'Resolved, past year' })
-  await fixed.click()
   await expect(fixed).toHaveAttribute('aria-pressed', 'true')
-  // What the map really drew, not what it was asked to draw.
-  await expect(page.locator('.map')).toHaveAttribute('data-drawn', FIXED)
-  expect(await rows(page)).toEqual([FIXED])
-  await expect(page.getByRole('heading', { name: 'Waiting longest' })).toHaveCount(0)
-  const fresh = page.getByRole('button', { name: 'Waiting up to 30 days (2)' })
-  await fresh.click()
+  await fixed.click()
   await expect(fixed).toHaveAttribute('aria-pressed', 'false')
+  // What the map really drew, not what it was asked to draw.
+  await expect(page.locator('.map')).not.toHaveAttribute('data-drawn', new RegExp(FIXED))
+  await expect(page.getByRole('button', { name: 'See all 6', exact: true })).toBeVisible()
+  for (const name of ['30+ days (3)', '1+ year (1)']) await page.getByRole('button', { name }).click()
   expect(await rows(page)).toEqual(HOME.slice(-2))
   await expect(page.locator('.map')).toHaveAttribute('data-drawn', HOME.at(-1)!)
-  await fresh.click()
-  await expect(page.locator('.chips [aria-pressed=true]')).toHaveCount(0)
+  for (const name of ['30+ days (3)', '1+ year (1)', 'Resolved, past year (1)']) await page.getByRole('button', { name }).click()
+  await expect(page.locator('.chips [aria-pressed=false]')).toHaveCount(0)
   expect(await rows(page)).toEqual(HOME.slice(0, 5))
-  await expect(page.locator('.map')).toHaveAttribute('data-drawn', [...HOME.filter((place) => place !== '4000 block of Napoleon Ave'), FIXED].sort().join('|'))
+  await expect(page.locator('.map')).toHaveAttribute('data-drawn', everyPin)
 })
 
 test('the color buttons say how many places each one shows', async ({ page }) => {
@@ -330,7 +329,9 @@ test('every map has a key to its colors, in view with it, and it stays when the 
   await context.grantPermissions(['geolocation'])
   await context.setGeolocation({ latitude: 29.9286, longitude: -90.0995 })
   const waits = ['Waiting up to 30 days', '30+ days', '1+ year']
-  for (const path of ['/near', SPOT, '/search#q=Napoleon']) {
+  await page.goto('/near')
+  await expect(page.getByRole('group', { name: 'Show or hide by color' }).getByRole('button')).toHaveText([...waits, 'Resolved, past year'])
+  for (const path of [SPOT, '/search#q=Napoleon']) {
     await page.goto(path)
     await expect(page.getByRole('list', { name: 'What the colors mean' }).getByRole('listitem')).toHaveText([...waits, 'Resolved'])
   }
@@ -353,7 +354,7 @@ test('every map has a key to its colors, in view with it, and it stays when the 
   await page.goto('/')
   await expect(page.getByText("The map didn't load.")).toBeVisible({ timeout: 20_000 })
   await page.getByRole('button', { name: '1+ year (1)' }).click()
-  await expect(page.locator('a.row')).toHaveCount(1)
+  await expect(page.locator('a.row .dot.old')).toHaveCount(0)
 })
 
 test('the key adds blue and gray only for a map that has them', async ({ page }) => {
@@ -377,7 +378,7 @@ test('a place page has a search box, to look for the next one', async ({ page })
 
 test('the zoom buttons, map credits, key and district buttons never cover a dot', async ({ page, context }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: 'Waiting up to 30 days (2)' }).click()
+  for (const name of ['30+ days (3)', '1+ year (1)', 'Resolved, past year (1)']) await page.getByRole('button', { name }).click()
   await expect(page.locator('.map')).toHaveAttribute('data-drawn', HOME.at(-1)!)
   // The only gold on the map is the one new place, so look for it in a picture. Our pages don't allow this, an empty one does.
   const picture = (await page.locator('.map').screenshot({ mask: [page.locator('.key'), page.locator('.areas')] })).toString('base64')
@@ -588,10 +589,10 @@ test('an area search starts with every color, and an empty box brings the whole 
   const old = page.getByRole('button', { name: '1+ year' })
   await searchHere(page, 'Napoleon')
   await old.click()
-  await expect(page.getByRole('heading', { name: 'Nothing in this color' })).toBeVisible()
+  await expect(old).toHaveAttribute('aria-pressed', 'false')
   await searchHere(page, 'Louisiana')
   await expect(page.getByRole('heading', { name: 'Louisiana: 1 location' })).toBeVisible()
-  await expect(old).toHaveAttribute('aria-pressed', 'false')
+  await expect(old).toHaveAttribute('aria-pressed', 'true')
   expect(await rows(page)).toEqual(['Louisiana Ave at St Charles Ave'])
   // What the X in the box does.
   await page.getByRole('searchbox').fill('')
@@ -771,4 +772,32 @@ test('tapping a dot near the top of the screen moves only the map, and "Near me"
   await page.waitForTimeout(800)
   await expect(page.locator('a.row[data-same]')).toHaveCount(1)
   expect(await page.evaluate(() => scrollY)).toBe(scrolled)
+})
+
+test('"Near me": a tap on a color hides it from the map and the list, also after the map moves', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 29.9286, longitude: -90.0995 })
+  await page.goto('/near')
+  await pins(page)
+  const map = page.locator('.map')
+  const before = await page.locator('a.row').count()
+  const fresh = page.getByRole('button', { name: 'Waiting up to 30 days' })
+  const drawn = async () => (await map.getAttribute('data-drawn'))!
+  const all = await drawn()
+  await fresh.press('Enter')
+  await expect(fresh).toHaveAttribute('aria-pressed', 'false')
+  await expect(page.locator('a.row .dot.new')).toHaveCount(0)
+  await expect.poll(drawn).not.toBe(all)
+  await fresh.press('Enter')
+  await expect(page.locator('a.row')).toHaveCount(before)
+  await expect.poll(drawn).toBe(all)
+  // Moving the map keeps the color hidden.
+  await fresh.press('Enter')
+  await page.getByRole('button', { name: 'Zoom out' }).click()
+  await expect(page.locator('a.row .dot.new')).toHaveCount(0)
+  await fresh.press('Enter')
+  for (const button of await page.locator('.chips button').all()) await button.click()
+  await expect(page.locator('a.row')).toHaveCount(0)
+  await expect(page.getByText('Nothing in the colors showing')).toBeVisible()
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 })

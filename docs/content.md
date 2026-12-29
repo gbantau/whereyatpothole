@@ -29,11 +29,13 @@ Sources: [WWNO, 2016](https://www.wwno.org/coastal-desk/2016-08-01/sinkholes-a-p
 
 > **Mill.** Grind off the worn top layer. **Overlay.** Pave fresh asphalt on top.
 >
-> **The catch.** A new top can't fix a leaky pipe underneath.
+> **The catch.** A new top can't fix a leaky pipe underneath. Some bigger road projects replace pipes too. [See what's planned near you](https://nola.gov/icc/). See water leaking out of the street? Call the water board: 504-52-WATER.
 >
 > **So far.** One block takes about a week. Blocks done: no city count yet.
 
 Say the machines "help", never that they fix potholes for good.
+
+The water board's number is 504-529-2837, any hour ([its contact page](https://swbno.org/About/ContactUs)). Its requests don't go through 311 ([311's questions page](https://nola311.org/faq/)). The number is tap-to-call.
 
 ## Good questions
 
@@ -43,7 +45,7 @@ Say the machines "help", never that they fix potholes for good.
 >
 > **Your privacy.** We leave out names and house numbers. We don't track you. The map comes from OpenFreeMap, which can see your internet address and the area you're viewing. The mayor's video loads from Instagram only if you press play. Then Instagram can see your visit, and may use cookies.
 >
-> **Something dangerous?** Someone in danger: call 911. Road caving in, or water coming up: call 311 now.
+> **Something dangerous?** Someone in danger: call 911. Road caving in: call 311 now. Water leaking out of the street: call the water board at 504-52-WATER.
 >
 > **Who pays for this?** I do. No ads, no donations, no city money.
 

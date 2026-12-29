@@ -144,7 +144,6 @@ export function published(reports: Report[], checkedAt: string) {
   return reports.filter((report) => report.status === 'open' || report.created >= start || (report.closed ?? '') >= start)
 }
 
-/** Reasons to keep yesterday's numbers. Empty means the update looks normal. */
 export function oddChanges({ check: before }: Pick<Summary, 'check'>, { check: now }: Pick<Summary, 'check'>) {
   const problems: string[] = []
   if (now.total <= before.total * 0.98) problems.push(`Total fell from ${before.total} to ${now.total}`)

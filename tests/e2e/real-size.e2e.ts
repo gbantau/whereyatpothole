@@ -54,7 +54,7 @@ test('E10: with 7,171 reports, the full list shows every place and the map has a
   await expect(map).toHaveAttribute('data-pins', /./, { timeout: 20_000 })
   expect((await map.getAttribute('data-pins'))!.split('|')).toHaveLength(WAITING + FIXED)
   // One color, on the list and in what the map really drew.
-  await page.getByRole('button', { name: 'Resolved, past year (1,000)' }).click()
+  for (const name of [/^Waiting up to 30 days/, /^30\+ days/, /^1\+ year/]) await page.getByRole('button', { name }).click()
   await expect(page.getByRole('button', { name: 'See all 1,000' })).toBeVisible()
   const fixed = new Set(reports.filter(({ status }) => status === 'city_fixed').map((report) => report.place))
   await expect(async () => {

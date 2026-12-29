@@ -71,7 +71,6 @@ export function meters([lon1, lat1]: Point, [lon2, lat2]: Point) {
 
 const partWay = (a: Point, b: Point, part: number): Point => [a[0] + (b[0] - a[0]) * part, a[1] + (b[1] - a[1]) * part]
 
-/** How far a point is from the nearest part of a street. */
 function metersTo(line: Point[], point: Point) {
   return Math.min(...line.slice(1).map((end, i) => {
     const start = line[i]!
@@ -267,7 +266,6 @@ export function clean(rows: Row[], streets: Streets, today: string, toWaterBoard
 
 export const PROJECT_FIELDS = ['segmentid', 'project_name', 'current_phase', 'startqtr', 'endqtr'] as const
 export type ProjectRow = Partial<Record<(typeof PROJECT_FIELDS)[number], string>>
-/** A city street project with dates. A date is a day, or a quarter the way the city writes it. */
 export type Project = { name: string; phase: string; start: string; end: string }
 const projectDate = (text = '') =>
   /^(?:Jan-Mar|Apr-Jun|Jul-Sep|Oct-Dec) \d{4}$/.test(text) ? text : text.replace(/^(\d\d)\/(\d\d)\/(\d{4})$/, '$3-$1-$2').match(/^\d{4}-\d\d-\d\d$/)?.[0]
