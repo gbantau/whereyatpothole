@@ -4,7 +4,7 @@ import es from './es.json'
 import vi from './vi.json'
 import short from './short.json'
 
-// Each one's own name and words. short.json has the screen-reader label, and the words that keep a phone's top bar on one row.
+// Each one's own name and words. short.json has the screen-reader label, the privacy sentence and the words that keep a phone's top bar on one row.
 export const LANGUAGES = {
   en: { name: 'English', words: en, ...short.en },
   es: { name: 'Español', words: es, ...short.es },
@@ -35,4 +35,6 @@ function translate(from: Record<string, any>, to: Record<string, any>) {
 // The site's own links have no language in them, so a remembered one is put back in the address, without loading again.
 if (!asked && code !== 'en') history.replaceState(history.state, '', `/${code}${page}${search}${hash}`)
 translate(en, LANGUAGES[code].words)
+// The beta alone remembers a language, so only its About page says so, at the end of the privacy answer.
+en.about.how[2]![1] += ` ${LANGUAGES[code].remembers}`
 document.documentElement.lang = code

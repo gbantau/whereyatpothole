@@ -1,5 +1,5 @@
 {
-  "en": { "label": "Language", "phone": { "report": "Report" } },
-  "es": { "label": "Idioma", "phone": { "report": "Reportar", "about": "Info" } },
-  "vi": { "label": "Ngôn ngữ", "phone": { "report": "Báo cáo", "about": "Thông tin" } }
+  "en": { "label": "Language", "remembers": "If you pick a language, your device remembers it.", "phone": { "report": "Report" } },
+  "es": { "label": "Idioma", "remembers": "Si elige un idioma, su dispositivo lo recuerda.", "phone": { "report": "Reportar", "about": "Info" } },
+  "vi": { "label": "Ngôn ngữ", "remembers": "Nếu bạn chọn một ngôn ngữ, thiết bị của bạn sẽ ghi nhớ.", "phone": { "report": "Báo cáo", "about": "Thông tin" } }
 }
