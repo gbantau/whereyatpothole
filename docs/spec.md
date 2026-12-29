@@ -103,7 +103,7 @@ Every waiting place's page also links to the city's map of planned street work. 
 
 - **In scope:** a public, read-only mobile website built on city data.
 - **Out of scope for January 1:** Spanish and Vietnamese (next, in January), accounts, comments, photo uploads, direct 311 submission and a native app.
-- **Tone:** neutral. Show the target, the result and the source, and let people judge.
+- **Tone:** neutral. Show the result and the source, and let people judge.
 
 ## What each page does
 
@@ -182,7 +182,7 @@ Five numbers from 311, then the quarters with a ring of how reports were closed 
 | Number | How it is worked out | Source |
 | --- | --- | --- |
 | Locations resolved in the last 90 days (front page) | Places with a report resolved in the 90 days to the newest data, against the 90 days before | 311 |
-| Places resolved a week (Scoreboard, in "How we got these numbers") | Places with a report resolved since March 30, divided by the weeks to the newest data | 311 |
+| Places resolved a week (Scoreboard, in "How we got these numbers") | The front page's 90-day count, divided by the weeks in 90 days | 311 |
 | Open reports | Every pothole report made from 2023 on that is still open. By how long it has waited: 30 days or less, more than 30 days, more than a year. By city status: Pending, Inspected, other | 311 |
 | New this month, resolved this month | Reports made, and reports closed as Resolved, since the 1st of the newest data's month | 311 |
 | Days, typical wait | The middle wait of the open reports, worked out as on the area pages | 311 |
