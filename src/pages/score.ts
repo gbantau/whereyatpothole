@@ -121,7 +121,6 @@ function rows(title: string, names: string[][], values: Record<string, number>) 
       el('li', {}, label, ' ', el('strong', {}, number(values[key!]!)), bar(key!, (values[key!]! / most) * 100)))))
 }
 
-/** In the site's usual order, never ranked: more reports can just mean more people reporting. */
 function districts({ byReport: { areas }, asOf }: Summary) {
   const most = Math.max(1, ...Object.values(areas).map(({ open }) => open))
   return el('div', { class: 'panel' }, el('h2', {}, said.byDistrict),

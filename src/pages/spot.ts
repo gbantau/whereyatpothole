@@ -9,7 +9,6 @@ import { fold } from './about.ts'
 const WATER_BOARD = '504-529-2837'
 const OWNER = 'Referred to Property Owner'
 
-/** Takes "2026-1342799", "1342799" or "#2026-1342799". Undefined if it isn't a request number. */
 export function findNumber(query: string, reports: Report[]) {
   // Numbers pasted from a text or email come with labels and punctuation.
   const digits = query.replace(/^\s*(311\b)?[a-z\s#.:]*/i, '').replace(/[\s#.,:/\-–—]/g, '')
@@ -28,7 +27,6 @@ const list = (...parts: (string | false | null | 0)[]) => parts.filter(Boolean).
 const closing = ({ detail, closed }: Report) =>
   detail === 'Closed' ? list(closed && month(closed), words.spot.noReason) : fill(words.spot.closed, { month: closed ? month(closed) : '' }).trim()
 
-/** The project to watch: the first one still to end, or else the last that should have. */
 function projectHere({ place }: Spot, { projects = [], checkedAt }: City) {
   const here = projects.filter(({ places }) => places.includes(place!)).sort((a, b) => lastDay(a.end).localeCompare(lastDay(b.end)))
   const next = here.find(({ end }) => lastDay(end) >= checkedAt)

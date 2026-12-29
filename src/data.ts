@@ -86,10 +86,8 @@ export function toSpots(reports: Report[], asOf: string) {
       (a.open.length ? b.days - a.days : (b.lead.closed ?? '').localeCompare(a.lead.closed ?? '')))
 }
 
-/** The places on the home and area pages: waiting, or resolved in the past year. Or the reports with no place we can name. */
 export const current = (spots: Spot[], asOf: string, named = true) =>
   spots.filter(({ place, open, kind, lead }) => !!place === named && (open.length || (kind === 'fix' && (lead.closed ?? '') > yearBefore(asOf))))
 
-/** The last day of a quarter, or the day itself, to compare as text. */
 export const lastDay = (date: string) =>
   /^[A-Z]/.test(date) ? `${date.slice(-4)}-${{ Mar: '03', Jun: '06', Sep: '09', Dec: '12' }[date.slice(4, 7)]}-31` : date

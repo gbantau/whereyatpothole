@@ -20,7 +20,6 @@ export function searchForm(find = goSearch, label = words.search.label, value = 
   // A head start on the largest file, while they type. If it fails, the results page loads it again.
   if (find === goSearch) input.addEventListener('focus', () => void load('history').catch(() => {}), { once: true })
   const form = el('form', { class: 'search', role: 'search', 'aria-label': label }, input, el('button', { class: 'btn' }, words.search.button))
-  // Clearing it brings back an area's whole list. The other searches ignore an empty box.
   input.addEventListener('input', () => input.value || find(''))
   form.addEventListener('submit', (event) => {
     event.preventDefault()
@@ -77,7 +76,6 @@ export function spotList(spots: Spot[], first = 50) {
 
 /** The map loads after the page's words, so a slow or blocked map never holds up the answer. */
 export function mapBox(spots: Spot[], focus?: Spot, close?: Spot[], moved?: (shown: Spot[]) => void, here?: [number, number]) {
-  // Nothing to draw: say so rather than showing a map of somewhere else.
   if (focus ? !focus.point : !spots.some(({ point }) => point)) return el('p', { class: 'map off' }, words.spot.offMap)
   const box = el('div', { class: 'map', role: 'region', 'aria-label': words.map.label })
   import('./map.ts').then(({ showMap }) => showMap(box, spots, focus, close, moved, here)).catch(() => {
@@ -94,7 +92,6 @@ export function showPins(map: HTMLElement, spots: Spot[]) {
   map.dispatchEvent(new Event('filter'))
 }
 
-/** A map and what its colors mean, for a page without color buttons. Blue and gray are there only if the map has them. */
 export const keyedMap = (...about: Parameters<typeof mapBox>) => [
   el('ul', { class: 'legend key', 'aria-label': words.map.key }, ...([...CHIPS, 'sent', 'other'] as const)
     .filter((kind, i) => i < CHIPS.length || about[0].some((spot) => spot.kind === kind && spot.point))
@@ -122,7 +119,6 @@ function offMap(spots: Spot[]) {
 export const listTitle = ([first]: Spot[]) =>
   !first ? words.results.hidden : first.kind === 'fix' ? words.kinds.fix : words.areas.longest
 
-/** The color buttons, which are the key and the filter: a tap hides a color, and the next brings it back. */
 export function colorKey(hidden: Set<string>, changed: () => void, name: (kind: (typeof CHIPS)[number], i: number) => Node | string) {
   return el('div', { class: 'legend key chips', role: 'group', 'aria-label': words.kinds.label }, ...CHIPS.map((kind, i) => {
     const button = el('button', { 'aria-pressed': 'true' }, dot(kind), name(kind, i))
@@ -135,7 +131,6 @@ export function colorKey(hidden: Set<string>, changed: () => void, name: (kind: 
   }))
 }
 
-/** A map and the list that says the same things, with their color buttons. A new list brings every color back. */
 export function board(spots: Spot[], unnamed: Spot[], first: number, after?: (shown: Spot[], found: Spot[], list: HTMLElement) => void) {
   const hidden = new Set<string>()
   const map = mapBox(spots)

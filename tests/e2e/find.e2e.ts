@@ -72,6 +72,38 @@ test('"Near me" shows the closest spots and their map', async ({ page, context }
   await expect(you).toHaveCSS('width', '16px')
 })
 
+test('"Near me": the dot follows you, and the map slides only if you would walk off it', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 29.9286, longitude: -90.0995 })
+  await page.goto('/near')
+  await expect(page.getByText('on this map, closest to you first')).toBeVisible({ timeout: 20_000 })
+  const you = page.getByRole('img', { name: 'You are here' })
+  const spot = async () => (await you.boundingBox())!
+  const start = await spot()
+  // A short walk moves the dot and leaves the map where it was.
+  await context.setGeolocation({ latitude: 29.9286, longitude: -90.0990 })
+  await expect.poll(async () => (await spot()).x).toBeGreaterThan(start.x + 5)
+  // The list re-sorts as you go, even while the map stays put.
+  await context.setGeolocation({ latitude: 29.9254, longitude: -90.0942 })
+  await expect(page.locator('a.row').first()).toContainText('Louisiana Ave at St Charles Ave')
+  // A long one slides the map along, and the list is closest to where you are now.
+  await context.setGeolocation({ latitude: 29.9361, longitude: -90.1119 })
+  await expect(page.locator('a.row').first()).toContainText('2600 block of Nashville Ave')
+  await expect(you).toBeInViewport()
+  // Look somewhere else, and walking on does not pull the map back.
+  await page.locator('.map canvas').focus()
+  for (let i = 0; i < 8; i++) {
+    await page.keyboard.press('ArrowRight')
+    await page.waitForTimeout(400)
+  }
+  const away = await spot()
+  await context.setGeolocation({ latitude: 29.9361, longitude: -90.1116 })
+  await expect.poll(async () => (await spot()).x).toBeGreaterThan(away.x)
+  expect((await spot()).x).toBeLessThan((await page.locator('.map').boundingBox())!.x)
+  // Where you walk is never saved.
+  expect(await page.evaluate(() => [history.state, localStorage.length, sessionStorage.length])).toEqual([null, 0, 0])
+})
+
 test('"Near me": zooming out adds places to the map and its list, closest first', async ({ page, context }) => {
   await context.grantPermissions(['geolocation'])
   await context.setGeolocation({ latitude: 29.9286, longitude: -90.0995 })

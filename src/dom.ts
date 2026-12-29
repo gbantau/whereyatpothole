@@ -34,7 +34,6 @@ export const out = (href: string, text: string, kind = '') =>
 
 export const link = (href: string, text: string, kind = '') => el('a', { href, class: kind }, text)
 
-/** Letters or numbers on street tiles. A label says the same thing for screen readers. */
 export const tiles = (text: string) =>
   el('span', { class: 'tiles', 'aria-hidden': 'true' }, ...[...text].map((letter) => el('span', { class: { ' ': 'gap', ',': 'comma' }[letter] ?? '' }, letter)))
 
