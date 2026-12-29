@@ -89,7 +89,7 @@ It also holds the counts the next run compares against: rows by status and by di
 - **Loading:** search shows first and works before any data arrives. Then the numbers and the list, then the map. The home page has the map, so it loads `reports.json` (about 160 KB compressed, keep it under 300) and the map code (about 430 KB). Scoreboard and About load only `summary.json`.
 - **Search** runs in the browser over `reports.json` and `history.json`. Nothing typed is sent anywhere, unless a beta tester sends a note about it.
 - **Spots:** reports with the same `place` share a page that lists each one. The wait counts from the oldest report still open.
-- **Near me** uses the browser's location once, in memory. If refused, ask for a street.
+- **Near me** watches the browser's location while the page is open, in memory only. If refused, ask for a street.
 - **Map** is one component, `src/map.ts`, used by every page that has a map. It takes a list of spots and, for a street page, the one to center on. It loads after the page's words, so a slow or blocked map never holds up the answer.
   - The look is our own short style on OpenFreeMap's tiles: pale land, gray-blue water, white streets and their names.
   - Dots are drawn by the map itself, because the home page has more than 1,000. The text in a popup is set with `textContent`.
