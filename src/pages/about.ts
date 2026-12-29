@@ -1,4 +1,4 @@
-// Who runs the site, how a pothole is made, and how to reach us. The words are in docs/content.md.
+// Who runs the site, how a pothole happens, and how to reach us. The words are in docs/content.md.
 import { PICTURES, el, icon, link, out, words } from '../dom.ts'
 import type { Page } from '../main.ts'
 
@@ -12,9 +12,6 @@ export const text = (written: string, kind = '') => el('p', { class: kind }, ...
 }))
 
 const titled = ([title, written]: string[]) => [el('h2', {}, title!), text(written!)]
-
-const step = ([drawing, title, written]: string[]) =>
-  el('div', { class: 'row' }, drawing! && icon(drawing, 84), el('div', {}, el('h3', {}, title!), text(written!, 'sm')))
 
 const photo = ([name, alt, title, credit]: string[]) =>
   el('figure', {},
@@ -38,9 +35,12 @@ export const about: Page = {
       el('div', { class: 'card navy' }, ...titled(said.post), text(said.post[4]!, 'sm'), play)),
     el('section', { class: 'in' }, el('h2', {}, said.headline),
       el('div', { class: 'photos' }, ...said.photos.map(photo), el('div', { class: 'card purple' }, ...titled(said.party)))),
-    el('section', { class: 'in two' },
-      el('div', { class: 'stack list' }, el('h2', {}, said.made), ...said.causes.map(step), text(said.sources, 'sm')),
-      el('div', { class: 'card gold' }, el('h2', {}, said.machines), el('div', { class: 'list' }, ...said.steps.map(step)))),
+    el('section', { class: 'in' }, el('h2', {}, said.made),
+      el('ol', { class: 'causes' }, ...said.causes.map(([drawing, title]) => el('li', { class: 'card' }, icon(drawing!, 84), title!))),
+      el('div', { class: 'card gold two' },
+        el('div', { class: 'stack' }, el('div', { class: 'drawings' }, icon('mill', 84), icon('overlay', 84)), el('h2', {}, said.machines[0]!), text(said.machines[1]!, 'sm')),
+        el('div', { class: 'stack' }, el('h2', {}, said.catch[0]!), ...said.catch.slice(1).map((written) => text(written)))),
+      text(said.sources, 'sm')),
     el('section', { class: 'in two' },
       el('div', { class: 'stack list' }, el('h2', {}, said.questions),
         el('div', { class: 'stack asks' }, ...said.how.map(([question, answer]) => fold(question!, text(answer!))))),

@@ -16,22 +16,15 @@ The page around it is "About". The owner's photo and "Gabriela, New Orleans" sit
 
 The card's picture is a still frame from the video with a play button. Instagram's player takes its place only after a tap. Below are "Other cities have potholes. We decorate ours." with three photos, and "In 2016 we threw one a party."
 
-## How a pothole is made
+## How a pothole happens
 
-> 1. **The ground sinks.** We built on drained swamp. The street sags and cracks.
-> 2. **Water gets in.** Rain from above, leaky pipes from below. It washes out the dirt.
-> 3. **We drive over it.** Nothing left underneath. Crunch.
-> 4. **Repairs wait.** For decades.
+> The ground sinks. Water gets in. We drive over it. It waits. For decades.
 
 Sources: [WWNO, 2016](https://www.wwno.org/coastal-desk/2016-08-01/sinkholes-a-part-of-daily-life-in-new-orleans) for the sinking ground and leaking pipes, and [Maryland's highway agency](https://www.roads.maryland.gov/OC/Potholes.pdf) for how water and traffic open a hole. Maryland's page also blames frost, which we leave out.
 
-## How the new machines help
-
-> **Mill.** Grind off the worn top layer. **Overlay.** Pave fresh asphalt on top.
+> **The new machines: grind off the top, pave it fresh.** About a week a block. No city count of blocks done yet.
 >
-> **The catch.** A new top can't fix a leaky pipe underneath. Some bigger road projects replace pipes too. [See what's planned near you](https://nola.gov/icc/). See water leaking out of the street? Call the water board: 504-52-WATER.
->
-> **So far.** One block takes about a week. Blocks done: no city count yet.
+> **The catch: a new top can't fix a leaky pipe.** Water leaking from the street? Call 504-52-WATER. Some bigger projects replace pipes. [See what's planned near you](https://nola.gov/icc/)
 
 Say the machines "help", never that they fix potholes for good.
 
@@ -51,7 +44,7 @@ The water board's number is 504-529-2837, any hour ([its contact page](https://s
 
 ## Say hello
 
-> See a mistake? Have an idea? Work for the city? Email me. We list every correction. hello@whereyatpothole.org
+> See a mistake? Have an idea? Work for the city? Email me. hello@whereyatpothole.org
 >
 > Got a pothole? I can't fix it, but 311 takes reports.
 >

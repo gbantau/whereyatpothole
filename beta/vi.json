@@ -104,10 +104,10 @@
     ],
     "party": ["Năm 2016 chúng tôi mở tiệc cho một cái.", "Canal Street sụp. Thế là ngày 5 tháng 5, người ta ăn mừng Sinkhole de Mayo."],
     "made": "Ổ gà hình thành thế nào",
-    "causes": [["sinks", "1. Đất lún", "Chúng ta xây trên đầm lầy đã rút nước. Đường võng và nứt."], ["leaks", "2. Nước lọt vào", "Mưa từ trên, ống rò từ dưới. Đất bị cuốn đi."], ["drives", "3. Xe chạy qua", "Bên dưới chẳng còn gì. Rắc rắc."], ["waited", "4. Chờ sửa", "Hàng chục năm."]],
+    "causes": [["sinks", "Đất lún"], ["leaks", "Nước lọt vào"], ["drives", "Xe chạy qua"], ["waited", "Chờ sửa. Hàng chục năm."]],
     "sources": "Nguồn: [WWNO](https://www.wwno.org/coastal-desk/2016-08-01/sinkholes-a-part-of-daily-life-in-new-orleans), [cơ quan đường bộ Maryland](https://www.roads.maryland.gov/OC/Potholes.pdf)",
-    "machines": "Máy mới giúp gì",
-    "steps": [["mill", "1. Cào", "Cạo bỏ lớp mặt đã mòn."], ["overlay", "2. Phủ", "Trải nhựa mới lên trên."], ["", "Cái khó", "Lớp mặt mới không sửa được ống rò bên dưới. Một số dự án đường lớn hơn cũng thay ống. [Xem công trình dự kiến gần bạn](https://nola.gov/icc/). Thấy nước rỉ lên từ mặt đường? Gọi Sở Cấp Thoát Nước: [504-52-WATER](tel:504-529-2837)."], ["", "Đến nay", "Một dãy nhà mất khoảng một tuần. Số dãy đã xong: thành phố chưa công bố. [Fox 8, ngày 22 tháng 12 năm 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)"]],
+    "machines": ["Máy mới: cào bóc lớp mặt cũ, trải nhựa mới.", "Mỗi dãy nhà mất khoảng một tuần. Thành phố chưa công bố số dãy đã xong. [Fox 8, ngày 22 tháng 12 năm 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)"],
+    "catch": ["Cái khó: lớp mặt mới không sửa được ống rò.", "Nước rỉ lên từ mặt đường? Gọi [504-52-WATER](tel:504-529-2837).", "Một số dự án lớn hơn có thay ống. [Xem công trình dự kiến gần bạn](https://nola.gov/icc/)"],
     "questions": "Câu hỏi hay",
     "how": [
       ["Địa điểm và báo cáo", "Lấy từ dữ liệu 311 của thành phố, mỗi ngày một lần. Nhiều báo cáo tại một chỗ tính là một địa điểm. Tổng số tính từ báo cáo năm 2023. Đây chưa phải là tất cả ổ gà."],
@@ -116,7 +116,7 @@
       ["Có gì nguy hiểm?", "Có người gặp nguy: gọi 911. Đường đang sụp: gọi 311 ngay. Nước rỉ lên từ mặt đường: gọi Sở Cấp Thoát Nước theo số [504-52-WATER](tel:504-529-2837)."],
       ["Ai trả tiền?", "Tôi. Không quảng cáo, không quyên góp, không tiền của thành phố."]
     ],
-    "hello": ["Chào một tiếng", "Thấy lỗi? Có ý kiến? Làm việc cho thành phố? Gửi email cho tôi. Mọi đính chính đều được ghi lại.", "hello@whereyatpothole.org"],
+    "hello": ["Chào một tiếng", "Thấy lỗi? Có ý kiến? Làm việc cho thành phố? Gửi email cho tôi.", "hello@whereyatpothole.org"],
     "pothole": "Gặp ổ gà? Tôi không sửa được, nhưng [311 nhận báo cáo](https://nola311.org/service-request).",
     "community": "Dự án cộng đồng miễn phí, không liên quan đến Thành phố New Orleans hay tạp chí Where Y'at."
   }
