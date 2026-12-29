@@ -104,10 +104,10 @@
     ],
     "party": ["En 2016 le hicimos una fiesta a uno.", "Canal Street se hundió. Así que el 5 de mayo la gente celebró el «Sinkhole de Mayo» (sinkhole: socavón)."],
     "made": "Cómo nace un bache",
-    "causes": [["sinks", "1. El suelo se hunde", "Construimos sobre pantano drenado. La calle cede y se raja."], ["leaks", "2. Entra el agua", "Lluvia por arriba, tubos con fugas por abajo. Se lleva la tierra."], ["drives", "3. Le pasamos por encima", "Abajo no queda nada. Crac."], ["waited", "4. Las reparaciones esperan", "Décadas."]],
+    "causes": [["sinks", "El suelo se hunde"], ["leaks", "Entra el agua"], ["drives", "Le pasamos por encima"], ["waited", "Espera. Por décadas."]],
     "sources": "Fuentes: [WWNO](https://www.wwno.org/coastal-desk/2016-08-01/sinkholes-a-part-of-daily-life-in-new-orleans), [la agencia de carreteras de Maryland](https://www.roads.maryland.gov/OC/Potholes.pdf)",
-    "machines": "Cómo ayudan las máquinas nuevas",
-    "steps": [["mill", "1. Fresar", "Se raspa la capa gastada de arriba."], ["overlay", "2. Recubrir", "Se pone asfalto nuevo encima."], ["", "El detalle", "Una capa nueva no arregla un tubo que gotea abajo. Algunas obras viales más grandes también cambian los tubos. [Vea lo que está planeado cerca de usted](https://nola.gov/icc/). ¿Ve agua saliendo de la calle? Llame a la junta de agua: [504-52-WATER](tel:504-529-2837)."], ["", "Hasta ahora", "Una cuadra toma como una semana. Cuadras terminadas: la ciudad todavía no publica la cifra. [Fox 8, 22 de diciembre de 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)"]],
+    "machines": ["Las máquinas nuevas: raspan la capa de arriba y ponen asfalto nuevo.", "Como una semana por cuadra. La ciudad todavía no publica cuántas cuadras van. [Fox 8, 22 de diciembre de 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)"],
+    "catch": ["El detalle: una capa nueva no arregla un tubo que gotea.", "¿Sale agua de la calle? Llame al [504-52-WATER](tel:504-529-2837). Algunas obras más grandes sí cambian los tubos. [Vea lo que está planeado cerca de usted](https://nola.gov/icc/)"],
     "questions": "Buenas preguntas",
     "how": [
       ["Lugares y reportes", "Salen de los datos del 311 de la ciudad, una vez al día. Varios reportes en un mismo sitio cuentan como un lugar. Los totales empiezan con los reportes de 2023. No son todos los baches."],
@@ -116,7 +116,7 @@
       ["¿Algo peligroso?", "Si alguien corre peligro: llame al 911. Si la calle se está hundiendo: llame al 311 ya. Si sale agua de la calle: llame a la junta de agua al [504-52-WATER](tel:504-529-2837)."],
       ["¿Quién paga esto?", "Yo. Sin anuncios, sin donaciones, sin dinero de la ciudad."]
     ],
-    "hello": ["Salúdeme", "¿Vio un error? ¿Tiene una idea? ¿Trabaja para la ciudad? Escríbame. Publicamos cada corrección.", "hello@whereyatpothole.org"],
+    "hello": ["Salúdeme", "¿Vio un error? ¿Tiene una idea? ¿Trabaja para la ciudad? Escríbame.", "hello@whereyatpothole.org"],
     "pothole": "¿Tiene un bache? Yo no puedo arreglarlo, pero [el 311 recibe reportes](https://nola311.org/service-request).",
     "community": "Un proyecto comunitario gratis, sin relación con la Ciudad de Nueva Orleans ni con la revista Where Y'at."
   }

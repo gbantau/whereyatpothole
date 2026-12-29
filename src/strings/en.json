@@ -247,21 +247,16 @@
       ["ladder", "A ladder with two tinsel teddy bears standing in a pothole filled with oyster shells", "Bring your own ladder. Lakeview, 2008", "Photo: [Infrogmation of New Orleans](https://www.flickr.com/photos/29350288@N06/3044258135), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped"]
     ],
     "party": ["In 2016 we threw one a party.", "Canal Street caved in. So on May 5, people celebrated Sinkhole de Mayo."],
-    "made": "How a pothole is made",
+    "made": "How a pothole happens",
     "causes": [
-      ["sinks", "1. The ground sinks", "We built on drained swamp. The street sags and cracks."],
-      ["leaks", "2. Water gets in", "Rain from above, leaky pipes from below. It washes out the dirt."],
-      ["drives", "3. We drive over it", "Nothing left underneath. Crunch."],
-      ["waited", "4. Repairs wait", "For decades."]
+      ["sinks", "The ground sinks"],
+      ["leaks", "Water gets in"],
+      ["drives", "We drive over it"],
+      ["waited", "It waits. For decades."]
     ],
     "sources": "Sources: [WWNO](https://www.wwno.org/coastal-desk/2016-08-01/sinkholes-a-part-of-daily-life-in-new-orleans), [Maryland's highway agency](https://www.roads.maryland.gov/OC/Potholes.pdf)",
-    "machines": "How the new machines help",
-    "steps": [
-      ["mill", "1. Mill", "Grind off the worn top layer."],
-      ["overlay", "2. Overlay", "Pave fresh asphalt on top."],
-      ["", "The catch", "A new top can't fix a leaky pipe underneath. Some bigger road projects replace pipes too. [See what's planned near you](https://nola.gov/icc/). See water leaking out of the street? Call the water board: [504-52-WATER](tel:504-529-2837)."],
-      ["", "So far", "One block takes about a week. Blocks done: no city count yet. [Fox 8, December 22, 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)"]
-    ],
+    "machines": ["The new machines: grind off the top, pave it fresh.", "About a week a block. No city count of blocks done yet. [Fox 8, December 22, 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)"],
+    "catch": ["The catch: a new top can't fix a leaky pipe.", "Water leaking from the street? Call [504-52-WATER](tel:504-529-2837). Some bigger projects replace pipes. [See what's planned near you](https://nola.gov/icc/)"],
     "questions": "Good questions",
     "how": [
       ["Locations and reports", "They come from the city's 311 data, once a day. Several reports at one place count as one location. Totals start with reports made in 2023. They're not every pothole."],
@@ -270,7 +265,7 @@
       ["Something dangerous?", "Someone in danger: call 911. Road caving in: call 311 now. Water leaking out of the street: call the water board at [504-52-WATER](tel:504-529-2837)."],
       ["Who pays for this?", "I do. No ads, no donations, no city money."]
     ],
-    "hello": ["Say hello", "See a mistake? Have an idea? Work for the city? Email me. We list every correction.", "hello@whereyatpothole.org"],
+    "hello": ["Say hello", "See a mistake? Have an idea? Work for the city? Email me.", "hello@whereyatpothole.org"],
     "pothole": "Got a pothole? I can't fix it, but [311 takes reports](https://nola311.org/service-request).",
     "community": "A free community project, not connected to the City of New Orleans or Where Y'at Magazine."
   }

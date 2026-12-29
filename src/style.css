@@ -70,7 +70,6 @@ input::placeholder { color: var(--soft); opacity: 1; }
 .you { width: 16px; height: 16px; border: 3px solid #fff; border-radius: 50%; background: #1a73e8; box-shadow: 0 0 0 9px #1a73e840, 0 1px 5px #14213d88; pointer-events: none; }
 .list { display: grid; gap: 6px; }
 .row { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 12px; background: #fff; color: inherit; font-weight: 400; text-decoration: none; }
-div.row img { flex: none; }
 a.row:hover strong { text-decoration: underline; }
 .row strong, figcaption strong, .plot li > strong { display: block; line-height: 1.25; }
 .map { height: max(36vh, 260px); border-radius: 16px; overflow: hidden; background: #f2f1ee; }
@@ -89,6 +88,10 @@ dialog .head { position: sticky; top: 0; padding-block: 16px; background: inheri
 .asks { grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); align-items: start; gap: 6px; }
 .card { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; padding: 16px; border-radius: 14px; background: #fff; }
 .stat { gap: 0; padding: 8px 12px; overflow-wrap: normal; }
+.causes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(4.6em, 100%), 1fr)); gap: 4px; font-size: clamp(0.8rem, 2.6cqw, 1rem); }
+.causes li { justify-items: center; padding: 10px 4px; font-weight: 800; line-height: 1.15; text-align: center; }
+a[href^='tel:'] { white-space: nowrap; }
+.drawings { display: none; }
 .big { font-size: 1.6rem; line-height: 1.05; font-weight: 800; }
 .dk, .navy, .dot.done, .areas [aria-current] { background: var(--navy); color: #fff; }
 .lt { padding: 0; background: none; color: #fff; }
@@ -182,6 +185,7 @@ footer { padding-block: 36px 28px; }
 /* Wide enough for a panel beside the map, at the reader's own text size. Large text gets the phone's one column. */
 @container (min-width: 49rem) {
   .logo .tiles { display: flex; }
+  .drawings { display: flex; gap: 10px; }
   .name { position: absolute; left: 0; overflow: hidden; clip-path: inset(50%); }
   main .two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .photos > * { flex: 1; }
