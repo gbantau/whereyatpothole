@@ -40,7 +40,6 @@ export const isAncient = ({ created }: Report) => created < '2020-01-01'
 
 export const spotName = ({ place }: Spot) => place ?? words.spot.unlisted
 
-
 export function spotLine({ open, lead, kind, days, point }: Spot, onMap = !!point) {
   const line = !open.length
     ? kind === 'fix' && lead.closed ? fill(words.spot.fixedOn, { date: niceDate(lead.closed) }) : lead.detail

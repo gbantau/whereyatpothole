@@ -130,12 +130,12 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, clo
     box.addEventListener('filter', filter)
     filter()
   })
+  box.addEventListener('filter', () => box.querySelector<HTMLButtonElement>('.maplibregl-popup-close-button')?.click())
   map.on('click', ({ point }) => {
     if (!map.getLayer('dots')) return
     // Dots are small when zoomed out, so a tap takes the closest one within a fingertip.
-    const { x, y } = point
     const away = (spot: Spot) => map.project(spot.point!).dist(point)
-    const keys = map.queryRenderedFeatures([[x - 16, y - 16], [x + 16, y + 16]], { layers: ['dots'] }).map(({ properties }) => properties.key)
+    const keys = map.queryRenderedFeatures([[point.x - 16, point.y - 16], [point.x + 16, point.y + 16]], { layers: ['dots'] }).map(({ properties }) => properties.key)
     const spot = pinned.filter(({ key }) => keys.includes(key)).sort((a, b) => away(a) - away(b))[0]
     if (!spot) return
     const text = el('div', {}, el('a', { href: spot.path }, spotName(spot)), el('p', {}, spotLine(spot)))

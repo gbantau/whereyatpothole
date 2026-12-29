@@ -844,3 +844,65 @@ test('"Near me": a tap on a color hides it from the map and the list, also after
   await expect(page.getByText('Nothing in the colors showing')).toBeVisible()
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 })
+
+test('"Near me" with the map blocked: the list still sorts from where you have walked to', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 29.9286, longitude: -90.0995 })
+  await context.route(TILES, (route) => route.abort())
+  await page.goto('/near')
+  const first = page.locator('a.row').first()
+  await expect(page.getByText("The map didn't load.")).toBeVisible({ timeout: 20_000 })
+  await expect(first).toContainText('Napoleon Ave at S Saratoga St')
+  await context.setGeolocation({ latitude: 29.9361, longitude: -90.1119 })
+  await expect(first).toContainText('2600 block of Nashville Ave')
+})
+
+test('"Near me": a focused place that leaves the list hands the keyboard to another in it', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 29.9286, longitude: -90.0995 })
+  await page.goto('/near')
+  await expect(page.getByText('on this map, closest to you first')).toBeVisible({ timeout: 20_000 })
+  await page.locator('a.row').first().focus()
+  await context.setGeolocation({ latitude: 29.9361, longitude: -90.1119 })
+  await expect(page.locator('a.row').first()).toContainText('2600 block of Nashville Ave')
+  await expect(page.locator('a.row:focus')).toHaveCount(1)
+})
+
+test('"Near me": a tap on a color closes the open box of a dot', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation'])
+  // Right on the one place on Teche St, so its dot is in the middle of the map.
+  await context.setGeolocation({ latitude: 29.94655, longitude: -90.04911 })
+  await page.goto('/near')
+  await expect(page.getByText('on this map, closest to you first')).toBeVisible({ timeout: 20_000 })
+  await pins(page)
+  const canvas = page.locator('.map canvas')
+  await canvas.scrollIntoViewIfNeeded()
+  const popup = page.locator('.maplibregl-popup')
+  await expect(async () => {
+    await canvas.click({ position: { x: (await canvas.boundingBox())!.width / 2, y: (await canvas.boundingBox())!.height / 2 } })
+    await expect(popup).toContainText('800 block of Teche St', { timeout: 500 })
+  }).toPass()
+  await page.getByRole('button', { name: 'Waiting up to 30 days' }).press('Enter')
+  await expect(popup).toHaveCount(0)
+})
+
+test('"Near me": a focused "See all" keeps the keyboard when the list re-sorts', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 29.9286, longitude: -90.0995 })
+  await page.route('**/data/reports.json', async (route) => {
+    const data = await (await route.fetch()).json()
+    const [one] = data.reports.filter((report: { status: string; place: string | null }) => report.status === 'open' && report.place)
+    // Enough places beside you to need the button.
+    data.reports.push(...Array.from({ length: 12 }, (_, i) => ({ ...one, id: `2026-90000${10 + i}`, place: `${i + 1}00 block of Teche St`, lat: 29.9286 + i / 1e4, lon: -90.0995, created: '2026-12-01' })))
+    await route.fulfill({ json: data })
+  })
+  await page.goto('/near')
+  await expect(page.getByText('on this map, closest to you first')).toBeVisible({ timeout: 20_000 })
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Zoom out' }).click()
+  const all = page.getByRole('button', { name: /^See all/ })
+  await all.focus()
+  const first = await page.locator('a.row strong').first().textContent()
+  await context.setGeolocation({ latitude: 29.9297, longitude: -90.0995 })
+  await expect(page.locator('a.row strong').first()).not.toHaveText(first!)
+  await expect(all).toBeFocused()
+})

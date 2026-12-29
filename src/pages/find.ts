@@ -75,7 +75,7 @@ export const near: Page = {
       const list = el('div', { class: 'stack' }, ...spotList(start))
       let first = 10
       list.addEventListener('click', ({ target }) => { if (target instanceof HTMLButtonElement) first = Infinity })
-      // The list follows the map and you, and is redrawn only when its order changes, so a tap isn't lost. "See all" stays open.
+      // The list follows the map and you, and is redrawn only when its order changes, so a tap isn't lost. "See all" stays open. With no map, it keeps as many of the nearest as it opened with.
       let inView = start
       let drawn: string | undefined
       const hidden = new Set<string>()
@@ -86,9 +86,10 @@ export const near: Page = {
         const order = shown.map(({ path }) => path).join()
         if (order === drawn) return
         drawn = order
-        const at = [...list.querySelectorAll('a')].find((row) => row === document.activeElement)?.pathname
+        const rows = () => [...list.querySelectorAll<HTMLAnchorElement>('a, button')]
+        const at = rows().indexOf(document.activeElement as HTMLAnchorElement), path = rows()[at]?.pathname
         list.replaceChildren(...spotList(shown, first))
-        ;[...list.querySelectorAll('a')].find((row) => row.pathname === at)?.focus()
+        if (at >= 0) (rows().find((row) => row.pathname === path) ?? rows()[at] ?? rows().at(-1))?.focus()
       }
       const map = mapBox(sorted, undefined, start, (shown) => {
         inView = shown
@@ -98,6 +99,12 @@ export const near: Page = {
         showPins(map, wanted(sorted))
         draw()
       }, (kind) => words.kinds[kind])
+      navigator.geolocation.watchPosition(({ coords }) => {
+        if (!map.classList.contains('off')) return
+        here.splice(0, 2, coords.longitude, coords.latitude)
+        inView = sorted.sort((a, b) => away(a) - away(b)).slice(0, start.length)
+        draw()
+      })
       section.replaceWith(el('section', { class: 'in split' },
         el('div', { class: 'stack' }, el('h1', {}, words.near.title), !close.length && el('p', {}, words.near.far), count), key, list, map))
     }
