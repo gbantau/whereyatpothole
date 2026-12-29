@@ -885,3 +885,24 @@ test('"Near me": a tap on a color closes the open box of a dot', async ({ page, 
   await page.getByRole('button', { name: 'Waiting up to 30 days' }).press('Enter')
   await expect(popup).toHaveCount(0)
 })
+
+test('"Near me": a focused "See all" keeps the keyboard when the list re-sorts', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 29.9286, longitude: -90.0995 })
+  await page.route('**/data/reports.json', async (route) => {
+    const data = await (await route.fetch()).json()
+    const [one] = data.reports.filter((report: { status: string; place: string | null }) => report.status === 'open' && report.place)
+    // Enough places beside you to need the button.
+    data.reports.push(...Array.from({ length: 12 }, (_, i) => ({ ...one, id: `2026-90000${10 + i}`, place: `${i + 1}00 block of Teche St`, lat: 29.9286 + i / 1e4, lon: -90.0995, created: '2026-12-01' })))
+    await route.fulfill({ json: data })
+  })
+  await page.goto('/near')
+  await expect(page.getByText('on this map, closest to you first')).toBeVisible({ timeout: 20_000 })
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Zoom out' }).click()
+  const all = page.getByRole('button', { name: /^See all/ })
+  await all.focus()
+  const first = await page.locator('a.row strong').first().textContent()
+  await context.setGeolocation({ latitude: 29.9297, longitude: -90.0995 })
+  await expect(page.locator('a.row strong').first()).not.toHaveText(first!)
+  await expect(all).toBeFocused()
+})
