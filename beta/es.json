@@ -22,7 +22,7 @@
   },
   "results": { "count": "{query}: {count} lugares", "one": "{query}: 1 lugar", "hidden": "Nada de este color", "none": "No hay reportes aquí", "noneFor": "Nada para \"{query}\".", "suggest": "Quizás quiso decir:" },
   "near": {
-    "title": "Baches cerca de usted", "you": "Usted está aquí", "privacy": "Usamos su ubicación una vez, en su teléfono. Nunca la guardamos.", "finding": "Buscando su ubicación…", "far": "Nada en espera ni reciente a menos de media milla.",
+    "title": "Baches cerca de usted", "you": "Usted está aquí", "privacy": "Usamos su ubicación para mostrar lo que está cerca. Nunca la guardamos.", "finding": "Buscando su ubicación…", "far": "Nada en espera ni reciente a menos de media milla.",
     "inView": "{count} en este mapa, primero los más cercanos", "empty": "Nada en espera ni reciente aquí. Aleje el mapa para ver más.", "refused": "No hay problema. Escriba su calle.", "why": "No podemos saber dónde está en Nueva Orleans, mejor díganoslo."
   },
   "map": {

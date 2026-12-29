@@ -38,9 +38,8 @@ export const addDays = (date: string, days: number) => new Date(Date.parse(date)
 export const yearBefore = (date: string) => `${Number(date.slice(0, 4)) - 1}${date.slice(4)}`
 // Made once and reused, on first use, when the page's language is known. Making one for each date froze phones on a long list.
 const made: Record<string, Intl.DateTimeFormat> = {}
-export const lang = () => globalThis.document?.documentElement.lang || 'en'
 export const dates = (date: string, options: Intl.DateTimeFormatOptions) =>
-  (made[JSON.stringify(options)] ??= new Intl.DateTimeFormat(lang(), { ...options, timeZone: 'UTC' })).format(new Date(date))
+  (made[JSON.stringify(options)] ??= new Intl.DateTimeFormat(globalThis.document?.documentElement.lang || 'en', { ...options, timeZone: 'UTC' })).format(new Date(date))
 export const niceDate = (date: string) =>
   dates(date, date.slice(0, 4) === today().slice(0, 4) ? { month: 'long', day: 'numeric' } : { dateStyle: 'long' })
 export const fullDate = (date: string) => dates(date, { dateStyle: 'long' })
