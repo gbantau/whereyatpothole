@@ -14,7 +14,7 @@
     "owner": "node --disable-warning=ExperimentalWarning scripts/owner/serve.ts",
     "size": "node scripts/size.ts",
     "test": "vitest run",
-    "test:e2e": "npm run sample && VITE_BETA=browser-tests vite build && playwright test",
+    "test:e2e": "npm run sample && VITE_BETA=browser-tests vite build -c beta/vite.config.ts && playwright test",
     "check": "tsc && npm run banned && npm test && npm run size"
   },
   "devDependencies": {

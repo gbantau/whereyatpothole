@@ -1,6 +1,5 @@
-// The one map, used by every page that has one. The list beside it says the same things in words.
 import 'maplibre-gl/dist/maplibre-gl.css'
-import { Map as MapView, NavigationControl, Popup, setWorkerUrl, type StyleSpecification } from 'maplibre-gl'
+import { Map as MapView, Marker, NavigationControl, Popup, setWorkerUrl, type StyleSpecification } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import type { Spot } from './data.ts'
 import { el, words } from './dom.ts'
@@ -15,7 +14,6 @@ const CREDIT = [
   ['https://www.openstreetmap.org/copyright', 'Data from OpenStreetMap'],
 ].map(([href, name]) => `<a target="_blank" rel="noopener" href="${href}">${name}<span class="hid">${words.newTab}</span></a>`).join(' ')
 
-/** Our own short style: land, water, streets and street names in the site's colors. */
 const style = (tiles: string[], maxzoom: number): StyleSpecification => ({
   version: 8,
   glyphs: `${HOST}/fonts/{fontstack}/{range}.pbf`,
@@ -42,13 +40,13 @@ const style = (tiles: string[], maxzoom: number): StyleSpecification => ({
 })
 
 /** Opens on `close`, or else on every spot. Each move hands `moved` the spots now in view, in the order given. */
-export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, close?: Spot[], moved?: (shown: Spot[]) => void) {
+export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, close?: Spot[], moved?: (shown: Spot[]) => void, here?: [number, number]) {
   // Asked for first, so a blocked map service shows our message and not an empty box.
   const { tiles, maxzoom } = await (await fetch(`${HOST}/planet`, { signal: AbortSignal.timeout?.(10_000) })).json()
   const pinned = spots.filter(({ point }) => point)
   // A few far-off places would shrink the city, so a big map opens on the middle 98%.
   const middle = (axis: 0 | 1) => {
-    const sorted = (close ?? pinned).map(({ point }) => point![axis]).sort((a, b) => a - b)
+    const sorted = (close ?? pinned).map(({ point }) => point![axis]).concat(here?.[axis] ?? []).sort((a, b) => a - b)
     const skip = Math.floor(sorted.length / 100)
     return [sorted[skip]!, sorted.at(-1 - skip)!] as const
   }
@@ -77,6 +75,17 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, clo
     : history.replaceState({ center: map.getCenter().toArray(), zoom: map.getZoom() }, '')
   map.on('moveend', tell)
   tell()
+  // The dot follows you, and "here" with it, so the list sorts from where you are. The map slides only if you would walk off it.
+  if (here) {
+    const you = new Marker({ element: el('div', { class: 'you', role: 'img', 'aria-label': words.near.you }) }).setLngLat(here).addTo(map)
+    navigator.geolocation.watchPosition(({ coords }) => {
+      const seen = map.getBounds().contains(here)
+      here.splice(0, 2, coords.longitude, coords.latitude)
+      you.setLngLat(here)
+      tell()
+      if (seen && !map.getBounds().contains(here)) map.panTo(here)
+    }, null, { enableHighAccuracy: true })
+  }
 
   // Not 'load', which waits for every street to download. The dots are ours and need none of them.
   map.once('style.load', () => {

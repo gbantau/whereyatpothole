@@ -1,5 +1,5 @@
 // The score, from 311 alone. It counts reports, not potholes filled.
-import { addDays, age, fullDate, niceDate, type Summary } from '../data.ts'
+import { addDays, age, dates, fullDate, niceDate, type Summary } from '../data.ts'
 import { bar, el, fill, link, number, out, tiles, words } from '../dom.ts'
 import { DATA_URL, dot } from '../parts.ts'
 import type { Page } from '../main.ts'
@@ -10,7 +10,6 @@ const said = words.score
 const row = (value: string, label: string) =>
   el('p', { class: 'tally' }, tiles(value), el('span', { class: 'hid' }, value), ' ', el('strong', {}, label))
 
-/** On the front page: places resolved, the same way the area pages count them. */
 export function scoreCard({ city: { fixed, fixedBefore }, asOf }: Summary) {
   const trend = said[fixed > fixedBefore ? 'up' : fixed < fixedBefore ? 'down' : 'same']
   return el('div', { class: 'card navy' },
@@ -21,9 +20,8 @@ export function scoreCard({ city: { fixed, fixedBefore }, asOf }: Summary) {
 }
 
 export const monthOf = (date: string, month: 'short' | 'long' = 'short') =>
-  new Date(date).toLocaleDateString('en-US', { month, timeZone: 'UTC' })
+  dates(date, { month }).replace('Tháng', 'tháng')
 
-/** Five numbers from 311: right now, and this month so far. */
 function five({ byReport: { city, in90 }, asOf }: Summary) {
   const month = monthOf(asOf)
   return el('div', { class: 'nums' },
@@ -65,7 +63,6 @@ function at<T extends HTMLElement>(left: number, top: number, node: T) {
   return node
 }
 
-/** A ring of how the city closed reports: Resolved in green, every other way in blue. */
 function closings({ byReport: { closings, quarters } }: Summary) {
   const total = Object.values(closings).reduce((sum, value) => sum + value, 0)
   const share = (way: string) => ((closings[way] ?? 0) / Math.max(1, total)) * 100
@@ -85,7 +82,6 @@ function closings({ byReport: { closings, quarters } }: Summary) {
     el('p', { class: 'sm' }, fill(said.closedNote, { total, month: monthOf(quarters[0]!.start, 'long'), year: quarters[0]!.start.slice(0, 4) })))
 }
 
-/** Are open reports piling up or going down, and when would they reach 0? */
 function trend({ byReport: { backlog, pace: { recent: { made, closed, zero }, sinceGoal }, older }, sinceGoal: { from }, asOf }: Summary) {
   const [first, last] = [backlog[0]!, backlog.at(-1)!]
   const most = backlog.reduce((high, month) => (month.open > high.open ? month : high))

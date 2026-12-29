@@ -4,7 +4,6 @@ import type { Page } from '../main.ts'
 
 const said = words.about
 
-/** A question that opens to its answer. */
 export const fold = (title: Node | string, ...answer: (Node | false)[]) => el('details', {}, el('summary', {}, title), ...answer)
 
 /** A paragraph of our own words, where [these words](https://...) are a link. */

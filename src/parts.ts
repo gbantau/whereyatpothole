@@ -1,5 +1,4 @@
-// Pieces shared by the pages.
-import { load, niceDate, type Kind, type Report, type Spot } from './data.ts'
+import { dates, load, niceDate, type Kind, type Report, type Spot } from './data.ts'
 import { el, fill, link, number, out, words } from './dom.ts'
 import { suggest } from './search.ts'
 
@@ -42,13 +41,12 @@ export const isAncient = ({ created }: Report) => created < '2020-01-01'
 
 export const spotName = ({ place }: Spot) => place ?? words.spot.unlisted
 
-const monthYear = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 
 export function spotLine({ open, lead, kind, days, point }: Spot, onMap = !!point) {
   const line = !open.length
     ? kind === 'fix' && lead.closed ? fill(words.spot.fixedOn, { date: niceDate(lead.closed) }) : lead.detail
     : isAncient(lead) ? words.spot.since2019
-    : kind === 'old' ? fill(words.spot.waitingSince, { month: monthYear.format(new Date(lead.created)) })
+    : kind === 'old' ? fill(words.spot.waitingSince, { month: dates(lead.created, { month: 'long', year: 'numeric' }) })
     : fill(words.spot.waitingDays, { days: `${number(days)} ${daysWord(days)}` })
   return onMap ? line : `${line} · ${words.spot.offMap}`
 }
@@ -77,11 +75,10 @@ export function spotList(spots: Spot[], first = 50) {
 }
 
 /** The map loads after the page's words, so a slow or blocked map never holds up the answer. */
-export function mapBox(spots: Spot[], focus?: Spot, close?: Spot[], moved?: (shown: Spot[]) => void) {
-  // Nothing to draw: say so rather than showing a map of somewhere else.
+export function mapBox(spots: Spot[], focus?: Spot, close?: Spot[], moved?: (shown: Spot[]) => void, here?: [number, number]) {
   if (focus ? !focus.point : !spots.some(({ point }) => point)) return el('p', { class: 'map off' }, words.spot.offMap)
   const box = el('div', { class: 'map', role: 'region', 'aria-label': words.map.label })
-  import('./map.ts').then(({ showMap }) => showMap(box, spots, focus, close, moved)).catch(() => {
+  import('./map.ts').then(({ showMap }) => showMap(box, spots, focus, close, moved, here)).catch(() => {
     box.classList.add('off')
     box.replaceChildren(el('p', {}, words.map.failed))
   })
@@ -90,7 +87,6 @@ export function mapBox(spots: Spot[], focus?: Spot, close?: Spot[], moved?: (sho
 
 const CHIPS = ['new', 'mid', 'old', 'fix'] as const
 
-/** A map and what its colors mean, for a page without color buttons. Blue and gray are there only if the map has them. */
 export const keyedMap = (...about: Parameters<typeof mapBox>) => [
   el('ul', { class: 'legend key', 'aria-label': words.map.key }, ...([...CHIPS, 'sent', 'other'] as const)
     .filter((kind, i) => i < CHIPS.length || about[0].some((spot) => spot.kind === kind && spot.point))
@@ -103,7 +99,6 @@ export const areaButtons = (here?: string) =>
     el('a', { href: `/area/${letter.toLowerCase()}`, ...(letter === here && { 'aria-current': 'page' }) },
       el('small', {}, fill(words.areas.district, { letter })), ' ', name.split(', ').slice(0, 2).join(', '))))
 
-/** How many places the map can't show, and a pop-up that lists them. */
 function offMap(spots: Spot[]) {
   if (!spots.length) return el('div')
   const title = fill(words.map.off, { count: spots.length })
@@ -116,7 +111,6 @@ function offMap(spots: Spot[]) {
   return el('div', {}, open, box)
 }
 
-/** What a list that opens with the longest wait is called, whatever color is picked. */
 export const listTitle = ([first]: Spot[]) =>
   !first ? words.results.hidden : first.kind === 'fix' ? words.kinds.fix : words.areas.longest
 

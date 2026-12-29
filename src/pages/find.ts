@@ -76,14 +76,18 @@ export const near: Page = {
       const list = el('div', { class: 'stack' }, ...spotList(start))
       let first = 10
       list.addEventListener('click', ({ target }) => { if (target instanceof HTMLButtonElement) first = Infinity })
-      // The list follows the map: move it or zoom out, and the list shows what is in view. After "See all", it stays open.
+      // The list follows the map and you, and is redrawn only when its order changes, so a tap isn't lost. "See all" stays open.
+      let drawn = ''
       const map = keyedMap(sorted, undefined, start, (shown) => {
         count.textContent = shown.length ? fill(words.near.inView, { count: shown.length }) : words.near.empty
-        // The closest rows come back in the same order, so someone tabbing through them keeps their place.
-        const at = [...list.querySelectorAll('a')].findIndex((row) => row === document.activeElement)
+        // Someone tabbing through the rows stays on the same place, wherever it sorts now.
+        const order = shown.sort((a, b) => away(a) - away(b)).map(({ path }) => path).join()
+        if (order === drawn) return
+        drawn = order
+        const at = [...list.querySelectorAll('a')].find((row) => row === document.activeElement)?.pathname
         list.replaceChildren(...spotList(shown, first))
-        list.querySelectorAll('a')[at]?.focus()
-      })
+        ;[...list.querySelectorAll('a')].find((row) => row.pathname === at)?.focus()
+      }, here)
       section.replaceWith(el('section', { class: 'in split' },
         el('div', { class: 'stack' }, el('h1', {}, words.near.title), !close.length && el('p', {}, words.near.far), count), list, ...map))
     }

@@ -171,7 +171,7 @@ Four numbers: locations waiting (and on March 30, when the city set its goal), r
 
 The matching places as a list, with their map. A misspelled street suggests close matches. A street with no reports says so. An address with no search in it asks for a street or 311 number.
 
-"Near me" opens on the 10 closest places within half a mile, or the 5 closest if there are none. Its map has every place the front page's map has. Move the map or zoom out, and the list shows what is in view, closest to you first, and says how many. After "See all", the list stays open when the map moves or the phone turns.
+"Near me" opens on the 10 closest places within half a mile, or the 5 closest if there are none. A blue dot shows where you are, and the map opens wide enough to hold it. The dot follows you as you walk, and the map slides along only if you would walk off it. The list re-sorts as you go. Your location is never saved or sent to us. Its map has every place the front page's map has. Move the map or zoom out, and the list shows what is in view, closest to you first, and says how many. After "See all", the list stays open when the map moves or the phone turns.
 
 Going back to a page shows its map as it was left. The browser keeps that view with the page in its own history, and nothing is sent. "Near me" keeps nothing, because its map says where someone is.
 
