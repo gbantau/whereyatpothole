@@ -959,3 +959,12 @@ test('with the old-data notice up, the front page map opens with no dot under th
   await expect(page.locator('.map')).toHaveAttribute('data-drawn', '')
   expect(withDots.equals(await page.screenshot({ clip: under }))).toBe(true)
 })
+
+test("on a short phone, an area's map still opens on its places", async ({ page, viewport }) => {
+  test.skip(viewport!.width >= 800, 'Only a phone has its map below the window.')
+  await page.setViewportSize({ width: 360, height: 640 })
+  await page.goto('/area/b')
+  await pins(page)
+  // The view is kept with the page. Zoom 0 is the whole world.
+  await expect.poll(() => page.evaluate(() => history.state?.zoom)).toBeGreaterThan(10)
+})
