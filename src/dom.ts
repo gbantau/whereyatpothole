@@ -21,9 +21,8 @@ export const number = (value: number) => value.toLocaleString('en-US')
 export const fill = (text: string, values: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (_, key: string) => values[key]!.toLocaleString('en-US'))
 
-export const setTitle = (title?: string) => {
-  document.title = [title, words.name].filter(Boolean).join(' · ')
-}
+export const setTitle = (title?: string) =>
+  (document.title = [title, words.name].filter(Boolean).join(' · '))
 
 export const icon = (name: string, size: number) =>
   el('img', { src: PICTURES[`../design/icons/${name}.svg`]!, alt: '', width: String(size) })

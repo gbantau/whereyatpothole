@@ -906,3 +906,56 @@ test('"Near me": a focused "See all" keeps the keyboard when the list re-sorts',
   await expect(page.locator('a.row strong').first()).not.toHaveText(first!)
   await expect(all).toBeFocused()
 })
+
+test('"Near me": the half-mile sentence goes away once you walk within half a mile', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 30.02, longitude: -89.95 })
+  await page.goto('/near')
+  const far = page.getByText('Nothing waiting or recent within half a mile.')
+  await expect(page.getByText('on this map')).toBeVisible({ timeout: 20_000 })
+  await expect(far).toBeVisible()
+  await context.setGeolocation({ latitude: 29.9286, longitude: -90.0995 })
+  await expect(far).toBeHidden()
+})
+
+test('"Near me" with the map blocked: every color hidden says so, and a short list grows as you walk', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation'])
+  // Beside the one place on Teche St, so the list opens with it alone.
+  await context.setGeolocation({ latitude: 29.94655, longitude: -90.04911 })
+  await context.route(TILES, (route) => route.abort())
+  await page.goto('/near')
+  await expect(page.getByText("The map didn't load.")).toBeVisible({ timeout: 20_000 })
+  await expect(page.locator('a.row')).toHaveCount(1)
+  await context.setGeolocation({ latitude: 29.9286, longitude: -90.0995 })
+  await expect(page.locator('a.row')).toHaveCount(5)
+  for (const button of await page.locator('.chips button').all()) await button.click()
+  await expect(page.getByText('Nothing in the colors showing')).toBeVisible()
+})
+
+test('"Near me": when the whole list empties under the keyboard, the message takes it', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 29.9286, longitude: -90.0995 })
+  await page.goto('/near')
+  await expect(page.getByText('on this map, closest to you first')).toBeVisible({ timeout: 20_000 })
+  await page.locator('a.row').first().focus()
+  await context.setGeolocation({ latitude: 30.12, longitude: -89.8 })
+  await expect(page.getByText('Nothing waiting or recent here. Zoom out to see more.')).toBeFocused()
+})
+
+test('with the old-data notice up, the front page map opens with no dot under the district buttons', async ({ page, viewport }) => {
+  test.skip(viewport!.width < 800, 'On a phone the buttons sit under the map, not on it.')
+  await page.clock.setFixedTime('2027-01-05T18:00:00Z')
+  await page.goto('/')
+  await expect(page.getByText("The city's newest report is from")).toBeVisible()
+  await pins(page)
+  const under = await page.locator('.areas').evaluate((bar: HTMLElement) => {
+    bar.style.visibility = 'hidden'
+    const { x, y, width, height } = bar.getBoundingClientRect()
+    return { x, y: y - 8, width, height: height + 8 }
+  })
+  await expect(page.locator('.map')).toHaveAttribute('data-drawn', /./)
+  const withDots = await page.screenshot({ clip: under })
+  for (const button of await page.locator('.chips button').all()) await button.click()
+  await expect(page.locator('.map')).toHaveAttribute('data-drawn', '')
+  expect(withDots.equals(await page.screenshot({ clip: under }))).toBe(true)
+})
