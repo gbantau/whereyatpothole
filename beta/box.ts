@@ -23,6 +23,7 @@ const open = el('button', { class: 'btn dk feedback' }, 'Feedback')
 const box = el('dialog', { class: 'note', 'aria-labelledby': 'note-title' })
 // Made once, so closing the box keeps an unsent note.
 const text = el('textarea', { required: '', maxlength: '2000', rows: '3' })
+const picture = el('input', { type: 'file', accept: 'image/*' })
 const status = el('p', { role: 'alert' })
 const send = el('button', { class: 'btn' }, 'Send')
 const about = el('ul')
@@ -30,9 +31,22 @@ const form = el('form', { class: 'stack' },
   el('fieldset', { class: 'chips' }, el('legend', { class: 'hid' }, 'What kind of note?'),
     ...KINDS.map((kind) => el('label', {}, el('input', { type: 'radio', name: 'kind', value: kind, required: '' }), kind))),
   el('label', {}, el('strong', {}, 'Tell us what happened'), text),
+  el('label', {}, el('strong', {}, 'Screenshot, if it helps'), el('span', { class: 'sm' }, 'Choose one or paste it. Everything in the picture is sent.'), picture),
   el('div', { class: 'card sm' }, el('strong', {}, 'Sent with your note'), about),
   status, send)
 let facts: Record<string, string> = {}
+box.addEventListener('paste', ({ clipboardData }) => { if (clipboardData?.files.length) picture.files = clipboardData.files })
+
+/** A smaller and smaller JPEG, until it fits in one GitHub comment. */
+async function shrink(file: File) {
+  const image = await createImageBitmap(file)
+  for (let width = Math.min(1400, image.width); ; width *= 0.85) {
+    const canvas = el('canvas', { width: String(Math.round(width)), height: String(Math.round((image.height * width) / image.width)) })
+    canvas.getContext('2d')!.drawImage(image, 0, 0, canvas.width, canvas.height)
+    const data = canvas.toDataURL('image/jpeg', 0.6).split(',')[1]!
+    if (data.length <= 60_000) return data
+  }
+}
 
 function show(title: string, body: Node) {
   const close = el('button', { type: 'button', class: 'btn line' }, 'Close')
@@ -60,14 +74,17 @@ form.addEventListener('submit', async (event) => {
   send.disabled = text.readOnly = true
   status.textContent = ''
   try {
-    const note = { ...facts, kind: new FormData(form).get('kind'), text: text.value }
+    const file = picture.files?.[0]
+    // A file the browser can't open as a picture must not hold back the words.
+    const shot = file ? await shrink(file).catch(() => '') : ''
+    const note = { ...facts, kind: new FormData(form).get('kind'), text: text.value, shot }
     const reply = await fetch('/feedback', { method: 'POST', body: JSON.stringify(note), signal: AbortSignal.timeout?.(20_000) })
-    const { number } = await reply.json()
+    const { number, lost } = await reply.json()
     if (!number) throw new Error('no ticket')
     form.reset()
     const again = el('button', { class: 'btn' }, 'Send another')
     again.addEventListener('click', ask)
-    show(`Got it. That’s ticket ${number}.`, el('div', { class: 'stack' }, el('p', {}, 'Thanks. No traffic cones needed.'), again))
+    show(`Got it. That’s ticket ${number}.`, el('div', { class: 'stack' }, el('p', {}, lost || (file && !shot) ? 'The words arrived, but the screenshot didn’t.' : 'Thanks. No traffic cones needed.'), again))
     box.querySelector('h2')!.focus()
   } catch {
     status.textContent = 'That didn’t send. Try again, or copy your note and reload the page.'

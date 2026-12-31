@@ -22,19 +22,23 @@ export default {
     if (!from || request.headers.get('sec-fetch-site') !== 'same-origin') return answer(403)
     const note = await request.json().catch(() => null) as Record<string, unknown> | null
     if (!note || !FIELDS.every((name) => typeof note[name] === 'string' && note[name].trim() && note[name].length <= 2000)) return answer(400)
+    // A screenshot is only ever the letters of a JPEG, so it can't write anything else into the issue.
+    const shot = note.shot ?? ''
+    if (typeof shot !== 'string' || shot.length > 60_000 || !/^[A-Za-z0-9+/=]*$/.test(shot)) return answer(400)
     // Indented, so GitHub shows it as typed: no links, pictures or @names that notify someone.
     const typed = [note.text, '', ...FIELDS.slice(2).map((name) => `${name}: ${note[name]}`), `from: ${from}`]
-    const reply = await fetch(ISSUES, {
-      method: 'POST',
-      headers: { authorization: `Bearer ${FEEDBACK_KEY}`, 'user-agent': 'whereyatpothole' },
-      body: JSON.stringify({
-        title: `${note.kind}: ${note.page}`.slice(0, 200),
-        body: typed.join('\n').replace(/^/gm, '    '),
-        labels: ['beta feedback'],
-      }),
+    const post = (url: string, content: object) =>
+      fetch(url, { method: 'POST', headers: { authorization: `Bearer ${FEEDBACK_KEY}`, 'user-agent': 'whereyatpothole' }, body: JSON.stringify(content) })
+    const reply = await post(ISSUES, {
+      title: `${note.kind}: ${note.page}`.slice(0, 200),
+      body: typed.join('\n').replace(/^/gm, '    '),
+      labels: ['beta feedback'],
     })
     if (!reply.ok) return answer(502)
     const { number } = await reply.json() as { number: number }
-    return Response.json({ number })
+    if (!shot) return Response.json({ number })
+    // GitHub takes no files here, so the picture goes in a comment as text.
+    const added = await post(`${ISSUES}/${number}/comments`, { body: `Screenshot (JPEG, base64):\n\n\`\`\`\n${shot}\n\`\`\`` }).catch(() => null)
+    return Response.json({ number, lost: !added?.ok })
   },
 }

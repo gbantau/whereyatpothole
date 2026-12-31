@@ -89,3 +89,48 @@ test('the button steps aside while a pop-up is open on the map', async ({ page }
   await page.locator('.maplibregl-popup-close-button').click()
   await expect(page.locator('.feedback')).toBeVisible()
 })
+
+test('a screenshot is shrunk to a small JPEG and sent with the note', async ({ page }) => {
+  let sent: Record<string, string> = {}
+  await page.route('**/feedback', (route) => {
+    sent = route.request().postDataJSON()
+    return route.fulfill({ json: { number: 84 } })
+  })
+  await page.goto('/scoreboard')
+  await expect(page.locator('.plot')).toBeVisible()
+  const picture = await page.screenshot({ fullPage: true })
+  await page.getByRole('button', { name: 'Feedback' }).click()
+  const box = page.getByRole('dialog')
+  await box.getByText('Confusing').click()
+  await box.getByLabel('Tell us what happened').fill('Look')
+  await box.getByLabel(/Screenshot/).setInputFiles({ name: 'shot.png', mimeType: 'image/png', buffer: picture })
+  expect((await new AxeBuilder({ page }).include('dialog.note').analyze()).violations).toEqual([])
+  await box.getByRole('button', { name: 'Send' }).click()
+  await expect(page.getByRole('dialog', { name: 'Got it. That’s ticket 84.' })).toBeVisible()
+  // Every JPEG begins this way.
+  expect(sent.shot).toMatch(/^\/9j\//)
+  expect(sent.shot!.length).toBeLessThanOrEqual(60_000)
+})
+
+test('a file that is not a picture still lets the words go, and says so', async ({ page }) => {
+  await page.route('**/feedback', (route) => route.fulfill({ json: { number: 84 } }))
+  await page.goto('/scoreboard')
+  await page.getByRole('button', { name: 'Feedback' }).click()
+  const box = page.getByRole('dialog')
+  await box.getByText('Confusing').click()
+  await box.getByLabel('Tell us what happened').fill('Look')
+  await box.getByLabel(/Screenshot/).setInputFiles({ name: 'shot.png', mimeType: 'image/png', buffer: Buffer.from('nope') })
+  await box.getByRole('button', { name: 'Send' }).click()
+  await expect(page.getByText('The words arrived, but the screenshot didn’t.')).toBeVisible()
+})
+
+test('browser translators leave the letter tiles, the language button and the water board alone', async ({ page }) => {
+  for (const path of ['/', '/scoreboard', '/es/scoreboard']) {
+    await page.goto(path)
+    await expect(page.locator('footer a')).toBeVisible()
+    for (const tiles of await page.locator('.tiles').all()) await expect(tiles).toHaveAttribute('translate', 'no')
+  }
+  await expect(page.locator('.languages button')).toHaveAttribute('translate', 'no')
+  await page.goto('/about')
+  for (const call of await page.locator('a', { hasText: '504-52-WATER' }).all()) await expect(call).toHaveAttribute('translate', 'no')
+})

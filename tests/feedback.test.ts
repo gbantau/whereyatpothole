@@ -61,3 +61,21 @@ test.each([['vite.config.ts', false], ['beta/vite.config.ts', true]])('only the 
   expect(has('Số liệu')).toBe(there)
   vi.unstubAllEnvs()
 }, 60_000)
+
+test('a screenshot follows as a comment on the same issue', async () => {
+  const call = github()
+  expect(await (await send({ ...NOTE, shot: '/9j/4AAQ+A==' })).json()).toEqual({ number: 84, lost: false })
+  expect(call.mock.calls[1]![0]).toBe('https://api.github.com/repos/gbantau/where-yat-pothole/issues/84/comments')
+  expect(JSON.parse(call.mock.calls[1]![1].body).body).toBe('Screenshot (JPEG, base64):\n\n```\n/9j/4AAQ+A==\n```')
+})
+
+test('a screenshot that GitHub refuses still leaves the note, and says so', async () => {
+  github().mockResolvedValueOnce(Response.json({ number: 84 }, { status: 201 })).mockResolvedValueOnce(Response.json({}, { status: 422 }))
+  expect(await (await send({ ...NOTE, shot: '/9j/' })).json()).toEqual({ number: 84, lost: true })
+})
+
+test.each([['anything but a picture\'s letters', '```\n@someone'], ['more than a comment holds', 'A'.repeat(60_001)], ['not text', 7]])('nothing is filed when the screenshot is %s', async (_, shot) => {
+  const call = github()
+  expect((await send({ ...NOTE, shot })).status).toBe(400)
+  expect(call).not.toHaveBeenCalled()
+})

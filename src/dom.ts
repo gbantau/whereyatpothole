@@ -35,7 +35,7 @@ export const out = (href: string, text: string, kind = '') =>
 export const link = (href: string, text: string, kind = '') => el('a', { href, class: kind }, text)
 
 export const tiles = (text: string) =>
-  el('span', { class: 'tiles', 'aria-hidden': 'true' }, ...[...text].map((letter) => el('span', { class: { ' ': 'gap', ',': 'comma' }[letter] ?? '' }, letter)))
+  el('span', { class: 'tiles', 'aria-hidden': 'true', translate: 'no' }, ...[...text].map((letter) => el('span', { class: { ' ': 'gap', ',': 'comma' }[letter] ?? '' }, letter)))
 
 export function bar(kind: string, percent: number, side: 'width' | 'height' = 'width') {
   const node = el('i', { class: kind })
