@@ -11,8 +11,8 @@ Written before the build, so "done" is decided before anyone is tempted to call 
 | Browser tests | Builder writes, GitHub runs | Every change | The four journeys, failure cases, accessibility |
 | Exploratory | QA agent | Every step or approved issue that can change the site or its data | Doing the job as each persona, then trying to break it |
 | Code and security | Reviewer agent | Every step or approved issue | [security.md](security.md) and data rules |
-| Real people | Five neighbors | December 30 | Whether they can find a pothole without help |
-| Launch check | Owner, with the builder | Evening of December 30 | The list at the end |
+| Real people | Five neighbors | Before January 5 | Whether they can find a pothole without help |
+| Launch check | Owner, with the builder | Evening of January 5 | The list at the end |
 
 ## Test data
 
@@ -98,8 +98,8 @@ Give them the link and one sentence: "Find a pothole near your house and tell me
 
 - [ ] Every must-pass case passes on the live address, not just on a computer.
 - [ ] No open blockers or majors.
-- [ ] Ten random reports match the city's own data.
-- [ ] Area totals match the city's data for the same day.
+- [x] Ten random reports match the city's own data (December 30 and 31).
+- [x] Area totals match the city's data for the same day (December 30 and 31).
 - [ ] Search the published files for house numbers and names. None found.
 - [ ] No open high or critical security findings, and the code is under its size cap.
 - [ ] Rolling back in Cloudflare has been tried once.

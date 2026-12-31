@@ -1,10 +1,10 @@
 # Build plan
 
-Launch is January 1, 2027. Build one step at a time. A step is finished when every "done when" is true and tested.
+The first public release was December 28, 2026, and the owner announces the site on January 6, 2027. The plan was January 1; the owner moved it on December 28. Build one step at a time. A step is finished when every "done when" is true and tested.
 
-**Where it stands, December 26, 2026:** steps 1 to 6a are built. The site is up at a private address behind a login. Steps 6b to 8 are left, and the daily job still has to run by itself.
+**Where it stands, December 31, 2026:** the site is live at whereyatpothole.org. The unticked boxes in steps 6b to 8 are left. A Claude scheduled task starts the daily job each morning, because GitHub's own schedule never has.
 
-The days below are the latest dates, not a schedule to wait for. The owner wants the build done as fast as the checks allow. Only two things take real days: the site updating itself twice, and five people trying it.
+The days below were the first plan, kept as a record. They were the latest dates, not a schedule to wait for. The owner wants the build done as fast as the checks allow. Only two things take real days: the site updating itself twice, and five people trying it.
 
 | Day | Work |
 | --- | --- |
@@ -107,9 +107,9 @@ The owner approved [the mock-up](https://claude.ai/artifact/Wf9oE9fKTgTvUdENaCP3
 ### 6b. Go live quietly
 
 - [ ] Each page has its own title. The share image, icon and description show up when the link is texted, the same for every page. A test checks the tags; the owner texts the link once.
-- [ ] The whole history, `data` branch included, is checked for names and keys, then the repository goes public.
-- [ ] `main` needs a pull request and passing tests. Secret scanning, push protection, dependency review and CodeQL are on, with no high or critical findings.
-- [ ] Each merge to `main` shows up on dev by itself. Prod waits for the owner's release approval, and the daily job ships only approved code there.
+- [x] The whole history, `data` branch included, is checked for names and keys, then the repository goes public.
+- [x] `main` needs a pull request and passing tests. Secret scanning, push protection, dependency review and CodeQL are on, with no high or critical findings.
+- [x] Each merge to `main` shows up on dev by itself. Prod waits for the owner's release approval, and the daily job ships only approved code there.
 - [ ] Dev has the headers in [security.md](security.md).
 - [ ] An email reaches the owner when a run is missed.
 
@@ -122,11 +122,11 @@ The owner approved [the mock-up](https://claude.ai/artifact/Wf9oE9fKTgTvUdENaCP3
 
 - [ ] Every item under "Ready to launch when" in spec.md is true.
 - [ ] The launch check in qa-plan.md is complete.
-- [ ] whereyatpothole.org works with and without www, over a secure connection. The .com, with and without www, forwards to it.
-- [ ] An email to hello@whereyatpothole.org arrives.
-- [ ] The daily job has updated the live site by itself on December 30, and again on December 31. If the second run fails, don't share the link.
-- [ ] A dry run on the evening of December 30: open the link on a phone, find a pothole, look up a report, open the Scoreboard.
-- [ ] Go or no-go that evening. **Go** only if the launch check in qa-plan.md passes. If not, pick a new date and say nothing publicly. The owner approves the last release that evening.
+- [x] whereyatpothole.org works with and without www, over a secure connection. The .com, with and without www, forwards to it.
+- [x] An email to hello@whereyatpothole.org arrives.
+- [x] The daily job has updated the live site on December 30, and again on December 31, with nobody stepping in.
+- [ ] A dry run before January 5: open the link on a phone, find a pothole, look up a report, open the Scoreboard.
+- [ ] Go or no-go on the evening of January 5. **Go** only if the launch check in qa-plan.md passes. If not, pick a new date and say nothing publicly. The owner approves the last release that evening.
 
 ### 9. January, after launch
 
