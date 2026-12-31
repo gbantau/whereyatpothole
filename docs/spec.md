@@ -94,7 +94,7 @@ Every waiting place's page also links to the city's map of planned street work. 
 
 **4. Report a new pothole (anyone)**
 
-1. Taps “Report a pothole”, which is at the top of every page but a place's or a number looked up. There, the next step or "Send a photo" goes to the same form.
+1. Taps “Report a pothole”, which is at the top of every page but a place's or a number looked up. On a place's page, the next step or "Send a photo" goes to the same form.
 2. Goes to the city’s 311 form in a new tab and gets a request number there.
 
 *If the 311 form is down,* people can call 311 or 504-539-3266. The number is on every page that can't find or load a report.
