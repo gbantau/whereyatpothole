@@ -59,6 +59,8 @@ test.each([['vite.config.ts', false], ['beta/vite.config.ts', true]])('only the 
   expect(has('/feedback') || has('.feedback')).toBe(there)
   expect(has('Marcador')).toBe(there)
   expect(has('Số liệu')).toBe(there)
+  // The dev-only ?day= switch for the eggs.
+  expect(output.some(({ code }) => /get\([`'"]day[`'"]\)/.test(code ?? ''))).toBe(there)
   vi.unstubAllEnvs()
 }, 60_000)
 
