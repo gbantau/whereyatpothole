@@ -112,7 +112,7 @@
     "how": [
       ["Lugares y reportes", "Salen de los datos del 311 de la ciudad, una vez al día. Varios reportes en un mismo sitio cuentan como un lugar. Los totales empiezan con los reportes de 2023. No son todos los baches."],
       ["Estado", "Pending, Inspected, Resolved y los demás son las palabras de la ciudad, tal como vienen de sus datos del 311. No revisamos la calle."],
-      ["Su privacidad", "Quitamos nombres y números de casa. No lo rastreamos. Contamos cuántas veces se abren los códigos de nuestras calcomanías y carteles, nunca quién los abrió. El mapa viene de OpenFreeMap, que puede ver su dirección de internet y la zona que está mirando. El video de la alcaldesa se carga desde Instagram solo si usted lo reproduce. Entonces Instagram puede ver su visita y quizá use cookies."],
+      ["Su privacidad", "Quitamos nombres y números de casa. No lo rastreamos. El mapa viene de OpenFreeMap, que puede ver su dirección de internet y la zona que está mirando. El video de la alcaldesa se carga desde Instagram solo si usted lo reproduce. Entonces Instagram puede ver su visita y quizá use cookies."],
       ["¿Algo peligroso?", "Si alguien corre peligro: llame al 911. Si la calle se está hundiendo: llame al 311 ya. Si sale agua de la calle: llame a la junta de agua al [504-52-WATER](tel:504-529-2837)."],
       ["¿Quién paga esto?", "Yo. Sin anuncios, sin donaciones, sin dinero de la ciudad."]
     ],
