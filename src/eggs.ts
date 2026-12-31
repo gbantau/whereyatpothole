@@ -10,6 +10,9 @@ export const MARDI_GRAS = [
   '2019-03-05', '2020-02-25', '2021-02-16', '2022-03-01', '2023-02-21', '2024-02-13', '2025-03-04',
   '2026-02-17', '2027-02-09', '2028-02-29', '2029-02-13', '2030-03-05', '2031-02-25', '2032-02-10',
 ]
+// On dev only, ?day=2027-01-06 shows that day's eggs. The public build drops this.
+export const eggDay = () => (import.meta.env.VITE_BETA && new URLSearchParams(location.search).get('day')) || today()
+
 export const mardiGrasSince = (created: string, to: string) => MARDI_GRAS.filter((day) => day > created && day <= to).length
 
 /** The waiting place with the baby today, from January 6 to Mardi Gras. The same for everyone, and nothing is saved. */
@@ -83,7 +86,7 @@ export function secondLine(spots: Spot[], asOf: string, map: HTMLElement, chips:
   return home
 }
 
-export const sinkholeDay = () => today().endsWith('-05-05') &&
+export const sinkholeDay = () => eggDay().endsWith('-05-05') &&
   el('div', { class: 'card purple sinkhole' }, icon('sinkhole', 80), el('div', {}, el('h2', {}, said.sinkhole), el('p', {}, said.axle)))
 
 export const fellIn = (search: Node) => el('section', { class: 'in one fell' },

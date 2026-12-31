@@ -46,6 +46,13 @@ test('no baby out of season', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'King cake baby' })).toHaveCount(0)
 })
 
+test('on dev, a date in the address shows the eggs of that day', async ({ page }) => {
+  await page.goto('/?day=2027-01-10')
+  await expect(page.getByText('Find the baby.')).toBeVisible()
+  await page.goto('/?day=2027-05-05')
+  await expect(page.getByRole('heading', { name: 'Sinkhole de Mayo' })).toBeVisible()
+})
+
 test('the second line shows only the places Resolved this week, and stops when asked', async ({ page }) => {
   await page.goto('/')
   await pins(page)

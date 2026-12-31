@@ -1,6 +1,6 @@
 import { cityPoint, meters } from '../../pipeline/clean.ts'
-import { current, today, type Spot } from '../data.ts'
-import { babySpot, secondLine, sinkholeDay } from '../eggs.ts'
+import { current, type Spot } from '../data.ts'
+import { babySpot, eggDay, secondLine, sinkholeDay } from '../eggs.ts'
 import { el, fill, link, out, tiles, words } from '../dom.ts'
 import { REPORT_URL, areaButtons, board, colorKey, goSearch, keyedMap, listTitle, mapBox, message, searchForm, showPins, spotList, suggestions } from '../parts.ts'
 import { search } from '../search.ts'
@@ -23,7 +23,7 @@ export const home: Page = {
     })
     const near = link('/near', words.home.near, 'btn line')
     const band = secondLine(current(counted, asOf), asOf, map, chips, show)
-    const baby = babySpot(current(counted, asOf), today())
+    const baby = babySpot(current(counted, asOf), eggDay())
     // The map is loaded after this runs, so it finds the baby's place here.
     if (baby) map.dataset.baby = baby
     front.firstElementChild!.append(

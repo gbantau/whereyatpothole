@@ -222,7 +222,7 @@ Small jokes about potholes. None changes a number, calls a report fixed or needs
 | You fell in | A wrong address | A hole, the search box and a way back to the map |
 | Vroom | "vroom" in the search box | A car bumps across the screen |
 
-Music plays only after a tap and has a stop button. With motion turned off, nothing moves but a car that fades in place. The list of Mardi Gras dates runs to 2032.
+Music plays only after a tap and has a stop button. With motion turned off, nothing moves but a car that fades in place. The list of Mardi Gras dates runs to 2032. To test a dated egg, add `?day=2027-01-06` to the front page's address on dev. The public build ignores it.
 
 ## When things go wrong
 
