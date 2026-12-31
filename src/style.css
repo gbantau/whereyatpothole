@@ -13,11 +13,10 @@
 :root { --navy: #14213d; --blue: #17408b; --gold: #f5b82e; --orange: #ee5a1c; --purple: #6a3590; --green: #1c7a4b; --page: #f4f5f1; --gray: #d6d7d0; --soft: #4c5870; background: var(--page); scroll-padding-top: clamp(4rem, (22.4rem - 100vw) * 100, 6.5rem); }
 * { box-sizing: border-box; min-width: 0; }
 body { container-type: inline-size; margin: 0; color: var(--navy); font: 1rem/1.4 Outfit, 'Helvetica Neue', Arial, sans-serif; overflow-wrap: anywhere; }
-h1, h2, h3, p, ul, ol, figure { margin: 0; }
+h1, h2, p, ul, ol, figure { margin: 0; }
 h1 { font-size: clamp(1.5rem, 1rem + 2vw, 1.75rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
 h2 { font-size: 1.25rem; line-height: 1.15; font-weight: 800; text-wrap: balance; }
 small { font-weight: 500; }
-h3 { font-size: 1.1rem; line-height: 1.2; }
 ul, ol { padding: 0; list-style: none; }
 a { color: var(--blue); font-weight: 700; text-underline-offset: 3px; }
 button { font: inherit; color: inherit; cursor: pointer; }

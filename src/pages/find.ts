@@ -35,7 +35,7 @@ export const home: Page = {
 
 export function results(query = new URLSearchParams(location.hash.slice(1)).get('q') ?? ''): Page {
   const form = searchForm(goSearch, words.search.label, query)
-  if (!query.trim()) return { title: words.search.label, top: [message(words.search.label, form)], body: () => [] }
+  if (!query.trim()) return { title: words.search.label, top: [message(words.search.label, form)] }
   return {
     title: query,
     reports: 'all',
@@ -71,25 +71,27 @@ export const near: Page = {
       const sorted = current(counted, asOf).filter(({ point }) => point).sort((a, b) => away(a) - away(b))
       const close = sorted.slice(0, 10).filter((spot) => away(spot) <= 805)
       const start = close.length ? close : sorted.slice(0, 5)
-      const count = el('p', { class: 'sm', role: 'status' })
+      const count = el('p', { class: 'sm', role: 'status', tabindex: '-1' })
+      const far = el('p', close.length ? { hidden: '' } : {}, words.near.far)
       const list = el('div', { class: 'stack' }, ...spotList(start))
       let first = 10
       list.addEventListener('click', ({ target }) => { if (target instanceof HTMLButtonElement) first = Infinity })
-      // The list follows the map and you, and is redrawn only when its order changes, so a tap isn't lost. "See all" stays open. With no map, it keeps as many of the nearest as it opened with.
+      // The list follows the map and you, and is redrawn only when its order changes, so a tap isn't lost. "See all" stays open. With no map, it keeps the nearest, at least five.
       let inView = start
       let drawn: string | undefined
       const hidden = new Set<string>()
       const wanted = (spots: Spot[]) => spots.filter(({ kind }) => !hidden.has(kind))
       const draw = () => {
         const shown = wanted(inView).sort((a, b) => away(a) - away(b))
-        count.textContent = map.classList.contains('off') ? '' : shown.length ? fill(words.near.inView, { count: shown.length }) : inView.length ? words.results.hidden : words.near.empty
+        count.textContent = inView.length && !shown.length ? words.results.hidden : map.classList.contains('off') ? '' : shown.length ? fill(words.near.inView, { count: shown.length }) : words.near.empty
+        far.hidden = sorted.some((spot) => away(spot) <= 805)
         const order = shown.map(({ path }) => path).join()
         if (order === drawn) return
         drawn = order
         const rows = () => [...list.querySelectorAll<HTMLAnchorElement>('a, button')]
         const at = rows().indexOf(document.activeElement as HTMLAnchorElement), path = rows()[at]?.pathname
         list.replaceChildren(...spotList(shown, first))
-        if (at >= 0) (rows().find((row) => row.pathname === path) ?? rows()[at] ?? rows().at(-1))?.focus()
+        if (at >= 0) (rows().find((row) => row.pathname === path) ?? rows()[at] ?? rows().at(-1) ?? count).focus()
       }
       const map = mapBox(sorted, undefined, start, (shown) => {
         inView = shown
@@ -102,11 +104,11 @@ export const near: Page = {
       navigator.geolocation.watchPosition(({ coords }) => {
         if (!map.classList.contains('off')) return
         here.splice(0, 2, coords.longitude, coords.latitude)
-        inView = sorted.sort((a, b) => away(a) - away(b)).slice(0, start.length)
+        inView = sorted.sort((a, b) => away(a) - away(b)).slice(0, Math.max(5, start.length))
         draw()
       })
       section.replaceWith(el('section', { class: 'in split' },
-        el('div', { class: 'stack' }, el('h1', {}, words.near.title), !close.length && el('p', {}, words.near.far), count), key, list, map))
+        el('div', { class: 'stack' }, el('h1', {}, words.near.title), far, count), key, list, map))
     }
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => show(cityPoint({ latitude: String(coords.latitude), longitude: String(coords.longitude) })), () => show(null), { timeout: 10_000 })

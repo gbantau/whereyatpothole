@@ -46,5 +46,4 @@ export const about: Page = {
         el('div', { class: 'stack asks' }, ...said.how.map(([question, answer]) => fold(question!, text(answer!))))),
       el('div', { class: 'card' }, ...titled(said.hello), el('a', { href: `mailto:${said.hello[2]}`, translate: 'no' }, said.hello[2]!.split('@')[0]!, '@', el('wbr'), said.hello[2]!.split('@')[1]!), text(said.pothole, 'sm'), text(said.community, 'sm'))),
   ],
-  body: () => [],
 }
