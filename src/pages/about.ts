@@ -18,11 +18,10 @@ const photo = ([name, alt, title, credit]: string[]) =>
     el('img', { class: 'photo', src: PICTURES[`../design/photos/${name}.webp`]!, alt: alt!, width: '900', height: '675', loading: 'lazy' }),
     el('figcaption', {}, el('strong', {}, title!), text(credit!, 'sm')))
 
-// Nothing loads from Instagram until a tap, and the sandbox keeps its player off the page. Firefox needs onfocus to show this tall button whole.
+// Nothing loads from Instagram until a tap, and the sandbox keeps its player off the page.
 const play = el('button', { class: 'btn lt' }, el('img', { class: 'photo', src: PICTURES['../design/photos/post.webp']!, alt: said.post[2]!, width: '900', height: '595' }))
 const player = el('iframe', { src: 'https://www.instagram.com/reel/DhOyNBQgNbw/embed/', title: said.post[3]!, width: '360', height: '595', allow: 'fullscreen', sandbox: 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox' })
 play.onclick = () => play.replaceWith(player)
-play.onfocus = () => play.matches(':focus-visible') && play.scrollIntoView({ block: 'nearest' })
 player.onload = () => player.focus({ preventScroll: true })
 
 export const about: Page = {
@@ -47,3 +46,7 @@ export const about: Page = {
       el('div', { class: 'card' }, ...titled(said.hello), el('a', { href: `mailto:${said.hello[2]}` }, said.hello[2]!.split('@')[0]!, '@', el('wbr'), said.hello[2]!.split('@')[1]!), text(said.pothole, 'sm'), text(said.community, 'sm'))),
   ],
 }
+
+// Going backward by keyboard, Safari leaves a link half under the top bar, and Firefox a tall button half off screen.
+for (const part of about.top as HTMLElement[])
+  part.addEventListener('focusin', ({ target }) => (target as Element).matches(':focus-visible') && (target as Element).scrollIntoView({ block: 'nearest' }))

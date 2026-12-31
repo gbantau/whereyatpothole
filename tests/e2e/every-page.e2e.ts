@@ -129,8 +129,6 @@ for (const width of [360, 375])
 test('going backward by keyboard never leaves a link under the top bar, even a two-row one', async ({ page, viewport }) => {
   if (viewport!.width < 800) await page.setViewportSize({ width: 320, height: 640 })
   await page.goto('/about')
-  // A font that arrives late reflows the page under the focused link, and Safari's engine does not scroll back.
-  await page.evaluate(() => Promise.all([...document.fonts].map((font) => font.load())))
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight))
   await page.locator('footer a').focus()
   for (let step = 0; step < 30; step++) {
