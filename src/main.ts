@@ -46,7 +46,7 @@ document.body.append(header, main, el('footer', { class: 'in sm' }, dated, words
 // Only the part after # changes when searching from the results page.
 addEventListener('hashchange', () => location.reload())
 
-// Not awaited, so the beta can finish the top bar right away. If it waited for the data, the bar would move under a tap.
+// Not awaited, so the beta adds its language button right away. Added once the data arrived, it moved the links under a tap.
 Promise.all([
   load<Summary>('summary'),
   reports === 'all' ? load<Reports>('history') : null,
