@@ -95,6 +95,7 @@ It also holds the counts the next run compares against: rows by status and by di
   - Dots are drawn by the map itself, because the home page has more than 1,000. The text in a popup is set with `textContent`.
   - The list is how keyboard and screen reader users get the same information, so dots are not tab stops.
 - **Addresses** are shareable: `/spot/…`, `/report/2026-1342799`, `/area/e`, `/scoreboard`. Cloudflare sends every unknown path to the app (`not_found_handling: "single-page-application"`), and the app shows a clear "not found" page. This also means a missing data file comes back as a web page, not an error, so treat anything that isn't valid data as "failed to load". Link previews are the same for every address, because previews don't run our code. Their tags are in `index.html` and point at whereyatpothole.org, so the picture shows once that domain is connected. Each page sets its own tab title.
+- **Printed codes:** stickers open `/S` and yard signs open `/Y`. `public/_redirects` sends both to the front page, so Cloudflare's own request totals show how often each is opened. No cookies and no code in the visitor's browser. Codes already printed can't be changed, so never remove either address.
 - **Old data:** if `asOf` is more than 5 days old, every page shows a dated notice.
 
 ## Block locations
