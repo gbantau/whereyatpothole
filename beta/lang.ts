@@ -15,9 +15,9 @@ for (const [word, short] of Object.entries(phone)) {
   const link = nav.querySelector(`a[href="/${word}"]`)
   link?.replaceChildren(...both(link.textContent!, short))
 }
-const list = el('ul', { hidden: '' }, ...Object.entries(LANGUAGES).map(([to, other]) =>
+const list = el('ul', { hidden: '', translate: 'no' }, ...Object.entries(LANGUAGES).map(([to, other]) =>
   el('li', {}, el('a', { href: `/${to}${page}${search}${hash}`, lang: to, ...(to === code && { 'aria-current': 'true' }) }, other.name))))
-const button = el('button', { type: 'button', 'aria-expanded': 'false', 'aria-label': `${code.toUpperCase()}, ${label}: ${name}` },
+const button = el('button', { type: 'button', 'aria-expanded': 'false', 'aria-label': `${code.toUpperCase()}, ${label}: ${name}`, translate: 'no' },
   code.toUpperCase(), el('span', { 'aria-hidden': 'true' }, ' ▾'))
 const menu = el('div', { class: 'languages' }, button, list)
 const open = (yes: boolean) => {
