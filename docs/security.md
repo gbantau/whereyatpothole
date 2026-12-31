@@ -93,11 +93,13 @@ The beta has a Feedback button. `beta/worker.ts` runs on Cloudflare for the beta
 
 ## Browser rules
 
+**Visit counts.** The owner allowed Cloudflare Web Analytics on the live site, to see how many visits there are and which sites they come from. Cloudflare adds its script to each page as it serves it, so the code holds none. The script sets no cookies and reports to our own address (`/cdn-cgi/rum`). It sends the page's address without the part after `?` or `#`, which keeps search words out, along with the referring site, browser and load times. It is the one outside script allowed. It is switched on and off in Cloudflare, under Speed, Real user monitoring, and counts only visitors outside the European Union.
+
 Set these in `public/_headers`, and test that no page breaks them:
 
 ```
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; worker-src 'self'; frame-src https://www.instagram.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; worker-src 'self'; frame-src https://www.instagram.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   Permissions-Policy: geolocation=(self), camera=(), microphone=()
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
