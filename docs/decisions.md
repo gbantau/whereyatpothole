@@ -188,3 +188,4 @@ When something is unclear, the builder asks the owner first. If the choice is ea
 | 2026-12-29 | "Near me" with the map blocked keeps the nearest places while you walk, at least five | With no map there is no view to fill the list from |
 | 2026-12-29 | Owner: About shows how a pothole happens as four pictures, the machines and the catch in one gold box, and no longer says "We list every correction" | A tester found the section took too much space. The Scoreboard still says corrections are listed there |
 | 2026-12-29 | Owner: count how often the codes on stickers and yard signs are opened, from Cloudflare's own totals. About says nothing new | It's free, sets no cookies and records nothing about who scanned. It can't be added once stickers are printed |
+| 2026-12-30 | The site links to our Instagram, @whereyatpothole, in the bottom line of every page, with nothing added to About | The owner asked for the link, and for no extra words on About |

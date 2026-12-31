@@ -25,6 +25,9 @@ for (const path of PAGES) {
   test(`E2: ${path} has no serious accessibility issues and says it is independent`, async ({ page }) => {
     await page.goto(path)
     await expect(page.locator('footer', { hasText: 'Not connected to the City of New Orleans' })).toBeVisible()
+    const follow = page.locator('footer').getByRole('link', { name: 'Instagram' })
+    await expect(follow).toHaveAttribute('href', 'https://www.instagram.com/whereyatpothole/')
+    await expect(follow).toHaveAttribute('rel', 'noopener')
     const { violations } = await new AxeBuilder({ page }).analyze()
     expect(violations.filter(({ impact }) => impact === 'serious' || impact === 'critical')).toEqual([])
   })
@@ -130,7 +133,7 @@ test('going backward by keyboard never leaves a link under the top bar, even a t
   if (viewport!.width < 800) await page.setViewportSize({ width: 320, height: 640 })
   await page.goto('/about')
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight))
-  await page.locator('footer a').focus()
+  await page.locator('footer a').last().focus()
   for (let step = 0; step < 30; step++) {
     await page.keyboard.press('Shift+Tab')
     const hidden = await page.evaluate(() => {

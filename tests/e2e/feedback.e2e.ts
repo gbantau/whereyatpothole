@@ -58,9 +58,7 @@ test('the button never hides the last words on a page', async ({ page }) => {
     // Scrolls again each time, because the page grows while the map loads.
     await expect.poll(() => page.evaluate(() => {
       scrollTo(0, document.body.scrollHeight)
-      const last = document.createRange()
-      last.selectNodeContents(document.querySelector('footer')!.lastChild!)
-      const [words, button] = [last, document.querySelector('.feedback')!].map((part) => part.getBoundingClientRect())
+      const [words, button] = [document.querySelector('footer')!.lastElementChild!, document.querySelector('.feedback')!].map((part) => part.getBoundingClientRect())
       return words!.bottom <= button!.top || words!.right <= button!.left
     }), path).toBe(true)
   }

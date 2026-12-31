@@ -7,7 +7,7 @@
   "need311": "Cần 311? Gọi 311 hoặc 504-539-3266.",
   "stale": "Báo cáo mới nhất của thành phố là từ ngày {date}.",
   "newTab": " (mở trong tab mới)",
-  "footer": { "data": "Nguồn: dữ liệu 311 của thành phố", "date": ", {date}. ", "independent": "Không liên kết với chính quyền Thành phố New Orleans." },
+  "footer": { "data": "Nguồn: dữ liệu 311 của thành phố", "independent": "Không liên kết với chính quyền Thành phố New Orleans.", "follow": "Instagram" },
   "nav": { "map": "Bản đồ", "scoreboard": "Số liệu", "about": "Giới thiệu", "report": "Báo ổ gà" },
   "search": { "label": "Tên đường hoặc mã báo cáo 311", "area": "Đường trong địa hạt này", "button": "Tìm" },
   "home": { "near": "Gần tôi", "waiting": "{count} địa điểm đang chờ", "since": "Báo cáo từ năm 2023.", "areas": "Khu vực", "meet": "Không phải dân ở đây? Làm quen với ổ gà của chúng tôi." },

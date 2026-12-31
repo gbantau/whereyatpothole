@@ -7,7 +7,7 @@
   "need311": "¿Necesita el 311? Llame al 311 o al 504-539-3266.",
   "stale": "El reporte más reciente de la ciudad es del {date}.",
   "newTab": " (se abre en una pestaña nueva)",
-  "footer": { "data": "Fuente: datos del 311 de la ciudad", "date": ", {date}. ", "independent": "Sin relación con la Ciudad de Nueva Orleans." },
+  "footer": { "data": "Fuente: datos del 311 de la ciudad", "independent": "Sin relación con la Ciudad de Nueva Orleans.", "follow": "Instagram" },
   "nav": { "map": "Mapa", "scoreboard": "Marcador", "about": "Acerca de", "report": "Reportar bache" },
   "search": { "label": "Calle o número de 311", "area": "Calle en esta zona", "button": "Buscar" },
   "home": { "near": "Cerca de mí", "waiting": "{count} lugares en espera", "since": "Reportes hechos desde 2023.", "areas": "Zonas", "meet": "¿No es de aquí? Conozca nuestros baches." },
