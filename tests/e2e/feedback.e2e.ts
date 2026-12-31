@@ -87,3 +87,100 @@ test('the button steps aside while a pop-up is open on the map', async ({ page }
   await page.locator('.maplibregl-popup-close-button').click()
   await expect(page.locator('.feedback')).toBeVisible()
 })
+
+test('a screenshot is shrunk to a small JPEG and sent with the note', async ({ page }) => {
+  let sent: Record<string, string> = {}
+  await page.route('**/feedback', (route) => {
+    sent = route.request().postDataJSON()
+    return route.fulfill({ json: { number: 84 } })
+  })
+  await page.goto('/scoreboard')
+  await expect(page.locator('.plot')).toBeVisible()
+  const picture = await page.screenshot({ fullPage: true })
+  await page.getByRole('button', { name: 'Feedback' }).click()
+  const box = page.getByRole('dialog')
+  await box.getByText('Confusing').click()
+  await box.getByLabel('Tell us what happened').fill('Look')
+  await box.getByLabel(/Screenshot/).setInputFiles({ name: 'shot.png', mimeType: 'image/png', buffer: picture })
+  expect((await new AxeBuilder({ page }).include('dialog.note').analyze()).violations).toEqual([])
+  await box.getByRole('button', { name: 'Send' }).click()
+  await expect(page.getByRole('dialog', { name: 'Got it. That’s ticket 84.' })).toBeVisible()
+  // Every JPEG begins this way.
+  expect(sent.shot).toMatch(/^\/9j\//)
+  expect(sent.shot!.length).toBeLessThanOrEqual(60_000)
+})
+
+test('a pasted picture is shown and can be removed, and pasted words stay words', async ({ page }) => {
+  await page.goto('/scoreboard')
+  await page.getByRole('button', { name: 'Feedback' }).click()
+  const box = page.getByRole('dialog')
+  const paste = (words: boolean) => box.evaluate((dialog, words) => {
+    const clipboardData = new DataTransfer()
+    clipboardData.items.add(new File(['x'], 'image.png', { type: 'image/png' }))
+    if (words) clipboardData.items.add('hello', 'text/plain')
+    // Firefox drops the files from a made-up ClipboardEvent, so they are put on a plain one.
+    dialog.dispatchEvent(Object.assign(new Event('paste', { bubbles: true }), { clipboardData }))
+  }, words)
+  const remove = box.getByRole('button', { name: 'Remove screenshot' })
+  await paste(true)
+  await expect(remove).toBeHidden()
+  await paste(false)
+  await expect(remove).toBeVisible()
+  await remove.click()
+  // A real picture, so there is something to draw.
+  await box.getByLabel(/Screenshot/).setInputFiles({ name: 'shot.png', mimeType: 'image/png', buffer: await page.screenshot() })
+  await expect(box.getByRole('img', { name: 'The screenshot you’re sending' })).toBeVisible()
+  await remove.click()
+  await expect(remove).toBeHidden()
+  await expect(box.getByLabel(/Screenshot/)).toHaveValue('')
+})
+
+test('a see-through picture is sent on white, not black', async ({ page }) => {
+  let shot = ''
+  await page.route('**/feedback', (route) => {
+    shot = route.request().postDataJSON().shot
+    return route.fulfill({ json: { number: 84 } })
+  })
+  await page.goto('/scoreboard')
+  const clear = await page.evaluate(() => Object.assign(document.createElement('canvas'), { width: 20, height: 20 }).toDataURL().split(',')[1]!)
+  await page.getByRole('button', { name: 'Feedback' }).click()
+  const box = page.getByRole('dialog')
+  await box.getByText('Confusing').click()
+  await box.getByLabel('Tell us what happened').fill('Look')
+  // getContext has not been called on it, so every pixel is see-through.
+  await box.getByLabel(/Screenshot/).setInputFiles({ name: 'clear.png', mimeType: 'image/png', buffer: Buffer.from(clear, 'base64') })
+  await box.getByRole('button', { name: 'Send' }).click()
+  await expect.poll(() => shot).not.toBe('')
+  const red = await page.evaluate(async (data) => {
+    const image = new Image()
+    image.src = `data:image/jpeg;base64,${data}`
+    await image.decode()
+    const paint = document.createElement('canvas').getContext('2d')!
+    paint.drawImage(image, 0, 0)
+    return paint.getImageData(5, 5, 1, 1).data[0]
+  }, shot)
+  expect(red).toBeGreaterThan(240)
+})
+
+test('a file that is not a picture still lets the words go, and says so', async ({ page }) => {
+  await page.route('**/feedback', (route) => route.fulfill({ json: { number: 84 } }))
+  await page.goto('/scoreboard')
+  await page.getByRole('button', { name: 'Feedback' }).click()
+  const box = page.getByRole('dialog')
+  await box.getByText('Confusing').click()
+  await box.getByLabel('Tell us what happened').fill('Look')
+  await box.getByLabel(/Screenshot/).setInputFiles({ name: 'shot.png', mimeType: 'image/png', buffer: Buffer.from('nope') })
+  await box.getByRole('button', { name: 'Send' }).click()
+  await expect(page.getByText('The words arrived, but the screenshot didn’t.')).toBeVisible()
+})
+
+test('browser translators leave the letter tiles, the language button and the water board alone', async ({ page }) => {
+  for (const path of ['/', '/scoreboard', '/es/scoreboard']) {
+    await page.goto(path)
+    await expect(page.locator('footer a')).toBeVisible()
+    for (const tiles of await page.locator('.tiles').all()) await expect(tiles).toHaveAttribute('translate', 'no')
+  }
+  await expect(page.locator('.languages button')).toHaveAttribute('translate', 'no')
+  await page.goto('/about')
+  for (const call of await page.locator('a', { hasText: '504-52-WATER' }).all()) await expect(call).toHaveAttribute('translate', 'no')
+})
