@@ -64,10 +64,9 @@ export function spotList(spots: Spot[], first = 50) {
   const label = fixed && fixed < spots.length ? words.areas.allMixed : words.areas.all
   const all = el('button', { class: 'plain' }, fill(label, { count: spots.length, fixed }))
   all.addEventListener('click', () => {
-    const rest = spots.slice(first).map(row)
-    list.append(...rest)
+    list.append(...spots.slice(first).map(row))
     all.remove()
-    rest[0]!.querySelector('a')!.focus()
+    list.children[first]!.querySelector('a')!.focus()
   })
   return [list, all]
 }
