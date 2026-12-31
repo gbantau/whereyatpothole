@@ -94,7 +94,7 @@ Every waiting place's page also links to the city's map of planned street work. 
 
 **4. Report a new pothole (anyone)**
 
-1. Taps “Report a pothole”, which is at the top of every page but a place's. There, the next step or "Send a photo" goes to the same form.
+1. Taps “Report a pothole”, which is at the top of every page but a place's or a number looked up. There, the next step or "Send a photo" goes to the same form.
 2. Goes to the city’s 311 form in a new tab and gets a request number there.
 
 *If the 311 form is down,* people can call 311 or 504-539-3266. The number is on every page that can't find or load a report.
@@ -113,7 +113,7 @@ The [layout mock-up](https://claude.ai/artifact/2gz68vr1jZcunZZ27q9ok3) shows ev
 
 ### Every page
 
-- The top bar stays in view: the name in street tiles, Map, Scoreboard, About and a "Report a pothole" button. A place's page hides that button, because its next step covers it. On a phone, the cone alone is the way home.
+- The top bar stays in view: the name in street tiles, Map, Scoreboard, About and a "Report a pothole" button. A place's page, and looking up a 311 number, hide that button, because the page's next step covers it. It is hidden from the start, so the links beside it never move under a tap. On a phone, the cone alone is the way home.
 - **Pages with a map share one layout.** Wide: the details are a panel on the left, and the map fills the rest of the window and stays put. Phone: the answer first, then the map, then the list. By keyboard, the list always comes before the map's own buttons.
 - Links to other sites open a new tab, show ↗ and say so to screen readers.
 - The bottom line links to the city's 311 data, gives its date and says the site is not connected to the city.
