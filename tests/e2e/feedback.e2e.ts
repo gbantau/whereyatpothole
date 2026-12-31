@@ -120,7 +120,8 @@ test('a pasted picture is shown and can be removed, and pasted words stay words'
     const clipboardData = new DataTransfer()
     clipboardData.items.add(new File(['x'], 'image.png', { type: 'image/png' }))
     if (words) clipboardData.items.add('hello', 'text/plain')
-    dialog.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true }))
+    // Firefox drops the files from a made-up ClipboardEvent, so they are put on a plain one.
+    dialog.dispatchEvent(Object.assign(new Event('paste', { bubbles: true }), { clipboardData }))
   }, words)
   const remove = box.getByRole('button', { name: 'Remove screenshot' })
   await paste(true)
