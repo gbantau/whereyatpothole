@@ -14,13 +14,12 @@ export type Page = {
   top?: Node[]
   /** The reports the page needs, if the totals aren't enough. "all" adds the older closed ones, back to 2020. */
   reports?: 'recent' | 'all'
-  body: (data: City, summary: Summary) => Node[]
+  body?: (data: City, summary: Summary) => Node[]
 }
 
 export const notFound: Page = {
   title: words.notFound,
   top: [fellIn(searchForm())],
-  body: () => [],
 }
 
 const [, first = '', second = ''] = (import.meta.env.VITE_BETA ? location.pathname.replace(/^\/(en|es|vi)(?=\/|$)/, '') : location.pathname).split('/')
@@ -56,7 +55,7 @@ try {
   ])
   const all = [...(older?.reports ?? []), ...(data?.reports ?? [])]
   const city = data && { ...data, reports: all, spots: toSpots(all, data.asOf), counted: toSpots(data.reports.filter(isCounted), data.asOf) }
-  loading.replaceWith(...body(city!, summary))
+  loading.replaceWith(...(body?.(city!, summary) ?? []))
   const date = niceDate(summary.asOf)
   dated.append(out(DATA_URL, words.footer.data), fill(words.footer.date, { date }))
   if (age(summary.asOf, today()) > 5) main.prepend(el('p', { class: 'notice' }, fill(words.stale, { date })))

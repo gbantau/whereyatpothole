@@ -42,7 +42,7 @@ export const home: Page = {
 
 export function results(query = new URLSearchParams(location.hash.slice(1)).get('q') ?? ''): Page {
   const form = searchForm(goSearch, words.search.label, query)
-  if (!query.trim()) return { title: words.search.label, top: [message(words.search.label, form)], body: () => [] }
+  if (!query.trim()) return { title: words.search.label, top: [message(words.search.label, form)] }
   return {
     title: query,
     reports: 'all',

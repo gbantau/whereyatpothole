@@ -43,3 +43,12 @@ test('each page names its own tab', async ({ page }) => {
     await expect(page).toHaveTitle(title ? new RegExp(`${title.replace(/[?()]/g, '\\$&')}.* · Where`) : words.name)
   }
 })
+
+test('the codes printed on stickers and yard signs open the front page', async ({ page, request }) => {
+  for (const code of ['/S', '/Y']) {
+    expect((await request.get(code, { maxRedirects: 0 })).status()).toBe(302)
+    await page.goto(code)
+    await expect(page).toHaveURL('/')
+    await expect(page).toHaveTitle(words.name)
+  }
+})
