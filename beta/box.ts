@@ -24,7 +24,7 @@ const box = el('dialog', { class: 'note', 'aria-labelledby': 'note-title' })
 // Made once, so closing the box keeps an unsent note.
 const text = el('textarea', { required: '', maxlength: '2000', rows: '3' })
 const picture = el('input', { type: 'file', accept: 'image/*' })
-const preview = el('img', { alt: 'The screenshot you’re sending', class: 'shot', hidden: '' })
+const preview = el('canvas', { class: 'shot', role: 'img', 'aria-label': 'The screenshot you’re sending', hidden: '' })
 const remove = el('button', { type: 'button', class: 'btn line', hidden: '' }, 'Remove screenshot')
 const status = el('p', { role: 'alert' })
 const send = el('button', { class: 'btn' }, 'Send')
@@ -39,10 +39,17 @@ const form = el('form', { class: 'stack' },
   status, send)
 let facts: Record<string, string> = {}
 /** Shows what will be sent, so a picture can't go along unnoticed. */
-function picked() {
+async function picked() {
   const file = picture.files?.[0]
-  preview.hidden = remove.hidden = !file
-  if (file) preview.src = URL.createObjectURL(file)
+  preview.hidden = true
+  remove.hidden = !file
+  // Drawn, not linked, so nothing about the file is ever read as part of the page.
+  const image = file && (await createImageBitmap(file).catch(() => null))
+  if (!image || picture.files?.[0] !== file) return
+  preview.width = Math.min(600, image.width)
+  preview.height = Math.round((image.height * preview.width) / image.width)
+  preview.getContext('2d')!.drawImage(image, 0, 0, preview.width, preview.height)
+  preview.hidden = false
 }
 picture.addEventListener('change', picked)
 remove.addEventListener('click', () => {

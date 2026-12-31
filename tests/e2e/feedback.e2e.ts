@@ -126,6 +126,10 @@ test('a pasted picture is shown and can be removed, and pasted words stay words'
   await paste(true)
   await expect(remove).toBeHidden()
   await paste(false)
+  await expect(remove).toBeVisible()
+  await remove.click()
+  // A real picture, so there is something to draw.
+  await box.getByLabel(/Screenshot/).setInputFiles({ name: 'shot.png', mimeType: 'image/png', buffer: await page.screenshot() })
   await expect(box.getByRole('img', { name: 'The screenshot you’re sending' })).toBeVisible()
   await remove.click()
   await expect(remove).toBeHidden()
