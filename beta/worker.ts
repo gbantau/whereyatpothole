@@ -24,7 +24,7 @@ export default {
     if (!note || !FIELDS.every((name) => typeof note[name] === 'string' && note[name].trim() && note[name].length <= 2000)) return answer(400)
     // A screenshot is only ever the letters of a JPEG, so it can't write anything else into the issue.
     const shot = note.shot ?? ''
-    if (typeof shot !== 'string' || shot.length > 60_000 || !/^[A-Za-z0-9+/=]*$/.test(shot)) return answer(400)
+    if (typeof shot !== 'string' || shot.length > 60_000 || !/^(\/9j\/[A-Za-z0-9+/=]*)?$/.test(shot)) return answer(400)
     // Indented, so GitHub shows it as typed: no links, pictures or @names that notify someone.
     const typed = [note.text, '', ...FIELDS.slice(2).map((name) => `${name}: ${note[name]}`), `from: ${from}`]
     const post = (url: string, content: object) =>

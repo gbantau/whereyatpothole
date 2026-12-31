@@ -74,7 +74,7 @@ test('a screenshot that GitHub refuses still leaves the note, and says so', asyn
   expect(await (await send({ ...NOTE, shot: '/9j/' })).json()).toEqual({ number: 84, lost: true })
 })
 
-test.each([['anything but a picture\'s letters', '```\n@someone'], ['more than a comment holds', 'A'.repeat(60_001)], ['not text', 7]])('nothing is filed when the screenshot is %s', async (_, shot) => {
+test.each([['anything but a picture\'s letters', '```\n@someone'], ['more than a comment holds', 'A'.repeat(60_001)], ['not text', 7], ['not a JPEG', 'AAAA']])('nothing is filed when the screenshot is %s', async (_, shot) => {
   const call = github()
   expect((await send({ ...NOTE, shot })).status).toBe(400)
   expect(call).not.toHaveBeenCalled()

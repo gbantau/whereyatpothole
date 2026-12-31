@@ -112,6 +112,53 @@ test('a screenshot is shrunk to a small JPEG and sent with the note', async ({ p
   expect(sent.shot!.length).toBeLessThanOrEqual(60_000)
 })
 
+test('a pasted picture is shown and can be removed, and pasted words stay words', async ({ page }) => {
+  await page.goto('/scoreboard')
+  await page.getByRole('button', { name: 'Feedback' }).click()
+  const box = page.getByRole('dialog')
+  const paste = (words: boolean) => box.evaluate((dialog, words) => {
+    const clipboardData = new DataTransfer()
+    clipboardData.items.add(new File(['x'], 'image.png', { type: 'image/png' }))
+    if (words) clipboardData.items.add('hello', 'text/plain')
+    dialog.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true }))
+  }, words)
+  const remove = box.getByRole('button', { name: 'Remove screenshot' })
+  await paste(true)
+  await expect(remove).toBeHidden()
+  await paste(false)
+  await expect(box.getByRole('img', { name: 'The screenshot you’re sending' })).toBeVisible()
+  await remove.click()
+  await expect(remove).toBeHidden()
+  await expect(box.getByLabel(/Screenshot/)).toHaveValue('')
+})
+
+test('a see-through picture is sent on white, not black', async ({ page }) => {
+  let shot = ''
+  await page.route('**/feedback', (route) => {
+    shot = route.request().postDataJSON().shot
+    return route.fulfill({ json: { number: 84 } })
+  })
+  await page.goto('/scoreboard')
+  const clear = await page.evaluate(() => Object.assign(document.createElement('canvas'), { width: 20, height: 20 }).toDataURL().split(',')[1]!)
+  await page.getByRole('button', { name: 'Feedback' }).click()
+  const box = page.getByRole('dialog')
+  await box.getByText('Confusing').click()
+  await box.getByLabel('Tell us what happened').fill('Look')
+  // getContext has not been called on it, so every pixel is see-through.
+  await box.getByLabel(/Screenshot/).setInputFiles({ name: 'clear.png', mimeType: 'image/png', buffer: Buffer.from(clear, 'base64') })
+  await box.getByRole('button', { name: 'Send' }).click()
+  await expect.poll(() => shot).not.toBe('')
+  const red = await page.evaluate(async (data) => {
+    const image = new Image()
+    image.src = `data:image/jpeg;base64,${data}`
+    await image.decode()
+    const paint = document.createElement('canvas').getContext('2d')!
+    paint.drawImage(image, 0, 0)
+    return paint.getImageData(5, 5, 1, 1).data[0]
+  }, shot)
+  expect(red).toBeGreaterThan(240)
+})
+
 test('a file that is not a picture still lets the words go, and says so', async ({ page }) => {
   await page.route('**/feedback', (route) => route.fulfill({ json: { number: 84 } }))
   await page.goto('/scoreboard')
