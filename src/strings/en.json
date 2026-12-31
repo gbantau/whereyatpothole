@@ -1,7 +1,7 @@
 {
   "name": "Where Y'at Pothole?",
   "loading": "Loading…",
-  "notFound": "We can't find that page",
+  "notFound": "You fell in.",
   "trouble": "We can't load the reports right now.",
   "tryAgain": "Try again",
   "need311": "Need 311? Call 311 or 504-539-3266.",
@@ -268,5 +268,22 @@
     "hello": ["Say hello", "See a mistake? Have an idea? Work for the city? Email me.", "hello@whereyatpothole.org"],
     "pothole": "Got a pothole? I can't fix it, but [311 takes reports](https://nola311.org/service-request).",
     "community": "A free community project, not connected to the City of New Orleans or Where Y'at Magazine."
+  },
+  "eggs": {
+    "hint": "Find the baby.",
+    "baby": "King cake baby",
+    "found": "You got the baby!",
+    "cake": "You're buying the next king cake.",
+    "tomorrow": "A new dot hides it tomorrow.",
+    "second": "♪ Second line",
+    "resolved": "Resolved places: {count}, {from} to {to}.",
+    "play": "♪ Play the band",
+    "stop": "■ Stop the band",
+    "mardi": "This one has seen {count} Mardi Gras.",
+    "sinkhole": "Happy Sinkhole de Mayo",
+    "axle": "Watch your step, and your axle.",
+    "vroom": "Vroom",
+    "fell": "There's no page down here.",
+    "climb": "Climb out to the map"
   }
 }

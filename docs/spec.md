@@ -208,6 +208,22 @@ In this order: the owner's photo, first name and story beside the mayor's video.
 - Contact is an email address. There is no form.
 - The owner's photo is a circle cropped round their face, `design/photos/gabriela.webp`. It holds no hidden details, such as where it was taken.
 
+## Easter eggs
+
+Small jokes about potholes. None changes a number, calls a report fixed or needs a tap to get to the answer someone came for.
+
+| Egg | When | What happens |
+| --- | --- | --- |
+| King cake baby | January 6 to Mardi Gras | One waiting dot on the front page's map has a baby, a new one each day. "Find the baby." |
+| Second line | Any place was marked Resolved in the last 7 days of data | A button by "Near me" plays the band and shows only those places, dancing, with their dates |
+| Your own band | Someone looks up their own report and it is Resolved | A "Play the band" button above the tracker |
+| Mardi Gras seen | A place has waited over a year | "This one has seen 2 Mardi Gras." |
+| Sinkhole de Mayo | May 5 | A card under the search box |
+| You fell in | A wrong address | A hole, the search box and a way back to the map |
+| Vroom | "vroom" in the search box | A car bumps across the screen |
+
+Music plays only after a tap and has a stop button. With motion turned off, nothing moves but a car that fades in place. The list of Mardi Gras dates runs to 2032.
+
 ## When things go wrong
 
 The rule for every failure is the same: show the last good data, say how old it is, and never guess.

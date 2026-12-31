@@ -6,7 +6,8 @@ import { home, near, results } from './pages/find.ts'
 import { scoreboard } from './pages/score.ts'
 import { spotPage } from './pages/spot.ts'
 import { about } from './pages/about.ts'
-import { DATA_URL, REPORT_URL, message, searchForm } from './parts.ts'
+import { DATA_URL, REPORT_URL, searchForm } from './parts.ts'
+import { fellIn } from './eggs.ts'
 
 export type Page = {
   title?: string
@@ -18,7 +19,7 @@ export type Page = {
 
 export const notFound: Page = {
   title: words.notFound,
-  top: [message(words.notFound, searchForm())],
+  top: [fellIn(searchForm())],
   body: () => [],
 }
 

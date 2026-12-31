@@ -1,7 +1,7 @@
 {
   "name": "Where Y'at Pothole?",
   "loading": "Đang tải…",
-  "notFound": "Không tìm thấy trang đó",
+  "notFound": "Bạn rơi xuống hố rồi.",
   "trouble": "Hiện không tải được các báo cáo.",
   "tryAgain": "Thử lại",
   "need311": "Cần 311? Gọi 311 hoặc 504-539-3266.",
@@ -119,5 +119,22 @@
     "hello": ["Chào một tiếng", "Thấy lỗi? Có ý kiến? Làm việc cho thành phố? Gửi email cho tôi.", "hello@whereyatpothole.org"],
     "pothole": "Gặp ổ gà? Tôi không sửa được, nhưng [311 nhận báo cáo](https://nola311.org/service-request).",
     "community": "Dự án cộng đồng miễn phí, không liên quan đến Thành phố New Orleans hay tạp chí Where Y'at."
+  },
+  "eggs": {
+    "hint": "Tìm em bé.",
+    "baby": "Em bé trong bánh king cake",
+    "found": "Bạn tìm được em bé rồi!",
+    "cake": "Bạn mua bánh king cake lần tới nhé.",
+    "tomorrow": "Mai em bé trốn ở chấm khác.",
+    "second": "♪ Second line",
+    "resolved": "Địa điểm Resolved: {count}, từ {from} đến {to}.",
+    "play": "♪ Cho ban nhạc chơi",
+    "stop": "■ Dừng nhạc",
+    "mardi": "Ổ gà này đã qua {count} mùa Mardi Gras.",
+    "sinkhole": "Mừng Sinkhole de Mayo",
+    "axle": "Coi chừng bước chân, và trục xe.",
+    "vroom": "Brừm",
+    "fell": "Dưới này không có trang nào.",
+    "climb": "Leo lên bản đồ"
   }
 }

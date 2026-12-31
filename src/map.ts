@@ -1,8 +1,8 @@
 import 'maplibre-gl/dist/maplibre-gl.css'
-import { Map as MapView, Marker, NavigationControl, Popup, setWorkerUrl, type StyleSpecification } from 'maplibre-gl'
+import { LngLatBounds, Map as MapView, Marker, NavigationControl, Popup, setWorkerUrl, type StyleSpecification } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import type { Spot } from './data.ts'
-import { el, words } from './dom.ts'
+import { el, icon, words } from './dom.ts'
 import { spotLine, spotName } from './parts.ts'
 
 setWorkerUrl(workerUrl)
@@ -87,6 +87,22 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, clo
     }, null, { enableHighAccuracy: true })
   }
 
+  // The king cake baby, peeking from behind today's dot.
+  const hides = pinned.find(({ key }) => key === box.dataset.baby)
+  const baby = el('button', { type: 'button', class: 'baby', 'aria-label': words.eggs.baby }, icon('baby', 22))
+  if (hides) {
+    const found = el('div', {}, el('strong', {}, words.eggs.found), el('p', {}, words.eggs.cake), el('p', { class: 'sm' }, words.eggs.tomorrow))
+    const popup = new Popup({ offset: 14 }).setDOMContent(found)
+    popup.on('close', () => document.activeElement === document.body && baby.focus({ preventScroll: true }))
+    // Its own tap, so Enter works after a mouse has been on the map too.
+    baby.addEventListener('click', (event) => {
+      event.stopPropagation()
+      if (popup.isOpen()) popup.remove()
+      else popup.setLngLat(hides.point!).addTo(map)
+    })
+    new Marker({ element: baby, offset: [15, -15] }).setLngLat(hides.point!).addTo(map)
+  }
+
   // Not 'load', which waits for every street to download. The dots are ours and need none of them.
   map.once('style.load', () => {
     map.addSource('spots', {
@@ -120,7 +136,11 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, clo
         'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 10, ['match', ['get', 'kind'], 'fix', 1.2, 0.4], 16, ['match', ['get', 'kind'], 'fix', 4, 1.5]],
       },
     })
-    const filter = () => map.setFilter('dots', box.dataset.shown === undefined ? null : ['match', ['get', 'key'], box.dataset.shown.split('|'), true, false])
+    const filter = () => {
+      map.setFilter('dots', box.dataset.shown === undefined ? null : ['match', ['get', 'key'], box.dataset.shown.split('|'), true, false])
+      // The baby goes when its dot does.
+      baby.hidden = box.dataset.shown !== undefined && !box.dataset.shown.split('|').includes(hides?.key ?? '')
+    }
     // What is pinned and what is really drawn, for the tests. The map can settle once on the old dots before the new ones arrive.
     map.on('idle', () => {
       const drawn = map.queryRenderedFeatures({ layers: ['dots'] }).map(({ properties }) => properties.key as string)
@@ -129,10 +149,27 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, clo
     })
     box.addEventListener('filter', filter)
     filter()
+    box.addEventListener('dance', dance)
+    dance()
   })
+  // The second line. Each dancer is a link to its place, and the map goes back to where it was.
+  let dancers: Marker[] = []
+  let before: { center: [number, number]; zoom: number } | undefined
+  const dance = () => {
+    dancers.forEach((dancer) => dancer.remove())
+    const keys = box.dataset.dance?.split('|') ?? []
+    const chosen = pinned.filter(({ key }) => keys.includes(key))
+    dancers = chosen.map((spot, i) => new Marker({ element: el('a', { href: spot.path, class: `dancer step${i % 3}`, 'aria-label': spotName(spot) }) }).setLngLat(spot.point!).addTo(map))
+    if (!chosen.length) return void (before && map.jumpTo(before))
+    before ??= { center: map.getCenter().toArray(), zoom: map.getZoom() }
+    const bounds = new LngLatBounds()
+    chosen.forEach(({ point }) => bounds.extend(point!))
+    map.fitBounds(bounds, { padding: room(), maxZoom: 14, animate: false })
+  }
   box.addEventListener('filter', () => box.querySelector<HTMLButtonElement>('.maplibregl-popup-close-button')?.click())
-  map.on('click', ({ point }) => {
-    if (!map.getLayer('dots')) return
+  map.on('click', ({ point, originalEvent }) => {
+    // The baby and the dancers answer for themselves.
+    if (!map.getLayer('dots') || (originalEvent.target as Element).closest('.maplibregl-marker')) return
     // Dots are small when zoomed out, so a tap takes the closest one within a fingertip.
     const away = (spot: Spot) => map.project(spot.point!).dist(point)
     const keys = map.queryRenderedFeatures([[point.x - 16, point.y - 16], [point.x + 16, point.y + 16]], { layers: ['dots'] }).map(({ properties }) => properties.key)

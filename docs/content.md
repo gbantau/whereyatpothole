@@ -83,6 +83,10 @@ Always write the full name, **Where Y'at Pothole?** No comma. Never shorten it t
 - Location refused: "No problem. Type your street."
 - Report not found: **We don't see that one yet.** It may be too new, combined, missing a location, or filed another way.
 
+## Easter eggs
+
+The words are under `eggs` in `src/strings/en.json`. The band is the US Air Force Band of the West's "When the Saints Go Marching In" (Gateway Brass), a United States government recording in the public domain, trimmed to 10 seconds.
+
 ## Labels
 
 - Old records: "Since 2019 or earlier"
