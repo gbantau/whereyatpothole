@@ -177,7 +177,7 @@ test('a file that is not a picture still lets the words go, and says so', async 
 test('browser translators leave the letter tiles, the language button and the water board alone', async ({ page }) => {
   for (const path of ['/', '/scoreboard', '/es/scoreboard']) {
     await page.goto(path)
-    await expect(page.locator('footer a')).toBeVisible()
+    await expect(page.locator('footer a[href*="data.nola.gov"]')).toBeVisible()
     for (const tiles of await page.locator('.tiles').all()) await expect(tiles).toHaveAttribute('translate', 'no')
   }
   await expect(page.locator('.languages button')).toHaveAttribute('translate', 'no')
