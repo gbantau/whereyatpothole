@@ -8,7 +8,7 @@ export const fold = (title: Node | string, ...answer: (Node | false)[]) => el('d
 
 export const text = (written: string, kind = '') => el('p', { class: kind }, ...written.split(/(\[.+?\]\(.+?\))/).map((part) => {
   const [, name, href] = part.match(/^\[(.+)\]\((.+)\)$/) ?? []
-  return !href ? part : href.startsWith('tel:') ? link(href, name!) : out(href, name!)
+  return !href ? part : href.startsWith('tel:') ? el('a', { href, translate: 'no' }, name!) : out(href, name!)
 }))
 
 const titled = ([title, written]: string[]) => [el('h2', {}, title!), text(written!)]
@@ -44,7 +44,6 @@ export const about: Page = {
     el('section', { class: 'in two' },
       el('div', { class: 'stack list' }, el('h2', {}, said.questions),
         el('div', { class: 'stack asks' }, ...said.how.map(([question, answer]) => fold(question!, text(answer!))))),
-      el('div', { class: 'card' }, ...titled(said.hello), el('a', { href: `mailto:${said.hello[2]}` }, said.hello[2]!.split('@')[0]!, '@', el('wbr'), said.hello[2]!.split('@')[1]!), text(said.pothole, 'sm'), text(said.community, 'sm'))),
+      el('div', { class: 'card' }, ...titled(said.hello), el('a', { href: `mailto:${said.hello[2]}`, translate: 'no' }, said.hello[2]!.split('@')[0]!, '@', el('wbr'), said.hello[2]!.split('@')[1]!), text(said.pothole, 'sm'), text(said.community, 'sm'))),
   ],
-  body: () => [],
 }

@@ -279,7 +279,7 @@ The site is free, noncommercial and built to help New Orleans residents. It has 
 - **Openness:** the method and data sources are published so anyone can check the numbers.
 - **Continuity:** the site shows the date of its last good update, and written recovery steps cover the domain, hosting and code.
 
-Success means people find their street or report. Cloudflare counts visits and the sites they come from, without cookies (see [security.md](security.md)). We do not count searches. See "Next version".
+Success means people find their street or report. Cloudflare counts visits and the sites they come from, without cookies (see [security.md](security.md)), and how often the codes on our stickers and signs are opened. We do not count searches. See "Next version".
 
 ## Monthly cost
 
