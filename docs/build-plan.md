@@ -1,8 +1,8 @@
 # Build plan
 
-The first public release was December 28, 2026, and the owner announces the site on January 6, 2027. The plan was January 1; the owner moved it on December 28. Build one step at a time. A step is finished when every "done when" is true and tested.
+The first public release was December 28, 2026, and the owner set January 6, 2027 to announce the site, instead of January 1. Build one step at a time. A step is finished when every "done when" is true and tested.
 
-**Where it stands, December 31, 2026:** the site is live at whereyatpothole.org. The unticked boxes in steps 6b to 8 are left. A Claude scheduled task starts the daily job each morning, because GitHub's own schedule never has.
+**Where it stands, December 31, 2026:** the site is live at whereyatpothole.org. The unticked boxes in steps 6b to 8 are left. A Claude scheduled task starts the daily job each morning until the Cloudflare timer has its key.
 
 The days below were the first plan, kept as a record. They were the latest dates, not a schedule to wait for. The owner wants the build done as fast as the checks allow. Only two things take real days: the site updating itself twice, and five people trying it.
 
@@ -59,7 +59,7 @@ Do this early. The city overwrites its records, so lost history can't be recover
 - [x] A report with no location is in the list, marked "not on the map".
 - [x] The front page never loads the map. (Changed in step 6: the new home page has one.)
 - [x] Ten pins, two per district, look right by eye on the finished map.
-- [ ] The daily job has run by itself overnight at least once.
+- [x] The daily job has run by itself overnight at least once.
 - [x] With the map blocked, the page says so and everything except the map still works.
 - [x] If our own data file is slow or fails to load, the page says so and offers "Try again". Never a blank screen or a zero.
 
