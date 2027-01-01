@@ -108,9 +108,9 @@ Release now: <link to the release>
 
 ## The morning run
 
-One Claude Code scheduled task, each morning, using [morning-task.md](morning-task.md). It replaces the weekly run, which never built anything. The owner hasn't turned it on yet. It uses the `triage` skill, but reads only the owner's own issues and the jobs' reports, and lists the rest for the owner. It fixes a broken daily job or a library with a known hole, and builds at most one change. On Mondays it also looks for a new goal or a count of blocks repaved from the city.
+One Claude Code scheduled task, each morning, using [morning-task.md](morning-task.md). It replaces the weekly run, which never built anything. The owner hasn't turned it on yet. It uses the `triage` skill to sort our own issues, and lists other people's for the owner to read. It fixes a broken daily job or a library with a known hole, and builds at most one change. On Mondays it also looks for a new goal or a count of blocks repaved from the city.
 
-If there is nothing to do, it stops at once. If two of its pull requests are still open, it builds no approved issue. A broken daily job or a library with a known hole is still fixed. Other people's issues and testers' notes are sorted only when the owner asks in the project chat.
+If there is nothing to do, it stops at once. If two of its pull requests are still open, it builds no approved issue. A broken daily job or a library with a known hole is still fixed. Testers' notes are sorted only when the owner asks in the project chat.
 
 A request made in the project chat doesn't wait for the morning. It is built right away.
 
