@@ -396,6 +396,9 @@ test('the key adds blue and gray only for a map that has them', async ({ page })
     await page.goto(`/spot/${place}`)
     await expect(key).toHaveCount(5)
     await expect(key.last()).toHaveText(name!)
+    // Light blue is "Sent elsewhere" only. Dark blue stays Scoreboard's "Closed another way".
+    if (name === 'Sent elsewhere') for (const dot of ['.key li:last-child .dot', '.track .dot.sent'])
+      await expect(page.locator(dot).first()).toHaveCSS('background-color', 'rgb(61, 143, 209)')
   }
 })
 
