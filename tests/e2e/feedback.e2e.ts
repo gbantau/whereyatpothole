@@ -58,9 +58,7 @@ test('the button never hides the last words on a page', async ({ page }) => {
     // Scrolls again each time, because the page grows while the map loads.
     await expect.poll(() => page.evaluate(() => {
       scrollTo(0, document.body.scrollHeight)
-      const last = document.createRange()
-      last.selectNodeContents(document.querySelector('footer')!.lastChild!)
-      const [words, button] = [last, document.querySelector('.feedback')!].map((part) => part.getBoundingClientRect())
+      const [words, button] = [document.querySelector('footer')!.lastElementChild!, document.querySelector('.feedback')!].map((part) => part.getBoundingClientRect())
       return words!.bottom <= button!.top || words!.right <= button!.left
     }), path).toBe(true)
   }
@@ -179,7 +177,7 @@ test('a file that is not a picture still lets the words go, and says so', async 
 test('browser translators leave the letter tiles, the language button and the water board alone', async ({ page }) => {
   for (const path of ['/', '/scoreboard', '/es/scoreboard']) {
     await page.goto(path)
-    await expect(page.locator('footer a')).toBeVisible()
+    await expect(page.locator('footer a[href*="data.nola.gov"]')).toBeVisible()
     for (const tiles of await page.locator('.tiles').all()) await expect(tiles).toHaveAttribute('translate', 'no')
   }
   await expect(page.locator('.languages button')).toHaveAttribute('translate', 'no')

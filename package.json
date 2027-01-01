@@ -2,9 +2,6 @@
   "name": "where-yat-pothole",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=26"
-  },
   "scripts": {
     "sample": "mkdir -p public/data && cp tests/fixtures/reports.json tests/fixtures/history.json tests/fixtures/summary.json public/data/",
     "dev": "npm run sample && vite",

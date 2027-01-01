@@ -7,7 +7,7 @@
   "need311": "Cần 311? Gọi 311 hoặc 504-539-3266.",
   "stale": "Báo cáo mới nhất của thành phố là từ ngày {date}.",
   "newTab": " (mở trong tab mới)",
-  "footer": { "data": "Nguồn: dữ liệu 311 của thành phố", "date": ", {date}. ", "independent": "Không liên kết với chính quyền Thành phố New Orleans." },
+  "footer": { "data": "Nguồn: dữ liệu 311 của thành phố", "independent": "Không liên kết với chính quyền Thành phố New Orleans.", "follow": "Instagram" },
   "nav": { "map": "Bản đồ", "scoreboard": "Số liệu", "about": "Giới thiệu", "report": "Báo ổ gà" },
   "search": { "label": "Tên đường hoặc mã báo cáo 311", "area": "Đường trong địa hạt này", "button": "Tìm" },
   "home": { "near": "Gần tôi", "waiting": "{count} địa điểm đang chờ", "since": "Báo cáo từ năm 2023.", "areas": "Khu vực", "meet": "Không phải dân ở đây? Làm quen với ổ gà của chúng tôi." },
@@ -112,7 +112,7 @@
     "how": [
       ["Địa điểm và báo cáo", "Lấy từ dữ liệu 311 của thành phố, mỗi ngày một lần. Nhiều báo cáo tại một chỗ tính là một địa điểm. Tổng số tính từ báo cáo năm 2023. Đây chưa phải là tất cả ổ gà."],
       ["Tình trạng", "Pending, Inspected, Resolved và các chữ khác là lời của thành phố, lấy thẳng từ dữ liệu 311. Chúng tôi không ra đường kiểm tra."],
-      ["Quyền riêng tư", "Chúng tôi bỏ tên và số nhà. Chúng tôi không theo dõi bạn. Bản đồ lấy từ OpenFreeMap, nơi có thể thấy địa chỉ internet và khu vực bạn đang xem. Video của thị trưởng chỉ tải từ Instagram khi bạn bấm phát. Lúc đó Instagram có thể thấy lượt ghé của bạn và có thể dùng cookie."],
+      ["Quyền riêng tư", "Chúng tôi bỏ tên và số nhà. Bản đồ lấy từ OpenFreeMap, nơi có thể thấy địa chỉ internet và khu vực bạn đang xem. Video của thị trưởng chỉ tải từ Instagram khi bạn bấm phát. Lúc đó Instagram có thể thấy lượt ghé của bạn và có thể dùng cookie."],
       ["Có gì nguy hiểm?", "Có người gặp nguy: gọi 911. Đường đang sụp: gọi 311 ngay. Nước rỉ lên từ mặt đường: gọi Sở Cấp Thoát Nước theo số [504-52-WATER](tel:504-529-2837)."],
       ["Ai trả tiền?", "Tôi. Không quảng cáo, không quyên góp, không tiền của thành phố."]
     ],

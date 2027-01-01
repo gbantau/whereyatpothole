@@ -7,7 +7,7 @@
   "need311": "¿Necesita el 311? Llame al 311 o al 504-539-3266.",
   "stale": "El reporte más reciente de la ciudad es del {date}.",
   "newTab": " (se abre en una pestaña nueva)",
-  "footer": { "data": "Fuente: datos del 311 de la ciudad", "date": ", {date}. ", "independent": "Sin relación con la Ciudad de Nueva Orleans." },
+  "footer": { "data": "Fuente: datos del 311 de la ciudad", "independent": "Sin relación con la Ciudad de Nueva Orleans.", "follow": "Instagram" },
   "nav": { "map": "Mapa", "scoreboard": "Marcador", "about": "Acerca de", "report": "Reportar bache" },
   "search": { "label": "Calle o número de 311", "area": "Calle en esta zona", "button": "Buscar" },
   "home": { "near": "Cerca de mí", "waiting": "{count} lugares en espera", "since": "Reportes hechos desde 2023.", "areas": "Zonas", "meet": "¿No es de aquí? Conozca nuestros baches." },
@@ -112,7 +112,7 @@
     "how": [
       ["Lugares y reportes", "Salen de los datos del 311 de la ciudad, una vez al día. Varios reportes en un mismo sitio cuentan como un lugar. Los totales empiezan con los reportes de 2023. No son todos los baches."],
       ["Estado", "Pending, Inspected, Resolved y los demás son las palabras de la ciudad, tal como vienen de sus datos del 311. No revisamos la calle."],
-      ["Su privacidad", "Quitamos nombres y números de casa. No lo rastreamos. El mapa viene de OpenFreeMap, que puede ver su dirección de internet y la zona que está mirando. El video de la alcaldesa se carga desde Instagram solo si usted lo reproduce. Entonces Instagram puede ver su visita y quizá use cookies."],
+      ["Su privacidad", "Quitamos nombres y números de casa. El mapa viene de OpenFreeMap, que puede ver su dirección de internet y la zona que está mirando. El video de la alcaldesa se carga desde Instagram solo si usted lo reproduce. Entonces Instagram puede ver su visita y quizá use cookies."],
       ["¿Algo peligroso?", "Si alguien corre peligro: llame al 911. Si la calle se está hundiendo: llame al 311 ya. Si sale agua de la calle: llame a la junta de agua al [504-52-WATER](tel:504-529-2837)."],
       ["¿Quién paga esto?", "Yo. Sin anuncios, sin donaciones, sin dinero de la ciudad."]
     ],

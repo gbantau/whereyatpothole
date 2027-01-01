@@ -94,7 +94,7 @@ Every waiting place's page also links to the city's map of planned street work. 
 
 **4. Report a new pothole (anyone)**
 
-1. Taps “Report a pothole”, which is at the top of every page but a place's. There, the next step or "Send a photo" goes to the same form.
+1. Taps “Report a pothole”, which is at the top of every page but a place's or a number looked up. On a place's page, the next step or "Send a photo" goes to the same form.
 2. Goes to the city’s 311 form in a new tab and gets a request number there.
 
 *If the 311 form is down,* people can call 311 or 504-539-3266. The number is on every page that can't find or load a report.
@@ -113,10 +113,10 @@ The [layout mock-up](https://claude.ai/artifact/2gz68vr1jZcunZZ27q9ok3) shows ev
 
 ### Every page
 
-- The top bar stays in view: the name in street tiles, Map, Scoreboard, About and a "Report a pothole" button. A place's page hides that button, because its next step covers it. On a phone, the cone alone is the way home.
+- The top bar stays in view: the name in street tiles, Map, Scoreboard, About and a "Report a pothole" button. A place's page, and looking up a 311 number, hide that button, because the page has its own next step or ways to reach 311. It is hidden from the start, so the links beside it never move under a tap. On a phone, the cone alone is the way home.
 - **Pages with a map share one layout.** Wide: the details are a panel on the left, and the map fills the rest of the window and stays put. Phone: the answer first, then the map, then the list. By keyboard, the list always comes before the map's own buttons.
 - Links to other sites open a new tab, show ↗ and say so to screen readers.
-- The bottom line links to the city's 311 data, gives its date and says the site is not connected to the city.
+- The bottom line links to the city's 311 data, gives its date, says the site is not connected to the city and links to our Instagram. It is a plain link, so nothing loads from Instagram.
 
 ### Which reports count
 
@@ -295,7 +295,7 @@ The site is free, noncommercial and built to help New Orleans residents. It has 
 - **Openness:** the method and data sources are published so anyone can check the numbers.
 - **Continuity:** the site shows the date of its last good update, and written recovery steps cover the domain, hosting and code.
 
-Success means people find their street or report. We do not count visits or searches at launch, only how often the codes on our stickers and signs are opened. See "Next version".
+Success means people find their street or report. Cloudflare counts visits and the sites they come from, without cookies (see [security.md](security.md)), and how often the codes on our stickers and signs are opened. We do not count searches. See "Next version".
 
 ## Monthly cost
 
@@ -333,7 +333,7 @@ After launch, in this order:
    - **Addresses to review:** every report we can't place, newest first, with the city's own text, its map point and our best guess. The owner picks the block or corner, or skips it.
    - The answer is saved as a request number and a place in `data/places.json`, and the daily job uses it from then on. The city's text is shown only on that computer and never saved, because it can hold a name.
    - A mistake that keeps coming back becomes a rule in `clean.ts`, with a test.
-2. **Visit counts,** without cookies or tracking people: pages opened, where the link was shared, and city. This changes the privacy words, so the owner approves it first.
+2. **Visit counts on the owner's page.** Until then the owner reads them in Cloudflare.
 3. **Why 2025 looks thin.** Scoreboard shows 2025 by quarter, and the city's 311 data has only 588 reports of any age marked Resolved that year (Scoreboard shows fewer, because it counts reports made since 2023), almost none in its last two months. Find out if some are missing.
 4. **More of the city's own data.** The Public Works feeds and dashboards. See "Later" in [data.md](data.md).
 5. Spanish and Vietnamese.

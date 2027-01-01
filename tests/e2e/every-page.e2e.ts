@@ -4,7 +4,7 @@ import { SPOT, expect, test } from './site.ts'
 
 const PAGES = ['/', SPOT, '/search#q=Napoleon', '/near', '/search#q=2026-9999999', '/report/2026-1342799', '/area/b', '/scoreboard', '/about', '/nothing-here']
 /** A place's next step replaces the top bar's report button. */
-const hasTracker = (path: string) => path === SPOT || path === '/report/2026-1342799'
+const isPlace = (path: string) => [SPOT, '/search#q=2026-9999999', '/report/2026-1342799'].includes(path)
 // From the security plan, not public/_headers, so loosening a rule means changing both on purpose.
 const HEADERS = [...readFileSync('docs/security.md', 'utf8').matchAll(/^ {2}([\w-]+): (.+)$/gm)]
 
@@ -25,16 +25,19 @@ for (const path of PAGES) {
   test(`E2: ${path} has no serious accessibility issues and says it is independent`, async ({ page }) => {
     await page.goto(path)
     await expect(page.locator('footer', { hasText: 'Not connected to the City of New Orleans' })).toBeVisible()
+    const follow = page.locator('footer').getByRole('link', { name: 'Instagram' })
+    await expect(follow).toHaveAttribute('href', 'https://www.instagram.com/whereyatpothole/')
+    await expect(follow).toHaveAttribute('rel', 'noopener')
     const { violations } = await new AxeBuilder({ page }).analyze()
     expect(violations.filter(({ impact }) => impact === 'serious' || impact === 'critical')).toEqual([])
   })
 
-  test(`E9: ${path} keeps "Report a pothole" in view, except on a place's page, and every outside link opens a new tab and says so`, async ({ page }) => {
+  test(`E9: ${path} keeps "Report a pothole" in view, except on a place's page or a number looked up, and every outside link opens a new tab and says so`, async ({ page }) => {
     await page.goto(path)
     await expect(page.getByRole('link', { name: "Source: the city's 311 data" }).last()).toBeVisible()
     await page.evaluate(() => scrollTo(0, document.body.scrollHeight))
     const report = page.locator('header a', { hasText: 'Report a pothole' })
-    if (hasTracker(path)) await expect(report).toBeHidden()
+    if (isPlace(path)) await expect(report).toBeHidden()
     else await expect(report).toBeInViewport({ ratio: 1 })
     // Checked, never opened: it is the city's real form.
     await expect(report).toHaveAttribute('href', 'https://nola311.org/service-request')
@@ -93,7 +96,7 @@ test('E3: data more than 5 days old gets a dated notice on every page', async ({
 
 test('the top bar sits in the same place on every page that has all of it', async ({ page }) => {
   const spots = new Set<string>()
-  for (const path of PAGES.filter((path) => !hasTracker(path))) {
+  for (const path of PAGES.filter((path) => !isPlace(path))) {
     await page.goto(path)
     await expect(page.locator('footer')).toBeVisible()
     await page.evaluate(() => document.fonts.ready)
@@ -130,7 +133,7 @@ test('going backward by keyboard never leaves a link under the top bar, even a t
   if (viewport!.width < 800) await page.setViewportSize({ width: 320, height: 640 })
   await page.goto('/about')
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight))
-  await page.locator('footer a').focus()
+  await page.locator('footer a').last().focus()
   for (let step = 0; step < 30; step++) {
     await page.keyboard.press('Shift+Tab')
     const hidden = await page.evaluate(async () => {
