@@ -277,12 +277,20 @@ test('the About page has the owner, every photo credit, and how to reach us', as
 test('a photo credit moves fully into view when a keyboard reaches it', async ({ page }) => {
   await page.goto('/about')
   const credits = page.locator('.photos a')
-  await expect(credits).toHaveCount(6)
+  await expect(credits).toHaveCount(7) // six credits, and the source for the party
   for (const credit of await credits.all()) {
     // Not the Tab key, because Safari skips links with it.
     await credit.focus()
     await expect(credit).toBeInViewport({ ratio: 1 })
   }
+})
+
+test("the focus ring shows on the purple card's source link", async ({ page }) => {
+  await page.goto('/about')
+  await page.keyboard.press('Tab') // so the browser shows focus rings
+  const source = page.locator('.purple a')
+  await source.focus()
+  await expect(source).toHaveCSS('outline-color', 'rgb(245, 184, 46)')
 })
 
 test("the owner's photo loads, says who it is, and is round", async ({ page }) => {

@@ -22,7 +22,7 @@ a { color: var(--blue); font-weight: 700; text-underline-offset: 3px; }
 button { font: inherit; color: inherit; cursor: pointer; }
 img { max-width: 100%; height: auto; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.navy :focus-visible { outline-color: var(--gold); }
+.navy :focus-visible, .purple :focus-visible { outline-color: var(--gold); }
 .logo .tiles, .top .btn [aria-hidden], .drawings, .split:has(> .off) :is(.hint, ul.key) { display: none; }
 .hid { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .sm { font-size: 0.9rem; color: var(--soft); }
@@ -101,7 +101,7 @@ a[href^='tel:'] { white-space: nowrap; }
 .lt { padding: 0; background: none; color: #fff; }
 .purple, .dot.old, i.old { background: var(--purple); color: #fff; }
 .gold, .dot.new, i.new { background: var(--gold); }
-.sm a, .navy .sm, .gold .sm, .navy a:not(.btn), .gold a:not(.btn) { color: inherit; }
+.sm a, .navy .sm, .gold .sm, .navy a:not(.btn), .gold a:not(.btn), .purple a { color: inherit; }
 .gold a { display: inline-block; }
 
 .track ol { display: flex; flex-wrap: wrap; row-gap: 12px; }

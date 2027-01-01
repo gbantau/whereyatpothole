@@ -14,7 +14,7 @@ The page around it is "About". The owner's photo and "Gabriela, New Orleans" sit
 
 > **The post that got me going.** In December, the mayor showed off two new street machines. Was our long, weird history with potholes about to change? It comes from Instagram, which can see your visit if you play it. Won't play? Open it there. Play the video.
 
-The card's picture is a still frame from the video with a play button. Instagram's player takes its place only after a tap. Below are "Other cities have potholes. We decorate ours." with three photos, and "In 2016 we threw one a party."
+The card's picture is a still frame from the video with a play button. Instagram's player takes its place only after a tap. Below are "Other cities have potholes. We decorate ours." with three photos, and "In 2016 we threw one a party.", which cites [OffBeat, May 6, 2016](https://www.offbeat.com/news/photos-sinkhole-de-mayo-new-celebration/).
 
 ## How a pothole happens
 
