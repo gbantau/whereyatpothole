@@ -6,11 +6,10 @@ import { REPORT_URL, cityPage, daysWord, dot, isAncient, keyedMap, message, sear
 import { mardiGrasSince, reportBand } from '../eggs.ts'
 import type { Page } from '../main.ts'
 import { monthOf } from './score.ts'
-import { fold } from './about.ts'
+import { fold, text } from './about.ts'
 
 const WATER_BOARD = '504-529-2837'
 const OWNER = 'Referred to Property Owner'
-const CITY_MAP = 'https://nola.gov/icc/'
 
 export function findNumber(query: string, reports: Report[]) {
   // Numbers pasted from a text or email come with labels and punctuation.
@@ -23,9 +22,6 @@ export function findNumber(query: string, reports: Report[]) {
 const month = (date: string) => dates(date, { month: 'short', year: 'numeric' }).replace(' ', '\u00a0')
 const madeOn = (report: Report) => (isAncient(report) ? words.spot.earlier : month(report.created))
 const shortId = ({ id }: Report) => `#${id.split('-').at(-1)}`
-
-/** A sentence with a link or button text where it says {link}. */
-const around = (sentence: string, node: Node | string) => sentence.split('{link}').flatMap((part, i) => (i ? [node, part] : [part]))
 
 const list = (...parts: (string | false | null | 0)[]) => parts.filter(Boolean).join(', ')
 
@@ -73,6 +69,7 @@ function tracker(lead: Report, asOf: string, summary: Summary, project: Project)
   const stop = (kind: string, name: string, note: string) => el('li', {}, dot(kind), el('strong', {}, name), el('span', {}, note))
   const step = nextStep(lead, days)
   const partOf = project && words.track[project.late ? 'partOfLate' : project.phase === 'Planned' ? 'partOfPlanned' : 'partOf']
+  const [before, after] = (typeof step === 'string' || !(open || sent) ? '{link}' : open ? words.track.ask : `${words.track.about} {link}`).split('{link}')
   return el('div', { class: 'card track' },
     (open || sent) && el('div', { class: 'tally', role: 'img', 'aria-label': ancient ? label : `${number(days)} ${label}` },
       !ancient && tiles(number(days)), el('strong', {}, label)),
@@ -82,9 +79,8 @@ function tracker(lead: Report, asOf: string, summary: Summary, project: Project)
       sent && stop('next', words.track.resolved, words.track.stops),
       open && (project ? stop('next', words.track.project, fill(project.late ? words.track.wasDue : words.track.due, { month: project.due }))
         : stop('next', words.track.resolved, usually(district, summary)))),
-    project && el('p', {}, ...around(fill(partOf!, { month: project.due, link: '{link}' }), out((projectPages as Record<string, string>)[project.name] ?? CITY_MAP, words.track.publicWorks))),
-    el('div', { class: 'ask' }, step, el('span', {}, ...(typeof step === 'string' || !(open || sent) ? [cityPage(lead.id, shortId(lead))]
-      : open ? around(words.track.ask, cityPage(lead.id, shortId(lead))) : [`${words.track.about} `, cityPage(lead.id, shortId(lead))]))),
+    project && text(fill(partOf!, { month: project.due, url: (projectPages as Record<string, string>)[project.name] ?? 'https://nola.gov/icc/' })),
+    el('div', { class: 'ask' }, step, el('span', {}, before!, cityPage(lead.id, shortId(lead)), after)),
   )
 }
 
@@ -114,14 +110,7 @@ const otherWays = ({ district }: Report) =>
     line(words.push.worse, out(REPORT_URL, words.push.photo)),
     line(words.push.water, link(`tel:${WATER_BOARD}`, WATER_BOARD)),
     ...(district ? [line(words.push.council, link(`tel:${councilPhone(district)}`, councilPhone(district)))] : []),
-    line(words.push.planned, out(CITY_MAP, words.push.map))))
-
-function sendButton(text: string) {
-  const button = el('button', { class: 'btn' }, words.track.send)
-  // The phone's own share menu. Closing it without sending is fine.
-  button.addEventListener('click', () => navigator.share({ text, url: location.href }).catch(() => {}))
-  return button
-}
+    line(words.push.planned, out('https://nola.gov/icc/', words.push.map))))
 
 export function view(spot: Spot, city: City, summary: Summary, report?: Report) {
   const { counted, asOf, checkedAt } = city
@@ -131,6 +120,9 @@ export function view(spot: Spot, city: City, summary: Summary, report?: Report) 
   const unsettled = ({ status }: Report) => status === 'open' || status === 'sent_elsewhere'
   const lead = report && unsettled(report) ? report : spot.lead
   const project = lead.status === 'open' ? projectHere(spot, city) : undefined
+  // The phone's own share menu, where there is one. Closing it without sending is fine.
+  const send = lead.status === 'open' && typeof navigator.share === 'function' && el('button', { class: 'btn' }, words.track.send)
+  if (send) send.onclick = () => navigator.share({ text: fill(words.track.message, { place: spotName(spot), days: isAncient(lead) ? words.spot.since2019.toLowerCase() : `${number(age(lead.created, asOf))} ${daysWord(age(lead.created, asOf))}` }), url: location.href }).catch(() => {})
   const other = unsettled(lead) && reports.find((another) => unsettled(another) && another.status !== lead.status)
   return el('section', { class: 'in split' },
     el('div', { class: 'stack' },
@@ -140,8 +132,7 @@ export function view(spot: Spot, city: City, summary: Summary, report?: Report) 
         `${shortId(report)}: ${list(report.detail, closing(report))}. ${open.length ? words.spot.stillOpen : words.spot.noneOpen}`),
       report?.detail === 'Resolved' && reportBand(),
       tracker(lead, asOf, summary, project),
-      lead.status === 'open' && typeof navigator.share === 'function' && sendButton(isAncient(lead) ? fill(words.track.messageOld, { place: spotName(spot) })
-        : fill(words.track.message, { place: spotName(spot), days: `${number(age(lead.created, asOf))} ${daysWord(age(lead.created, asOf))}` })),
+      send,
       lead.status === 'open' && !isAncient(lead) && age(lead.created, asOf) > 365 && mardiGrasSince(lead.created, asOf) > 0 && el('p', { class: 'sm' }, fill(words.eggs.mardi, { count: mardiGrasSince(lead.created, asOf) })),
       other && (other.status === 'open' || other.closed) && el('p', { class: 'sm' }, other.status === 'open' ? words.spot.alsoOpen : fill(other.agency ? words.spot.alsoWater : words.spot.alsoSent, { month: month(other.closed!) })),
       !isCounted(lead) && el('p', { class: 'sm' }, words.spot.older),

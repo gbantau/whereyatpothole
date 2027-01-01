@@ -77,12 +77,12 @@ test('a street project past its date says so, and is no reason to wait', async (
   await page.goto(CANAL)
   await expect(stops(page).nth(2)).toHaveText('Street projectwas due Mar 2026')
   await expect(page.locator('.ask .btn')).toContainText('504-658-1020')
-  await expect(page.locator('.card.track')).toContainText('This street is part of a Public Works project that was due Mar 2026.')
+  await expect(page.locator('.card.track')).toContainText(/This street is part of a Public Works project.* that was due Mar\s2026\./)
   // Of two projects, the one still coming is the one to watch.
   await page.unroute('**/data/reports.json')
   await at(page, [{ id: '2025-1000001', created: '2025-01-01' }], [project('Old Smoothing', '2026-03-31'), project('New Smoothing', 'Apr-Jun 2027')])
   await page.reload()
-  await expect(page.locator('.card.track')).toContainText('This street is part of a Public Works project, due Jun 2027.')
+  await expect(page.locator('.card.track')).toContainText(/This street is part of a Public Works project.*, due Jun\s2027\./)
   await page.locator('summary', { hasText: 'Street project' }).click()
   await expect(page.locator('main')).toContainText('New Smoothing')
 })
@@ -98,8 +98,10 @@ test("a street project is in the city's words, and never said to cover this poth
 
 test("a street project links to the city's page for it, or to its project map, and the call button stays", async ({ page }) => {
   for (const [name, phase, href, words] of [
-    ['Milan Group A (PMOPI)', 'Construction', 'https://nola.gov/NEXT/Public-Works/Projects/Milan-Group-A', 'part of a Public Works project, due Jun 2027.'],
-    ['A Project With No Page', 'Planned', 'https://nola.gov/icc/', 'part of a planned Public Works project, due Jun 2027.'],
+    // A page with brackets in its address, which must come through whole.
+    ['French Quarter ROW Improvements 2024', 'Construction', 'https://nola.gov/NEXT/Public-Works/Projects/2024-French-Quarter-Right-of-Way-%28ROW%29-Improvement', /part of a Public Works project.*, due Jun\s2027\./],
+    ['Milan Group A (PMOPI)', 'Construction', 'https://nola.gov/NEXT/Public-Works/Projects/Milan-Group-A', /part of a Public Works project.*, due Jun\s2027\./],
+    ['A Project With No Page', 'Planned', 'https://nola.gov/icc/', /part of a planned Public Works project.*, due Jun\s2027\./],
   ] as const) {
     await at(page, [{ id: '2025-1000001', created: '2025-01-01' }], [{ name, phase, start: '2024-01-05', end: 'Apr-Jun 2027', places: ['100 block of Canal St'] }])
     await page.goto(CANAL)

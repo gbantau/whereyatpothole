@@ -43,7 +43,6 @@ section.one > * { max-width: 560px; }
 .top .in, main:has(.split, .panels) + footer, .panels + .in { max-width: none; }
 .top .in { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px clamp(6px, 100vw - 365px, 18px); }
 .logo .tiles { --tile: 19px; }
-/* A phone has no room for the name in street tiles, so a place page says it in two short lines. */
 .top .say { max-width: 5.5em; font-size: 0.85rem; line-height: 1.05; overflow-wrap: normal; }
 .name .tiles { --tile: min(4.75vw, 1.3125rem); }
 .top .logo { gap: 8px; min-width: 26px; font-size: 1.2rem; font-weight: 800; }
