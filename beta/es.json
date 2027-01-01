@@ -5,7 +5,7 @@
   "trouble": "No podemos cargar los reportes ahora mismo.",
   "tryAgain": "Intentar de nuevo",
   "need311": "¿Necesita el 311? Llame al 311 o al 504-539-3266.",
-  "stale": "El reporte más reciente de la ciudad es del {date}.",
+  "stale": "Nuestros datos más recientes de la ciudad son del {date}.",
   "newTab": " (se abre en una pestaña nueva)",
   "footer": { "data": "Fuente: datos del 311 de la ciudad", "independent": "Sin relación con la Ciudad de Nueva Orleans.", "follow": "Instagram" },
   "nav": { "map": "Mapa", "scoreboard": "Marcador", "about": "Acerca de", "report": "Reportar bache" },
@@ -47,7 +47,7 @@
     "district": "Distrito {letter}",
     "names": { "E": "New Orleans East", "D": "Gentilly, Seventh Ward", "A": "Lakeview, Carrollton, Audubon", "B": "Uptown, Central City, Garden District", "C": "Algiers, French Quarter, Bywater" },
     "atGoal": "{count} el {date}", "fixed": "resueltos", "reported": "reportados", "up": "Últimos 90 días, más que antes ({count})", "down": "Últimos 90 días, menos que antes ({count})", "same": "Últimos 90 días, igual que antes",
-    "waitNote": "La mitad ha esperado más", "noWait": "No hay nada en espera", "longest": "Los que más esperan", "all": "Ver los {count}", "allMixed": "Ver los {count} (resueltos: {fixed})", "none": "No está en este mapa", "city": "Buscar en toda la ciudad"
+    "waitNote": "La mitad de estos lugares ha esperado más", "noWait": "No hay nada en espera", "longest": "Los que más esperan", "all": "Ver los {count}", "allMixed": "Ver los {count} (resueltos: {fixed})", "none": "No está en este mapa", "city": "Buscar en toda la ciudad"
   },
   "score": {
     "places": "lugares resueltos en los últimos 90 días", "up": "Más que los {count} de los 90 días anteriores.", "down": "Menos que los {count} de los 90 días anteriores.", "same": "Igual que en los 90 días anteriores.",
@@ -66,12 +66,12 @@
     "marks": ["{first} abiertos", "máximo: {most}", "{last} ahora", "¿0 en {year}?"],
     "machines": "Anuncian máquinas nuevas",
     "backlogNote": "Todos los reportes abiertos, incluidos {older} hechos antes de 2023 que las otras cifras no cuentan. Cerrado quiere decir Resolved o cerrado de otra forma. Al ritmo desde el {since}, los reportes abiertos llegan a 0 {goalWhen}. Anuncio de las máquinas: [Fox 8, 22 de diciembre de 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)",
-    "waiting": "Tiempo en espera", "ages": [["new", "30 días o menos"], ["mid", "30+ días"], ["old", "1+ año"]],
+    "waiting": "Tiempo en espera", "ages": [["new", "En espera hasta 30 días"], ["mid", "30+ días"], ["old", "1+ año"]],
     "stage": "Estado según la ciudad", "stages": [["pending", "Pending"], ["inspected", "Inspected"], ["other", "Otros"]],
-    "byDistrict": "Por distrito", "columns": ["Distrito", "Abiertos", "Nuevos en {month}", "Resueltos en {month}", "Días de espera típica"],
+    "byDistrict": "Por distrito", "columns": ["Distrito", "Abiertos", "Nuevos en {month}", "Resueltos en {month}", "Días de espera, reporte típico"],
     "how": "De dónde salen estas cifras",
     "math": [
-      ["{perWeek} lugares resueltos por semana", "(últimos 90 días)."],
+      ["{perWeek} lugares resueltos por semana", "(últimos 90 días). Son lugares con un reporte marcado Resolved, no baches rellenados."],
       ["Reportes, no lugares:", "varios vecinos pueden reportar el mismo bache, por eso el mapa, que cuenta lugares, muestra menos."],
       ["{month}:", "contado hasta el {through}. De los reportes hechos desde 2023, se cerraron {closed}, {fixed} de ellos como Resolved."],
       ["Reportes abiertos:", "{open} ahora, y {atGoal} el {from}."],
@@ -102,7 +102,7 @@
       ["flamingo", "Un flamenco de plástico y un balde en un bache inundado", "Un flamenco estrena casa. Broadmoor, 2006", "Foto: [Infrogmation of New Orleans](https://commons.wikimedia.org/wiki/File:BroadmoorFlamingoForLandrieuPothole2.jpg), [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/), recortada"],
       ["ladder", "Una escalera con dos ositos de guirnalda navideña parada en un bache lleno de conchas de ostra", "Traiga su escalera. Lakeview, 2008", "Foto: [Infrogmation of New Orleans](https://www.flickr.com/photos/29350288@N06/3044258135), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), recortada"]
     ],
-    "party": ["En 2016 le hicimos una fiesta a uno.", "Canal Street se hundió. Así que el 5 de mayo la gente celebró el «Sinkhole de Mayo» (sinkhole: socavón)."],
+    "party": ["En 2016 le hicimos una fiesta a uno.", "Canal Street se hundió. Así que el 5 de mayo la gente celebró el «Sinkhole de Mayo» (sinkhole: socavón). [OffBeat, May 6, 2016](https://www.offbeat.com/news/photos-sinkhole-de-mayo-new-celebration/)"],
     "made": "Cómo nace un bache",
     "causes": [["sinks", "El suelo se hunde"], ["leaks", "Entra el agua"], ["drives", "Le pasamos por encima"], ["waited", "Y ahí se queda. Décadas."]],
     "sources": "Fuentes: [WWNO](https://www.wwno.org/coastal-desk/2016-08-01/sinkholes-a-part-of-daily-life-in-new-orleans), [la agencia de carreteras de Maryland](https://www.roads.maryland.gov/OC/Potholes.pdf)",
