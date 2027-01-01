@@ -29,7 +29,7 @@ export const icon = (name: string, size: number) =>
 
 export const out = (href: string, text: string, kind = '') =>
   el('a', { href, target: '_blank', rel: 'noopener', class: kind }, text, '\u00a0',
-    el('span', { 'aria-hidden': 'true' }, '↗'), el('span', { class: 'hid' }, words.newTab))
+    el('span', { 'aria-hidden': 'true' }, '↗\uFE0E'), el('span', { class: 'hid' }, words.newTab))
 
 export const link = (href: string, text: string, kind = '') => el('a', { href, class: kind }, text)
 
