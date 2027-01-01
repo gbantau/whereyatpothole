@@ -125,11 +125,11 @@ Only one deploy runs at a time, so a daily run and a release cannot overwrite ea
 
 - any row is not a pothole, the row limit is reached, or a row lacks its request number, open or closed state, or creation date. Missing districts, labels, addresses and closing dates are normal. A report dated in the future is left out and counted, so one typo can't freeze the site or move every total
 - the total drops by 2% or more. Compare every report since 2022, never `reports.json`, which shrinks every January 1 and would freeze the site on launch day
-- any status or district count, or the number of map points or closing dates, moves by more than 15% and more than 50 reports since the last saved run
+- any status or district count, or the number of map points or closing dates, moves by more than 15% and more than 50 reports since the numbers last published, read from the live site. If they can't be read, hold
 - "Location not listed" rises by more than 5 points
 - anything in the output is not a street, or a block or corner on one, from the city's file or `data/streets.json`, or "Location not listed"
 
-**Releasing a hold:** the owner runs the job by hand, ticks "accept these numbers", types a reason, then approves the run in GitHub. The very first run has nothing to compare with, so the owner looks at its totals. Without this, one real change at City Hall would freeze the site for good. The owner can accept only changes in the counts. A row that isn't a pothole, a cut-off or empty reply, or anything that might be private always stops the run.
+**Releasing a hold:** the owner runs the job by hand, ticks "accept these numbers", types a reason, then approves the run in GitHub. The very first run has nothing to compare with, so the owner looks at its totals. Without this, one real change at City Hall would freeze the site for good. The owner can accept only changes in the counts. If that run saves but never reaches the live site, the next run is held again. A row that isn't a pothole, a cut-off or empty reply, or anything that might be private always stops the run.
 
 Warn, but still publish, if `asOf` has not moved for 5 days.
 

@@ -75,6 +75,24 @@ test('accepting held numbers waits for the owner\'s approval, and an ordinary ru
   expect(accepting[0]).toContain("ACCEPT_REASON: ${{ inputs.accept && inputs.reason || '' }}\n")
 })
 
+test('odd changes are judged against the live site, and a run stops if it cannot be read', () => {
+  const data = readFileSync('.github/workflows/daily.yml', 'utf8').split('\n  data:\n')[1]!.split('\n  build:\n')[0]!
+  const step = data.indexOf('- run: curl ')
+  expect(step).toBeGreaterThan(data.indexOf('path: public/data }'))
+  expect(step).toBeLessThan(data.indexOf('- run: node pipeline/run.ts'))
+  const curl = (reply: string) => `curl() { [[ "$1 $*" == -f*" https://whereyatpothole.org/data/summary.json?run=1 -o public/data/summary.json" ]] || return 3; ${reply}; }`
+  const run = (reply: string) => spawnSync('bash', ['-ec', `${curl(reply)}\n${data.slice(step + 7).split('\n')[0]}`], { env: { ...process.env, GITHUB_RUN_ID: '1' } }).status
+  expect([run('true'), run('return 22')]).toEqual([0, 22])
+})
+
+test('the site is built with the files this run checked, not with what is on the data branch', () => {
+  const [data, build] = readFileSync('.github/workflows/daily.yml', 'utf8').split('\n  deploy:\n')[0]!.split('\n  build:\n') as [string, string]
+  const upload = data.indexOf('{ name: data, path: "public/data/reports.json\\npublic/data/history.json\\npublic/data/summary.json", ')
+  expect(upload).toBeGreaterThan(data.indexOf('HEAD:data'))
+  expect(build).toContain('{ name: data, path: public/data }')
+  expect(build).not.toMatch(/ref: data|saved/)
+})
+
 const TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format()
 test.each([
   ['the new data and code', TODAY, TODAY, 'echo abc', 0],

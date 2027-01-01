@@ -7,7 +7,7 @@ The public site has no logins, no forms and no database, so there is little to b
 | Risk | What stops it | How we'd know |
 | --- | --- | --- |
 | A person's name or house number gets published | Only a block or corner built from the city's street file gets out, never the city's text. The one exception is a street project's official name, from a table with no reports in it. A filter drops any name that looks like an email or a house number. Raw data never leaves memory | Every run scans the places in its own output for anything that isn't a block or a corner, and stops |
-| A wrong number goes live | Checks compare each run with the last saved one. Odd changes are held | The run stops and emails the owner |
+| A wrong number goes live | Checks compare each run with the numbers on the live site. Odd changes are held | The run stops and emails the owner |
 | Someone takes over GitHub, Cloudflare or the domain | Two-factor sign-in, recovery codes kept offline, personal accounts only | Sign-in alerts from each service |
 | A bad change goes live | Tests, QA, reviewer, then the owner approves the release | The release waits for approval |
 | A code library is compromised | One runtime library, exact versions locked, a 7-day wait before updates, nothing ships without approval | Dependabot alerts |
