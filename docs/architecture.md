@@ -119,7 +119,7 @@ Rounding a house's coordinates can put the pin on the wrong street, because Upto
 5. Build the site away from the Cloudflare key, deploy it to prod, load the live site and confirm its `checkedAt` is today. A release starts this same job, so new code never goes out with data the old code cleaned.
 6. If any step fails, open a GitHub issue, unless the job already has one open, and leave the live site alone. An issue somebody else opens with the same title does not count.
 
-Only one deploy runs at a time, so a daily run and a release cannot overwrite each other. The limit goes on the deploy, not on the wait for approval, or a waiting release would block the daily job. GitHub keeps only one run waiting, so check that no daily run is in progress before releasing.
+Only one deploy runs at a time, so a daily run and a release cannot overwrite each other. The limit goes on the deploy, not on the wait for approval, or a waiting release would block the daily job. Nothing needs checking before a release. If a daily run is in progress, the release's run waits for it. If a later run takes its place in line, that one deploys the same approved code.
 
 **Hold the update if:**
 
