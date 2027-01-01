@@ -1,5 +1,5 @@
 // The score, from 311 alone. It counts reports, not potholes filled.
-import { addDays, age, dates, fullDate, niceDate, type Summary } from '../data.ts'
+import { addDays, age, dates, niceDate, type Summary } from '../data.ts'
 import { bar, el, fill, link, number, out, tiles, words } from '../dom.ts'
 import { DATA_URL, dot } from '../parts.ts'
 import type { Page } from '../main.ts'
@@ -81,33 +81,25 @@ function closings({ byReport: { closings, quarters } }: Summary) {
     el('p', { class: 'sm' }, fill(said.closedNote, { total, month: monthOf(quarters[0]!.start, 'long'), year: quarters[0]!.start.slice(0, 4) })))
 }
 
-function trend({ byReport: { backlog, pace: { recent: { made, closed, zero }, sinceGoal }, older }, sinceGoal: { from }, asOf }: Summary) {
+function trend({ byReport: { backlog, pace: { recent: { made, closed } }, older }, asOf }: Summary) {
   const [first, last] = [backlog[0]!, backlog.at(-1)!]
   const most = backlog.reduce((high, month) => (month.open > high.open ? month : high))
-  // At least two years ahead, so the words beside today always have room.
-  const end = [zero ?? '', addDays(asOf, 730)].sort()[1]!
-  const x = (date: string) => (age(first.date, date) / age(first.date, end)) * 100
+  // Two years ahead, so the words beside today always have room.
+  const x = (date: string) => (age(first.date, date) / age(first.date, addDays(asOf, 730))) * 100
   const y = (open: number) => 100 - (open / Math.max(1, most.open)) * 82
-  const line = (kind: string, points: { date: string; open: number }[]) => {
-    const node = el('i', { class: kind })
-    const edge = (side: string) => points.map(({ date, open }) => `${x(date)}% calc(${y(open)}% ${side} 2px)`)
-    node.style.clipPath = `polygon(${[...edge('-'), ...edge('+').reverse()].join()})`
-    return node
-  }
-  const when = (date: string | null) => (date ? fill(said.when, { year: date.slice(0, 4) }) : said.never)
-  const values = { made, closed, older, first: first.open, most: most.open, last: last.open, peak: niceDate(most.date),
-    year: `${zero?.slice(0, 4)}`, when: when(zero), since: fullDate(from), goalWhen: when(sinceGoal.zero) }
-  const [start, peak, now, done] = said.marks.map((text) => fill(text, values))
+  const edge = (side: string) => backlog.map(({ date, open }) => `${x(date)}% calc(${y(open)}% ${side} 2px)`)
+  const line = el('i')
+  line.style.clipPath = `polygon(${[...edge('-'), ...edge('+').reverse()].join()})`
+  const values = { made, closed, older, first: first.open, most: most.open, last: last.open, peak: niceDate(most.date) }
+  const [start, peak, now] = said.marks.map((text) => fill(text, values))
   return el('div', { class: 'panel wide' },
     el('h2', {}, fill(said.backlog[1 + Math.sign(closed - made)]!, values)),
-    el('p', {}, fill(said.zero, values)),
     el('div', { class: 'trend', role: 'img', 'aria-label': fill(said.line, values) },
-      line('', backlog), zero && line('guess', [last, { date: zero, open: 0 }]),
+      line,
       at(x('2026-12-22'), 0, el('b', { class: 'shown' }, said.machines)),
-      x(asOf) > 45 && at(0, y(first.open), el('b', { class: 'start' }, start!)),
+      at(0, y(first.open), el('b', { class: 'start' }, start!)),
       age(most.date, asOf) > 180 && at(x(most.date), y(most.open), el('b', {}, peak!)),
-      at(x(asOf), y(last.open), el('b', { class: zero ? 'now' : 'ahead' }, now!)),
-      zero && at(x(zero) * 0.73 + x(asOf) * 0.27, 100, el('b', { class: 'end' }, done!)),
+      at(x(asOf), y(last.open), el('b', { class: 'now' }, now!)),
       ...Array.from({ length: 14 }, (_, i) => `${2023 + i}`).filter((year, i) => x(year) < 97 && (x('2031') > 96 || i % 2 === 0)).map((year) => at(x(year), 100, el('span', {}, year))),
       at(x(asOf), y(last.open), dot('done'))),
     text(fill(said.backlogNote, values), 'sm'))

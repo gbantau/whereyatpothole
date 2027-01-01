@@ -74,7 +74,7 @@ input::placeholder { color: var(--soft); opacity: 1; }
 .dot.fix { border: 0.28em solid var(--green); background: #fff; }
 .dot.next { border: 3px solid var(--soft); background: #fff; }
 .legend .dot, .trend .dot { width: 13px; height: 13px; border-width: 3px; }
-.you { width: 16px; height: 16px; border: 3px solid #fff; border-radius: 50%; background: #1a73e8; box-shadow: 0 0 0 9px #1a73e840, 0 1px 5px #14213d88; pointer-events: none; }
+.you { width: 16px; height: 16px; border: 3px solid #fff; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 9px #14213d40, 0 1px 5px #14213d88; pointer-events: none; }
 .list { display: grid; gap: 6px; }
 .row { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 12px; background: #fff; color: inherit; font-weight: 400; text-decoration: none; }
 a.row:hover strong { text-decoration: underline; }
@@ -160,15 +160,12 @@ i.pending, i.inspected, i.other { background: var(--soft); }
 .ways strong { margin-left: auto; white-space: nowrap; }
 .trend { position: relative; height: 13em; margin-bottom: 1.6em; border-bottom: 2px solid var(--navy); font-size: min(0.94rem, 5vw); line-height: 1; white-space: nowrap; }
 .trend i { position: absolute; inset: 0; background: var(--navy); }
-.trend .guess { background: repeating-linear-gradient(90deg, var(--navy) 0 7px, #0000 7px 12px); }
 .trend > b { background: #fff; transform: translate(-50%, -160%); }
 .trend > span:not(.dot) { font-size: min(0.875rem, 3.6vw); transform: translate(-50%, 90%); }
 .trend .start { transform: translateY(90%); }
 .trend > span:first-of-type { transform: translate(-11px, 90%); }
-.trend .now { transform: translate(calc(-100% - 5px), 90%); }
-.trend .ahead { transform: translate(12px, 120%); }
+.trend .now { transform: translate(12px, 120%); }
 .trend .shown { background: none; white-space: normal; height: 100%; padding-left: 8px; border-left: 2px dashed var(--soft); transform: none; }
-.trend .end { transform: translate(-100%, -140%); }
 .lists { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px 28px; }
 .rows { display: grid; gap: 8px; margin-top: 8px; }
 .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px; line-height: 1.2; }

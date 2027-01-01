@@ -12,7 +12,7 @@ for (const [before, words] of [[309, 'Up from 309 in the 90 days before.'], [150
     await show(page, { city: { ...summary.city, fixed: 414, fixedBefore: before } })
     await page.goto('/')
     await expect(tally(page)).toHaveCount(1)
-    await expect(tally(page)).toContainText('414 locations had a report marked Resolved in the last 90 days')
+    await expect(tally(page)).toContainText('414 locations with a report Resolved, last 90 days')
     await expect(page.locator('.card.navy')).toContainText(`${words} The city's 311 data, through December 23.`)
     await expect(page.locator('main')).not.toContainText(/1,500 potholes|filled/)
     const gap = await tally(page).evaluate((row) =>
@@ -27,7 +27,7 @@ test('the Scoreboard shows five numbers from 311, with their date and source', a
   const { city } = summary.byReport
   // Two reports are old enough to judge, and neither was fixed.
   for (const [i, text] of [`${city.open} open reports`, `${city.made} new in Dec`, `${city.fixed} resolved in Dec`,
-    `${city.typicalWait} days, typical wait`, '0 resolved in 90 days'].entries())
+    `${city.typicalWait} typical days open`, '0 resolved in 90 days'].entries())
     await expect(tally(page).nth(i)).toContainText(text)
   await expect(page.getByRole('link', { name: "Source: the city's 311 data" }).first()).toHaveAttribute('href', 'https://data.nola.gov/d/2jgv-pqrq')
   await expect(page.locator('.board .sm')).toContainText(/Source: the city's 311 data\s.* as of December 23/)
@@ -64,37 +64,33 @@ test('the chart says every quarter in words, waits and city status match our dat
 const months = Array.from({ length: 48 }, (_, i) => ({ date: new Date(Date.UTC(2023, i, 0)).toISOString().slice(0, 10), open: i === 19 ? 3619 : 2701 + i * 10 }))
 const BIG = {
   ...summary.byReport, older: 761, backlog: [...months, { date: '2026-12-23', open: 3007 }],
-  pace: { recent: { made: 44, closed: 69, zero: '2029-03-22' }, sinceGoal: { made: 43, closed: 52, zero: '2033-03-13' } },
+  pace: { recent: { made: 44, closed: 69 } },
   closings: { Resolved: 1585, 'Duplicate Request': 1075, 'Referred to External Agency': 852, other: 69 },
 }
-const showBig = async (page: Page, over = {}) => {
-  await page.route('**/data/summary.json', (route) => route.fulfill({ json: { ...summary, byReport: { ...BIG, ...over } } }))
+const showBig = async (page: Page, over = {}, asOf = summary.asOf) => {
+  await page.route('**/data/summary.json', (route) => route.fulfill({ json: { ...summary, asOf, byReport: { ...BIG, ...over } } }))
   await page.goto('/scoreboard')
 }
 
-test('the backlog says if it is shrinking, when it could reach 0, and where that comes from', async ({ page }) => {
+test('the backlog says if it is shrinking and where that comes from, and guesses no year for reaching 0', async ({ page }) => {
   await showBig(page)
   const panel = page.locator('.panel', { has: page.locator('.trend') })
   await expect(panel.getByRole('heading')).toHaveText('Backlog shrinking: 69 closed a week, 44 new')
-  await expect(panel).toContainText('If the last 90 days keep up, open reports reach 0 in 2029.')
   await expect(panel.getByRole('img')).toHaveAccessibleName('Open reports: 2,701 when 2023 began, 3,619 at the highest month\'s end, July 31, 2024, 3,007 now.')
-  await expect(panel.locator('.trend b')).toHaveText(['New machines announced', '2,701 open', '3,619 peak', '3,007 now', '0 in 2029?'])
+  await expect(panel.locator('.trend b')).toHaveText(['New machines announced', '2,701 open', '3,619 peak', '3,007 now'])
   await expect(panel).toContainText('including 761 made before 2023')
-  await expect(panel).toContainText("since March 30, 2026, open reports reach 0 in 2033.")
+  await expect(page.locator('main')).not.toContainText(/reach(es|ing)? 0|0 in 20/i)
   await expect(panel.getByRole('link', { name: 'Fox 8, December 22, 2026' })).toHaveAttribute('href', /fox8live/)
 })
 
-test('the backlog is drawn: every month, the peak at its place, the way to 0, and the machines on their day', async ({ page }) => {
+test('the backlog is drawn: every month, the peak at its place, and the machines on their day', async ({ page }) => {
   await showBig(page)
-  const drawn = (kind: string) => page.locator(`.trend i${kind}`).evaluate((line) =>
-    [...getComputedStyle(line).clipPath.matchAll(/([\d.]+)% calc\(([\d.]+)%/g)].map(([, x, y]) => [Number(x), Number(y)]))
-  const across = (date: string) => ((Date.parse(date) - Date.parse('2022-12-31')) / (Date.parse('2029-03-22') - Date.parse('2022-12-31'))) * 100
-  const [line, guess] = [await drawn(':not(.guess)'), await drawn('.guess')]
-  for (const kind of [':not(.guess)', '.guess']) {
-    const paint = await page.locator(`.trend i${kind}`).evaluate((node) => [getComputedStyle(node).background, node.clientHeight > 100])
-    expect(paint).toEqual([expect.stringContaining('rgb(20, 33, 61)'), true])
-  }
-  await expect(page.locator('.trend > span:not(.dot)')).toHaveText(['2023', '2024', '2025', '2026', '2027', '2028', '2029'])
+  const line = await page.locator('.trend i').evaluate((node) =>
+    [...getComputedStyle(node).clipPath.matchAll(/([\d.]+)% calc\(([\d.]+)%/g)].map(([, x, y]) => [Number(x), Number(y)]))
+  const across = (date: string) => ((Date.parse(date) - Date.parse('2022-12-31')) / (Date.parse('2028-12-22') - Date.parse('2022-12-31'))) * 100
+  const paint = await page.locator('.trend i').evaluate((node) => [getComputedStyle(node).background, node.clientHeight > 100])
+  expect(paint).toEqual([expect.stringContaining('rgb(20, 33, 61)'), true])
+  await expect(page.locator('.trend > span:not(.dot)')).toHaveText(['2023', '2024', '2025', '2026', '2027', '2028'])
   // Once along the top of the line, and back along its bottom.
   expect(line).toHaveLength(49 * 2)
   const top = line.slice(0, 49)
@@ -102,19 +98,19 @@ test('the backlog is drawn: every month, the peak at its place, the way to 0, an
   expect(top[19]![0]).toBeCloseTo(across('2024-07-31'), 1)
   // Twice as many open is twice as high.
   expect((100 - top[19]![1]!) / (100 - top[48]![1]!)).toBeCloseTo(3619 / 3007, 2)
-  expect(guess[0]).toEqual(top[48])
-  expect(guess[1]).toEqual([100, 100])
   expect(await page.locator('.shown').evaluate((node) => parseFloat((node as HTMLElement).style.left))).toBeCloseTo(across('2026-12-22'), 1)
 })
 
-test('a growing or steady backlog says so, and gives no year', async ({ page }) => {
+test('the district table says what its last column is', async ({ page }) => {
+  await showBig(page)
+  await expect(page.getByRole('columnheader').last()).toHaveText('Typical days open')
+})
+
+test('a growing or steady backlog says so', async ({ page }) => {
   for (const [closed, words] of [[30, 'Backlog growing: 44 new a week, 30 closed'], [44, 'Backlog steady: 44 new a week, 44 closed'], [45, 'Backlog shrinking: 45 closed a week, 44 new']] as const) {
-    const pace = { made: 44, closed, zero: null }
-    await showBig(page, { pace: { recent: pace, sinceGoal: pace } })
+    await showBig(page, { pace: { recent: { made: 44, closed } } })
     const panel = page.locator('.panel', { has: page.locator('.trend') })
     await expect(panel.getByRole('heading')).toHaveText(words)
-    await expect(panel).toContainText('open reports reach 0 no time soon.')
-    await expect(panel.locator('.guess, .end')).toHaveCount(0)
   }
 })
 
@@ -175,30 +171,29 @@ const overlaps = (page: Page) => page.evaluate(() => {
   return [document.documentElement.scrollWidth - innerWidth, over.length, cut.length + hidden]
 })
 
-test('the words on the backlog never touch, however soon or late it reaches 0', async ({ page }) => {
-  for (const zero of ['2027-02-01', '2027-12-01', '2036-11-01', null]) {
-    const last = { date: '2026-12-23', open: zero ? 3007 : 3900 }
-    await showBig(page, { backlog: [...months, last], pace: { recent: { ...BIG.pace.recent, zero }, sinceGoal: BIG.pace.sinceGoal } })
+test('the words on the backlog never touch, now or in the years ahead', async ({ page }) => {
+  for (const [asOf, open] of [['2026-12-23', 3007], ['2026-12-23', 3900], ['2027-02-01', 3007], ['2028-06-01', 2000]] as const) {
+    await showBig(page, { backlog: [...months, { date: asOf, open }] }, asOf)
     for (const width of [390, 813])
       for (const size of ['16px', '32px']) {
         await page.setViewportSize({ width, height: 597 })
         await page.evaluate((text) => (document.documentElement.style.fontSize = text), size)
         await page.evaluate(() => document.fonts.ready)
-        expect([zero, width, size, ...(await overlaps(page))]).toEqual([zero, width, size, 0, 0, 0])
+        expect([asOf, open, width, size, ...(await overlaps(page))]).toEqual([asOf, open, width, size, 0, 0, 0])
       }
   }
 })
 
 test('the years under the backlog keep a gap, when there are the most of them', async ({ page }) => {
-  for (const zero of ['2030-03-01', '2030-12-20', '2031-02-01']) {
-    await showBig(page, { pace: { recent: { ...BIG.pace.recent, zero }, sinceGoal: BIG.pace.sinceGoal } })
+  for (const asOf of ['2026-12-31', '2028-12-20', '2029-02-01']) {
+    await showBig(page, { backlog: [...months, { date: asOf, open: 3007 }] }, asOf)
     for (const [width, size] of [[320, '16px'], [390, '16px'], [390, '32px'], [1280, '32px']] as const) {
       await page.setViewportSize({ width, height: 844 })
       await page.evaluate((text) => (document.documentElement.style.fontSize = text), size)
       await page.evaluate(() => document.fonts.ready)
       const years = await page.locator('.trend > span:not(.dot)').evaluateAll((labels) => labels.map((label) => label.getBoundingClientRect().toJSON() as DOMRect))
       const gaps = years.slice(1).map(({ left }, i) => left - years[i]!.right)
-      expect(Math.min(...gaps), `${zero} at ${width}: ${gaps}`).toBeGreaterThan(4)
+      expect(Math.min(...gaps), `${asOf} at ${width}: ${gaps}`).toBeGreaterThan(4)
       expect(years[0]!.left).toBeGreaterThan(4)
     }
   }
@@ -272,7 +267,9 @@ test('the About page has the owner, every photo credit, and how to reach us', as
     await expect(figure.getByRole('link', { name: /CC BY 2/ })).toHaveAttribute('href', /creativecommons\.org/)
   }
   await expect(page.locator('.card.gold')).toContainText("a new top can't fix a leaky pipe.")
-  await expect(page.locator('.card.gold')).toContainText("The city says they can finish full blocks in a week. No city count of blocks done that we've found.")
+  await page.getByText('Status', { exact: true }).click()
+  await expect(page.getByText("We don't check the street. The city's page may just say Closed.")).toBeVisible()
+  await expect(page.locator('.card.gold')).toContainText("City says: full blocks in a week. No city count of blocks done that we've found.")
   await expect(page.locator('.card.gold').getByRole('link', { name: "See what's planned near you" })).toHaveAttribute('href', 'https://nola.gov/icc/')
   // Water leaks go to the water board, which 311 doesn't reach. Only a road caving in goes to 311.
   await expect(page.locator('details', { hasText: 'Something dangerous?' })).toContainText('Road caving in: call 311, weekdays 8 to 5. Any other time, call 911. Water leaking out of the street: call the water board at 504-52-WATER.')

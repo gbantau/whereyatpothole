@@ -1,4 +1,4 @@
-import { dates, load, niceDate, type Report, type Spot } from './data.ts'
+import { dates, load, niceDate, type Kind, type Report, type Spot } from './data.ts'
 import { el, fill, link, number, out, words } from './dom.ts'
 import { suggest } from './search.ts'
 import { vroom } from './eggs.ts'
@@ -44,7 +44,7 @@ export const spotName = ({ place }: Spot) => place ?? words.spot.unlisted
 
 export function spotLine({ open, lead, kind, days, point }: Spot, onMap = !!point) {
   const line = !open.length
-    ? kind === 'fix' && lead.closed ? fill(words.spot.fixedOn, { date: niceDate(lead.closed) }) : lead.detail
+    ? (kind === 'fix' || kind === 'sent') && lead.closed ? `${lead.agency ? words.spot.water : lead.detail} ${niceDate(lead.closed)}` : lead.detail
     : isAncient(lead) ? words.spot.since2019
     : kind === 'old' ? fill(words.spot.waitingSince, { month: dates(lead.created, { month: 'long', year: 'numeric' }) })
     : fill(words.spot.waitingDays, { days: `${number(days)} ${daysWord(days)}` })
@@ -115,8 +115,8 @@ function offMap(spots: Spot[]) {
   return el('div', {}, open, box)
 }
 
-export function colorKey(hidden: Set<string>, changed: () => void, name: (kind: (typeof CHIPS)[number], i: number) => Node | string) {
-  return el('div', { class: 'legend key chips', role: 'group', 'aria-label': words.kinds.label }, ...CHIPS.map((kind, i) => {
+export function colorKey(hidden: Set<string>, changed: () => void, name: (kind: Kind, i: number) => Node | string, kinds: readonly Kind[] = CHIPS) {
+  return el('div', { class: 'legend key chips', role: 'group', 'aria-label': words.kinds.label }, ...kinds.map((kind, i) => {
     const button = el('button', { 'aria-pressed': 'true' }, dot(kind), name(kind, i))
     button.addEventListener('click', () => {
       if (!hidden.delete(kind)) hidden.add(kind)
@@ -127,7 +127,7 @@ export function colorKey(hidden: Set<string>, changed: () => void, name: (kind: 
   }))
 }
 
-export function board(spots: Spot[], unnamed: Spot[], first: number, searched?: (shown: Spot[], found: Spot[], list: HTMLElement) => string | undefined) {
+export function board(spots: Spot[], unnamed: Spot[], older: number, searched?: (shown: Spot[], found: Spot[], list: HTMLElement) => string | undefined) {
   const hidden = new Set<string>()
   const map = mapBox(spots)
   const title = el('h2', { 'aria-live': 'polite' })
@@ -141,9 +141,10 @@ export function board(spots: Spot[], unnamed: Spot[], first: number, searched?: 
       for (const button of chips.children) button.setAttribute('aria-pressed', 'true')
     }
     const shown = found.filter(({ kind }) => !hidden.has(kind))
-    list.replaceChildren(...spotList(shown, first))
+    list.replaceChildren(...spotList(shown, 5))
     CHIPS.forEach((chip, i) => { totals[i]!.textContent = ` (${number(found.filter(({ kind }) => kind === chip).length)})` })
     title.textContent = searched?.(shown, found, list) ?? (!shown[0] ? words.results.hidden : shown[0].kind === 'fix' ? words.kinds.fix : words.areas.longest)
+    if (older && title.textContent === words.areas.longest) list.prepend(el('p', { class: 'sm' }, fill(words.areas.older, { count: older })))
     showPins(map, shown)
   }
   const chips = colorKey(hidden, () => show(), (kind, i) => el('span', {}, words.kinds[kind], totals[i]!))
