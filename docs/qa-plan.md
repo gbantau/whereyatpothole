@@ -11,6 +11,7 @@ Written before the build, so "done" is decided before anyone is tempted to call 
 | Browser tests | Builder writes, GitHub runs | Every change | The four journeys, failure cases, accessibility |
 | Exploratory | QA agent | Every step or approved issue that can change the site or its data | Doing the job as each persona, then trying to break it |
 | Code and security | Reviewer agent | Every step or approved issue | [security.md](security.md) and data rules |
+| Security of sensitive files | Security officer agent | Every change with the "Owner merges" warning or to a workflow | Ways in, and what really enforces each protection |
 | Real people | Five neighbors | December 30 | Whether they can find a pothole without help |
 | Launch check | Owner, with the builder | Evening of December 30 | The list at the end |
 
@@ -34,7 +35,8 @@ Written before the build, so "done" is decided before anyone is tempted to call 
 | D4 | Closed with no label, or a label never seen before | Closed, never fixed |
 | D5 | City returns rows that aren't potholes | Stop. Nothing is published |
 | D6 | Empty, cut-off or 2% smaller data | Held. Yesterday's files stay |
-| D7 | Owner accepts a held update | It publishes, with the reason logged |
+| D12 | The live site's numbers can't be read | Stop. Nothing is saved or published, unless the owner accepts the run |
+| D7 | Owner accepts a held update | It waits for the owner's approval in GitHub, then publishes, with the reason logged |
 | D8 | Report created 11:30 pm December 31, New Orleans time | Counts in 2026 |
 | **Find my pothole** | | |
 | P1 | "Napoleon", "napoleon ave", "NAPOLEON AVENUE" | The same spots |

@@ -1,6 +1,6 @@
 name: ci
 on:
-  pull_request:
+  pull_request: { branches: [main] } # one aimed elsewhere gets no checks, so it can't merge here until they run
   push:
     branches: [main]
 permissions:
@@ -17,11 +17,11 @@ jobs:
         with: { persist-credentials: false, fetch-depth: 2 }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 26 }
+      - if: github.event_name == 'pull_request' # main's copy, before any code from the change runs. Warns when the owner has to merge, or a published number changes, and never fails
+        run: git checkout HEAD^1 -- tests/merge-check.ts && node tests/merge-check.ts && git checkout HEAD -- tests/merge-check.ts
       - run: npm ci --ignore-scripts
       - run: npm audit --audit-level=high
       - run: npm run check
-      - if: github.event_name == 'pull_request' # warns when the owner has to merge, or a published number changes, and never fails
-        run: node tests/merge-check.ts
   browsers:
     if: github.event_name == 'pull_request' # the same code just passed there, so not again after a merge
     runs-on: ubuntu-latest
