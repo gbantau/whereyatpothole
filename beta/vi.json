@@ -30,7 +30,7 @@
     "locale": { "Map.Title": "Bản đồ đường phố", "Popup.Close": "Đóng", "NavigationControl.ZoomIn": "Phóng to", "NavigationControl.ZoomOut": "Thu nhỏ", "AttributionControl.ToggleAttribution": "Nguồn bản đồ", "CooperativeGesturesHandler.WindowsHelpText": "Giữ Ctrl và cuộn để phóng to", "CooperativeGesturesHandler.MacHelpText": "Giữ ⌘ và cuộn để phóng to", "CooperativeGesturesHandler.MobileHelpText": "Dùng hai ngón tay để di chuyển bản đồ" }
   },
   "track": {
-    "with": { "Public Works": "ở Sở Công Chánh", "Sewerage & Water Board": "ở Sở Cấp Thoát Nước" },
+    "with": { "Public Works": "ở Sở Công Chánh", "Sewerage & Water Board": "kể từ khi chuyển đến Sở Cấp Thoát Nước" },
     "withOther": "ở cơ quan khác", "withOwner": "chờ chủ nhà đất", "waiting": "đang chờ", "reported": "Đã báo", "resolved": "Resolved", "project": "Dự án đường", "updated": "cập nhật {month}",
     "due": "dự kiến {month}", "wasDue": "trước đó dự kiến {month}", "overYear": "thường mất hơn một năm", "usualMonths": "thường mất {months} tháng", "usualDays": "thường mất {days} ngày", "stops": "311 ngừng theo dõi",
     "call": "Gọi 311", "askWho": "Gọi 311 để hỏi ai phụ trách", "callWater": "Gọi Sở Cấp Thoát Nước", "callCouncil": "Gọi {name}", "councilmember": "Nghị viên Địa hạt {district}, ",
@@ -104,7 +104,7 @@
     ],
     "party": ["Năm 2016 chúng tôi mở tiệc cho một cái.", "Canal Street sụp. Thế là ngày 5 tháng 5, người ta ăn mừng Sinkhole de Mayo. [OffBeat, May 6, 2016](https://www.offbeat.com/news/photos-sinkhole-de-mayo-new-celebration/)"],
     "made": "Ổ gà hình thành thế nào",
-    "causes": [["sinks", "Đất lún"], ["leaks", "Nước lọt vào"], ["drives", "Xe chạy qua"], ["waited", "Chờ sửa. Hàng chục năm."]],
+    "causes": [["sinks", "Đất lún"], ["leaks", "Nước lọt vào"], ["drives", "Xe chạy qua"], ["waited", "Chờ sửa. Nhiều năm."]],
     "sources": "Nguồn: [WWNO](https://www.wwno.org/coastal-desk/2016-08-01/sinkholes-a-part-of-daily-life-in-new-orleans), [cơ quan đường bộ Maryland](https://www.roads.maryland.gov/OC/Potholes.pdf)",
     "machines": ["Máy mới: cào bóc lớp mặt cũ, trải nhựa mới.", "Thành phố cho biết máy có thể làm xong trọn dãy nhà trong một tuần. Chúng tôi chưa tìm thấy số liệu nào của thành phố về số dãy đã xong. [Fox 8, ngày 22 tháng 12 năm 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)"],
     "catch": ["Cái khó: lớp mặt mới không sửa được ống rò.", "Nước rỉ lên từ mặt đường? Gọi [504-52-WATER](tel:504-529-2837).", "Một số dự án lớn hơn có thay ống. [Xem công trình dự kiến gần bạn](https://nola.gov/icc/)"],

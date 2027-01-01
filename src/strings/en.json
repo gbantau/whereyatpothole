@@ -104,7 +104,7 @@
   "track": {
     "with": {
       "Public Works": "with Public Works",
-      "Sewerage & Water Board": "with the Sewerage & Water Board"
+      "Sewerage & Water Board": "since it was sent to the Sewerage & Water Board"
     },
     "withOther": "with another agency",
     "withOwner": "with the property owner",
@@ -259,7 +259,7 @@
       ["sinks", "The ground sinks"],
       ["leaks", "Water gets in"],
       ["drives", "We drive over it"],
-      ["waited", "It waits. For decades."]
+      ["waited", "It waits. For years."]
     ],
     "sources": "Sources: [WWNO](https://www.wwno.org/coastal-desk/2016-08-01/sinkholes-a-part-of-daily-life-in-new-orleans), [Maryland's highway agency](https://www.roads.maryland.gov/OC/Potholes.pdf)",
     "machines": ["The new machines: grind off the top, pave it fresh.", "The city says they can finish full blocks in a week. No city count of blocks done that we've found. [Fox 8, December 22, 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)"],

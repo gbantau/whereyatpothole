@@ -132,7 +132,7 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, clo
       layout: { 'circle-sort-key': ['match', ['get', 'kind'], 'fix', 0, 1] },
       paint: {
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 3, 16, 10],
-        'circle-color': ['match', ['get', 'kind'], 'new', '#F5B82E', 'mid', '#EE5A1C', 'old', '#6A3590', 'fix', '#fff', 'sent', '#17408B', '#4C5870'],
+        'circle-color': ['match', ['get', 'kind'], 'new', '#F5B82E', 'mid', '#EE5A1C', 'old', '#6A3590', 'fix', '#fff', 'sent', '#3D8FD1', '#4C5870'],
         'circle-stroke-color': ['match', ['get', 'kind'], 'fix', '#1C7A4B', '#fff'],
         'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 10, ['match', ['get', 'kind'], 'fix', 1.2, 0.4], 16, ['match', ['get', 'kind'], 'fix', 4, 1.5]],
       },
