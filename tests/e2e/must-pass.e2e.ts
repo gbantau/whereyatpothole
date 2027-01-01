@@ -44,11 +44,22 @@ test('each page names its own tab', async ({ page }) => {
   }
 })
 
-test('the codes printed on stickers and yard signs open the front page', async ({ page, request }) => {
-  for (const code of ['/S', '/Y']) {
-    expect((await request.get(code, { maxRedirects: 0 })).status()).toBe(302)
-    await page.goto(code)
-    await expect(page).toHaveURL('/')
-    await expect(page).toHaveTitle(words.name)
+test('a sticker\'s code opens Near me and a yard sign\'s opens the front page', async ({ page, request }) => {
+  // The counts in Cloudflare come from these two addresses, so both stay a forward of their own.
+  for (const [code, path] of [['/S', '/near'], ['/Y', '/']]) {
+    const forward = await request.get(code!, { maxRedirects: 0 })
+    expect([forward.status(), forward.headers().location]).toEqual([302, path])
+    await page.goto(code!)
+    await expect(page).toHaveURL(path!)
   }
+  // Firefox leaves a real prompt unanswered, so the test answers for the scanner.
+  await page.addInitScript(() => {
+    navigator.geolocation.getCurrentPosition = (_, refuse) => addEventListener('refuse', () => refuse!({} as GeolocationPositionError))
+  })
+  // A prompt nobody answers must not leave them stuck, and what they typed stays when location is refused.
+  await page.goto('/S')
+  await page.getByRole('search').locator('input').fill('Magazine')
+  await page.evaluate(() => dispatchEvent(new Event('refuse')))
+  await expect(page.getByRole('heading', { level: 1, name: words.near.refused })).toBeVisible()
+  await expect(page.getByRole('search').locator('input')).toHaveValue('Magazine')
 })
