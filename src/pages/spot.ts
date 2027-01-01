@@ -69,7 +69,7 @@ function tracker(lead: Report, asOf: string, summary: Summary, project: Project)
   const stop = (kind: string, name: string, note: string) => el('li', {}, dot(kind), el('strong', {}, name), el('span', {}, note))
   const step = nextStep(lead, days)
   const partOf = project && words.track[project.late ? 'partOfLate' : project.phase === 'Planned' ? 'partOfPlanned' : 'partOf']
-  const [before, after] = (typeof step === 'string' || !(open || sent) ? '{link}' : open ? words.track.ask : `${words.track.about} {link}`).split('{link}')
+  const [before, after] = (typeof step === 'string' || !(open || sent) ? '{link}' : open && lead.detail !== 'Scheduled' ? words.track.ask : `${words.track.about} {link}`).split('{link}')
   return el('div', { class: 'card track' },
     (open || sent) && el('div', { class: 'tally', role: 'img', 'aria-label': ancient ? label : `${number(days)} ${label}` },
       !ancient && tiles(number(days)), el('strong', {}, label)),
@@ -122,7 +122,7 @@ export function view(spot: Spot, city: City, summary: Summary, report?: Report) 
   const project = lead.status === 'open' ? projectHere(spot, city) : undefined
   // The phone's own share menu, where there is one. Closing it without sending is fine.
   const send = lead.status === 'open' && typeof navigator.share === 'function' && el('button', { class: 'btn' }, words.track.send)
-  if (send) send.onclick = () => navigator.share({ text: fill(words.track.message, { place: spotName(spot), days: isAncient(lead) ? words.spot.since2019.toLowerCase() : `${number(age(lead.created, asOf))} ${daysWord(age(lead.created, asOf))}` }), url: location.href }).catch(() => {})
+  if (send) send.onclick = () => navigator.share({ text: fill(words.track.message, { place: spotName(spot), days: isAncient(lead) ? words.spot.since2019.toLowerCase() : `${number(age(lead.created, asOf))} ${daysWord(age(lead.created, asOf))}` }), url: location.origin + (lead === spot.lead ? spot.path : `/report/${lead.id}`) }).catch(() => {})
   const other = unsettled(lead) && reports.find((another) => unsettled(another) && another.status !== lead.status)
   return el('section', { class: 'in split' },
     el('div', { class: 'stack' },

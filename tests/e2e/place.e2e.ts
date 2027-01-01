@@ -127,6 +127,11 @@ test("Send to a neighbor opens the phone's share menu with the place, the wait a
     await page.goto(CANAL)
     await page.getByRole('button', { name: 'Send to a neighbor' }).press('Enter')
     expect(await page.evaluate(() => (window as unknown as { sent: object[] }).sent)).toEqual([{ text, url: page.url() }])
+    // After a search, the neighbor gets the place's address, never the words that were typed.
+    const address = page.url()
+    await page.goto(`/search#q=311 request %23${id}`)
+    await page.getByRole('button', { name: 'Send to a neighbor' }).press('Enter')
+    expect(await page.evaluate(() => (window as unknown as { sent: object[] }).sent)).toEqual([{ text, url: address }])
     await page.unroute('**/data/reports.json')
   }
   // Nothing open: nothing to say.
@@ -148,10 +153,28 @@ test("a place page shows the site's name on top, on a phone too, and the bar sta
     await page.setViewportSize({ width, height: 800 })
     await page.goto(SPOT)
     await expect(page.locator('.track')).toBeVisible()
-    await expect(page.locator(width > 800 ? '.logo .tiles' : '.logo .say')).toBeVisible()
+    await expect(page.locator(width > 800 ? '.logo .tiles' : '.logo .hid')).toBeVisible()
     expect((await page.getByRole('banner').boundingBox())!.height).toBeLessThanOrEqual(53)
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
   }
+})
+
+test('with large text the name steps aside, so nothing on top overlaps', async ({ page }) => {
+  await page.goto(SPOT)
+  await expect(page.locator('.track')).toBeVisible()
+  for (const [width, size] of [[390, '32px'], [320, '32px'], [390, '24px']] as const) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.evaluate((size) => (document.documentElement.style.fontSize = size), size)
+    expect((await page.locator('.logo .hid').boundingBox())!.width, `${width} ${size}`).toBeLessThanOrEqual(1)
+    // Still the link's name for a screen reader.
+    await expect(page.getByRole('banner').getByRole('link', { name: "Where Y'at Pothole?" })).toBeVisible()
+  }
+})
+
+test('a report already marked Scheduled is not told to ask when it is scheduled', async ({ page }) => {
+  await at(page, [{ id: '2025-1000001', created: '2025-01-01', detail: 'Scheduled' }])
+  await page.goto(CANAL)
+  await expect(page.locator('.ask')).toContainText('about #1000001')
 })
 
 test('a resolved place has two stops, and a way to disagree', async ({ page }) => {
