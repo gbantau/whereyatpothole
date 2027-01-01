@@ -2,7 +2,7 @@
 import { addDays, age, ageKind, closedKind, current, fullDate, isCounted, dates, lastDay, niceDate, type City, type Report, type Spot, type Summary } from '../data.ts'
 import { el, fill, link, number, out, setTitle, tiles, words } from '../dom.ts'
 import { REPORT_URL, cityPage, daysWord, dot, isAncient, keyedMap, message, searchForm, spotName } from '../parts.ts'
-import { mardiGrasSince, reportBand } from '../eggs.ts'
+import { bandButton, mardiGrasSince } from '../eggs.ts'
 import type { Page } from '../main.ts'
 import { monthOf } from './score.ts'
 import { fold } from './about.ts'
@@ -124,7 +124,7 @@ export function view(spot: Spot, city: City, summary: Summary, report?: Report) 
       el('h1', {}, spotName(spot)),
       report && report !== lead && el('p', { class: 'sm' },
         `${shortId(report)}: ${list(report.detail, closing(report))}. ${open.length ? words.spot.stillOpen : words.spot.noneOpen}`),
-      report?.detail === 'Resolved' && reportBand(),
+      report?.detail === 'Resolved' && bandButton(words.eggs.play).button,
       tracker(lead, asOf, summary, project),
       lead.status === 'open' && !isAncient(lead) && age(lead.created, asOf) > 365 && mardiGrasSince(lead.created, asOf) > 0 && el('p', { class: 'sm' }, fill(words.eggs.mardi, { count: mardiGrasSince(lead.created, asOf) })),
       other && (other.status === 'open' || other.closed) && el('p', { class: 'sm' }, other.status === 'open' ? words.spot.alsoOpen : fill(other.agency ? words.spot.alsoWater : words.spot.alsoSent, { month: month(other.closed!) })),
