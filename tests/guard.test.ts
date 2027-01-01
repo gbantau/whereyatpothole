@@ -61,6 +61,14 @@ test.each([
   'gh workflow run -R o/r release',
   'gh api -X POST repos/o/r/actions/workflows/release.yml/dispatches -f ref=main',
   'gh api -X POST repos/o/r/actions/workflows/12345/dispatches -f ref=main',
+  'gh workflow run daily.yml -f accept=true -f reason=x',
+  'gh workflow run daily.yml --ref main --field "accept=true"',
+  'gh workflow run daily.yml -f Accept=true',
+  `gh api -X POST repos/o/r/actions/workflows/daily.yml/dispatches -f ref=main -F 'inputs[accept]=true'`,
+  `curl -d '{"ref":"main","inputs":{"accept":true}}' https://api.github.com/repos/o/r/actions/workflows/daily.yml/dispatches`,
+  `echo '{"accept":true}' | gh workflow run daily.yml --json`,
+  'gh api -X POST repos/o/r/actions/workflows/daily.yml/dispatches --input body.json',
+  'curl -d @body.json https://api.github.com/repos/o/r/actions/workflows/daily.yml/dispatches',
 ])('stops %s', (command) => expect(exit(command)).toBe(2))
 
 test.each([
@@ -81,6 +89,9 @@ test.each([
   'gh workflow run daily.yml --ref main',
   'gh workflow run dev.yml',
   'gh api -X POST repos/o/r/actions/workflows/daily.yml/dispatches -f ref=main',
+  'gh api -X POST -H "Accept: application/vnd.github+json" repos/o/r/actions/workflows/daily.yml/dispatches -f ref=main',
+  'gh workflow run daily.yml --ref main && gh run list --workflow daily.yml --json status',
+  'git commit -m "Say why the owner can accept held numbers"',
   'gh api repos/o/r/git/ref/tags/live',
 ])('allows %s', (command) => expect(exit(command)).toBe(0))
 
