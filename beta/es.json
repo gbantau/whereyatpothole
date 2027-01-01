@@ -50,7 +50,7 @@
     "waitNote": "La mitad de estos lugares ha esperado más", "noWait": "No hay nada en espera", "longest": "Los que más esperan", "all": "Ver los {count}", "allMixed": "Ver los {count} (resueltos: {fixed})", "none": "No está en este mapa", "city": "Buscar en toda la ciudad"
   },
   "score": {
-    "places": "lugares resueltos en los últimos 90 días", "up": "Más que los {count} de los 90 días anteriores.", "down": "Menos que los {count} de los 90 días anteriores.", "same": "Igual que en los 90 días anteriores.",
+    "places": "lugares tuvieron un reporte marcado Resolved en los últimos 90 días", "up": "Más que los {count} de los 90 días anteriores.", "down": "Menos que los {count} de los 90 días anteriores.", "same": "Igual que en los 90 días anteriores.",
     "through": "Datos del 311 de la ciudad, hasta el {date}.", "asOf": " al {date}. ", "see": "Ver el marcador", "open": "reportes abiertos", "made": "nuevos en {month}", "fixed": "resueltos en {month}", "wait": "días de espera típica", "oneIn": "1 de cada {count}", "in90": "resueltos en 90 días",
     "chart": "Desde {month} de {year}: {fixed} resueltos, {made} nuevos",
     "legend": [["made", "Reportados"], ["fixed", "Resolved"], ["sent", "Cerrados de otra forma"]],
@@ -112,8 +112,8 @@
     "how": [
       ["Lugares y reportes", "Salen de los datos del 311 de la ciudad, una vez al día. Varios reportes en un mismo sitio cuentan como un lugar. Los totales empiezan con los reportes de 2023. No son todos los baches."],
       ["Estado", "Pending, Inspected, Resolved y los demás son las palabras de la ciudad, tal como vienen de sus datos del 311. No revisamos la calle."],
-      ["Su privacidad", "Quitamos nombres y números de casa. El mapa viene de OpenFreeMap, que puede ver su dirección de internet y la zona que está mirando. El video de la alcaldesa se carga desde Instagram solo si usted lo reproduce. Entonces Instagram puede ver su visita y quizá use cookies."],
-      ["¿Algo peligroso?", "Si alguien corre peligro: llame al 911. Si la calle se está hundiendo: llame al 311 ya. Si sale agua de la calle: llame a la junta de agua al [504-52-WATER](tel:504-529-2837)."],
+      ["Su privacidad", "Quitamos nombres y números de casa. Cloudflare, que aloja el sitio, cuenta las visitas. Sin cookies. El mapa viene de OpenFreeMap, que puede ver su dirección de internet y la zona que está mirando. El video de la alcaldesa se carga desde Instagram solo si usted lo reproduce. Entonces Instagram puede ver su visita y quizá use cookies."],
+      ["¿Algo peligroso?", "Si alguien corre peligro: llame al 911. Si la calle se está hundiendo: llame al 311, de lunes a viernes, de 8 a 5. En cualquier otro momento, llame al 911. Si sale agua de la calle: llame a la junta de agua al [504-52-WATER](tel:504-529-2837)."],
       ["¿Quién paga esto?", "Yo. Sin anuncios, sin donaciones, sin dinero de la ciudad."]
     ],
     "hello": ["Salúdeme", "¿Vio un error? ¿Tiene una idea? ¿Trabaja para la ciudad? Escríbame.", "hello@whereyatpothole.org"],
