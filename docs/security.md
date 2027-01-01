@@ -28,7 +28,7 @@ The public site has no logins, no forms and no database, so there is little to b
 | Step 6b, before any key exists | Check the full history of every branch, `data` included, then make the repository public. That turns on free branch rules, secret scanning, push protection and release approval |
 | Step 6b | One Cloudflare token each for dev and prod. Security headers. An email when an update is missed |
 
-Until step 6b the repository is private. A test copy of the site has been up since December 25, 2026, behind Cloudflare's login, so only invited testers can open it. GitHub's free plan does not offer branch rules or release approval on private repositories.
+The repository was private until December 26, 2026. The beta is behind Cloudflare's login, so only invited testers can open it. GitHub's free plan does not offer branch rules or release approval on private repositories.
 
 ## Checks while we build
 

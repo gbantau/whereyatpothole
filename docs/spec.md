@@ -4,7 +4,7 @@ December 25, 2026. This copy is the one to keep current. Technical detail lives 
 
 ## Where it stands
 
-As of December 26, 2026, every page described here is built and in private testing. What's left before launch is in steps 6b to 8 of the [build plan](build-plan.md).
+The site has been live at whereyatpothole.org since December 28, 2026. The owner set January 6, 2027 to announce it. Steps still open are in the [build plan](build-plan.md).
 
 ## The opening
 
@@ -102,7 +102,7 @@ Every waiting place's page also links to the city's map of planned street work. 
 ### Scope
 
 - **In scope:** a public, read-only mobile website built on city data.
-- **Out of scope for January 1:** Spanish and Vietnamese (next, in January), accounts, comments, photo uploads, direct 311 submission and a native app.
+- **Out of scope for launch:** Spanish and Vietnamese (on the beta, not on the public site yet), accounts, comments, photo uploads, direct 311 submission and a native app.
 - **Tone:** neutral. Show the result and the source, and let people judge.
 
 ## What each page does

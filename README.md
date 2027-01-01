@@ -4,7 +4,7 @@ A free community website that shows New Orleans pothole reports street by street
 
 Independent. Not affiliated with the City of New Orleans.
 
-**Status:** built and in private testing. What's left before launch is in [docs/build-plan.md](docs/build-plan.md).
+**Status:** live at [whereyatpothole.org](https://whereyatpothole.org). The numbers update every morning. What's next is in [docs/build-plan.md](docs/build-plan.md).
 
 ## What's here
 
