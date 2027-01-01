@@ -63,7 +63,7 @@ function tracker(lead: Report, asOf: string, summary: Summary, project: Project)
   const { status, detail, agency, closed, updated, created, district } = lead
   const [open, sent] = [status === 'open', status === 'sent_elsewhere']
   const days = age((sent && closed) || created, asOf)
-  const who = agency ? words.track.with[agency] : !sent ? words.track.waiting : detail === OWNER ? words.track.withOwner : words.track.withOther
+  const who = agency && (open || closed) ? words.track.with[agency] : !sent ? words.track.waiting : detail === OWNER ? words.track.withOwner : words.track.withOther
   const ancient = isAncient(lead) && !(sent && closed)
   const label = ancient ? `${words.spot.since2019}, ${who}` : `${daysWord(days)} ${who}`
   const stop = (kind: string, name: string, note: string) => el('li', {}, dot(kind), el('strong', {}, name), el('span', {}, note))
@@ -127,7 +127,7 @@ export function view(spot: Spot, city: City, summary: Summary, report?: Report) 
       report?.detail === 'Resolved' && bandButton(words.eggs.play).button,
       tracker(lead, asOf, summary, project),
       lead.status === 'open' && !isAncient(lead) && age(lead.created, asOf) > 365 && mardiGrasSince(lead.created, asOf) > 0 && el('p', { class: 'sm' }, fill(words.eggs.mardi, { count: mardiGrasSince(lead.created, asOf) })),
-      other && el('p', { class: 'sm' }, other.status === 'open' ? words.spot.alsoOpen : fill(other.agency ? words.spot.alsoWater : words.spot.alsoSent, { month: month(other.closed ?? other.created) })),
+      other && (other.status === 'open' || other.closed) && el('p', { class: 'sm' }, other.status === 'open' ? words.spot.alsoOpen : fill(other.agency ? words.spot.alsoWater : words.spot.alsoSent, { month: month(other.closed!) })),
       !isCounted(lead) && el('p', { class: 'sm' }, words.spot.older),
       reports.length > 1 && allReports(spot),
       project && aboutProject(project, checkedAt),

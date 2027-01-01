@@ -18,7 +18,7 @@ for (const [path, days, now, next, step, phone] of [
   ['/spot/1500-block-of-elysian-fields-ave', '283 days with Public Works', 'Pendingupdated Mar 2026', 'Resolved', 'Call 311', '311'],
   ['/spot/800-block-of-teche-st', '993 days with Public Works', 'Reopenupdated Jun 2024', 'Resolvedusually over a year', 'Call Freddie King III District C councilmember, 504-658-1030', '504-658-1030'],
   ['/spot/6000-block-of-bullard-ave', '52 days with Public Works', 'Reviewedupdated Dec 2026', 'Street projectdue Mar 2027', 'Check back in Mar 2027.', null],
-  ['/spot/100-block-of-n-hennessey-st', '94 days with the Sewerage & Water Board', 'Referred to External Agencyclosed Sep 2026', 'Resolved311 stops tracking', 'Call the water board 504-529-2837', '504-529-2837'],
+  ['/spot/100-block-of-n-hennessey-st', '94 days since it was sent to the Sewerage & Water Board', 'Referred to External Agencyclosed Sep 2026', 'Resolved311 stops tracking', 'Call the water board 504-529-2837', '504-529-2837'],
   ['/spot/500-block-of-canal-st', '197 days with the property owner', 'Referred to Property Ownerclosed Jun 2026', 'Resolved311 stops tracking', 'Call 311', '311'],
 ] as const) {
   test(`${path} shows who has it, three stops and one next step`, async ({ page }) => {
@@ -124,10 +124,24 @@ test('looking up a report that is open, or was sent on, follows that one', async
     { id: '2026-1000002', status: 'sent_elsewhere', detail: 'Referred to External Agency', agency: 'Sewerage & Water Board', created: '2026-02-01', closed: '2026-12-13' },
   ])
   await page.goto('/report/2026-1000002')
-  await expect(page.getByRole('img', { name: '10 days with the Sewerage & Water Board' })).toBeVisible()
+  await expect(page.getByRole('img', { name: '10 days since it was sent to the Sewerage & Water Board' })).toBeVisible()
   await expect(page.locator('main')).toContainText('Another report here is still open.')
   await page.goto(CANAL)
   await expect(page.locator('main')).toContainText('Another report went to the water board in Dec 2026.')
+})
+
+test('with no closing date, the page does not say when a report went to the water board', async ({ page }) => {
+  await at(page, [{ id: '2026-1000002', status: 'sent_elsewhere', detail: 'Referred to External Agency', agency: 'Sewerage & Water Board', created: '2026-02-01', closed: null }])
+  await page.goto('/report/2026-1000002')
+  await expect(page.locator('.track')).toContainText('days with another agency')
+  await expect(page.locator('.track')).not.toContainText('since it was sent')
+  await at(page, [
+    { id: '2026-1000001', created: '2026-01-01' },
+    { id: '2026-1000002', status: 'sent_elsewhere', detail: 'Referred to External Agency', agency: 'Sewerage & Water Board', created: '2026-02-01', closed: null },
+  ])
+  await page.goto('/report/2026-1000001')
+  await expect(page.locator('.track')).toBeVisible()
+  await expect(page.locator('main')).not.toContainText('went to the water board in')
 })
 
 test('each report here is one tap away, newest first, with a link to the city when it has one', async ({ page }) => {
@@ -244,4 +258,12 @@ test('a place page asks for one thing: the top bar has no second report button, 
   expect((await new AxeBuilder({ page }).exclude('.map').analyze()).violations).toEqual([])
   await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+})
+
+// Without U+FE0E after it, an iPhone draws the arrow as a blue emoji box.
+test('the arrow on links that leave the site asks to be drawn as text', async ({ page }) => {
+  await page.goto('/spot/napoleon-ave-at-s-saratoga-st')
+  const arrows = page.locator('a[target="_blank"] span[aria-hidden]')
+  await expect(page.locator('.track a[target="_blank"]').first()).toBeVisible()
+  expect(new Set(await arrows.allTextContents())).toEqual(new Set(['\u2197\uFE0E']))
 })

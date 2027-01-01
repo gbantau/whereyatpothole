@@ -8,20 +8,19 @@ As of December 26, 2026, every page described here is built and in private testi
 
 ## The opening
 
-The city already has a map of street work. What I have not found is an independent, plain-English scorecard of what City Hall promised against what got fixed. That is the product.
+The city already has a map of street work. This site answers a different question: **is the pile of open potholes shrinking, and how are reports closed?**
 
-| Promise or fact | Where it stands | Source |
+| Fact | Where it stands | Source |
 | --- | --- | --- |
-| Fill 1,500 potholes a week (set March 30, 2026) | About 600 a week through September 10; 19,092 filled in 2026 by then | [City Public Works slides, September 10](https://content.govdelivery.com/attachments/LANOLA/2026/09/10/file_attachments/3776672/2026.09.10%20Public%20Works%20Comittee.pdf) |
 | New paving and milling machines (announced December 22, 2026) | City says they can finish a full block of patch, mill and overlay in a week | [Fox 8, December 22](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/) |
 | How many repairs the machines will deliver in 2027 | Fox 8 asked; its story carried no answer | [Fox 8, December 22](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/) |
 | City infrastructure map | Live since summer 2026, searchable by address, covers several agencies | [GNO, Inc.](https://gnoinc.org/news/gno-inc-sunday-night-highlight-new-orleans-launches-infrastructure-map/) |
 
-The published target is weekly, not annual. The machines repave blocks rather than fill single holes, so blocks repaved would need its own count. 311 has neither, so the site shows what 311 does have: places and reports resolved.
+The city's goal of 1,500 potholes a week is not on the site. The machines repave blocks rather than fill single holes, so blocks repaved would need its own count. 311 has neither, so the site shows what 311 does have: places and reports resolved.
 
 ## Who it serves
 
-The site answers one question for a resident on a phone: is the city keeping its word on my street?
+For a resident on a phone, that starts with one street: what is happening with this pothole?
 
 ### Personas
 
@@ -44,7 +43,7 @@ These people are invented. They are assumptions, not interviews. When two of the
 **Renee, the scorekeeper.** Runs a neighborhood association newsletter and gets quoted by reporters.
 
 - **Uses:** a laptop, once a week.
-- **Asks:** “Are they hitting 1,500, and can I repeat this number in public?”
+- **Asks:** “Is the pile shrinking, and can I repeat this number in public?”
 - **Leaves if:** a number has no date or source, or turns out to be wrong.
 - **Success:** copies one sentence with a number, a date and a link.
 
@@ -53,7 +52,14 @@ These people are invented. They are assumptions, not interviews. When two of the
 - **Uses:** his phone, on a break.
 - **Asks:** “Is this fair, and does it show what we fixed?”
 - **Leaves if:** it reads as a pile-on.
-- **Success:** sees finished work get as much space as missed goals.
+- **Success:** sees finished work get as much space as waiting reports.
+
+**Jordan, sent a link.** A neighbor texts them one place's page.
+
+- **Uses:** their phone, once.
+- **Asks:** “What am I looking at, who has this one, and can I do anything?”
+- **Leaves if:** the page doesn't say where the place stands or where that comes from.
+- **Success:** can tell the neighbor the status and the next step.
 
 **City leadership.** Set the public goal and is measured by it.
 
@@ -138,12 +144,12 @@ Search first. Then the number of locations waiting, the color buttons, and the m
 | Orange | Waiting more than 30 days, up to a year |
 | Purple | Waiting more than a year |
 | Green ring | Nothing open, and the city's newest closing there is Resolved |
-| Blue | Nothing open, and the city sent it to another agency or the owner |
+| Light blue | Nothing open, and the city sent it to another agency or the owner |
 | Gray | Nothing open, and the city's newest closing there is anything else |
 
-Blue and gray places, and places resolved more than a year ago, show in search and on their own pages, not on the home or area maps. Words always say the same thing as the color.
+Light blue and gray places, and places resolved more than a year ago, show in search and on their own pages, not on the home or area maps. Words always say the same thing as the color.
 
-Every map has a key to its colors, always in view with it: on the map on a wide screen, and right above it on a phone. On the home, area and "Near me" pages the key is the color buttons. Blue and gray are in the key only when the map has them.
+Every map has a key to its colors, always in view with it: on the map on a wide screen, and right above it on a phone. On the home, area and "Near me" pages the key is the color buttons. Light blue and gray are in the key only when the map has them.
 
 ### District buttons
 
@@ -263,7 +269,8 @@ The [first mock-up](https://claude.ai/artifact/DWEuVmQ4UT3XwQPxNrKTL8) set the l
 | Color | Use |
 | --- | --- |
 | `#14213D` navy | Text, dark cards, the report button |
-| `#17408B` blue | Links, tiles, "sent elsewhere" |
+| `#17408B` blue | Links, tiles, "closed another way" on Scoreboard |
+| `#3D8FD1` light blue | "Sent elsewhere" on maps and lists |
 | `#F5B82E` gold | Main buttons, new dots |
 | `#EE5A1C` orange | Cone, dots over 30 days |
 | `#6A3590` purple | Dots over a year |

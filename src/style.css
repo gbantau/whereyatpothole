@@ -29,8 +29,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 img { max-width: 100%; height: auto; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .navy :focus-visible, .purple :focus-visible { outline-color: var(--gold); }
-/* A place's next step already covers the report button. Known from the address, so the links beside it never move under a tap. */
-.logo .tiles, .top .btn [aria-hidden], .drawings, body:has(.place) .top .btn, .split:has(> .off) :is(.hint, ul.key) { display: none; }
+.logo .tiles, .top .btn [aria-hidden], .drawings, .split:has(> .off) :is(.hint, ul.key), body:has(.place) .top .btn { display: none; }
 .hid { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .sm { font-size: 0.9rem; color: var(--soft); }
 .in { max-width: 1216px; margin: 0 auto; padding-inline: 18px; }
@@ -69,6 +68,8 @@ input::placeholder { color: var(--soft); opacity: 1; }
 .dot { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--soft); }
 .dot.mid, i.mid { background: var(--orange); }
 .dot.sent, i.sent { background: var(--blue); }
+/* "Sent elsewhere" on maps and lists. Dark blue looked like the purple dot to the red-blind. */
+.key .dot.sent, .row .dot.sent, .track .dot.sent { background: #3d8fd1; }
 .dot.fixed, i.fixed { background: var(--green); }
 .dot.fix { border: 0.28em solid var(--green); background: #fff; }
 .dot.next { border: 3px solid var(--soft); background: #fff; }
