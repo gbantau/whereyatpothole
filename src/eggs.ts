@@ -28,7 +28,7 @@ export const thisWeek = (spots: Spot[], asOf: string) => spots.filter(({ open, l
   !open.length && lead.detail === 'Resolved' && lead.closed && lead.closed <= asOf && age(lead.closed, asOf) < 7)
 
 /** A button that plays the band, then turns into the button that stops it. */
-function bandButton(label: string, start = () => {}, end = () => {}) {
+export function bandButton(label: string, start = () => {}, end = () => {}) {
   const audio = new Audio()
   const button = el('button', { type: 'button', class: 'btn line' }, label)
   const stop = () => {
@@ -47,8 +47,6 @@ function bandButton(label: string, start = () => {}, end = () => {}) {
   audio.addEventListener('ended', stop)
   return { button, stop }
 }
-
-export const reportBand = () => bandButton(said.play).button
 
 /** The home page's second line: this week's Resolved places dance, and `show` lists only them. */
 export function secondLine(spots: Spot[], asOf: string, map: HTMLElement, chips: HTMLElement, show: (spots: Spot[]) => void) {
