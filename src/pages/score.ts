@@ -57,8 +57,7 @@ function chart({ byReport: { quarters, oldFixes } }: Summary) {
 }
 
 function at<T extends HTMLElement>(left: number, top: number, node: T) {
-  node.style.left = `${left}%`
-  node.style.top = `${top}%`
+  Object.assign(node.style, { left: `${left}%`, top: `${top}%` })
   return node
 }
 

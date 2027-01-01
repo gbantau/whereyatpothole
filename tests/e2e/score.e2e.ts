@@ -189,6 +189,20 @@ test('the words on the backlog never touch, however soon or late it reaches 0', 
   }
 })
 
+test('the years under the backlog keep a gap, when there are the most of them', async ({ page }) => {
+  for (const zero of ['2030-03-01', '2030-12-20', '2031-02-01']) {
+    await showBig(page, { pace: { recent: { ...BIG.pace.recent, zero }, sinceGoal: BIG.pace.sinceGoal } })
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 844 })
+      await page.evaluate(() => document.fonts.ready)
+      const years = await page.locator('.trend > span:not(.dot)').evaluateAll((labels) => labels.map((label) => label.getBoundingClientRect().toJSON() as DOMRect))
+      const gaps = years.slice(1).map(({ left }, i) => left - years[i]!.right)
+      expect(Math.min(...gaps), `${zero} at ${width}: ${gaps}`).toBeGreaterThan(4)
+      expect(years[0]!.left).toBeGreaterThan(4)
+    }
+  }
+})
+
 test('numbers as big as the real ones fit, with no two on top of each other, and with text at 200%', async ({ page }) => {
   const byReport = structuredClone(BIG)
   Object.assign(byReport.city, { open: 3007, made: 156, fixed: 140, typicalWait: 791 })

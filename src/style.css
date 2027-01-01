@@ -164,7 +164,8 @@ i.pending, i.inspected, i.other { background: var(--soft); }
 .trend .guess { background: repeating-linear-gradient(90deg, var(--navy) 0 7px, #0000 7px 12px); }
 .trend > b { background: #fff; transform: translate(-50%, -160%); }
 .trend > span:not(.dot) { font-size: min(0.875rem, 3.6vw); transform: translate(-50%, 90%); }
-.trend .start, .trend > span:first-of-type { transform: translateY(90%); }
+.trend .start { transform: translateY(90%); }
+.trend > span:first-of-type { transform: translate(-33%, 90%); }
 .trend .now { transform: translate(calc(-100% - 5px), 90%); }
 .trend .ahead { transform: translate(12px, 120%); }
 .trend .shown { background: none; white-space: normal; height: 100%; padding-left: 8px; border-left: 2px dashed var(--soft); transform: none; }
