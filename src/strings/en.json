@@ -70,7 +70,7 @@
     "count": "{query}: {count} locations",
     "one": "{query}: 1 location",
     "hidden": "Nothing in the colors showing",
-    "none": "No reports here",
+    "none": "No reports here. Lucky you? If there's a hole, tell 311.",
     "noneFor": "Nothing for \"{query}\".",
     "suggest": "Did you mean:"
   },
@@ -255,13 +255,13 @@
       ["waited", "It waits. For decades."]
     ],
     "sources": "Sources: [WWNO](https://www.wwno.org/coastal-desk/2016-08-01/sinkholes-a-part-of-daily-life-in-new-orleans), [Maryland's highway agency](https://www.roads.maryland.gov/OC/Potholes.pdf)",
-    "machines": ["The new machines: grind off the top, pave it fresh.", "About a week a block. No city count of blocks done yet. [Fox 8, December 22, 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)"],
+    "machines": ["The new machines: grind off the top, pave it fresh.", "The city says they can finish full blocks in a week. No city count of blocks done that we've found. [Fox 8, December 22, 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)"],
     "catch": ["The catch: a new top can't fix a leaky pipe.", "Water leaking from the street? Call [504-52-WATER](tel:504-529-2837).", "Some bigger projects replace pipes. [See what's planned near you](https://nola.gov/icc/)"],
     "questions": "Good questions",
     "how": [
       ["Locations and reports", "They come from the city's 311 data, once a day. Several reports at one place count as one location. Totals start with reports made in 2023. They're not every pothole."],
       ["Status", "Pending, Inspected, Resolved and the rest are the city's own words, straight from its 311 data. We don't check the street."],
-      ["Your privacy", "We leave out names and house numbers. Cloudflare, which hosts the site, counts visits. No cookies. The map comes from OpenFreeMap, which can see your internet address and the area you're viewing. The mayor's video loads from Instagram only if you press play. Then Instagram can see your visit, and may use cookies."],
+      ["Your privacy", "We leave out names and house numbers. The map comes from OpenFreeMap, which can see your internet address and the area you're viewing. The mayor's video loads from Instagram only if you press play. Then Instagram can see your visit, and may use cookies."],
       ["Something dangerous?", "Someone in danger: call 911. Road caving in: call 311, weekdays 8 to 5. Any other time, call 911. Water leaking out of the street: call the water board at [504-52-WATER](tel:504-529-2837)."],
       ["Who pays for this?", "I do. No ads, no donations, no city money."]
     ],
