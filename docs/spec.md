@@ -67,7 +67,7 @@ The site never changes a number to please or to criticize anyone.
 
 **1. Check my street (Marcus)**
 
-1. Opens the site and sees one search box and a “Near me” button first.
+1. Opens the site and sees one search box first, and a “Near me” button on the map.
 2. Types a street, taps “Near me”, taps a dot on the map or picks one of five areas.
 3. Sees every matching place, with how long it has waited.
 4. Taps one to see where it stands, who has it and what to do next.
@@ -128,7 +128,7 @@ The owner chose this on December 26, 2026. The map, "Near me", the area pages, S
 
 ### Home
 
-Search first. Then the number of locations waiting, with "Near me" beside it, the color buttons, and the map. The color buttons are the key and the filter: a tap hides that color, a second tap brings it back, and a hidden color is crossed out. "Near me" works the same way. Search results and a place's page have a plain key. Each says how many places it has, on the map or not, so they add up to the number waiting. "Not on the map" opens a list of the places it can't show, including reports with no place we can name, each with its status and 311 number. After the map: the score (places resolved in the last 90 days, against the 90 days before), the five longest waits with "See all", and a way into the About page. "See all" says how many of its places are Resolved.
+Search first. Then the number of locations waiting, the color buttons, and the map, with "Near me" on it (the owner chose this December 31, 2026). If the map doesn't load, "Near me" stays on the page. The color buttons are the key and the filter: a tap hides that color, a second tap brings it back, and a hidden color is crossed out. "Near me" works the same way. Search results and a place's page have a plain key. Each says how many places it has, on the map or not, so they add up to the number waiting. "Not on the map" opens a list of the places it can't show, including reports with no place we can name, each with its status and 311 number. After the map: the score (places resolved in the last 90 days, against the 90 days before), the five longest waits with "See all", and a way into the About page. "See all" says how many of its places are Resolved.
 
 ### The dots
 
@@ -215,7 +215,7 @@ Small jokes about potholes. None changes a number, calls a report fixed or needs
 | Egg | When | What happens |
 | --- | --- | --- |
 | King cake baby | January 6 to Mardi Gras | One waiting dot on the front page's map has a baby, a new one each day. "Find the baby." |
-| Second line | Any place was marked Resolved in the last 7 days of data | A button by "Near me" plays the band and shows only those places, dancing, with their dates |
+| Second line | Any place was marked Resolved in the last 7 days of data | A button beside "Near me", on the map, plays the band and shows only those places, dancing, with their dates |
 | Your own band | Someone looks up their own report and it is Resolved | A "Play the band" button above the tracker |
 | Mardi Gras seen | A place has waited over a year | "This one has seen 2 Mardi Gras." |
 | Sinkhole de Mayo | May 5 | A card under the search box |
