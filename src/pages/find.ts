@@ -28,10 +28,11 @@ export const home: Page = {
     if (baby) map.dataset.baby = baby
     front.firstElementChild!.append(
       ...[sinkholeDay()].filter((card) => card !== false),
-      el('div', { class: 'head' }, el('h2', { class: 'big' }, fill(words.home.waiting, { count: summary.city.waiting })), el('div', { class: 'head' }, near, band || '')),
+      el('h2', { class: 'big' }, fill(words.home.waiting, { count: summary.city.waiting })),
       el('p', { class: 'sm' }, words.home.since, baby ? el('span', { class: 'hint' }, ` ${words.eggs.hint}`) : ''),
     )
-    front.append(chips, el('div', { class: 'stack' },
+    // Near me and the second line sit on the map. With the map beside the panel, they hang under its key.
+    front.append(el('div', { class: 'over' }, chips, el('div', { class: 'tools' }, near, band || '')), el('div', { class: 'stack' },
       scoreCard(summary),
       title, list, note,
       link('/about', words.home.meet),

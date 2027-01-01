@@ -55,7 +55,8 @@ export async function showMap(box: HTMLElement, spots: Spot[], focus?: Spot, clo
   // Room for the zoom buttons and the credits, for the key and the district buttons when they sit on the map, and for any of it below the window.
   const tall = (name: string) =>
     [...box.parentElement!.querySelectorAll<HTMLElement>(name)].find((on) => getComputedStyle(on).position === 'sticky')?.offsetHeight ?? 0
-  const room = () => ({ top: 24 + tall('.key'), left: 24, right: 56, bottom: 72 + tall('.areas') + (tall('.areas') && Math.max(0, box.getBoundingClientRect().bottom - innerHeight)) })
+  // With the key off the map, the front page's buttons may be on it, in one row or two.
+  const room = () => ({ top: 24 + (tall('.over, .key') || box.parentElement!.querySelector('.tools')?.scrollHeight || 0), left: 24, right: 56, bottom: 72 + tall('.areas') + (tall('.areas') && Math.max(0, box.getBoundingClientRect().bottom - innerHeight)) })
   const map = new MapView({
     container: box,
     style: style(tiles, maxzoom),

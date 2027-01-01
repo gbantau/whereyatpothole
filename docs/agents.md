@@ -1,8 +1,8 @@
 # Jobs and agents
 
-**Free jobs run the site. Agents only build changes.** If a task has a right answer that code can check, it is a job. An agent is used only when something needs judgment, and never while a visitor waits.
+**Free jobs run the site. Agents build changes.** If a task has a right answer that code can check, it is a job. An agent is used only when something needs judgment, and never while a visitor waits.
 
-There are three agents: a **builder**, **QA** and a **reviewer**. The site keeps working if none of them ever runs again.
+There are three agents: a **builder**, **QA** and a **reviewer**. The site keeps working without them. One thing still needs Claude: a scheduled task starts the daily job until [the timer](architecture.md#the-timer) has its key.
 
 ```mermaid
 flowchart LR
@@ -86,17 +86,17 @@ If there is nothing to do, it stops at once.
 
 ## Who decides
 
-| Change | Before launch | After launch |
-| --- | --- | --- |
-| Daily data | n/a | Automatic, if checks pass |
-| Small dependency updates | Builder | Owner merges if tests pass. They go live with the next approved release |
-| Changes that touch only tests or wording | Builder merges after all checks, QA and reviewer pass. Once testers are invited, the owner says yes first, because a merge updates dev | Builder merges after all checks, QA and reviewer pass. They go live with the next approved release |
-| Other fixes and approved ideas | Same as above | Owner merges, then approves the release |
-| City status words, data, workflows, settings and libraries | Same as above | Owner merges, always |
-| City counts, goals, or how a number is calculated | Owner | Owner, always |
-| Money, accounts, secrets, new outside services | Owner | Owner, always |
+| Change | Who merges or decides |
+| --- | --- |
+| Daily data | Automatic, if checks pass |
+| Anything not listed below, such as code, tests, wording and docs | Builder merges, after all checks, QA and reviewer pass |
+| `.github/workflows`, anything on the owner's attack path diagram, `CLAUDE.md` or `.claude/` | Owner merges |
+| A new library or outside service, and dependency updates | Owner merges |
+| City counts, goals, or how a number is calculated | Owner |
+| Money, accounts, secrets, or making anything public | Owner |
+| Public releases | Owner approves each one |
 
-Where this table says QA must pass, a change that skips QA needs only the checks and the reviewer. "Wording" means the site's own words: `src/strings/en.json`, `docs/content.md` and the line that logs the change in `docs/decisions.md`. It never means a number, a goal or a city status word. The other docs, `CLAUDE.md` and `.claude/` count as settings, because agents follow them. If a change mixes kinds, the owner merges it. The weekly run never merges anything.
+A change that mixes rows follows the strictest. One that skips QA needs the checks and the reviewer. Site code reaches visitors only with a release. The weekly run never merges.
 
 ## Safety
 

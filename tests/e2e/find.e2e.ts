@@ -4,6 +4,7 @@ import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 
 const box = async (page: Page, selector: string) => (await page.locator(selector).first().boundingBox())!
+type Box = { x: number; y: number; width: number; height: number }
 const pins = async (page: Page) => {
   await expect(page.locator('.map')).toHaveAttribute('data-pins', /./, { timeout: 20_000 })
   return (await page.locator('.map').getAttribute('data-pins'))!.split('|')
@@ -967,4 +968,38 @@ test("on a short phone, an area's map still opens on its places", async ({ page,
   await pins(page)
   // The view is kept with the page. Zoom 0 is the whole world.
   await expect.poll(() => page.evaluate(() => history.state?.zoom)).toBeGreaterThan(10)
+})
+
+test('"Near me" and "Second line" sit on the map, clear of its key and zoom buttons, and stay when it is blocked', async ({ page, context, viewport }) => {
+  const names = [page.getByRole('link', { name: 'Near me' }), page.getByRole('button', { name: 'Second line' })]
+  const apart = (a: Box, b: Box) => a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y
+  for (const size of viewport!.width < 800 ? [viewport!, { width: 320, height: 640 }] : [viewport!, { width: 813, height: 597 }]) {
+    await page.setViewportSize(size)
+    await page.goto('/')
+    await pins(page)
+    await expect(async () => {
+      const map = await box(page, '.map')
+      for (const name of names) {
+        const on = (await name.boundingBox())!
+        expect(on.x).toBeGreaterThanOrEqual(map.x)
+        expect(on.y).toBeGreaterThanOrEqual(map.y)
+        expect(on.y + on.height).toBeLessThan(map.y + map.height / 2)
+        for (const other of ['.key', '.maplibregl-ctrl-group']) expect(apart(on, await box(page, other))).toBe(true)
+      }
+    }).toPass()
+    // The map right beside the last button still takes a tap or a drag.
+    const [map, last] = [await box(page, '.map'), (await names[1]!.boundingBox())!]
+    const beside = { x: last.x + last.width + 12, y: last.y + last.height / 2 }
+    if (beside.x < map.x + map.width - 60) expect(await page.evaluate(({ x, y }) => !!document.elementFromPoint(x, y)!.closest('.map'), beside)).toBe(true)
+    // Nothing lies over them, so a tap lands.
+    for (const name of names) await name.click({ trial: true })
+  }
+  await context.route(TILES, (route) => route.abort())
+  await page.goto('/')
+  await expect(page.locator('.map.off')).toBeVisible({ timeout: 20_000 })
+  for (const name of names) {
+    await expect(name).toBeVisible()
+    expect(apart((await name.boundingBox())!, await box(page, '.map'))).toBe(true)
+    await name.click({ trial: true })
+  }
 })
