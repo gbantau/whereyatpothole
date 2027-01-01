@@ -17,25 +17,25 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
-      deployments: read # a release job starts only once the owner approves it, so a tag moved by hand is refused
+      actions: read # reads who approved the release, so a tag moved by hand is refused
     outputs:
-      live: ${{ steps.tag.outputs.live }} # empty until the first release, which means main
+      live: ${{ steps.tag.outputs.live }}
     steps:
       - id: tag
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           live=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/live" --jq '.[] | select(.ref == "refs/tags/live") | .object.sha')
-          if [ "$live" ]; then
-            status=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$live" --jq .status)
-            [ "$status" = identical ] || [ "$status" = behind ] || { echo 'The live tag is not on main'; exit 1; }
-            for id in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=release&sha=$live&per_page=100" --jq '.[].id'); do
-              gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq '.[].state'
-            done | grep -qx in_progress || { echo 'The owner did not approve a release of the live tag'; exit 1; }
-          fi
+          [ "$live" ] || { echo 'There is no live tag'; exit 1; }
+          status=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$live" --jq .status)
+          [ "$status" = identical ] || [ "$status" = behind ] || { echo 'The live tag is not on main'; exit 1; }
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?branch=main&head_sha=$live&per_page=100" --jq '.workflow_runs[].id'); do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/approvals" --jq '.[] | select(.state == "approved") | .user.login'
+          done | grep -qx "$GITHUB_REPOSITORY_OWNER" || { echo 'The owner did not approve a release of the live tag'; exit 1; }
           echo "live=$live" >> "$GITHUB_OUTPUT"
   data:
     needs: code
+    environment: ${{ inputs.accept && 'release' || '' }} # accepting held numbers waits for the owner's approval
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -63,8 +63,7 @@ jobs:
           git push -q origin HEAD:data
   # Built away from the Cloudflare key, so a bad build tool can't read it.
   build:
-    needs: [code, data]
-    if: needs.code.outputs.live # only released code is deployed, and never after a held update
+    needs: [code, data] # so nothing is deployed after a held update
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

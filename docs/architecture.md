@@ -114,12 +114,12 @@ Rounding a house's coordinates can put the pin on the wrong street, because Upto
 1. A Claude scheduled task starts one run at about 6:43 AM New Orleans time. There is no backup run: if it doesn't start, the morning check emails the owner. GitHub's own schedule never started the job in our tests, so [the timer](#the-timer) is meant to take over.
 2. Fetch, clean and check in memory. Print counts only, never rows. Catch errors and print our own message: Node's own "not valid JSON" error quotes the data.
 3. Commit clean files to the `data` branch. Git history then becomes the record of what changed.
-4. Run everything, the data steps included, with the code at the `live` tag, not `main`. Otherwise an unapproved change to the cleaning rules could publish a name overnight. Until the first release there is no tag, so use `main` and don't deploy. If the tag points at anything not on `main`, or at a commit the owner never approved for release, stop.
+4. Run everything, the data steps included, with the code at the `live` tag, not `main`. Otherwise an unapproved change to the cleaning rules could publish a name overnight. If there is no tag, or it points at anything not on `main`, or at a commit whose release the owner didn't approve in GitHub, stop.
    A missing prod secret fails the job and opens an issue.
 5. Build the site away from the Cloudflare key, deploy it to prod, load the live site and confirm two things: its `checkedAt` is today, and `/commit.txt` names the approved commit, so the new code is really up. A release starts this same job, so new code never goes out with data the old code cleaned.
 6. If any step fails, open a GitHub issue, every time, and leave the live site alone.
 
-Only one deploy runs at a time, so a daily run and a release cannot overwrite each other. The limit goes on the deploy, not on the wait for approval, or a waiting release would block the daily job. Nothing needs checking before a release. If a daily run is in progress, the release's run waits for it. If a later run takes its place in line, that one deploys the same approved code.
+Only one deploy runs at a time, so a daily run and a release cannot overwrite each other. A release waiting for approval doesn't block the daily job. A run with "accept these numbers" ticked does, until the owner approves or rejects it. Nothing needs checking before a release. If a daily run is in progress, the release's run waits for it. If a later run takes its place in line, that one deploys the same approved code.
 
 **Hold the update if:**
 
@@ -129,7 +129,7 @@ Only one deploy runs at a time, so a daily run and a release cannot overwrite ea
 - "Location not listed" rises by more than 5 points
 - anything in the output is not a street, or a block or corner on one, from the city's file or `data/streets.json`, or "Location not listed"
 
-**Releasing a hold:** the owner runs the job by hand, ticks "accept these numbers" and types a reason. The very first run has nothing to compare with, so the owner looks at its totals. Without this, one real change at City Hall would freeze the site for good. The owner can accept only changes in the counts. A row that isn't a pothole, a cut-off or empty reply, or anything that might be private always stops the run.
+**Releasing a hold:** the owner runs the job by hand, ticks "accept these numbers", types a reason, then approves the run in GitHub. The very first run has nothing to compare with, so the owner looks at its totals. Without this, one real change at City Hall would freeze the site for good. The owner can accept only changes in the counts. A row that isn't a pothole, a cut-off or empty reply, or anything that might be private always stops the run.
 
 Warn, but still publish, if `asOf` has not moved for 5 days.
 

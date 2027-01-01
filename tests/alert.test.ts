@@ -17,30 +17,37 @@ test('a failed run opens an issue every time', () => {
 test('the Cloudflare key is never on the machine that builds the site', () => {
   const workflow = readFileSync('.github/workflows/daily.yml', 'utf8')
   const jobs = workflow.split(/\n  (?=[a-z]+:\n)/)
-  const withKeys = jobs.filter((job) => /secrets\.|environment:/.test(job))
+  const withKeys = jobs.filter((job) => /secrets\.|environment: prod/.test(job))
   expect(withKeys).toHaveLength(1)
   expect(withKeys[0]).toMatch(/^deploy:/)
   expect(withKeys[0]).not.toContain('vite')
 })
 
-const APPROVED = 'echo success; echo in_progress; echo waiting'
 test.each([
-  ['', 'false', 'false', 0], // no release yet, so nothing is deployed
-  ['abc', 'echo behind', APPROVED, 0],
-  ['abc', 'echo identical', 'echo in_progress; echo waiting', 0], // the release job is still running
-  ['abc', 'echo ahead', APPROVED, 1], ['abc', 'echo diverged', APPROVED, 1], ['abc', 'false', APPROVED, 1],
-  ['abc', 'echo behind', 'echo waiting', 1], // asked for, not approved
-  ['abc', 'echo behind', 'echo failure; echo waiting', 1], // turned down
-  ['abc', 'echo behind', 'true', 1], // the tag was moved by hand
+  ['', 'echo behind', 'echo owner', 1], // no tag, so there is no approved code to run
+  ['abc', 'echo behind', 'echo owner', 0],
+  ['abc', 'echo identical', 'echo owner', 0],
+  ['abc', 'echo ahead', 'echo owner', 1], ['abc', 'echo diverged', 'echo owner', 1], ['abc', 'false', 'echo owner', 1],
+  ['abc', 'echo behind', 'true', 1], // nobody approved it, or the owner turned it down
+  ['abc', 'echo behind', 'echo owners', 1], // somebody else did
   ['abc', 'echo behind', 'false', 1],
-])('only approved code on main is deployed: tag "%s", %s, %s', (tag, compare, states, code) => {
+])('only code the owner approved, and on main, is run: tag "%s", %s, %s', (tag, compare, approvals, code) => {
   const workflow = readFileSync('.github/workflows/daily.yml', 'utf8')
   const step = workflow.slice(workflow.indexOf('live=$(gh api'), workflow.indexOf('\n  data:\n'))
-  // Only a deployment to `release`, of the tag's own commit, has states to show.
+  expect(step).toContain(`/approvals" --jq '.[] | select(.state == "approved") | .user.login'`)
+  // Only a run of release.yml on main, for the tag's own commit, has approvals to show.
   const gh = `gh() { case "$2" in *matching-refs*) echo ${tag} ;; *compare/main...abc) ${compare} ;;
-    *'deployments?environment=release&sha=abc&'*) echo 1 ;; *deployments/1/statuses) ${states} ;; esac; }`
-  const env = { ...process.env, GITHUB_OUTPUT: '/dev/null', GITHUB_REPOSITORY: 'a/b' }
+    'repos/owner/b/actions/workflows/release.yml/runs?branch=main&head_sha=abc&'*) echo 1 ;; repos/owner/b/actions/runs/1/approvals) ${approvals} ;; *) return 1 ;; esac; }`
+  const env = { ...process.env, GITHUB_OUTPUT: '/dev/null', GITHUB_REPOSITORY: 'owner/b', GITHUB_REPOSITORY_OWNER: 'owner' }
   expect(spawnSync('bash', ['-ec', `${gh}\n${step}`], { env }).status).toBe(code)
+})
+
+test('accepting held numbers waits for the owner\'s approval, and an ordinary run does not', () => {
+  const jobs = readFileSync('.github/workflows/daily.yml', 'utf8').split('\njobs:\n')[1]!.split(/\n(?=  [a-z]+:\n)/)
+  const accepting = jobs.filter((job) => job.includes('inputs.'))
+  expect(accepting).toHaveLength(1)
+  expect(accepting[0]).toContain("\n    environment: ${{ inputs.accept && 'release' || '' }}")
+  expect(accepting[0]).toContain("ACCEPT_REASON: ${{ inputs.accept && inputs.reason || '' }}\n")
 })
 
 const TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format()
