@@ -5,7 +5,6 @@
  "city": {
   "waiting": 6,
   "atGoal": 2,
-  "typicalWait": 64,
   "fixed": 2,
   "fixedBefore": 0,
   "made": 5,
@@ -15,7 +14,6 @@
   "A": {
    "waiting": 0,
    "atGoal": 0,
-   "typicalWait": 0,
    "fixed": 1,
    "fixedBefore": 0,
    "made": 1,
@@ -24,7 +22,6 @@
   "B": {
    "waiting": 3,
    "atGoal": 0,
-   "typicalWait": 13,
    "fixed": 0,
    "fixedBefore": 0,
    "made": 3,
@@ -33,7 +30,6 @@
   "C": {
    "waiting": 1,
    "atGoal": 1,
-   "typicalWait": 993,
    "fixed": 0,
    "fixedBefore": 0,
    "made": 0,
@@ -42,7 +38,6 @@
   "D": {
    "waiting": 0,
    "atGoal": 0,
-   "typicalWait": 0,
    "fixed": 0,
    "fixedBefore": 0,
    "made": 0,
@@ -51,12 +46,80 @@
   "E": {
    "waiting": 1,
    "atGoal": 0,
-   "typicalWait": 52,
    "fixed": 1,
    "fixedBefore": 0,
    "made": 1,
    "madeBefore": 0
   }
+ },
+ "byLocation": {
+  "A": {
+   "open": 0,
+   "ages": {
+    "new": 0,
+    "mid": 0,
+    "old": 0
+   },
+   "typicalWait": 0,
+   "made": 1,
+   "fixed": 1,
+   "closed": 1
+  },
+  "B": {
+   "open": 3,
+   "ages": {
+    "new": 2,
+    "mid": 1,
+    "old": 0
+   },
+   "typicalWait": 13,
+   "made": 3,
+   "fixed": 0,
+   "closed": 1
+  },
+  "C": {
+   "open": 1,
+   "ages": {
+    "new": 0,
+    "mid": 0,
+    "old": 1
+   },
+   "typicalWait": 993,
+   "made": 0,
+   "fixed": 0,
+   "closed": 0
+  },
+  "D": {
+   "open": 0,
+   "ages": {
+    "new": 0,
+    "mid": 0,
+    "old": 0
+   },
+   "typicalWait": 0,
+   "made": 0,
+   "fixed": 0,
+   "closed": 0
+  },
+  "E": {
+   "open": 1,
+   "ages": {
+    "new": 0,
+    "mid": 1,
+    "old": 0
+   },
+   "typicalWait": 52,
+   "made": 1,
+   "fixed": 1,
+   "closed": 1
+  }
+ },
+ "usualWait": {
+  "A": 13,
+  "B": null,
+  "C": null,
+  "D": null,
+  "E": 15
  },
  "sinceGoal": {
   "from": "2026-03-30",
@@ -148,6 +211,12 @@
    "fixed": 0
   },
   "oldFixes": 0,
+  "closings": {
+   "Resolved": 3,
+   "Duplicate Request": 2,
+   "other": 4,
+   "Referred to External Agency": 1
+  },
   "quarters": [
    {
     "start": "2025-01-01",
@@ -402,12 +471,6 @@
     "closed": 0
    }
   },
-  "closings": {
-   "Resolved": 3,
-   "Duplicate Request": 2,
-   "other": 4,
-   "Referred to External Agency": 1
-  },
   "older": 1,
   "olderFixed": 0
  },
@@ -433,12 +496,5 @@
    "closingDate": 10
   },
   "notListed": 1
- },
- "usualWait": {
-  "A": 13,
-  "B": null,
-  "C": null,
-  "D": null,
-  "E": 15
  }
 }

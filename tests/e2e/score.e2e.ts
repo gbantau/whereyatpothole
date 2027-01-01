@@ -1,4 +1,5 @@
 // Renee, Tony and the mayor: the score.
+import AxeBuilder from '@axe-core/playwright'
 import { readFileSync } from 'node:fs'
 import { expect, test } from './site.ts'
 import type { Page } from '@playwright/test'
@@ -101,11 +102,6 @@ test('the backlog is drawn: every month, the peak at its place, and the machines
   expect(await page.locator('.shown').evaluate((node) => parseFloat((node as HTMLElement).style.left))).toBeCloseTo(across('2026-12-22'), 1)
 })
 
-test('the district table says what its last column is', async ({ page }) => {
-  await showBig(page)
-  await expect(page.getByRole('columnheader').last()).toHaveText('Typical days open')
-})
-
 test('a growing or steady backlog says so', async ({ page }) => {
   for (const [closed, words] of [[30, 'Backlog growing: 44 new a week, 30 closed'], [44, 'Backlog steady: 44 new a week, 44 closed'], [45, 'Backlog shrinking: 45 closed a week, 44 new']] as const) {
     await showBig(page, { pace: { recent: { made: 44, closed } } })
@@ -144,14 +140,29 @@ test('the closings sit beside the chart, and the waits beside the districts', as
 
 test('every district has its numbers and a way to its page', async ({ page }) => {
   await page.goto('/scoreboard')
-  const { areas } = summary.byReport
-  await expect(page.locator('tbody tr')).toHaveCount(5)
-  for (const area of 'ABCDE') {
-    const { open, made, fixed, typicalWait } = areas[area]
-    const line = page.locator('tbody tr', { has: page.locator(`a[href="/area/${area.toLowerCase()}"]`) })
-    await expect(line.locator('td')).toHaveText([open, made, fixed, open ? typicalWait : '–'].map((value) => value.toLocaleString('en-US')))
+  const shows = async (by: string, areas: typeof summary.byLocation, heads: string[]) => {
+    await expect(page.getByRole('radio', { name: by })).toBeChecked()
+    await expect(page.getByRole('table')).toHaveCount(1)
+    await expect(page.getByRole('columnheader')).toHaveText(heads)
+    await expect(page.locator('tbody tr:visible')).toHaveCount(5)
+    for (const area of 'ABCDE') {
+      const { open, made, fixed, typicalWait } = areas[area]
+      const line = page.locator('tbody tr:visible', { has: page.locator(`a[href="/area/${area.toLowerCase()}"]`) })
+      await expect(line.locator('td')).toHaveText([open, made, fixed, open ? typicalWait : '–'].map((value) => value.toLocaleString('en-US')))
+    }
   }
-  await page.locator('tbody a').first().click()
+  const reports = ['District', 'Open', 'New in Dec', 'Resolved in Dec', 'Typical days open']
+  await shows('Reports', summary.byReport.areas, reports)
+  await page.getByText('Locations', { exact: true }).click()
+  // The hidden radio button once scrolled the switch, and its words with it.
+  expect(await page.locator('.by div').evaluate((node) => node.scrollTop)).toBe(0)
+  await shows('Locations', summary.byLocation, ['District', 'Waiting', 'New report in Dec', 'Resolved in Dec', 'Typical days open'])
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  // By keyboard, with a ring that shows where you are.
+  await page.keyboard.press('ArrowLeft')
+  await shows('Reports', summary.byReport.areas, reports)
+  await expect(page.locator('.by div')).toHaveCSS('outline-style', 'solid')
+  await page.locator('tbody a:visible').first().click()
   await expect(page).toHaveURL(/\/area\/[a-e]$/)
 })
 

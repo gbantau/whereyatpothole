@@ -1,7 +1,7 @@
 import { addDays, age, ageKind, isCounted, toSpots, yearBefore, type Spot } from '../src/data.ts'
 import type { Report } from './clean.ts'
 
-const AREAS = ['A', 'B', 'C', 'D', 'E'] as const
+const byArea = <T>(make: (area: string) => T) => Object.fromEntries(['A', 'B', 'C', 'D', 'E'].map((area) => [area, make(area)]))
 
 const count = <T>(list: T[], test: (item: T) => boolean) => list.filter(test).length
 const fixedAfter = (spot: Spot, date: string, through = '9999') =>
@@ -17,11 +17,9 @@ function standing(spots: Spot[], asOf: string, goalFrom: string) {
   const [recent, before] = [addDays(asOf, -90), addDays(asOf, -180)]
   const made = (after: string, through: string) =>
     count(spots, ({ reports }) => reports.some(({ created }) => created > after && created <= through))
-  const waits = spots.filter(({ open }) => open.length).map(({ days }) => days).sort((a, b) => a - b)
   return {
-    waiting: waits.length,
+    waiting: count(spots, ({ open }) => open.length > 0),
     atGoal: count(spots, ({ reports }) => reports.some((report) => openOn(report, goalFrom))),
-    typicalWait: waits[waits.length >> 1] ?? 0,
     fixed: count(spots, (spot) => fixedAfter(spot, recent)),
     fixedBefore: count(spots, (spot) => fixedAfter(spot, before, recent)),
     made: made(recent, asOf),
@@ -46,16 +44,19 @@ function usualWait(reports: Report[], asOf: string) {
 
 const quarter = (date: string) => Number(date.slice(0, 4)) * 4 + Math.floor((Number(date.slice(5, 7)) - 1) / 3)
 
-function monthSoFar(reports: Report[], asOf: string) {
+/** Counts each list once: a location's reports together, or a report on its own. A list waits as long as its oldest open report. */
+function monthSoFar(lists: Report[][], asOf: string) {
   const month = asOf.slice(0, 7)
-  const waits = reports.filter(({ status }) => status === 'open').map(({ created }) => age(created, asOf)).sort((a, b) => a - b)
+  const some = (test: (report: Report) => boolean) => count(lists, (reports) => reports.some(test))
+  const waits = lists.map((reports) => reports.filter(({ status }) => status === 'open').map(({ created }) => age(created, asOf)))
+    .filter(({ length }) => length).map((ages) => Math.max(...ages)).sort((a, b) => a - b)
   return {
     open: waits.length,
     ages: { new: 0, mid: 0, old: 0, ...tally(waits.map(ageKind)) },
     typicalWait: waits[waits.length >> 1] ?? 0,
-    made: count(reports, ({ created }) => created.startsWith(month)),
-    fixed: count(reports, ({ status, closed }) => status === 'city_fixed' && !!closed?.startsWith(month)),
-    closed: count(reports, ({ status, closed }) => status !== 'open' && !!closed?.startsWith(month)),
+    made: some(({ created }) => created.startsWith(month)),
+    fixed: some(({ status, closed }) => status === 'city_fixed' && !!closed?.startsWith(month)),
+    closed: some(({ status, closed }) => status !== 'open' && !!closed?.startsWith(month)),
   }
 }
 
@@ -82,8 +83,8 @@ function byReport(reports: Report[], asOf: string, goalFrom: string) {
   const due = reports.filter(({ status, created }) =>
     status !== 'duplicate' && created > addDays(asOf, -180) && created <= addDays(asOf, -90))
   return {
-    city: monthSoFar(reports, asOf),
-    areas: Object.fromEntries(AREAS.map((area) => [area, monthSoFar(reports.filter(({ district }) => district === area), asOf)])),
+    city: monthSoFar(reports.map((report) => [report]), asOf),
+    areas: byArea((area) => monthSoFar(reports.filter(({ district }) => district === area).map((report) => [report]), asOf)),
     atGoal: count(reports, (report) => openOn(report, goalFrom)),
     stages: { pending: 0, inspected: 0, other: 0, ...tally(reports.flatMap(({ status, detail }) =>
       (status !== 'open' ? [] : detail === 'Pending' ? 'pending' : detail === 'Inspected' ? 'inspected' : 'other'))) },
@@ -113,8 +114,9 @@ export function summarize(reports: Report[], checkedAt: string, goalFrom: string
     asOf,
     checkedAt,
     city: standing(named, asOf, goalFrom),
-    areas: Object.fromEntries(AREAS.map((area) => [area, standing(named.filter(({ lead }) => lead.district === area), asOf, goalFrom)])),
-    usualWait: Object.fromEntries(AREAS.map((area) => [area, usualWait(counted.filter(({ district }) => district === area), asOf)])),
+    areas: byArea((area) => standing(named.filter(({ lead }) => lead.district === area), asOf, goalFrom)),
+    byLocation: byArea((area) => monthSoFar(named.filter(({ lead }) => lead.district === area).map(({ reports }) => reports), asOf)),
+    usualWait: byArea((area) => usualWait(counted.filter(({ district }) => district === area), asOf)),
     sinceGoal: { from: goalFrom, fixed: count(named, (spot) => fixedAfter(spot, addDays(goalFrom, -1))) },
     byReport: {
       ...byReport(counted, asOf, goalFrom),

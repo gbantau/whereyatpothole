@@ -51,7 +51,7 @@ test('a change to how a number is counted shows up, and the same code shows none
   const code = readFileSync(file, 'utf8')
   const changed = mkdtempSync(`${tmpdir()}/changed-`)
   cpSync(other, changed, { recursive: true })
-  writeFileSync(`${changed}/pipeline/summarize.ts`, code.replace('waiting: waits.length', 'waiting: waits.length + 1'))
+  writeFileSync(`${changed}/pipeline/summarize.ts`, code.replace('waiting: count(', 'waiting: 1 + count('))
   expect(differences(now, await totals(changed, reports, checkedAt))).toContain(`city.waiting: ${waiting(now)}, now ${waiting(now) + 1}`)
   for (const folder of [other, changed]) rmSync(folder, { recursive: true })
 })

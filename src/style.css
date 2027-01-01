@@ -27,7 +27,7 @@ ul, ol { padding: 0; list-style: none; }
 a { color: var(--blue); font-weight: 700; text-underline-offset: 3px; }
 button { font: inherit; color: inherit; cursor: pointer; }
 img { max-width: 100%; height: auto; }
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+:focus-visible, .by div:has(:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
 .navy :focus-visible, .purple :focus-visible { outline-color: var(--gold); }
 .logo .tiles, .top .btn [aria-hidden], .drawings, .split:has(> .off) :is(.hint, ul.key), body:has(.place) .top .btn { display: none; }
 .hid { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -107,7 +107,7 @@ a[href^='tel:'] { white-space: nowrap; }
 a[href*='quickbase'], main a[href='/scoreboard']:not(.btn), summary:not([class]) { position: relative; }
 a[href*='quickbase']::after, main a[href='/scoreboard']:not(.btn)::after, summary:not([class])::after { content: ''; position: absolute; inset: 100% 0 -13px; }
 .big { font-size: 1.6rem; line-height: 1.05; font-weight: 800; }
-.dk, .navy, .dot.done, .areas [aria-current] { background: var(--navy); color: #fff; }
+.dk, .navy, .dot.done, .areas [aria-current], .by label:has(:checked) { background: var(--navy); color: #fff; }
 .lt { padding: 0; background: none; color: #fff; }
 .purple, .dot.old, i.old { background: var(--purple); color: #fff; }
 .gold, .dot.new, i.new { background: var(--gold); }
@@ -170,6 +170,9 @@ i.pending, i.inspected, i.other { background: var(--soft); }
 .rows { display: grid; gap: 8px; margin-top: 8px; }
 .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px; line-height: 1.2; }
 .rows i { grid-column: 1 / -1; height: 7px; border-radius: 0 4px 4px 0; }
+.by div { display: flex; border-radius: 10px; }
+.by label { position: relative; padding: 11px 12px; border-radius: inherit; cursor: pointer; }
+.panel:has(label:first-child > :checked) > table:last-child, .panel:has(label:last-child > :checked) > .legend + table { display: none; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 7px 0 7px 10px; border-bottom: 1px solid var(--gray); font-weight: 700; line-height: 1.2; text-align: right; vertical-align: top; overflow-wrap: normal; }
 th:first-child { position: sticky; left: 0; width: 42%; padding-left: 0; background: #fff; text-align: left; }

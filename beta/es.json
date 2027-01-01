@@ -67,7 +67,9 @@
     "backlogNote": "Todos los reportes abiertos, incluidos {older} hechos antes de 2023 que las otras cifras no cuentan. Cerrado quiere decir Resolved o cerrado de otra forma. Anuncio de las máquinas: [Fox 8, 22 de diciembre de 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)",
     "waiting": "Tiempo en espera", "ages": [["new", "En espera hasta 30 días"], ["mid", "30+ días"], ["old", "1+ año"]],
     "stage": "Estado según la ciudad", "stages": [["pending", "Pending"], ["inspected", "Inspected"], ["other", "Otros"]],
-    "byDistrict": "Por distrito", "columns": ["Distrito", "Abiertos", "Nuevos en {month}", "Resueltos en {month}", "Días abiertos, caso típico"],
+    "byDistrict": "Por distrito", "by": ["Reportes", "Lugares"],
+    "columns": [["Distrito", "Abiertos", "Nuevos en {month}", "Resueltos en {month}", "Días abiertos, caso típico"],
+      ["Distrito", "En espera", "Con reporte nuevo en {month}", "Resueltos en {month}", "Días abiertos, caso típico"]],
     "how": "De dónde salen estas cifras",
     "math": [
       ["{perWeek} lugares resueltos por semana", "(últimos 90 días). Son lugares con un reporte marcado Resolved, no baches rellenados."],

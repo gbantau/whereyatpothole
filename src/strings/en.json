@@ -210,7 +210,9 @@
     "stage": "City status",
     "stages": [["pending", "Pending"], ["inspected", "Inspected"], ["other", "Other"]],
     "byDistrict": "By district",
-    "columns": ["District", "Open", "New in {month}", "Resolved in {month}", "Typical days open"],
+    "by": ["Reports", "Locations"],
+    "columns": [["District", "Open", "New in {month}", "Resolved in {month}", "Typical days open"],
+      ["District", "Waiting", "New report in {month}", "Resolved in {month}", "Typical days open"]],
     "how": "How we got these numbers",
     "math": [
       ["{perWeek} locations resolved a week", "(last 90 days). These are locations with a report marked Resolved, not potholes filled."],

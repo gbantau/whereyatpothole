@@ -67,7 +67,9 @@
     "backlogNote": "Mọi báo cáo đang mở, kể cả {older} báo cáo lập trước năm 2023 mà các con số khác ở đây không tính. Đóng nghĩa là đã giải quyết hoặc đóng theo cách khác. Công bố máy mới: [Fox 8, ngày 22 tháng 12 năm 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)",
     "waiting": "Thời gian chờ", "ages": [["new", "Chờ đến 30 ngày"], ["mid", "Hơn 30 ngày"], ["old", "Hơn 1 năm"]],
     "stage": "Tình trạng do thành phố ghi", "stages": [["pending", "Pending"], ["inspected", "Inspected"], ["other", "Khác"]],
-    "byDistrict": "Theo địa hạt", "columns": ["Địa hạt", "Đang mở", "Mới trong {month}", "Giải quyết trong {month}", "Số ngày mở, mức thường gặp"],
+    "byDistrict": "Theo địa hạt", "by": ["Báo cáo", "Địa điểm"],
+    "columns": [["Địa hạt", "Đang mở", "Mới trong {month}", "Giải quyết trong {month}", "Số ngày mở, mức thường gặp"],
+      ["Địa hạt", "Đang chờ", "Báo cáo mới trong {month}", "Giải quyết trong {month}", "Số ngày mở, mức thường gặp"]],
     "how": "Cách tính các con số này",
     "math": [
       ["{perWeek} địa điểm được giải quyết mỗi tuần", "(90 ngày qua). Đây là những địa điểm có báo cáo được ghi Resolved, không phải số ổ gà đã vá."],
