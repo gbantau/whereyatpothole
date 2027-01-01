@@ -135,6 +135,13 @@ test('with no closing date, the page does not say when a report went to the wate
   await page.goto('/report/2026-1000002')
   await expect(page.locator('.track')).toContainText('days with another agency')
   await expect(page.locator('.track')).not.toContainText('since it was sent')
+  await at(page, [
+    { id: '2026-1000001', created: '2026-01-01' },
+    { id: '2026-1000002', status: 'sent_elsewhere', detail: 'Referred to External Agency', agency: 'Sewerage & Water Board', created: '2026-02-01', closed: null },
+  ])
+  await page.goto('/report/2026-1000001')
+  await expect(page.locator('.track')).toBeVisible()
+  await expect(page.locator('main')).not.toContainText('went to the water board in')
 })
 
 test('each report here is one tap away, newest first, with a link to the city when it has one', async ({ page }) => {

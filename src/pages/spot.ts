@@ -127,7 +127,7 @@ export function view(spot: Spot, city: City, summary: Summary, report?: Report) 
       report?.detail === 'Resolved' && reportBand(),
       tracker(lead, asOf, summary, project),
       lead.status === 'open' && !isAncient(lead) && age(lead.created, asOf) > 365 && mardiGrasSince(lead.created, asOf) > 0 && el('p', { class: 'sm' }, fill(words.eggs.mardi, { count: mardiGrasSince(lead.created, asOf) })),
-      other && el('p', { class: 'sm' }, other.status === 'open' ? words.spot.alsoOpen : fill(other.agency ? words.spot.alsoWater : words.spot.alsoSent, { month: month(other.closed ?? other.created) })),
+      other && (other.status === 'open' || other.closed) && el('p', { class: 'sm' }, other.status === 'open' ? words.spot.alsoOpen : fill(other.agency ? words.spot.alsoWater : words.spot.alsoSent, { month: month(other.closed!) })),
       !isCounted(lead) && el('p', { class: 'sm' }, words.spot.older),
       reports.length > 1 && allReports(spot),
       project && aboutProject(project, checkedAt),
