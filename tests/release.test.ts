@@ -8,6 +8,7 @@ test.each([
   ['approval is on and dev published this commit', 'echo 1', 'echo 1', 0],
   ['nobody has to approve', 'echo 0', 'echo 1', 1],
   ['dev never published this commit', 'echo 1', 'echo 0', 1],
+  ['the answer about approval is empty', 'true', 'echo 1', 1],
   ['the answer about dev is empty', 'echo 1', 'true', 1],
   ['GitHub does not answer about approval', 'return 1', 'echo 1', 1],
   ['GitHub does not answer about dev', 'echo 1', 'return 1', 1],
