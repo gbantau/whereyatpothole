@@ -125,6 +125,8 @@ test("Send to a neighbor opens the phone's share menu with the place, the wait a
   ] as const) {
     await at(page, [{ id, created }])
     await page.goto(CANAL)
+    // Plain, so the gold call button stays the one that stands out.
+    await expect(page.getByRole('button', { name: 'Send to a neighbor' })).toHaveClass('btn line')
     await page.getByRole('button', { name: 'Send to a neighbor' }).press('Enter')
     expect(await page.evaluate(() => (window as unknown as { sent: object[] }).sent)).toEqual([{ text, url: page.url() }])
     // After a search, the neighbor gets the place's address, never the words that were typed.
