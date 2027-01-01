@@ -18,7 +18,7 @@ The card's picture is a still frame from the video with a play button. Instagram
 
 ## How a pothole happens
 
-> The ground sinks. Water gets in. We drive over it. It waits. For decades.
+> The ground sinks. Water gets in. We drive over it. It waits. For years.
 
 Sources: [WWNO, 2016](https://www.wwno.org/coastal-desk/2016-08-01/sinkholes-a-part-of-daily-life-in-new-orleans) for the sinking ground and leaking pipes, and [Maryland's highway agency](https://www.roads.maryland.gov/OC/Potholes.pdf) for how water and traffic open a hole. Maryland's page also blames frost, which we leave out.
 
