@@ -27,14 +27,14 @@ const pages: Record<string, Page | undefined> = {
 
 const nav = (path: string, text: string) =>
   el('a', { href: `/${path}`, ...(path === first && { 'aria-current': 'page' }) }, text)
+const { title, place, top = [], reports, body }: Page = (Object.hasOwn(pages, first) && pages[first]) || { title: words.notFound, top: [fellIn(searchForm())] }
 const header = el('header', { class: 'top' }, el('div', { class: 'in' },
-  el('a', { class: 'logo', href: '/' }, icon('logo', 26), el('span', { class: 'hid' }, words.name), tiles(words.name.toUpperCase())),
+  el('a', { class: 'logo', href: '/' }, icon('logo', 26), el('span', { class: place ? 'say' : 'hid' }, words.name), tiles(words.name.toUpperCase())),
   el('nav', {},
     nav('', words.nav.map), nav('scoreboard', words.nav.scoreboard), nav('about', words.nav.about),
     out(REPORT_URL, words.nav.report, 'btn dk'),
   ),
 ))
-const { title, place, top = [], reports, body }: Page = (Object.hasOwn(pages, first) && pages[first]) || { title: words.notFound, top: [fellIn(searchForm())] }
 setTitle(title)
 const loading = el('p', { class: 'in', role: 'status' }, words.loading)
 const main = el('main', { class: place ? 'place' : '' }, ...top, loading)

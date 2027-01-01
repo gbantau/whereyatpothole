@@ -43,6 +43,8 @@ section.one > * { max-width: 560px; }
 .top .in, main:has(.split, .panels) + footer, .panels + .in { max-width: none; }
 .top .in { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px clamp(6px, 100vw - 365px, 18px); }
 .logo .tiles { --tile: 19px; }
+/* A phone has no room for the name in street tiles, so a place page says it in two short lines. */
+.top .say { max-width: 5.5em; font-size: 0.85rem; line-height: 1.05; overflow-wrap: normal; }
 .name .tiles { --tile: min(4.75vw, 1.3125rem); }
 .top .logo { gap: 8px; min-width: 26px; font-size: 1.2rem; font-weight: 800; }
 .top nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(6px, min(2vw, 100vw - 354px), 26px); }
@@ -214,7 +216,7 @@ footer { padding-block: 36px 28px; }
 @container (min-width: 49rem) {
   .logo .tiles { display: flex; }
   .drawings { display: flex; gap: 10px; }
-  .name { position: absolute; left: 0; overflow: hidden; clip-path: inset(50%); }
+  .name, .top .say { position: absolute; left: 0; overflow: hidden; clip-path: inset(50%); }
   main .two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .photos > * { flex: 1; }
   main .split { align-items: start; grid-template: repeat(4, auto) 1fr / min(25rem, 47vw) minmax(0, 1fr); max-width: none; padding-block: 0; padding-right: 0; }

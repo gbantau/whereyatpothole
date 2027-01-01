@@ -17,7 +17,7 @@ for (const [path, days, now, next, step, phone] of [
   ['/spot/napoleon-ave-at-s-saratoga-st', '64 days with Public Works', 'Inspectedupdated Nov 2026', 'Resolvedusually over a year', 'No news by January? Call 311.', null],
   ['/spot/1500-block-of-elysian-fields-ave', '283 days with Public Works', 'Pendingupdated Mar 2026', 'Resolved', 'Call 311', '311'],
   ['/spot/800-block-of-teche-st', '993 days with Public Works', 'Reopenupdated Jun 2024', 'Resolvedusually over a year', 'Call Freddie King III District C councilmember, 504-658-1030', '504-658-1030'],
-  ['/spot/6000-block-of-bullard-ave', '52 days with Public Works', 'Reviewedupdated Dec 2026', 'Street projectdue Mar 2027', 'Check back in Mar 2027.', null],
+  ['/spot/6000-block-of-bullard-ave', '52 days with Public Works', 'Reviewedupdated Dec 2026', 'Street projectdue Mar 2027', 'No news by January? Call 311.', null],
   ['/spot/100-block-of-n-hennessey-st', '94 days with the Sewerage & Water Board', 'Referred to External Agencyclosed Sep 2026', 'Resolved311 stops tracking', 'Call the water board 504-529-2837', '504-529-2837'],
   ['/spot/500-block-of-canal-st', '197 days with the property owner', 'Referred to Property Ownerclosed Jun 2026', 'Resolved311 stops tracking', 'Call 311', '311'],
 ] as const) {
@@ -77,11 +77,12 @@ test('a street project past its date says so, and is no reason to wait', async (
   await page.goto(CANAL)
   await expect(stops(page).nth(2)).toHaveText('Street projectwas due Mar 2026')
   await expect(page.locator('.ask .btn')).toContainText('504-658-1020')
+  await expect(page.locator('.card.track')).toContainText('This street is part of a Public Works project that was due Mar 2026.')
   // Of two projects, the one still coming is the one to watch.
   await page.unroute('**/data/reports.json')
   await at(page, [{ id: '2025-1000001', created: '2025-01-01' }], [project('Old Smoothing', '2026-03-31'), project('New Smoothing', 'Apr-Jun 2027')])
   await page.reload()
-  await expect(page.locator('.ask')).toContainText('Check back in Jun 2027.')
+  await expect(page.locator('.card.track')).toContainText('This street is part of a Public Works project, due Jun 2027.')
   await page.locator('summary', { hasText: 'Street project' }).click()
   await expect(page.locator('main')).toContainText('New Smoothing')
 })
@@ -92,6 +93,62 @@ test("a street project is in the city's words, and never said to cover this poth
     await page.locator('summary', { hasText: 'Street project' }).click()
     await expect(page.getByText('Bullard Smoothing (Made Up)').locator('..')).toContainText('Construction, June 5, 2025 to Jan-Mar 2027')
     await expect(page.locator('main')).toContainText('checked December 25, are for the whole project. It may not include this pothole')
+  }
+})
+
+test("a street project links to the city's page for it, or to its project map, and the call button stays", async ({ page }) => {
+  for (const [name, phase, href, words] of [
+    ['Milan Group A (PMOPI)', 'Construction', 'https://nola.gov/NEXT/Public-Works/Projects/Milan-Group-A', 'part of a Public Works project, due Jun 2027.'],
+    ['A Project With No Page', 'Planned', 'https://nola.gov/icc/', 'part of a planned Public Works project, due Jun 2027.'],
+  ] as const) {
+    await at(page, [{ id: '2025-1000001', created: '2025-01-01' }], [{ name, phase, start: '2024-01-05', end: 'Apr-Jun 2027', places: ['100 block of Canal St'] }])
+    await page.goto(CANAL)
+    await expect(page.locator('.card.track')).toContainText(words)
+    await expect(page.getByRole('link', { name: /^Public Works project/ })).toHaveAttribute('href', href)
+    await expect(page.locator('.ask .btn')).toContainText('504-658-1020')
+    await expect(page.locator('.ask')).toContainText(/Ask when #1000001.* is scheduled\./)
+    await page.unroute('**/data/reports.json')
+  }
+})
+
+test("Send to a neighbor opens the phone's share menu with the place, the wait and the link", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.assign(window, { sent: [] })
+    Object.assign(navigator, { share: async (what: object) => void (window as unknown as { sent: object[] }).sent.push(what) })
+  })
+  for (const [id, created, text] of [
+    ['2025-1000001', '2025-01-01', '100 block of Canal St: pothole report open 721 days.'],
+    ['2026-1000001', '2026-12-22', '100 block of Canal St: pothole report open 1 day.'],
+    ['2019-900001', '2019-05-01', '100 block of Canal St: pothole report open since 2019 or earlier.'],
+  ] as const) {
+    await at(page, [{ id, created }])
+    await page.goto(CANAL)
+    await page.getByRole('button', { name: 'Send to a neighbor' }).press('Enter')
+    expect(await page.evaluate(() => (window as unknown as { sent: object[] }).sent)).toEqual([{ text, url: page.url() }])
+    await page.unroute('**/data/reports.json')
+  }
+  // Nothing open: nothing to say.
+  await page.unroute('**/data/reports.json')
+  await page.goto('/spot/2600-block-of-nashville-ave')
+  await expect(page.locator('.track')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Send to a neighbor' })).toHaveCount(0)
+})
+
+test('a browser with no share menu gets no button', async ({ page }) => {
+  await page.addInitScript(() => delete (Navigator.prototype as Partial<Navigator>).share)
+  await page.goto(SPOT)
+  await expect(page.locator('.track')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Send to a neighbor' })).toHaveCount(0)
+})
+
+test("a place page shows the site's name on top, on a phone too, and the bar stays one row", async ({ page }) => {
+  for (const width of [1280, 390, 360]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto(SPOT)
+    await expect(page.locator('.track')).toBeVisible()
+    await expect(page.locator(width > 800 ? '.logo .tiles' : '.logo .say')).toBeVisible()
+    expect((await page.getByRole('banner').boundingBox())!.height).toBeLessThanOrEqual(53)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
   }
 })
 
