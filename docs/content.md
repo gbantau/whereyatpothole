@@ -22,7 +22,7 @@ The card's picture is a still frame from the video with a play button. Instagram
 
 Sources: [WWNO, 2016](https://www.wwno.org/coastal-desk/2016-08-01/sinkholes-a-part-of-daily-life-in-new-orleans) for the sinking ground and leaking pipes, and [Maryland's highway agency](https://www.roads.maryland.gov/OC/Potholes.pdf) for how water and traffic open a hole. Maryland's page also blames frost, which we leave out.
 
-> **The new machines: grind off the top, pave it fresh.** About a week a block. No city count of blocks done yet.
+> **The new machines: grind off the top, pave it fresh.** The city says they can finish full blocks in a week. No city count of blocks done that we've found.
 >
 > **The catch: a new top can't fix a leaky pipe.** Water leaking from the street? Call 504-52-WATER. Some bigger projects replace pipes. [See what's planned near you](https://nola.gov/icc/)
 
