@@ -179,3 +179,16 @@ test("the front page doesn't fetch the About page's pictures", async ({ page }) 
   await page.goto('/about')
   await expect(page.locator('img[src*="gabriela"]')).toHaveJSProperty('complete', true)
 })
+
+test("a phone's top bar is one row even before our font arrives", async ({ page, viewport }) => {
+  test.skip(viewport!.width > 800, 'Only a phone is tight.')
+  await page.route('**/*.woff2', (route) => route.abort())
+  await page.goto('/')
+  // The public site's words: the beta, which the tests build, has a shorter button and a language button.
+  await page.locator('.top nav .btn').evaluate((button) => {
+    for (const other of button.parentElement!.querySelectorAll(':scope > :not(a)')) other.remove()
+    button.textContent = 'Report a pothole'
+  })
+  expect((await page.locator('.top').boundingBox())!.height).toBeLessThan(60)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport!.width)
+})
