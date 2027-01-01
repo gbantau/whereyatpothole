@@ -38,7 +38,7 @@ The water board's number is 504-529-2837, any hour ([its contact page](https://s
 >
 > **Your privacy.** We leave out names and house numbers. The map comes from OpenFreeMap, which can see your internet address and the area you're viewing. The mayor's video loads from Instagram only if you press play. Then Instagram can see your visit, and may use cookies.
 >
-> **Something dangerous?** Someone in danger: call 911. Road caving in: call 311, weekdays 8 to 5. Water leaking out of the street: call the water board at 504-52-WATER.
+> **Something dangerous?** Someone in danger: call 911. Road caving in: call 311 now. Water leaking out of the street: call the water board at 504-52-WATER.
 >
 > **Who pays for this?** I do. No ads, no donations, no city money.
 
