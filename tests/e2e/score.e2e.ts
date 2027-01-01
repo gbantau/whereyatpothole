@@ -192,8 +192,9 @@ test('the words on the backlog never touch, however soon or late it reaches 0', 
 test('the years under the backlog keep a gap, when there are the most of them', async ({ page }) => {
   for (const zero of ['2030-03-01', '2030-12-20', '2031-02-01']) {
     await showBig(page, { pace: { recent: { ...BIG.pace.recent, zero }, sinceGoal: BIG.pace.sinceGoal } })
-    for (const width of [320, 390]) {
+    for (const [width, size] of [[320, '16px'], [390, '16px'], [390, '32px'], [1280, '32px']] as const) {
       await page.setViewportSize({ width, height: 844 })
+      await page.evaluate((text) => (document.documentElement.style.fontSize = text), size)
       await page.evaluate(() => document.fonts.ready)
       const years = await page.locator('.trend > span:not(.dot)').evaluateAll((labels) => labels.map((label) => label.getBoundingClientRect().toJSON() as DOMRect))
       const gaps = years.slice(1).map(({ left }, i) => left - years[i]!.right)
