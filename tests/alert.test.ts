@@ -4,9 +4,13 @@ import { expect, test } from 'vitest'
 
 // An open issue, ours or a stranger's, must never hold back the alert for a new failure.
 test('a failed run opens an issue every time', () => {
-  const workflow = readFileSync('.github/workflows/daily.yml', 'utf8')
-  expect(workflow).not.toContain('gh issue list')
-  expect(workflow.split('\n').filter((line) => line.includes('gh issue create'))).toEqual([expect.stringMatching(/^ +gh issue create /)])
+  const report = readFileSync('.github/workflows/daily.yml', 'utf8').split('\n  report:\n')[1]!
+  expect(report).toContain('    needs: [code, data, build, deploy]\n')
+  expect(report).toContain("    if: ${{ always() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}\n")
+  // The stand-in says an issue is already open, and counts how many it is asked to create.
+  const gh = 'gh() { case "$*" in "issue create "*) echo created ;; *) echo 1 ;; esac; }'
+  const run = spawnSync('bash', ['-ec', `${gh}\n${report.split('        run: |\n')[1]}`], { encoding: 'utf8' })
+  expect([run.status, run.stdout]).toEqual([0, 'created\n'])
 })
 
 test('the Cloudflare key is never on the machine that builds the site', () => {
