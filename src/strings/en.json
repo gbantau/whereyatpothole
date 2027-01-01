@@ -70,7 +70,7 @@
     "count": "{query}: {count} locations",
     "one": "{query}: 1 location",
     "hidden": "Nothing in the colors showing",
-    "none": "No reports here",
+    "none": "No reports here. Lucky you, or nobody has told 311.",
     "noneFor": "Nothing for \"{query}\".",
     "suggest": "Did you mean:"
   },
