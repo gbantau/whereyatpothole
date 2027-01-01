@@ -1,6 +1,6 @@
 ## What the owner asked for
 
-<!-- The owner's own words, copied exactly. Leave out anything private: this repository becomes public. -->
+<!-- The owner's own words, copied exactly. Leave out anything private: this repository is public. -->
 
 ## What changed
 
