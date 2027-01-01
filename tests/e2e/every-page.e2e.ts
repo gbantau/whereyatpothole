@@ -167,7 +167,9 @@ test('small links and fold headings leave room for a finger', async ({ page }) =
 
 test('how reports were closed stays a list, one way under another', async ({ page }) => {
   await page.goto('/scoreboard')
-  const tops = await page.locator('.ways li').evaluateAll((rows) => rows.map((row) => row.getBoundingClientRect().top))
+  const ways = page.locator('.ways li')
+  await expect(ways).toHaveCount(4)
+  const tops = await ways.evaluateAll((rows) => rows.map((row) => row.getBoundingClientRect().top))
   expect(new Set(tops).size).toBe(4)
 })
 
