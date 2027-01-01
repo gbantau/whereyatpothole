@@ -16,6 +16,10 @@
 
 <!-- "Pass", or the blockers left. -->
 
+## Security officer result
+
+<!-- "Done" or "Not finished", and the commit it read. Tell the owner what it found privately, because this repository is public. "Not needed" only if the "Owner merges" warning doesn't show and nothing in `.github/workflows/` changed. -->
+
 ## Who merges
 
 <!-- "Claude", or "The owner", with what the "Owner merges" and "Numbers changed" warnings say. -->
