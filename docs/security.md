@@ -129,8 +129,8 @@ Everything below is free and comes to the owner by email.
 
 1. Stop the daily job by turning off `daily` in GitHub Actions, or it will publish the same thing again.
 2. In Cloudflare, roll back to the last good version. If unsure which is good, take the site down.
-3. Remove it from the `data` branch history, not just the latest file. Pause the rule that protects `data` first, and turn it back on after. Ask GitHub support to clear cached copies.
-4. Fix the pattern, add a test, then restart.
+3. Remove it from the `data` branch history, not just the latest file. Pause the rule that protects `data` first, and turn it back on after. Ask GitHub support to clear cached copies. Delete that day's run in GitHub Actions too, because its files stay there for a day.
+4. Fix the pattern, add a test, then restart with a new run, never by re-running an old one. If the site is down, release the fix, then run `daily` with "accept these numbers" ticked and a reason. An ordinary run stops when it can't read the live site. Put the site back once the fix is in place.
 5. Log a correction without repeating the private detail.
 
 **A number is wrong:** stop the daily job first, or it will publish the same mistake again the next day. Then roll back, fix, and add it to the public corrections list with the dates it was wrong.

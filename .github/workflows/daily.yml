@@ -50,10 +50,10 @@ jobs:
         with: { persist-credentials: false, ref: data, path: public/data }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 26, package-manager-cache: false }
-      - run: curl -fsS --max-time 20 --retry 3 "https://whereyatpothole.org/data/summary.json?run=$GITHUB_RUN_ID" -o public/data/summary.json # odd changes are judged against the numbers last published
-      - run: node pipeline/run.ts
-        env:
-          ACCEPT_REASON: ${{ inputs.accept && inputs.reason || '' }}
+      - run: | # odd changes are judged against the live site's numbers, and only an accepted run may go on without them
+          curl -fsS --max-time 20 --retry 3 "https://whereyatpothole.org/data/summary.json?run=$GITHUB_RUN_ID" -o live.json && jq -e .check.total live.json && mv live.json public/data/summary.json || [ "$ACCEPT_REASON" ]
+          node pipeline/run.ts
+        env: { ACCEPT_REASON: "${{ inputs.accept && inputs.reason || '' }}" }
       - name: Save to the data branch
         working-directory: public/data
         run: |

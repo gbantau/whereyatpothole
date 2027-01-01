@@ -72,17 +72,30 @@ test('accepting held numbers waits for the owner\'s approval, and an ordinary ru
   const accepting = jobs.filter((job) => job.includes('inputs.'))
   expect(accepting).toHaveLength(1)
   expect(accepting[0]).toContain("\n    environment: { name: \"${{ inputs.accept && 'release' || '' }}\", deployment: false }")
-  expect(accepting[0]).toContain("ACCEPT_REASON: ${{ inputs.accept && inputs.reason || '' }}\n")
+  expect(accepting[0]).toContain("{ ACCEPT_REASON: \"${{ inputs.accept && inputs.reason || '' }}\" }\n")
 })
 
-test('odd changes are judged against the live site, and a run stops if it cannot be read', () => {
+test.each([
+  ['the live numbers', '{"check":{"total":7}}', 0, '', 'live'],
+  ['an error', '', 22, '', 'stopped'],
+  ['a web page', '<!doctype html>', 0, '', 'stopped'],
+  ['nothing, as for a redirect', '', 0, '', 'stopped'],
+  ['no totals', '{"check":{}}', 0, '', 'stopped'],
+  // So a fix can go out after the site was taken down.
+  ['an error, in a run the owner accepted', '', 22, 'The site is down', 'saved'],
+  ['a web page, in a run the owner accepted', '<!doctype html>', 0, 'The site is down', 'saved'],
+])('odd changes are judged against the live site: it answers with %s', (_, reply, status, reason, judgedBy) => {
   const data = readFileSync('.github/workflows/daily.yml', 'utf8').split('\n  data:\n')[1]!.split('\n  build:\n')[0]!
-  const step = data.indexOf('- run: curl ')
-  expect(step).toBeGreaterThan(data.indexOf('path: public/data }'))
-  expect(step).toBeLessThan(data.indexOf('- run: node pipeline/run.ts'))
-  const curl = (reply: string) => `curl() { [[ "$1 $*" == -f*" https://whereyatpothole.org/data/summary.json?run=1 -o public/data/summary.json" ]] || return 3; ${reply}; }`
-  const run = (reply: string) => spawnSync('bash', ['-ec', `${curl(reply)}\n${data.slice(step + 7).split('\n')[0]}`], { env: { ...process.env, GITHUB_RUN_ID: '1' } }).status
-  expect([run('true'), run('return 22')]).toEqual([0, 22])
+  const step = data.slice(data.indexOf("- run: | # odd changes")).split('\n').slice(1, 3).join('\n')
+  const folder = mkdtempSync(`${tmpdir()}/judge-`)
+  mkdirSync(`${folder}/public/data`, { recursive: true })
+  writeFileSync(`${folder}/public/data/summary.json`, 'saved')
+  const standIns = `curl() { [[ "$*" == *" https://whereyatpothole.org/data/summary.json?run=1 "* ]] || return 3; [ ${status} = 0 ] || return ${status}; echo '${reply}' > "\${@: -1}"; }
+    node() { [ "$1" = pipeline/run.ts ] && cat public/data/summary.json; }`
+  const run = spawnSync('bash', ['-ec', `${standIns}\n${step}`], { cwd: folder, encoding: 'utf8', env: { ...process.env, GITHUB_RUN_ID: '1', ACCEPT_REASON: reason } })
+  expect(run.status === 0 ? (run.stdout.includes('saved') ? 'saved' : 'live') : 'stopped').toBe(judgedBy)
+  if (judgedBy === 'live') expect(run.stdout).toContain(reply)
+  rmSync(folder, { recursive: true })
 })
 
 test('the site is built with the files this run checked, not with what is on the data branch', () => {

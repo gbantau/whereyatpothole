@@ -34,7 +34,7 @@ Written before the build, so "done" is decided before anyone is tempted to call 
 | D4 | Closed with no label, or a label never seen before | Closed, never fixed |
 | D5 | City returns rows that aren't potholes | Stop. Nothing is published |
 | D6 | Empty, cut-off or 2% smaller data | Held. Yesterday's files stay |
-| D12 | The live site's numbers can't be read | Stop. Nothing is saved or published |
+| D12 | The live site's numbers can't be read | Stop. Nothing is saved or published, unless the owner accepts the run |
 | D7 | Owner accepts a held update | It waits for the owner's approval in GitHub, then publishes, with the reason logged |
 | D8 | Report created 11:30 pm December 31, New Orleans time | Counts in 2026 |
 | **Find my pothole** | | |
