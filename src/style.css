@@ -10,9 +10,15 @@
   font-display: swap;
   src: url('../design/fonts/barlow-semi-condensed-latin-700-normal.woff2') format('woff2');
 }
+/* Stands in until Outfit arrives, narrow enough that a phone's top bar stays on one row. */
+@font-face {
+  font-family: Standin;
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 96%;
+}
 :root { --navy: #14213d; --blue: #17408b; --gold: #f5b82e; --orange: #ee5a1c; --purple: #6a3590; --green: #1c7a4b; --page: #f4f5f1; --gray: #d6d7d0; --soft: #4c5870; background: var(--page); scroll-padding-top: clamp(4rem, (22.4rem - 100vw) * 100, 6.5rem); }
 * { box-sizing: border-box; min-width: 0; }
-body { container-type: inline-size; margin: 0; color: var(--navy); font: 1rem/1.4 Outfit, 'Helvetica Neue', Arial, sans-serif; overflow-wrap: anywhere; }
+body { container-type: inline-size; margin: 0; color: var(--navy); font: 1rem/1.4 Outfit, Standin, 'Helvetica Neue', Arial, sans-serif; overflow-wrap: anywhere; }
 h1, h2, p, ul, ol, figure { margin: 0; }
 h1 { font-size: clamp(1.5rem, 1rem + 2vw, 1.75rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
 h2 { font-size: 1.25rem; line-height: 1.15; font-weight: 800; text-wrap: balance; }
@@ -22,7 +28,7 @@ a { color: var(--blue); font-weight: 700; text-underline-offset: 3px; }
 button { font: inherit; color: inherit; cursor: pointer; }
 img { max-width: 100%; height: auto; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.navy :focus-visible { outline-color: var(--gold); }
+.navy :focus-visible, .purple :focus-visible { outline-color: var(--gold); }
 .logo .tiles, .top .btn [aria-hidden], .drawings, .split:has(> .off) :is(.hint, ul.key) { display: none; }
 .hid { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .sm { font-size: 0.9rem; color: var(--soft); }
@@ -96,12 +102,14 @@ dialog .head { position: sticky; top: 0; padding-block: 16px; background: inheri
 .causes { display: grid; grid-template-columns: repeat(auto-fit, minmax(clamp(22%, (18.4em - 100%) * 999, 40%), 1fr)); gap: 4px; font-size: clamp(0.8rem, 2.6cqw, 1rem); }
 .causes li { justify-items: center; padding: 10px 4px; font-weight: 800; line-height: 1.15; text-align: center; }
 a[href^='tel:'] { white-space: nowrap; }
+a[href*='quickbase'], main a[href='/scoreboard']:not(.btn), summary:not([class]) { position: relative; }
+a[href*='quickbase']::after, main a[href='/scoreboard']:not(.btn)::after, summary:not([class])::after { content: ''; position: absolute; inset: 100% 0 -13px; }
 .big { font-size: 1.6rem; line-height: 1.05; font-weight: 800; }
 .dk, .navy, .dot.done, .areas [aria-current] { background: var(--navy); color: #fff; }
 .lt { padding: 0; background: none; color: #fff; }
 .purple, .dot.old, i.old { background: var(--purple); color: #fff; }
 .gold, .dot.new, i.new { background: var(--gold); }
-.sm a, .navy .sm, .gold .sm, .navy a:not(.btn), .gold a:not(.btn) { color: inherit; }
+.sm a, .navy .sm, .gold .sm, .navy a:not(.btn), .gold a:not(.btn), .purple a { color: inherit; }
 .gold a { display: inline-block; }
 
 .track ol { display: flex; flex-wrap: wrap; row-gap: 12px; }

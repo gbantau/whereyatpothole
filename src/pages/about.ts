@@ -13,13 +13,14 @@ export const text = (written: string, kind = '') => el('p', { class: kind }, ...
 
 const titled = ([title, written]: string[]) => [el('h2', {}, title!), text(written!)]
 
+// "lazy" goes before "src" here and below, or Safari fetches these pictures for the front page.
 const photo = ([name, alt, title, credit]: string[]) =>
   el('figure', {},
-    el('img', { class: 'photo', src: PICTURES[`../design/photos/${name}.webp`]!, alt: alt!, width: '900', height: '675', loading: 'lazy' }),
+    el('img', { loading: 'lazy', class: 'photo', src: PICTURES[`../design/photos/${name}.webp`]!, alt: alt!, width: '900', height: '675' }),
     el('figcaption', {}, el('strong', {}, title!), text(credit!, 'sm')))
 
 // Nothing loads from Instagram until a tap, and the sandbox keeps its player off the page. Firefox needs onfocus to show this tall button whole.
-const play = el('button', { class: 'btn lt' }, el('img', { class: 'photo', src: PICTURES['../design/photos/post.webp']!, alt: said.post[2]!, width: '900', height: '595' }))
+const play = el('button', { class: 'btn lt' }, el('img', { loading: 'lazy', class: 'photo', src: PICTURES['../design/photos/post.webp']!, alt: said.post[2]!, width: '900', height: '595' }))
 const player = el('iframe', { src: 'https://www.instagram.com/reel/DhOyNBQgNbw/embed/', title: said.post[3]!, width: '360', height: '595', allow: 'fullscreen', sandbox: 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox' })
 play.onclick = () => play.replaceWith(player)
 play.onfocus = () => play.matches(':focus-visible') && play.scrollIntoView({ block: 'nearest' })
@@ -30,7 +31,7 @@ export const about: Page = {
   top: [
     el('section', { class: 'in two' },
       el('div', { class: 'stack' },
-        el('div', { class: 'tally' }, el('img', { src: PICTURES['../design/photos/gabriela.webp']!, alt: said.face, width: '104', height: '104' }), el('div', {}, el('h1', {}, said.title[0]!), text(said.title[1]!, 'sm'))),
+        el('div', { class: 'tally' }, el('img', { loading: 'lazy', src: PICTURES['../design/photos/gabriela.webp']!, alt: said.face, width: '104', height: '104' }), el('div', {}, el('h1', {}, said.title[0]!), text(said.title[1]!, 'sm'))),
         ...said.text.map((written) => text(written)), link('/scoreboard', said.going, 'btn')),
       el('div', { class: 'card navy' }, ...titled(said.post), text(said.post[4]!, 'sm'), play)),
     el('section', { class: 'in' }, el('h2', {}, said.headline),

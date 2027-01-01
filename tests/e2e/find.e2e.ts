@@ -650,7 +650,7 @@ test('an area with nothing waiting has no typical wait', async ({ page }) => {
   await page.goto('/area/d')
   await expect(page.locator('.stat').last()).toHaveText('–days, typical waitNothing is waiting')
   await page.goto('/area/b')
-  await expect(page.locator('.stat').last()).toHaveText(/^\d+days, typical waitHalf these places have waited longer$/)
+  await expect(page.locator('.stat').last()).toHaveText(/^\d+days, typical waitHalf these locations have waited longer$/)
 })
 
 test('a search address with no words asks for a street', async ({ page }) => {
@@ -947,7 +947,7 @@ test('with the old-data notice up, the front page map opens with no dot under th
   test.skip(viewport!.width < 800, 'On a phone the buttons sit under the map, not on it.')
   await page.clock.setFixedTime('2027-01-05T18:00:00Z')
   await page.goto('/')
-  await expect(page.getByText("The city's newest report is from")).toBeVisible()
+  await expect(page.getByText('Our newest city data is from')).toBeVisible()
   await pins(page)
   const under = await page.locator('.areas').evaluate((bar: HTMLElement) => {
     bar.style.visibility = 'hidden'

@@ -14,7 +14,7 @@ The page around it is "About". The owner's photo and "Gabriela, New Orleans" sit
 
 > **The post that got me going.** In December, the mayor showed off two new street machines. Was our long, weird history with potholes about to change? It comes from Instagram, which can see your visit if you play it. Won't play? Open it there. Play the video.
 
-The card's picture is a still frame from the video with a play button. Instagram's player takes its place only after a tap. Below are "Other cities have potholes. We decorate ours." with three photos, and "In 2016 we threw one a party."
+The card's picture is a still frame from the video with a play button. Instagram's player takes its place only after a tap. Below are "Other cities have potholes. We decorate ours." with three photos, and "In 2016 we threw one a party.", which cites [OffBeat, May 6, 2016](https://www.offbeat.com/news/photos-sinkhole-de-mayo-new-celebration/).
 
 ## How a pothole happens
 
@@ -72,12 +72,12 @@ Always write the full name, **Where Y'at Pothole?** No comma. Never shorten it t
 ## The score
 
 - **414 locations resolved in the last 90 days.** Then "Up from 309 in the 90 days before. The city's 311 data, through December 23."
-- Scoreboard says "reports", and "places" only where it explains the difference. Closed with any status but Resolved is "closed another way".
+- Scoreboard says "reports", and "locations" only where it explains the difference. Closed with any status but Resolved is "closed another way".
 - The backlog is **growing**, **steady** or **shrinking**, with the reports closed and made each week. It reaches 0 "in 2029", or "no time soon". Always say which pace a year comes from, because it moves a lot.
 
 ## When something goes wrong
 
-- Old data: "The city's newest report is from December 23."
+- Old data: "Our newest city data is from December 23."
 - Reports won't load: **We can't load the reports right now.** Need 311? Call 311 or 504-539-3266.
 - Map won't load: "The map didn't load. Everything else works."
 - Location refused: "No problem. Type your street."

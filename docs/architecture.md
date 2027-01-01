@@ -116,10 +116,10 @@ Rounding a house's coordinates can put the pin on the wrong street, because Upto
 3. Commit clean files to the `data` branch. Git history then becomes the record of what changed.
 4. Run everything, the data steps included, with the code at the `live` tag, not `main`. Otherwise an unapproved change to the cleaning rules could publish a name overnight. Until the first release there is no tag, so use `main` and don't deploy. If the tag points at anything not on `main`, or at a commit the owner never approved for release, stop.
    A missing prod secret fails the job and opens an issue.
-5. Build the site away from the Cloudflare key, deploy it to prod, load the live site and confirm its `checkedAt` is today. A release starts this same job, so new code never goes out with data the old code cleaned.
-6. If any step fails, open a GitHub issue, unless the job already has one open, and leave the live site alone. An issue somebody else opens with the same title does not count.
+5. Build the site away from the Cloudflare key, deploy it to prod, load the live site and confirm two things: its `checkedAt` is today, and `/commit.txt` names the approved commit, so the new code is really up. A release starts this same job, so new code never goes out with data the old code cleaned.
+6. If any step fails, open a GitHub issue, every time, and leave the live site alone.
 
-Only one deploy runs at a time, so a daily run and a release cannot overwrite each other. The limit goes on the deploy, not on the wait for approval, or a waiting release would block the daily job. GitHub keeps only one run waiting, so check that no daily run is in progress before releasing.
+Only one deploy runs at a time, so a daily run and a release cannot overwrite each other. The limit goes on the deploy, not on the wait for approval, or a waiting release would block the daily job. Nothing needs checking before a release. If a daily run is in progress, the release's run waits for it. If a later run takes its place in line, that one deploys the same approved code.
 
 **Hold the update if:**
 
