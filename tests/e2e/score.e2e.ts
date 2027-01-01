@@ -285,6 +285,14 @@ test('a photo credit moves fully into view when a keyboard reaches it', async ({
   }
 })
 
+test("the focus ring shows on the purple card's source link", async ({ page }) => {
+  await page.goto('/about')
+  await page.keyboard.press('Tab') // so the browser shows focus rings
+  const source = page.locator('.purple a')
+  await source.focus()
+  await expect(source).toHaveCSS('outline-color', 'rgb(245, 184, 46)')
+})
+
 test("the owner's photo loads, says who it is, and is round", async ({ page }) => {
   await page.goto('/about')
   const face = page.getByRole('img', { name: /^Gabriela, smiling/ })
