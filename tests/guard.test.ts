@@ -62,6 +62,7 @@ test.each([
   'gh api -X POST repos/o/r/actions/workflows/release.yml/dispatches -f ref=main',
   'gh api -X POST repos/o/r/actions/workflows/12345/dispatches -f ref=main',
   'gh workflow run daily.yml -f accept=true -f reason=x',
+  `curl -d "$(jq -n '{ref:"main",inputs:{accept:true}}')" https://api.github.com/repos/o/r/actions/workflows/daily.yml/dispatches`,
   'gh run rerun 123',
   'gh run -R o/r rerun 123 --failed',
   'gh run rerun "$(gh run list --workflow daily.yml --json databaseId --jq .[0].databaseId)"',

@@ -10,7 +10,7 @@ function check(part: string) {
   const push = PUSH.exec(part)
   if (push && !TO_CLAUDE_BRANCH.test(push[1]!.replace(/["']|\s\d?>+\s*\S+|\s-[a-z]+\b|\s--(force-with-lease|set-upstream|delete|quiet|dry-run)\b/g, ''))) throw 'Push only to a branch named in full: git push origin claude/<name>.'
   if (WRITES.test(part) && (OWNERS.test(part) || (part.includes('/contents/') && !part.includes('branch=claude/')))) throw 'Only the owner changes main, the live tag or a release on GitHub.'
-  if (/\bgh\s.*\b(workflow\s(.*\s)?run|run\s(.*\s)?rerun)\b|\/(dispatches|rerun)\b/.test(part) && (/release|rerun|--(input|json)\b|@/.test(part) || !/\b(daily|dev)\.yml\b/.test(part) || /accept(?!:)/i.test(tool_input.command))) throw 'Only the owner starts a release or accepts held numbers. Claude may start only daily.yml and dev.yml, with nothing but --ref main, and never re-run an old run.'
+  if (/\bgh\s.*\b(workflow\s(.*\s)?run|run\s(.*\s)?rerun)\b|\/(dispatches|rerun)\b/.test(part) && (/release|rerun|--(input|json)\b|@/.test(part) || !/\b(daily|dev)\.yml\b/.test(part) || /accept(?!: ?application\/)/i.test(tool_input.command))) throw 'Only the owner starts a release or accepts held numbers. Claude may start only daily.yml and dev.yml, with nothing but --ref main, and never re-run an old run.'
 }
 
 const { tool_input } = JSON.parse(readFileSync(0, 'utf8')) as { tool_input: { command: string } }
