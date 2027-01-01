@@ -204,7 +204,7 @@ footer { padding-block: 36px 28px; }
 .maplibregl-popup-close-button { min-width: 32px; min-height: 32px; font-size: 1.3rem; }
 @container (max-width: 19.99rem) { .nums { grid-template-columns: 1fr; } }
 .who { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.who > .btn { flex: none; }
+.who > .btn { flex: none; padding: 0 10px; background: #fff; }
 /* A phone has no room for the name in street tiles, so a place page says it in two short lines. Large text leaves no room at all. */
 @container (min-width: 20rem) and (max-width: 48.99rem) {
   body:has(.place) .logo .hid { position: static; width: auto; height: auto; max-width: 5.5em; clip-path: none; font-size: 0.85rem; line-height: 1.05; overflow-wrap: normal; }

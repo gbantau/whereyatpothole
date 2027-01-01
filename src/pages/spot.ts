@@ -118,7 +118,7 @@ export function view(spot: Spot, city: City, summary: Summary, report?: Report) 
   const lead = report && unsettled(report) ? report : spot.lead
   const project = lead.status === 'open' ? projectHere(spot, city) : undefined
   // The share menu, or where there is none, a copy of the link. Always the place's own address, never what was searched.
-  const send = reports.some(unsettled) && el('button', { class: 'btn line' }, el('img', { src: '/share.svg', alt: words.track.send }))
+  const send = reports.some(unsettled) && el('button', { class: 'btn' }, el('img', { src: '/share.svg', alt: words.track.send }))
   if (send) send.onclick = () => {
     const url = location.href.replace(/\/(spot|search|report)\b.*/, spot.path)
     if (typeof navigator.share === 'function') navigator.share({ title: spotName(spot), url }).catch(() => {})
