@@ -2,7 +2,7 @@ import { cityPoint, meters } from '../../pipeline/clean.ts'
 import { current, type Spot } from '../data.ts'
 import { babySpot, eggDay, secondLine, sinkholeDay } from '../eggs.ts'
 import { el, fill, link, out, tiles, words } from '../dom.ts'
-import { REPORT_URL, areaButtons, board, colorKey, goSearch, keyedMap, listTitle, mapBox, message, searchForm, showPins, spotList, suggestions } from '../parts.ts'
+import { REPORT_URL, areaButtons, board, colorKey, goSearch, keyedMap, mapBox, message, searchForm, showPins, spotList, suggestions } from '../parts.ts'
 import { search } from '../search.ts'
 import type { Page } from '../main.ts'
 import { scoreCard } from './score.ts'
@@ -17,22 +17,19 @@ export const home: Page = {
   top: [front],
   reports: 'recent',
   body: ({ counted, asOf }, summary) => {
-    const title = el('h2', { 'aria-live': 'polite' })
-    const { map, note, list, chips, show } = board(current(counted, asOf), current(counted, asOf, false), 5, (shown) => {
-      title.textContent = listTitle(shown)
-    })
-    const near = link('/near', words.home.near, 'btn line')
-    const band = secondLine(current(counted, asOf), asOf, map, chips, show)
-    const baby = babySpot(current(counted, asOf), eggDay())
+    const spots = current(counted, asOf)
+    const { map, title, list, chips, show, note } = board(spots, current(counted, asOf, false), 5)
+    const band = secondLine(spots, asOf, map, chips, show)
+    const baby = babySpot(spots, eggDay())
     // The map is loaded after this runs, so it finds the baby's place here.
     if (baby) map.dataset.baby = baby
     front.firstElementChild!.append(
-      ...[sinkholeDay()].filter((card) => card !== false),
+      sinkholeDay() || '',
       el('h2', { class: 'big' }, fill(words.home.waiting, { count: summary.city.waiting })),
       el('p', { class: 'sm' }, words.home.since, baby ? el('span', { class: 'hint' }, ` ${words.eggs.hint}`) : ''),
     )
     // Near me and the second line sit on the map. With the map beside the panel, they hang under its key.
-    front.append(el('div', { class: 'over' }, chips, el('div', { class: 'tools' }, near, band || '')), el('div', { class: 'stack' },
+    front.append(el('div', { class: 'over' }, chips, el('div', { class: 'tools' }, link('/near', words.home.near, 'btn line'), band || '')), el('div', { class: 'stack' },
       scoreCard(summary),
       title, list, note,
       link('/about', words.home.meet),
