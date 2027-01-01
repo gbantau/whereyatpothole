@@ -160,7 +160,7 @@ test('every district has its numbers and a way to its page', async ({ page }) =>
 })
 
 /** How far the page scrolls sideways, how many chart labels touch another, and how many words are cut off. On a phone, the district table may scroll in its own box. */
-const overlaps = (page: Page) => page.evaluate(() => {
+const overlaps = (page: Page) => page.locator('table').evaluate((found) => {
   const box = (label: Element) => {
     const range = document.createRange()
     range.selectNodeContents(label)
@@ -170,7 +170,7 @@ const overlaps = (page: Page) => page.evaluate(() => {
   const over = boxes.filter((a, i) => boxes.some((b, j) => j > i &&
     Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 4))
   const cut = [...document.querySelectorAll('.ways strong, .rows strong, .trend b')].map(box).filter(({ left, right }) => left < 0 || right > innerWidth)
-  const table = document.querySelector('table')!.parentElement!
+  const table = found.parentElement!
   const hidden = innerWidth > 390 && table.scrollWidth > table.clientWidth ? 1 : 0
   return [document.documentElement.scrollWidth - innerWidth, over.length, cut.length + hidden]
 })

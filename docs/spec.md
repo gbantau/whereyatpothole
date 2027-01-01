@@ -333,7 +333,7 @@ After launch, in this order:
    - **Addresses to review:** every report we can't place, newest first, with the city's own text, its map point and our best guess. The owner picks the block or corner, or skips it.
    - The answer is saved as a request number and a place in `data/places.json`, and the daily job uses it from then on. The city's text is shown only on that computer and never saved, because it can hold a name.
    - A mistake that keeps coming back becomes a rule in `clean.ts`, with a test.
-2. **Visit counts on the owner's page.** Until then the owner reads them in Cloudflare.
+2. **Visit counts on the owner's page.** Until then they come by email twice a day: see "The visit email" in [architecture.md](architecture.md).
 3. **Why 2025 looks thin.** Scoreboard shows 2025 by quarter, and the city's 311 data has only 588 reports of any age marked Resolved that year (Scoreboard shows fewer, because it counts reports made since 2023), almost none in its last two months. Find out if some are missing.
 4. **More of the city's own data.** The Public Works feeds and dashboards. See "Later" in [data.md](data.md).
 5. Spanish and Vietnamese.

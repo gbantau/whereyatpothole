@@ -7,7 +7,7 @@ Public, read-only website tracking New Orleans pothole reports and how many the 
 This matters more than speed or cleverness. Less code means fewer security holes.
 
 - Before adding anything, ask whether it can be left out, or done with plain HTML, CSS or the browser itself.
-- The public site's code stays under 2,900 lines, with no file over 300. `npm run size` enforces it. The owner's page in `scripts/owner/` is not counted, because it runs only on the owner's computer and is not in the built site. Neither is `beta/` (the testers' feedback box and the languages), because the public site is built without it. If you hit the cap, delete or simplify. Never pack lines together to get under it, and never raise it yourself.
+- The public site's code stays under 2,900 lines, with no file over 300. `npm run size` enforces it. `scripts/owner/` is not counted, because it is only for the owner and is not in the built site: the owner's page, which runs on the owner's computer, and the visit-count email, which runs on Cloudflare. Neither is `beta/` (the testers' feedback box and the languages), because the public site is built without it. If you hit the cap, delete or simplify. Never pack lines together to get under it, and never raise it yourself.
 - No code for "later". No options nobody asked for. No wrappers around a single use.
 - After each step, look for code to delete before you call it done.
 - Do not skimp on tests, privacy checks or accessibility to save lines.
