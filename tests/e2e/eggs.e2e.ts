@@ -60,7 +60,7 @@ test('the second line shows only the places Resolved this week, and stops when a
   const sound = page.waitForResponse((response) => response.url().endsWith('.mp3'))
   await page.getByRole('button', { name: 'Second line' }).click()
   expect((await sound).ok()).toBe(true)
-  await expect(page.getByText('Resolved places: 1, December 17 to December 23.')).toBeInViewport()
+  await expect(page.getByText('Resolved locations: 1, December 17 to December 23.')).toBeInViewport()
   await expect(page.locator('.dancer')).toHaveCount(1)
   await expect(page.getByRole('link', { name: '2600 block of Nashville Ave' }).and(page.locator('.dancer'))).toBeVisible()
   // Their names and dates are in the list, map or no map.

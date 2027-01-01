@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
+import type { Locator } from '@playwright/test'
 import { globSync, readFileSync } from 'node:fs'
 import { SPOT, expect, test } from './site.ts'
 
@@ -145,4 +146,59 @@ test('going backward by keyboard never leaves a link under the top bar, even a t
     })
     expect(hidden).toBe('')
   }
+})
+
+test('small links and fold headings leave room for a finger', async ({ page }) => {
+  // A tap just under the words still lands on them.
+  const roomy = async (target: Locator) => {
+    await target.scrollIntoViewIfNeeded()
+    expect(await target.evaluate((node) => {
+      const { x, bottom } = node.getBoundingClientRect()
+      return node.contains(document.elementFromPoint(x + 5, bottom + 9))
+    })).toBe(true)
+  }
+  await page.goto('/')
+  await roomy(page.getByRole('link', { name: 'See the scoreboard' }))
+  await page.goto('/scoreboard')
+  await roomy(page.locator('summary').first())
+  await page.goto(SPOT)
+  await roomy(page.locator('.track a[href*="quickbase"]'))
+})
+
+test('how reports were closed stays a list, one way under another', async ({ page }) => {
+  await page.goto('/scoreboard')
+  const tops = await page.locator('.ways li').evaluateAll((rows) => rows.map((row) => row.getBoundingClientRect().top))
+  expect(new Set(tops).size).toBe(4)
+})
+
+test("the front page doesn't fetch the About page's pictures", async ({ page }) => {
+  const asked: string[] = []
+  page.on('request', (request) => asked.push(request.url()))
+  await page.goto('/', { waitUntil: 'networkidle' })
+  expect(asked.filter((url) => /gabriela|post[^/]*\.webp/.test(url))).toEqual([])
+  await page.goto('/about')
+  await expect(page.locator('img[src*="gabriela"]')).toHaveJSProperty('complete', true)
+})
+
+test("a phone's top bar is one row even before our font arrives", async ({ page, viewport }) => {
+  test.skip(viewport!.width > 800, 'Only a phone is tight.')
+  await page.route('**/*.woff2', (route) => route.abort())
+  await page.goto('/')
+  // The public site's words: the beta, which the tests build, has a shorter button and a language button.
+  await page.locator('.top nav .btn').evaluate((button) => {
+    for (const other of button.parentElement!.querySelectorAll(':scope > :not(a)')) other.remove()
+    button.textContent = 'Report a pothole'
+  })
+  expect((await page.locator('.top').boundingBox())!.height).toBeLessThan(60)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport!.width)
+})
+
+test('with wider text spacing, nothing in the top bar runs into anything else', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('body').evaluate((body) => {
+    body.style.letterSpacing = '0.12em'
+    body.style.wordSpacing = '0.16em'
+    for (const node of body.querySelectorAll<HTMLElement>('.top *')) node.style.letterSpacing = '0.12em'
+  })
+  expect(await page.locator('.top nav a').evaluateAll((links) => links.filter((link) => link.scrollWidth > link.clientWidth + 1).length)).toBe(0)
 })
