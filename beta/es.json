@@ -13,7 +13,7 @@
   "home": { "near": "Cerca de mí", "waiting": "{count} lugares en espera", "since": "Reportes hechos desde 2023.", "areas": "Zonas", "meet": "¿No es de aquí? Conozca nuestros baches." },
   "kinds": { "label": "Mostrar u ocultar por color", "new": "En espera hasta 30 días", "mid": "30+ días", "old": "1+ año", "fix": "Resolved, último año", "sent": "Enviados a otra parte", "other": "Cerrados de otra forma" },
   "spot": {
-    "waitingDays": "En espera: {days}", "waitingSince": "En espera desde {month}", "since2019": "Desde 2019 o antes", "earlier": "2019 o antes", "days": "días", "day": "día", "fixedOn": "Resolved {date}",
+    "waitingDays": "En espera: {days}", "waitingSince": "En espera desde {month}", "since2019": "Desde 2019 o antes", "earlier": "2019 o antes", "days": "días", "day": "día", "water": "Enviado a la junta de agua",
     "block": "Los reportes de una cuadra pueden ser de baches distintos.", "older": "Nuestros totales empiezan con los reportes de 2023.",
     "projectDates": "{phase}, de {start} a {end}", "projectNote": "La fase y las fechas de la ciudad, revisadas el {date}, son de todo el proyecto. Puede que el proyecto no incluya este bache, o que no lo arregle más pronto.",
     "offMap": "No está en el mapa", "unlisted": "Ubicación no indicada", "stillOpen": "Este sigue abierto.", "noneOpen": "Aquí ya no hay nada abierto.",

@@ -1,5 +1,5 @@
 import { cityPoint, meters } from '../../pipeline/clean.ts'
-import { current, type Spot } from '../data.ts'
+import { current, yearBefore, type Spot } from '../data.ts'
 import { babySpot, eggDay, secondLine, sinkholeDay } from '../eggs.ts'
 import { el, fill, link, out, tiles, words } from '../dom.ts'
 import { REPORT_URL, areaButtons, board, colorKey, goSearch, keyedMap, mapBox, message, searchForm, showPins, spotList, suggestions } from '../parts.ts'
@@ -74,7 +74,8 @@ export const near: Page = {
     const show = (here: [number, number] | null) => {
       if (!here) return section.replaceWith(message(words.near.refused, el('p', {}, words.near.why), section.querySelector('form')!))
       const away = ({ point }: Spot) => meters(here, point!)
-      const sorted = current(counted, asOf).filter(({ point }) => point).sort((a, b) => away(a) - away(b))
+      const sent = counted.filter(({ kind, place, lead }) => kind === 'sent' && place && (lead.closed ?? '') > yearBefore(asOf))
+      const sorted = [...current(counted, asOf), ...sent].filter(({ point }) => point).sort((a, b) => away(a) - away(b))
       const close = sorted.slice(0, 10).filter((spot) => away(spot) <= 805)
       const start = close.length ? close : sorted.slice(0, 5)
       const count = el('p', { class: 'sm', role: 'status', tabindex: '-1' })
@@ -84,7 +85,6 @@ export const near: Page = {
       list.addEventListener('click', ({ target }) => { if (target instanceof HTMLButtonElement) first = Infinity })
       // The list follows the map and you, and is redrawn only when its order changes, so a tap isn't lost. "See all" stays open. With no map, it keeps the nearest, at least five.
       let inView = start
-      let drawn: string | undefined
       const hidden = new Set<string>()
       const wanted = (spots: Spot[]) => spots.filter(({ kind }) => !hidden.has(kind))
       const draw = () => {
@@ -92,8 +92,8 @@ export const near: Page = {
         count.textContent = inView.length && !shown.length ? words.results.hidden : map.classList.contains('off') ? '' : shown.length ? fill(words.near.inView, { count: shown.length }) : words.near.empty
         far.hidden = sorted.some((spot) => away(spot) <= 805)
         const order = shown.map(({ path }) => path).join()
-        if (order === drawn) return
-        drawn = order
+        if (order === list.dataset.order) return
+        list.dataset.order = order
         const rows = () => [...list.querySelectorAll<HTMLAnchorElement>('a, button')]
         const at = rows().indexOf(document.activeElement as HTMLAnchorElement), path = rows()[at]?.pathname
         list.replaceChildren(...spotList(shown, first))
@@ -106,7 +106,7 @@ export const near: Page = {
       const key = colorKey(hidden, () => {
         showPins(map, wanted(sorted))
         draw()
-      }, (kind) => words.kinds[kind])
+      }, (kind) => words.kinds[kind], ['new', 'mid', 'old', 'fix', 'sent'])
       navigator.geolocation.watchPosition(({ coords }) => {
         if (!map.classList.contains('off')) return
         here.splice(0, 2, coords.longitude, coords.latitude)
