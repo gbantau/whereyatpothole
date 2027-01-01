@@ -34,7 +34,7 @@ flowchart LR
 | Pull, clean and check city data, then deploy | Daily | Live site stays as it was. Opens an issue |
 | Types, unit tests, browser tests | Every change | The change cannot merge |
 | Owner merges: lists the files in a change that the security officer reviews and only the owner merges | Every change | Never stops a change. It puts a warning on the pull request |
-| Numbers changed: works out the daily totals (`summary.json`) with the old code and the new, from the same clean reports | Every change | Never stops a change. It lists each total that differs as a warning on the pull request, and the owner merges that one. It can't compare changes to the rest of `pipeline/` or to `data/`, and says so. The reviewer checks any number a page works out itself |
+| Numbers changed: works out the daily totals (`summary.json`) with the old code and the new, from the same clean reports | Every change | Never stops a change. It lists each total that differs as a warning on the pull request, and the owner merges that one. It can't compare changes to the rest of `pipeline/`, to `data/` or to `src/search.ts`, and says so. The reviewer checks any number a page works out itself |
 | Dependency updates (Dependabot) | Weekly, 7 days after release | The pull request waits. Nothing merges by itself |
 | Morning check, from Cloudflare | Daily | Emails the owner if the numbers aren't from today |
 
@@ -67,11 +67,11 @@ When a change touches `pipeline/` or a public number, the builder also runs `/co
 
 **When QA is skipped:** only when a change can't alter the site or its data. That means every file it touches is a test, a doc, `CLAUDE.md`, the pull request template or in `.claude/`. All of GitHub's checks and the reviewer still run, and the pull request says "Not needed" under "QA result". If in doubt, run QA.
 
-**When the security officer runs:** on every pull request with the "Owner merges" warning, after the reviewer passes. A free job decides that from the files, so no agent has to judge. Nothing on GitHub stops a merge that skipped it: the warning and this rule are all there is, so the owner looks for its result before merging.
+**When the security officer runs:** on every pull request with the "Owner merges" warning, after the reviewer passes. A free job decides that from the files, using the list on `main`, so no agent has to judge. A change to `ci.yml` always needs it, warning or not, because the job runs from there. That includes Dependabot's pull requests: whoever asks the owner to merge runs it first. Nothing on GitHub stops a merge that skipped it. The warning and this rule are all there is, and agents write the result, so the owner looks for it before merging.
 
-1. The builder saves two files outside the repository, straight from git: `git diff origin/main...HEAD` and `git ls-files`. It gives the officer both, the folder and the pull request's title, and nothing else. No summary and no opinion.
+1. The builder saves two files outside the repository, straight from git: `git diff origin/main...HEAD` and `git ls-files`. It gives the officer both, the folder and the pull request's title, and nothing else. No summary and no opinion. If the change edits the officer's own file, it uses the copy on `main`.
 2. **STOP:** the builder fixes it, then starts a fresh officer. **ASK:** the builder runs the test, or asks the owner, and gives a fresh officer the answer. If a STOP was there before this change, the owner decides whether it waits.
-3. The pull request shows only the result and the commit it read. Details go to the owner privately, because this repository is public.
+3. The pull request says only "Done" or "Not finished", and the commit it read. What it found goes to the owner privately, because this repository is public.
 4. If the change is edited afterward, it runs again.
 
 QA, the reviewer and the security officer start fresh. QA and the reviewer get the owner's request. None of them gets the builder's explanation. People miss bugs in their own work, and so do agents.

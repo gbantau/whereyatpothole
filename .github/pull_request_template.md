@@ -18,7 +18,7 @@
 
 ## Security officer result
 
-<!-- Only if the "Owner merges" warning shows. "PASS", "ASK" or "STOP", and the commit it read. Tell the owner the details privately: this repository is public. Otherwise "Not needed". -->
+<!-- "Done" or "Not finished", and the commit it read. Tell the owner what it found privately, because this repository is public. "Not needed" only if the "Owner merges" warning doesn't show. -->
 
 ## Who merges
 

@@ -27,7 +27,7 @@ export function differences(before: object, after: object) {
 const OWNERS = new RegExp(`^(${[
   '(?!(README|SECURITY)\\.md$|LICENSE$|index\\.html$)[^/]+', '(?!\\.github/(ISSUE_TEMPLATE/|pull_request_template\\.md$))(.*/)?\\.[^/]+(/.*)?', '(.*/)?CLAUDE[^/]*\\.md',
   'docs/(agents|security|weekly-task)\\.md', 'pipeline/.*', 'data/.*', 'src/(data|search)\\.ts', 'public/_(headers|redirects)', 'beta/(worker|vite\\.config)\\.ts', 'scripts/.*', 'tests/merge-check\\.ts',
-].join('|')})$`)
+].join('|')})$`, 's')
 export const ownersFiles = (files: string[]) => files.filter((file) => OWNERS.test(file))
 
 const warn = (title: string, lines: string[]) =>
@@ -57,6 +57,6 @@ if (import.meta.main) {
   const files = git('diff', '-z', '--name-only', '--no-renames', 'HEAD^1', 'HEAD').split('\0')
   const owners = ownersFiles(files)
   console.log(`Owner merges: ${owners.length || 'none'} of the files`)
-  if (owners.length) warn('Owner merges', ['The security officer (.claude/agents/security-officer.md) reviews this, then the owner merges it, because it touches:', ...owners])
+  if (owners.length) warn('Owner merges', ['This needs the security officer (.claude/agents/security-officer.md), then the owner merges it, because it touches:', ...owners])
   await numbersChanged(files).catch((error: Error) => warn('Numbers changed', [`Could not compare them, so the owner merges this. ${error.message}`]))
 }
