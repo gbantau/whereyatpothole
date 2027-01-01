@@ -33,6 +33,24 @@ test('the choice is remembered on the next page, and English switches it back', 
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
 })
 
+test('the top bar is finished before the data arrives, so a link never moves under a tap', async ({ page }) => {
+  let arrive = () => {}
+  const held = new Promise<void>((resolve) => { arrive = resolve })
+  await page.route('**/data/*.json', async (route) => {
+    await held
+    await route.continue()
+  })
+  await page.goto('/es/')
+  await page.evaluate(() => document.fonts.load('500 16px Outfit'))
+  const bar = () => page.locator('header a:visible, header button').evaluateAll((all) =>
+    all.map((on) => `${on.textContent} ${Math.round(on.getBoundingClientRect().x)}`))
+  const before = await bar()
+  arrive()
+  await expect(page.locator('main a.row').first()).toBeVisible()
+  expect(await bar()).toEqual(before)
+  expect(before.join()).toContain('ES')
+})
+
 test('a search keeps its words when the language is added to the address', async ({ page }) => {
   await page.goto('/vi/')
   await page.goto('/search#q=napoleon')
