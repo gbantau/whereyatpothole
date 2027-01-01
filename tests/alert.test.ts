@@ -23,23 +23,42 @@ test('the Cloudflare key is never on the machine that builds the site', () => {
   expect(withKeys[0]).not.toContain('vite')
 })
 
+// The replies go through the real jq filters in the workflow, as gh would do it.
+const days = (ago: number) => new Date(Date.now() - ago * 86_400_000).toISOString().replace(/\.\d+/, '')
+const by = (login: string, state = 'approved') => [{ state, user: { login } }]
+const record = (ago: number, ...states: string[]) => ({ ago, states: states.map((state) => ({ state })) })
+const NONE = record(200)
 test.each([
-  ['', 'echo behind', 'echo owner', 1], // no tag, so there is no approved code to run
-  ['abc', 'echo behind', 'echo owner', 0],
-  ['abc', 'echo identical', 'echo owner', 0],
-  ['abc', 'echo ahead', 'echo owner', 1], ['abc', 'echo diverged', 'echo owner', 1], ['abc', 'false', 'echo owner', 1],
-  ['abc', 'echo behind', 'true', 1], // nobody approved it, or the owner turned it down
-  ['abc', 'echo behind', 'echo owners', 1], // somebody else did
-  ['abc', 'echo behind', 'false', 1],
-])('only code the owner approved, and on main, is run: tag "%s", %s, %s', (tag, compare, approvals, code) => {
+  ['approved, and already in main', 'abc', 'behind', by('owner'), NONE, 0],
+  ['approved, and the newest on main', 'abc', 'identical', by('owner'), NONE, 0],
+  ['no tag, so there is no approved code', '', 'behind', by('owner'), NONE, 1],
+  ['ahead of main', 'abc', 'ahead', by('owner'), NONE, 1],
+  ['beside main', 'abc', 'diverged', by('owner'), NONE, 1],
+  ['GitHub does not compare it', 'abc', null, by('owner'), NONE, 1],
+  ['a tag moved by hand', 'abc', 'behind', [], NONE, 1],
+  ['turned down by the owner', 'abc', 'behind', by('owner', 'rejected'), NONE, 1],
+  ['approved by somebody else', 'abc', 'behind', by('owners'), NONE, 1],
+  ['approved long ago, and GitHub has deleted the run', 'abc', 'behind', null, record(100, 'success', 'in_progress', 'waiting'), 0],
+  ['a new record, with no approval', 'abc', 'behind', [], record(1, 'in_progress'), 1],
+  ['a record not yet 80 days old', 'abc', 'behind', [], record(79, 'in_progress'), 1],
+  ['asked for long ago, not approved', 'abc', 'behind', null, record(100, 'waiting'), 1],
+  ['turned down long ago', 'abc', 'behind', null, record(100, 'failure', 'waiting'), 1],
+])('the daily job runs the live tag only if the owner approved it, and it is on main: %s', (_, tag, compare, approvals, { ago, states }, code) => {
   const workflow = readFileSync('.github/workflows/daily.yml', 'utf8')
   const step = workflow.slice(workflow.indexOf('live=$(gh api'), workflow.indexOf('\n  data:\n'))
-  expect(step).toContain(`/approvals" --jq '.[] | select(.state == "approved") | .user.login'`)
-  // Only a run of release.yml on main, for the tag's own commit, has approvals to show.
-  const gh = `gh() { case "$2" in *matching-refs*) echo ${tag} ;; *compare/main...abc) ${compare} ;;
-    'repos/owner/b/actions/workflows/release.yml/runs?branch=main&head_sha=abc&'*) echo 1 ;; repos/owner/b/actions/runs/1/approvals) ${approvals} ;; *) return 1 ;; esac; }`
+  const replies = {
+    'git/matching-refs/tags/live': tag ? [{ ref: 'refs/tags/live', object: { sha: tag } }, { ref: 'refs/tags/live-old', object: { sha: 'old' } }] : [],
+    'compare/main...abc': compare && { status: compare },
+    'deployments?environment=release&sha=abc&per_page=100': [{ id: 7, created_at: days(ago) }],
+    'deployments/7/statuses': states,
+    // Only a run of release.yml on main, for the tag's own commit, has approvals to show.
+    'actions/workflows/release.yml/runs?branch=main&head_sha=abc&per_page=100': { workflow_runs: approvals ? [{ id: 1 }] : [] },
+    'actions/runs/1/approvals': approvals,
+  }
+  const cases = Object.entries(replies).filter(([, reply]) => reply).map(([path, reply]) => `'repos/owner/b/${path}') echo '${JSON.stringify(reply)}' ;;`)
+  const gh = `gh() { case "$2" in ${cases.join('\n')} *) return 1 ;; esac | jq -r "$4"; }`
   const env = { ...process.env, GITHUB_OUTPUT: '/dev/null', GITHUB_REPOSITORY: 'owner/b', GITHUB_REPOSITORY_OWNER: 'owner' }
-  expect(spawnSync('bash', ['-ec', `${gh}\n${step}`], { env }).status).toBe(code)
+  expect(spawnSync('bash', ['-eo', 'pipefail', '-c', `${gh}\n${step}`], { env }).status).toBe(code)
 })
 
 test('accepting held numbers waits for the owner\'s approval, and an ordinary run does not', () => {

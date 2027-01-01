@@ -18,6 +18,7 @@ jobs:
     permissions:
       contents: read
       actions: read # reads who approved the release, so a tag moved by hand is refused
+      deployments: read # counts from day 80, because GitHub deletes runs and their approvals after 90 days
     outputs:
       live: ${{ steps.tag.outputs.live }}
     steps:
@@ -26,12 +27,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           live=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/live" --jq '.[] | select(.ref == "refs/tags/live") | .object.sha')
-          [ "$live" ] || { echo 'There is no live tag'; exit 1; }
           status=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$live" --jq .status)
           [ "$status" = identical ] || [ "$status" = behind ] || { echo 'The live tag is not on main'; exit 1; }
-          for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?branch=main&head_sha=$live&per_page=100" --jq '.workflow_runs[].id'); do
-            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/approvals" --jq '.[] | select(.state == "approved") | .user.login'
-          done | grep -qx "$GITHUB_REPOSITORY_OWNER" || { echo 'The owner did not approve a release of the live tag'; exit 1; }
+          old=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=release&sha=$live&per_page=100" --jq '.[] | select(.created_at < (now - 80 * 86400 | todate)) | "deployments/\(.id)/statuses"')
+          for path in $old $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?branch=main&head_sha=$live&per_page=100" --jq '.workflow_runs[] | "actions/runs/\(.id)/approvals"'); do
+            gh api "repos/$GITHUB_REPOSITORY/$path" --jq '.[] | select(.state == "in_progress" or (.state == "approved" and .user.login == env.GITHUB_REPOSITORY_OWNER)) | .state'
+          done | grep -q . || { echo 'The owner did not approve a release of the live tag'; exit 1; }
           echo "live=$live" >> "$GITHUB_OUTPUT"
   data:
     needs: code
