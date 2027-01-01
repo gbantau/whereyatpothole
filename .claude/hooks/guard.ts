@@ -1,4 +1,4 @@
-// Stops Claude before it pushes to main, moves the live tag or starts a release. It catches slips, not tricks, and also stops text that mentions one. Anything thrown here stops the command, as .claude/settings.json sets it up.
+// Stops Claude before it pushes to main, moves the live tag, starts a release or accepts held numbers. It catches slips, not tricks, and also stops text that mentions one. Anything thrown here stops the command, as .claude/settings.json sets it up.
 import { readFileSync } from 'node:fs'
 
 const PUSH = /\bgit(?:\s+-\S+(?:\s+(?!-)(?:"[^"]*"|'[^']*'|\\.|[^\s"'\\])+)?)*\s+push\b(.*)/
@@ -10,7 +10,7 @@ function check(part: string) {
   const push = PUSH.exec(part)
   if (push && !TO_CLAUDE_BRANCH.test(push[1]!.replace(/["']|\s\d?>+\s*\S+|\s-[a-z]+\b|\s--(force-with-lease|set-upstream|delete|quiet|dry-run)\b/g, ''))) throw 'Push only to a branch named in full: git push origin claude/<name>.'
   if (WRITES.test(part) && (OWNERS.test(part) || (part.includes('/contents/') && !part.includes('branch=claude/')))) throw 'Only the owner changes main, the live tag or a release on GitHub.'
-  if (/\bgh\s.*\bworkflow\s(.*\s)?run\b|\/dispatches\b/.test(part) && (part.includes('release') || !/\b(daily|dev)\.yml\b/.test(part))) throw 'Only the owner starts a release. Claude may start only daily.yml and dev.yml.'
+  if (/\bgh\s.*\b(workflow\s(.*\s)?run|run\s(.*\s)?rerun)\b|\/(dispatches|rerun)\b/.test(part) && (/release|rerun|--(input|json)\b|@/.test(part) || !/\b(daily|dev)\.yml\b/.test(part) || /accept(?!: ?application\/)/i.test(tool_input.command))) throw 'Only the owner starts a release or accepts held numbers. Claude may start only daily.yml and dev.yml, with nothing but --ref main, and never re-run an old run.'
 }
 
 const { tool_input } = JSON.parse(readFileSync(0, 'utf8')) as { tool_input: { command: string } }
