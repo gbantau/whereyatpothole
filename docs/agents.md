@@ -32,7 +32,7 @@ flowchart LR
 | Pull, clean and check city data, then deploy | Daily | Live site stays as it was. Opens an issue |
 | Types, unit tests, browser tests | Every change | The change cannot merge |
 | Owner merges: lists the files in a change that only the owner merges | Every change | Never stops a change. It puts a warning on the pull request |
-| Numbers changed: works out every published number with the old code and the new, from the same saved reports | Every change | Never stops a change. It lists each number that differs as a warning on the pull request, and the owner merges that one |
+| Numbers changed: works out the daily totals (`summary.json`) with the old code and the new, from the same clean reports | Every change | Never stops a change. It lists each total that differs as a warning on the pull request, and the owner merges that one. It can't compare changes to the rest of `pipeline/`, and says so. The reviewer checks any number a page works out itself |
 | Dependency updates (Dependabot) | Weekly, 7 days after release | The pull request waits. Nothing merges by itself |
 | Morning check, from Cloudflare | Daily | Emails the owner if the numbers aren't from today |
 
@@ -92,14 +92,14 @@ If there is nothing to do, it stops at once.
 | --- | --- |
 | Daily data | Automatic, if checks pass |
 | Anything not listed below, such as code, tests, wording and docs | Builder merges, after all checks, QA and reviewer pass |
-| `.github/workflows`, anything on the owner's attack path diagram, `CLAUDE.md` or `.claude/` | Owner merges |
+| `.github/workflows`, anything on the owner's attack path diagram, `CLAUDE.md`, `.claude/`, and the docs that say what Claude may do: this one, `security.md` and the weekly task | Owner merges |
 | The security headers, addresses and server settings (`public/_headers`, `public/_redirects`, `wrangler.jsonc`), the timer, the testers' note code (`beta/worker.ts`), the line limit, and the merge check itself | Owner merges |
 | A new library or outside service, and dependency updates | Owner merges |
 | City counts, goals, or how a number is calculated, which includes all of `pipeline/`, `data/` and `src/data.ts` | Owner merges |
 | Money, accounts, secrets, or making anything public | Owner |
 | Public releases | Owner approves each one |
 
-The "Owner merges" warning on a pull request lists the files it touches from this table. No warning doesn't settle it: a new outside service, or a number a page works out for itself, still goes to the owner.
+The "Owner merges" warning on a pull request lists the files it touches from this table. No warning doesn't settle it: a new outside service, a count from the city typed into the page's words, or a number a page works out for itself, still goes to the owner.
 
 A change that mixes rows follows the strictest. One that skips QA needs the checks and the reviewer. Site code reaches visitors only with a release. The weekly run never merges.
 
