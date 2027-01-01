@@ -27,7 +27,7 @@ ul, ol { padding: 0; list-style: none; }
 a { color: var(--blue); font-weight: 700; text-underline-offset: 3px; }
 button { font: inherit; color: inherit; cursor: pointer; }
 img { max-width: 100%; height: auto; }
-:focus-visible, .by div:has(:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
+:focus-visible, .by div:focus-within { outline: 3px solid var(--blue); outline-offset: 3px; }
 .navy :focus-visible, .purple :focus-visible { outline-color: var(--gold); }
 .logo .tiles, .top .btn [aria-hidden], .drawings, .split:has(> .off) :is(.hint, ul.key), body:has(.place) .top .btn { display: none; }
 .hid { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
