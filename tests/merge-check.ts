@@ -26,12 +26,12 @@ export function differences(before: object, after: object) {
 const warn = (title: string, lines: string[]) =>
   console.log(`::warning title=${title}::${lines.join('\n').replaceAll('%', '%25').replaceAll('\n', '%0A')}`)
 
-/** Files that decide which reports are counted, and how each one reads. Comparing those takes the city's raw data, which never comes here. */
-export const notCompared = (files: string[]) => files.filter((file) => /^(pipeline\/(?!summarize\.ts$)|data\/(places|streets)\.json$)/.test(file))
+/** Files whose numbers the daily totals don't show: what cleans the city's raw data, which never comes here, and the counts and lists in `data/`. */
+export const notCompared = (files: string[]) => files.filter((file) => /^(pipeline\/(?!summarize\.ts$)|data\/)/.test(file))
 
 async function numbersChanged(files: string[]) {
   const skipped = notCompared(files)
-  if (skipped.length) warn('Numbers changed', ['Not compared, because it takes the raw city data, so the owner merges this:', ...skipped])
+  if (skipped.length) warn('Numbers changed', ['The daily totals don\'t show what these files change, so the owner merges this:', ...skipped])
   const old = mkdtempSync(`${tmpdir()}/main-`)
   execFileSync('tar', ['-x', '-C', old], { input: execFileSync('git', ['archive', 'HEAD^1', 'pipeline', 'src', 'data'], { maxBuffer: 1e9 }) })
   git('fetch', '-q', '--depth', '1', 'origin', 'data')
