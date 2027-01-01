@@ -100,4 +100,5 @@ export const run = (folder: string, today: string, acceptReason: string) =>
     return false
   })
 
-if (import.meta.main && !(await run('public/data', today(), process.env.ACCEPT_REASON ?? ''))) process.exitCode = 1
+// Held numbers can be accepted only in a run of main, where the owner approves it.
+if (import.meta.main && !(await run('public/data', today(), process.env.GITHUB_REF === 'refs/heads/main' ? process.env.ACCEPT_REASON ?? '' : ''))) process.exitCode = 1

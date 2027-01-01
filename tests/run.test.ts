@@ -49,7 +49,7 @@ test('the city is asked for open reports and for ones made or closed since 2020'
 })
 
 // The real script in its own process, with a made-up city, because only there is the reason read.
-test('the daily job accepts held numbers only when a reason is given', () => {
+test('the daily job accepts held numbers only when a reason is given, in a run of main', () => {
   const put = (name: string, value: unknown) => writeFileSync(join(folder, name), JSON.stringify(value))
   put('streets.json', many)
   writeFileSync(join(folder, 'city.mjs'), `import { readFileSync } from 'node:fs'
@@ -57,13 +57,15 @@ const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8')
 globalThis.fetch = async (url) => new Response(url.pathname.includes('fdkj') ? read('streets.json')
   : url.pathname.includes('2jgv') ? read('rows.json') : '[]')`)
   mkdirSync(join(folder, 'public'))
-  const job = (count: number, reason?: string) => {
+  const job = (count: number, reason?: string, ref = 'refs/heads/main') => {
     put('rows.json', city(count))
-    const { ACCEPT_REASON: _, ...env } = process.env
+    const { ACCEPT_REASON: _, GITHUB_REF: __, ...env } = process.env
     return spawnSync(process.execPath, ['--import', './city.mjs', join(process.cwd(), 'pipeline/run.ts')],
-      { cwd: folder, env: { ...env, ...(reason && { ACCEPT_REASON: reason }) } }).status
+      { cwd: folder, env: { ...env, GITHUB_REF: ref, ...(reason && { ACCEPT_REASON: reason }) } }).status
   }
-  expect([job(200), job(150), job(150, 'City removed test rows')]).toEqual([0, 1, 0])
+  expect([job(200), job(150)]).toEqual([0, 1])
+  for (const ref of ['refs/heads/claude/old', 'refs/tags/live', 'refs/tags/main', '']) expect(job(150, 'City removed test rows', ref)).toBe(1)
+  expect(job(150, 'City removed test rows')).toBe(0)
 }, 30_000)
 
 test('older closed reports go in their own file, and count in nothing', async () => {
