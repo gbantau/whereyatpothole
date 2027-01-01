@@ -31,6 +31,7 @@ flowchart LR
 | --- | --- | --- |
 | Pull, clean and check city data, then deploy | Daily | Live site stays as it was. Opens an issue |
 | Types, unit tests, browser tests | Every change | The change cannot merge |
+| Numbers changed: works out the daily totals (`summary.json`) with the old code and the new, from the same clean reports | Every change | Never stops a change. It lists each total that differs as a warning on the pull request, and the owner merges that one. It can't compare changes to the rest of `pipeline/` or to `data/`, and says so. The reviewer checks any number a page works out itself |
 | Dependency updates (Dependabot) | Weekly, 7 days after release | The pull request waits. Nothing merges by itself |
 | Morning check, from Cloudflare | Daily | Emails the owner if the numbers aren't from today |
 
