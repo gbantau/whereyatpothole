@@ -2,12 +2,15 @@ import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 
-// Anyone may open an issue on a public repository. One with the alert's title must not stop the real alert.
-test('only an issue the daily job opened can hold back its failure alert', () => {
-  const workflow = readFileSync('.github/workflows/daily.yml', 'utf8')
-  const searches = workflow.split('\n').filter((line) => line.includes('gh issue list'))
-  expect(searches).toHaveLength(1)
-  expect(searches[0]).toContain('--app github-actions ')
+// An open issue, ours or a stranger's, must never hold back the alert for a new failure.
+test('a failed run opens an issue every time', () => {
+  const report = readFileSync('.github/workflows/daily.yml', 'utf8').split('\n  report:\n')[1]!
+  expect(report).toContain('    needs: [code, data, build, deploy]\n')
+  expect(report).toContain("    if: ${{ always() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}\n")
+  // The stand-in says an issue is already open, and counts how many it is asked to create.
+  const gh = 'gh() { case "$*" in "issue create "*) echo created ;; *) echo 1 ;; esac; }'
+  const run = spawnSync('bash', ['-ec', `${gh}\n${report.split('        run: |\n')[1]}`], { encoding: 'utf8' })
+  expect([run.status, run.stdout]).toEqual([0, 'created\n'])
 })
 
 test('the Cloudflare key is never on the machine that builds the site', () => {

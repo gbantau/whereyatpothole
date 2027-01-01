@@ -124,11 +124,10 @@ jobs:
     permissions:
       issues: write # tells the owner when a run fails
     steps:
-      - name: Open an issue, unless this job already has one open
+      # Every time: an older open issue must not hide a new failure.
+      - name: Open an issue
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          title='The daily job failed'
-          open=$(gh issue list -R "$GITHUB_REPOSITORY" --app github-actions --search "\"$title\" in:title" --json number --jq length)
-          [ "$open" != 0 ] || gh issue create -R "$GITHUB_REPOSITORY" --title "$title" \
-            --body "The last good numbers are still saved. What went wrong: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          gh issue create -R "$GITHUB_REPOSITORY" --title 'The daily job failed' \
+            --body "The last good numbers are still saved. What went wrong: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT"
