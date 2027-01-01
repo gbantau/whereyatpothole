@@ -50,7 +50,7 @@ Someone who reported a pothole, or keeps dodging one. They want to know where it
 - A street project never replaces the step. In the three stops, "Street project" links to the project's own city page, listed in `data/project-pages.json`, or to the city's project map.
 - After a year, an open report with no council district calls 311.
 - The 311 number sits beside the step, as "about #1142597". Under 90 days there is no button, and the number stands alone. A button only does what it says, so the number is never inside a call button.
-- A share button sits beside the place's name while a report there is open or with another agency. It hands the share menu the place's name and its own address, never the report someone searched for. With no share menu it copies that address. Nothing is sent by us.
+- A share button sits beside the place's name while the card shows a report that is open or with another agency. It hands the share menu the place's name and its own address, never the report someone searched for. With no share menu it copies that address. Nothing is sent by us.
 - The "Report a pothole" button at the top is hidden here, because the next step covers it. The address says so before the data arrives, so the bar never moves. A place or number we can't find hides it too, and its own buttons lead to 311.
 
 ## The usual wait

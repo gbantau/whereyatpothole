@@ -139,6 +139,11 @@ test('a report sent to another agency can be shared, and a place with nothing op
   await page.goto('/spot/2600-block-of-nashville-ave')
   await expect(page.locator('.track')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Send to a neighbor' })).toHaveCount(0)
+  // The card says Resolved, so an older report sent elsewhere doesn't bring the button back.
+  await at(page, [{ id: '2024-1000001', created: '2024-01-01', status: 'sent_elsewhere', detail: 'Referred to External Agency', closed: '2024-02-01' }, { id: '2026-1000002', created: '2026-12-01', status: 'fixed', detail: 'Resolved', closed: '2026-12-10' }])
+  await page.goto(CANAL)
+  await expect(page.locator('.track')).toContainText('Resolved')
+  await expect(page.getByRole('button', { name: 'Send to a neighbor' })).toHaveCount(0)
 })
 
 test('with no share menu, the button copies the link and says so', async ({ page }) => {
