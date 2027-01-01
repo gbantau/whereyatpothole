@@ -29,6 +29,7 @@ flowchart LR
 | Places looked up by hand | `data/places.json` | Blocks the owner found for reports we couldn't place, by request number. A block, never a house number |
 | Automation | `.github/workflows/` | `ci.yml` tests pull requests. `daily.yml` updates data and deploys approved code to prod. `dev.yml` deploys `main` to dev. `release.yml` waits for the owner, moves the `live` tag, then starts `daily.yml` |
 | Timer | `scripts/timer.js` | Starts `daily.yml` and `dev.yml` twice a day, from Cloudflare. Emails the owner if the numbers aren't from today |
+| Visit email | `scripts/owner/visits.js` | Emails the owner yesterday's visits and today's so far, twice a day, from Cloudflare |
 
 ## Files the site reads
 
@@ -142,6 +143,17 @@ Warn, but still publish, if `asOf` has not moved for 5 days.
 - The same Worker starts the jobs and checks them. If it is deleted or pasted wrong, both stop, and nobody gets an email.
 - Its one secret, `GITHUB_KEY`, is described in [security.md](security.md).
 - If GitHub refuses, or the email can't be sent, the run shows as failed under the Worker's Cron Events.
+
+### The visit email
+
+`scripts/owner/visits.js` is another Cloudflare Worker, named `whereyatpothole-visits`. It has no web address and is no part of the site. It is kept apart from the timer so that neither holds the other's key. It is pasted in by hand, so after changing the file, paste it again.
+
+- Its Cron Trigger, in UTC, is `30 12,20 * * *`: 6:30 AM and 2:30 PM in New Orleans in winter, an hour later in summer. Each email has all of yesterday and today so far. Days start at midnight in New Orleans.
+- **Visits** and where they came from are Cloudflare Web Analytics' counts, without the bots it spots. They miss people who block ads or scripts, and visitors in the European Union. The owner's own visits count. With nothing counted, the email says so, never 0.
+- **Scans** are requests for `/S` and `/Y` from phones. A scan is usually a visit too, so the two are never added.
+- On a busy day Cloudflare may estimate from a sample.
+- `ACCOUNT` and `ZONE` are Cloudflare's ids. `OWNER` is the owner's email, and `EMAIL` is a Cloudflare email binding, as for the timer. Its one secret, `ANALYTICS_KEY`, is described in [security.md](security.md).
+- If Cloudflare refuses, the email says why.
 
 **Dates:** the city's timestamps have no time zone. Treat them as New Orleans time and cut the date from the text. Do not convert them through UTC. "Today" and the current year on the site also mean New Orleans, wherever the visitor is.
 

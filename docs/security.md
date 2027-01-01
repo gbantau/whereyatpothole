@@ -12,7 +12,7 @@ The public site has no logins, no forms and no database, so there is little to b
 | A bad change goes live | Tests, QA, reviewer, then the owner approves the release | The release waits for approval |
 | A code library is compromised | One runtime library, exact versions locked, a 7-day wait before updates, nothing ships without approval | Dependabot alerts |
 | An agent is tricked by text in an issue or city data | Works only on `approved` issues the owner opened, has no secrets, can't release | The owner sees every change |
-| A password or key lands in the code | Keys live only in GitHub environments, and the timer's in Cloudflare. Push protection turns on once the repository is public | Secret scanning alert |
+| A password or key lands in the code | Keys live only in GitHub environments, and the timer's and the visit email's in Cloudflare. Push protection turns on once the repository is public | Secret scanning alert |
 | The daily job stops without a word | A small program on Cloudflare checks every morning that the numbers are from today | It emails the owner when they aren't |
 | Someone thinks this is a city site | "Independent" on every page, no city seal | Someone tells us |
 
@@ -36,7 +36,7 @@ Until step 6b the repository is private. A test copy of the site has been up sin
 
 | Check | Tool | Stops a merge when |
 | --- | --- | --- |
-| Code size | `npm run size`, a short script of our own | Our code passes 2,900 lines, or any file passes 300. Tests, data, the lockfile, the owner's page and the beta's feedback box don't count |
+| Code size | `npm run size`, a short script of our own | Our code passes 2,900 lines, or any file passes 300. Tests, data, the lockfile, the owner's page and email, and the beta's feedback box don't count |
 | Known holes (CVEs) in libraries | `npm audit`, plus GitHub's dependency review once public | A high or critical one is found |
 | New libraries | Reviewer | It isn't on the approved list in CLAUDE.md |
 | Unsafe code patterns | A one-line text search in `npm run check` that bans `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval` and inline scripts | Any is used |
@@ -75,6 +75,8 @@ Both `dev` and `prod` need `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. U
 **The timer's key.** The Cloudflare Worker that starts the daily job holds one GitHub key, `GITHUB_KEY`. The owner makes it as a fine-grained token for this repository only, with one permission: Actions, read and write. It can't change code, the `data` branch or the `live` tag, and it can't approve a release. Give it an end date within a year, and put that date in a calendar. It is stored as a secret in Cloudflare and nowhere else.
 
 If it leaked, someone could start, stop or turn off our jobs, or run the daily job with "accept these numbers" ticked and so publish counts the checks had held. Private details would still stop the run. Delete the key in GitHub, look at the recent runs, and make a new one.
+
+**The visit email's key.** The Cloudflare Worker that emails the owner the visit counts holds one Cloudflare key, `ANALYTICS_KEY`. It can only read: Analytics for whereyatpothole.org, and Account Analytics for the whole account. It can't change a setting, publish a site or read the code. It ends after one year. It is stored as a secret in Cloudflare and nowhere else. If it leaked, someone could see our traffic, which can include visitors' IP addresses. Delete it in Cloudflare, under API tokens, and make a new one.
 
 This matters because agents work under the owner's GitHub identity, so a rule that says "never merge" is only a request. Merged code doesn't reach visitors without a release approval. Do not give any agent a token that can approve deployments. A hook, `.claude/hooks/guard.ts`, also stops Claude from pushing to `main`, moving the `live` tag or starting a release. It catches slips, not someone set on getting around it.
 
@@ -135,7 +137,7 @@ Everything below is free and comes to the owner by email.
 
 **A number is wrong:** stop the daily job first, or it will publish the same mistake again the next day. Then roll back, fix, and add it to the public corrections list with the dates it was wrong.
 
-**An account is taken over:** recover it with the offline codes, sign out every session, replace the Cloudflare tokens and the timer's GitHub key, and check recent releases.
+**An account is taken over:** recover it with the offline codes, sign out every session, replace the Cloudflare tokens, the visit email's key and the timer's GitHub key, and check recent releases.
 
 To undo a change for good, undo it on `main`, turn the daily job back on, then release. A release needs that job to deploy.
 
@@ -145,4 +147,4 @@ Practice the Cloudflare rollback once before launch.
 
 - Run a free outside scan of the live site, such as Mozilla's HTTP Observatory.
 - Ask someone who knows web security, and didn't build this, to spend an hour trying to break it.
-- Replace both Cloudflare tokens and the timer's GitHub key, test the recovery codes, and remove access nobody uses.
+- Replace both Cloudflare tokens, the visit email's key and the timer's GitHub key, test the recovery codes, and remove access nobody uses.
