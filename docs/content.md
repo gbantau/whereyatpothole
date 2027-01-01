@@ -22,7 +22,7 @@ The card's picture is a still frame from the video with a play button. Instagram
 
 Sources: [WWNO, 2016](https://www.wwno.org/coastal-desk/2016-08-01/sinkholes-a-part-of-daily-life-in-new-orleans) for the sinking ground and leaking pipes, and [Maryland's highway agency](https://www.roads.maryland.gov/OC/Potholes.pdf) for how water and traffic open a hole. Maryland's page also blames frost, which we leave out.
 
-> **The new machines: grind off the top, pave it fresh.** The city says they can finish full blocks in a week. No city count of blocks done that we've found.
+> **The new machines: grind off the top, pave it fresh.** City says: full blocks in a week. No city count of blocks done that we've found.
 >
 > **The catch: a new top can't fix a leaky pipe.** Water leaking from the street? Call 504-52-WATER. Some bigger projects replace pipes. [See what's planned near you](https://nola.gov/icc/)
 
@@ -34,7 +34,7 @@ The water board's number is 504-529-2837, any hour ([its contact page](https://s
 
 > **Locations and reports.** They come from the city's 311 data, once a day. Several reports at one place count as one location. Totals start with reports made in 2023. They're not every pothole.
 >
-> **Status.** Pending, Inspected, Resolved and the rest are the city's own words, straight from its 311 data. We don't check the street.
+> **Status.** Pending, Inspected, Resolved and the rest are the city's own words, straight from its 311 data. We don't check the street. The city's page may just say Closed.
 >
 > **Your privacy.** We leave out names and house numbers. The map comes from OpenFreeMap, which can see your internet address and the area you're viewing. The mayor's video loads from Instagram only if you press play. Then Instagram can see your visit, and may use cookies.
 >
@@ -71,9 +71,9 @@ Always write the full name, **Where Y'at Pothole?** No comma. Never shorten it t
 
 ## The score
 
-- **414 locations had a report marked Resolved in the last 90 days.** Then "Up from 309 in the 90 days before. The city's 311 data, through December 23."
+- **414 locations with a report Resolved, last 90 days.** Then "Up from 309 in the 90 days before. The city's 311 data, through December 23."
 - Scoreboard says "reports", and "locations" only where it explains the difference. Closed with any status but Resolved is "closed another way".
-- The backlog is **growing**, **steady** or **shrinking**, with the reports closed and made each week. It reaches 0 "in 2029", or "no time soon". Always say which pace a year comes from, because it moves a lot.
+- The backlog is **growing**, **steady** or **shrinking**, with the reports closed and made each week. It never guesses a year for reaching 0, because the year moves a lot with the pace.
 
 ## When something goes wrong
 

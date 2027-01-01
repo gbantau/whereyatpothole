@@ -20,12 +20,12 @@ export function areaPage(letter: string): Page | undefined {
   return {
     title: name,
     reports: 'recent',
-    body: ({ counted, asOf }, { areas, sinceGoal }) => {
+    body: ({ counted, asOf }, { areas, sinceGoal, byReport }) => {
       const here = counted.filter(({ lead }) => lead.district === district)
       const spots = current(here, asOf)
       const { waiting, atGoal, fixed, fixedBefore, made, madeBefore, typicalWait } = areas[district]!
       let query = ''
-      const { map, title, list, chips, show, note } = board(spots, current(here, asOf, false), 5, (shown, found, list) => {
+      const { map, title, list, chips, show, note } = board(spots, current(here, asOf, false), byReport.older, (shown, found, list) => {
         if (!query) return
         if (shown.length) return fill(shown.length === 1 ? words.results.one : words.results.count, { query, count: shown.length })
         if (found.length) return words.results.hidden

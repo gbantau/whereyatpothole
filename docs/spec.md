@@ -128,7 +128,7 @@ The owner chose this on December 26, 2026. The map, "Near me", the area pages, S
 
 ### Home
 
-Search first. Then the number of locations waiting, the color buttons, and the map, with "Near me" on it (the owner chose this December 31, 2026). If the map doesn't load, "Near me" stays on the page. The color buttons are the key and the filter: a tap hides that color, a second tap brings it back, and a hidden color is crossed out. "Near me" works the same way. Search results and a place's page have a plain key. Each says how many places it has, on the map or not, so they add up to the number waiting. "Not on the map" opens a list of the places it can't show, including reports with no place we can name, each with its status and 311 number. After the map: the score (places resolved in the last 90 days, against the 90 days before), the five longest waits with "See all", and a way into the About page. "See all" says how many of its places are Resolved.
+Search first. Then the number of locations waiting, the color buttons, and the map, with "Near me" on it (the owner chose this December 31, 2026). If the map doesn't load, "Near me" stays on the page. The color buttons are the key and the filter: a tap hides that color, a second tap brings it back, and a hidden color is crossed out. "Near me" works the same way. Search results and a place's page have a plain key. Each says how many places it has, on the map or not, so they add up to the number waiting. "Not on the map" opens a list of the places it can't show, including reports with no place we can name, each with its status and 311 number. After the map: the score (places resolved in the last 90 days, against the 90 days before), the five longest waits with "See all" and how many open reports from before 2023 the list leaves out, and a way into the About page. "See all" says how many of its places are Resolved.
 
 ### The dots
 
@@ -163,7 +163,7 @@ Reports dated 2019 look like older records that were all given one date. The sit
 
 ### Area page
 
-Four numbers: locations waiting (and on March 30, when the city set its goal), resolved in the last 90 days, reported in the last 90 days, and the typical wait. Then a street search for this area, the five longest waits, "See all", the color buttons with counts, and the map. Areas are never ranked. With nothing waiting, the typical wait is a dash and "Nothing is waiting". A new search starts with every color, an empty box brings the whole list back, and a misspelled street gets the same suggestions as on the front page.
+Four numbers: locations waiting (and on March 30, when the city set its goal), resolved in the last 90 days, reported in the last 90 days, and the typical days open. Then a street search for this area, the five longest waits, "See all", the color buttons with counts, and the map. Areas are never ranked. With nothing waiting, the typical days open is a dash and "Nothing is waiting". A new search starts with every color, an empty box brings the whole list back, and a misspelled street gets the same suggestions as on the front page.
 
 - **Phone:** numbers, search, color buttons, map, then the list. **Wide:** the same, with the map on the right.
 
@@ -185,18 +185,18 @@ Five numbers from 311, then the quarters with a ring of how reports were closed 
 | Places resolved a week (Scoreboard, in "How we got these numbers") | The front page's 90-day count, divided by the weeks in 90 days | 311 |
 | Open reports | Every pothole report made from 2023 on that is still open. By how long it has waited: 30 days or less, more than 30 days, more than a year. By city status: Pending, Inspected, other | 311 |
 | New this month, resolved this month | Reports made, and reports closed as Resolved, since the 1st of the newest data's month | 311 |
-| Days, typical wait | The middle wait of the open reports, worked out as on the area pages | 311 |
+| Typical days open | The middle number of days the open reports have been open, worked out as on the area pages | 311 |
 | Resolved in 90 days | Reports made 90 to 179 days ago, leaving out duplicates: how many were resolved within 90 days. Shown as "1 in 5" | 311 |
 | Each quarter | The last eight quarters, the current one so far. Reports made, resolved, and closed another way, each in the quarter it happened | 311 |
 | How reports were closed | Every report made from 2023 on and closed in those eight quarters, by the city's words: Resolved, Duplicate Request, Referred to External Agency, and all others together | 311 |
 | Backlog | Every open report of any age, at the end of each month from December 2022, and now. A report counts from the day it was made until the day it was closed | 311 |
 | Growing, steady or shrinking | Reports of any age made and closed, however they were closed, in the last 90 days, as whole numbers a week | 311 |
-| The year open reports reach 0 | Open reports, divided by how many more were closed than made a day in the last 90 days, counted on from the newest data. A second one uses the days since March 30. "No time soon" if the backlog isn't shrinking or it would take over ten years | 311 |
 | New machines announced | A line at December 22, 2026. It moves to the day they start work once the city gives one | [Fox 8](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/) |
-| By district | Open, new, resolved and typical wait for each council district, in the usual order, never ranked. A few reports list no district | 311 |
+| By district | Open, new, resolved and typical days open for each council district, in the usual order, never ranked. A few reports list no district | 311 |
 | Blocks repaved (on About) | "No city count of blocks done that we've found" until the city publishes one | City |
 
 - **The city's goal of 1,500 a week is not on the site.** 311 counts reports, not potholes filled, and the owner doesn't want the city's own claimed totals there. "How we got these numbers" on Scoreboard gives locations resolved a week over the last 90 days instead.
+- **No year for reaching 0.** It moved from 2029 to 2030 in a day, because it depends on how many days you count.
 - "How we got these numbers" is folded, in plain words.
 - Corrections are listed at the bottom, or "none so far".
 

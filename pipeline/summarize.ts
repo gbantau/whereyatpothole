@@ -59,14 +59,10 @@ function monthSoFar(reports: Report[], asOf: string) {
   }
 }
 
-/** Reports of any age made and closed after a day, each week, and when that pace would leave none open. Null if that is over ten years off, or never. */
-function pace(reports: Report[], after: string, asOf: string) {
-  const made = count(reports, ({ created }) => created > after)
-  const closed = count(reports, ({ status, closed }) => status !== 'open' && !!closed && closed > after)
-  const days = age(after, asOf)
-  const left = (count(reports, ({ status }) => status === 'open') / (closed - made)) * days
-  const weekly = (value: number) => Math.round((value / days) * 7)
-  return { made: weekly(made), closed: weekly(closed), zero: closed > made && left < 3650 ? addDays(asOf, Math.round(left)) : null }
+/** Reports of any age made and closed each week, over the last 90 days. */
+function pace(reports: Report[], after: string) {
+  const weekly = (test: (report: Report) => boolean) => Math.round((count(reports, test) / 90) * 7)
+  return { made: weekly(({ created }) => created > after), closed: weekly(({ status, closed }) => status !== 'open' && !!closed && closed > after) }
 }
 
 /** Every open report, whatever year it was made: at the end of each month since 2022, and now. */
@@ -123,7 +119,7 @@ export function summarize(reports: Report[], checkedAt: string, goalFrom: string
     byReport: {
       ...byReport(counted, asOf, goalFrom),
       backlog: backlog(reports, asOf),
-      pace: { recent: pace(reports, addDays(asOf, -90), asOf), sinceGoal: pace(reports, addDays(goalFrom, -1), asOf) },
+      pace: { recent: pace(reports, addDays(asOf, -90)) },
       older: count(reports, (report) => report.status === 'open' && !isCounted(report)),
       olderFixed: count(reports, (report) => report.status === 'city_fixed' && (report.closed ?? '') >= goalFrom && !isCounted(report)),
     },

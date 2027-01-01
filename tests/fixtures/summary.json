@@ -399,13 +399,7 @@
   "pace": {
    "recent": {
     "made": 1,
-    "closed": 0,
-    "zero": null
-   },
-   "sinceGoal": {
-    "made": 0,
-    "closed": 0,
-    "zero": null
+    "closed": 0
    }
   },
   "closings": {

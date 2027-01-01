@@ -180,7 +180,7 @@ Of the 444, 373 were for reports over a year old.
 
 The 3,581 closed in those eight quarters: 1,585 Resolved, 1,075 Duplicate Request, 852 Referred to External Agency, 69 anything else.
 
-The backlog counts reports of any age: 2,701 open on December 31, 2022, a peak of 3,619 on July 31, 2024, and 3,007 on December 23, 2026 (2,246 and the 761 older ones). In the last 90 days 561 were made and 891 closed, so 0 comes in March 2029. Since March 30, 1,661 were made and 2,017 closed, so 0 comes in March 2033. About 1,600 closed reports, nearly all from 2020 and 2021, have no closing date. They are never counted as open, so the early months could run a little low.
+The backlog counts reports of any age: 2,701 open on December 31, 2022, a peak of 3,619 on July 31, 2024, and 3,007 on December 23, 2026 (2,246 and the 761 older ones). In the last 90 days 561 were made and 891 closed. About 1,600 closed reports, nearly all from 2020 and 2021, have no closing date. They are never counted as open, so the early months could run a little low.
 
 ## City totals
 

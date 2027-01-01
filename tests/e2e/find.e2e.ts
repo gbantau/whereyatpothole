@@ -2,7 +2,9 @@
 import { SPOT, TILES, expect, test } from './site.ts'
 import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
+import { readFileSync } from 'node:fs'
 
+const { older } = JSON.parse(readFileSync('tests/fixtures/summary.json', 'utf8')).byReport
 const box = async (page: Page, selector: string) => (await page.locator(selector).first().boundingBox())!
 type Box = { x: number; y: number; width: number; height: number }
 const pins = async (page: Page) => {
@@ -184,6 +186,7 @@ test('home counts the places waiting, and its list shows the same ones', async (
   await expect(page.getByRole('button', { name: '2 not on the map' })).toBeVisible()
   expect((await pins(page)).sort()).toEqual([...HOME.filter((place) => place !== '4000 block of Napoleon Ave'), FIXED].sort())
   await expect(page.getByRole('heading', { name: 'Waiting longest' })).toBeVisible()
+  await expect(page.getByText(`Older reports aren't in this list. The city still lists ${older} as open.`)).toBeVisible()
   expect(await rows(page)).toEqual(HOME.slice(0, 5))
   // The heading counts only places waiting, so the button says why its number is bigger.
   await page.getByRole('button', { name: 'See all 7 (resolved: 1)' }).click()
@@ -648,9 +651,10 @@ test('P2: an area search suggests close spellings too', async ({ page }) => {
 
 test('an area with nothing waiting has no typical wait', async ({ page }) => {
   await page.goto('/area/d')
-  await expect(page.locator('.stat').last()).toHaveText('–days, typical waitNothing is waiting')
+  await expect(page.locator('.stat').last()).toHaveText('–typical days openNothing is waiting')
   await page.goto('/area/b')
-  await expect(page.locator('.stat').last()).toHaveText(/^\d+days, typical waitHalf these locations have waited longer$/)
+  await expect(page.getByText("Older reports aren't in this list.")).toBeVisible()
+  await expect(page.locator('.stat').last()).toHaveText(/^\d+typical days openHalf these locations have waited longer$/)
 })
 
 test('a search address with no words asks for a street', async ({ page }) => {

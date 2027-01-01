@@ -160,15 +160,12 @@ i.pending, i.inspected, i.other { background: var(--soft); }
 .ways strong { margin-left: auto; white-space: nowrap; }
 .trend { position: relative; height: 13em; margin-bottom: 1.6em; border-bottom: 2px solid var(--navy); font-size: min(0.94rem, 5vw); line-height: 1; white-space: nowrap; }
 .trend i { position: absolute; inset: 0; background: var(--navy); }
-.trend .guess { background: repeating-linear-gradient(90deg, var(--navy) 0 7px, #0000 7px 12px); }
 .trend > b { background: #fff; transform: translate(-50%, -160%); }
 .trend > span:not(.dot) { font-size: min(0.875rem, 3.6vw); transform: translate(-50%, 90%); }
 .trend .start { transform: translateY(90%); }
 .trend > span:first-of-type { transform: translate(-11px, 90%); }
-.trend .now { transform: translate(calc(-100% - 5px), 90%); }
-.trend .ahead { transform: translate(12px, 120%); }
+.trend .now { transform: translate(12px, 120%); }
 .trend .shown { background: none; white-space: normal; height: 100%; padding-left: 8px; border-left: 2px dashed var(--soft); transform: none; }
-.trend .end { transform: translate(-100%, -140%); }
 .lists { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px 28px; }
 .rows { display: grid; gap: 8px; margin-top: 8px; }
 .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px; line-height: 1.2; }

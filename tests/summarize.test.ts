@@ -163,25 +163,14 @@ test('the backlog has every month end since 2022, then today, and only what was 
 })
 
 const several = (many: number, one: () => Report) => Array.from({ length: many }, one)
-test('the pace is reports of any age made and closed each week, and says when none would be left', () => {
+test('the pace is reports of any age made and closed each week, over the last 90 days', () => {
   const old = { created: '2021-05-01' }
   const pace = (...list: Report[]) => alone(...list).byReport.pace
-  // 90 closed in 90 days, and the closing report was made and closed too. So 1 a day fewer, with 180 open.
-  expect(pace(...several(90, () => fixed(old.created, '2026-10-01')), ...several(180, () => report(old))).recent)
-    .toEqual({ made: 0, closed: 7, zero: '2027-06-21' })
+  // 90 closed in 90 days, and the closing report was made and closed too.
+  expect(pace(...several(90, () => fixed(old.created, '2026-10-01')), ...several(180, () => report(old)))).toEqual({ recent: { made: 0, closed: 7 } })
   // Day 90 counts, day 91 doesn't.
   const closed = (day: string) => pace(...several(89, () => fixed(old.created, day)), report(old)).recent.closed
   expect([closed('2026-09-25'), closed('2026-09-24')]).toEqual([7, 0])
-  // The goal's own first day counts: 269 days so far.
-  const goal = (day: string) => pace(...several(268, () => fixed(old.created, day)), report(old)).sinceGoal.closed
-  expect([goal('2026-03-30'), goal('2026-03-29')]).toEqual([7, 0])
-})
-
-test('no date for reaching 0 when the backlog grows, holds still, or would take over ten years', () => {
-  const zero = (closed: number, open: number) =>
-    alone(...several(closed, () => fixed('2021-05-01', '2026-10-01')), ...several(open, () => report({ created: '2021-05-01' }))).byReport.pace.recent.zero
-  expect([zero(0, 5), zero(1, 41), zero(1, 40)]).toEqual([null, null, '2036-10-31'])
-  expect(alone(report({ created: '2026-12-01' })).byReport.pace.recent.zero).toBeNull()
 })
 
 test('closings use the city\'s words, for the same eight quarters as the chart', () => {
