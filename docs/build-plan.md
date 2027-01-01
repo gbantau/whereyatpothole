@@ -130,6 +130,6 @@ The owner approved [the mock-up](https://claude.ai/artifact/Wf9oE9fKTgTvUdENaCP3
 
 ### 9. January, after launch
 
-- [ ] Set up the morning run in [morning-task.md](morning-task.md) and watch its first three runs.
+- [ ] Once the conditions at the top of [morning-task.md](morning-task.md) are met and the owner says yes, set up the morning run and watch its first three runs.
 - [ ] The "Next version" list in [spec.md](spec.md), in order.
 - [ ] Check whether the city keeps, changes or drops the 1,500 goal for 2027.
