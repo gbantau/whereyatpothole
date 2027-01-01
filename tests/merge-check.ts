@@ -23,18 +23,18 @@ export function differences(before: object, after: object) {
     .map((name) => `${name}: ${old.has(name) ? old.get(name) : 'not there'}, now ${now.has(name) ? now.get(name) : 'gone'}`)
 }
 
-/** Files only the owner merges. Keep it the same as "Who decides" in docs/agents.md. */
+/** Files only the owner merges, after the security officer reads them. Keep it the same as "Who decides" in docs/agents.md. Anything new at the top of the repository or in a hidden folder counts. */
 const OWNERS = new RegExp(`^(${[
-  '\\.github/(workflows/.*|dependabot\\.yml)', '\\.claude/.*', '(.*/)?CLAUDE\\.md', 'docs/(agents|security|weekly-task)\\.md', 'package(-lock)?\\.json', '\\.npmrc', 'pipeline/.*', 'data/.*', 'src/data\\.ts',
-  'public/_(headers|redirects)', 'wrangler\\.jsonc', 'beta/worker\\.ts', 'scripts/(timer\\.js|size\\.ts)', 'tests/merge-check\\.ts',
+  '(?!(README|SECURITY)\\.md$|LICENSE$|index\\.html$)[^/]+', '(?!\\.github/(ISSUE_TEMPLATE/|pull_request_template\\.md$))(.*/)?\\.[^/]+(/.*)?', '(.*/)?CLAUDE[^/]*\\.md',
+  'docs/(agents|security|weekly-task)\\.md', 'pipeline/.*', 'data/.*', 'src/(data|search)\\.ts', 'public/_(headers|redirects)', 'beta/(worker|vite\\.config)\\.ts', 'scripts/.*', 'tests/merge-check\\.ts',
 ].join('|')})$`)
 export const ownersFiles = (files: string[]) => files.filter((file) => OWNERS.test(file))
 
 const warn = (title: string, lines: string[]) =>
   console.log(`::warning title=${title}::${lines.join('\n').replaceAll('%', '%25').replaceAll('\n', '%0A')}`)
 
-/** Files whose numbers the daily totals don't show: what cleans the city's raw data, which never comes here, and the counts and lists in `data/`. */
-export const notCompared = (files: string[]) => files.filter((file) => /^(pipeline\/(?!summarize\.ts$)|data\/)/.test(file))
+/** Files whose numbers the daily totals don't show: what cleans the city's raw data, which never comes here, its spelling match in `src/search.ts`, and the counts and lists in `data/`. */
+export const notCompared = (files: string[]) => files.filter((file) => /^(pipeline\/(?!summarize\.ts$)|data\/|src\/search\.ts$)/.test(file))
 
 async function numbersChanged(files: string[]) {
   const skipped = notCompared(files)
@@ -57,6 +57,6 @@ if (import.meta.main) {
   const files = git('diff', '-z', '--name-only', '--no-renames', 'HEAD^1', 'HEAD').split('\0')
   const owners = ownersFiles(files)
   console.log(`Owner merges: ${owners.length || 'none'} of the files`)
-  if (owners.length) warn('Owner merges', ['The owner merges this, because it touches:', ...owners])
+  if (owners.length) warn('Owner merges', ['The security officer (.claude/agents/security-officer.md) reviews this, then the owner merges it, because it touches:', ...owners])
   await numbersChanged(files).catch((error: Error) => warn('Numbers changed', [`Could not compare them, so the owner merges this. ${error.message}`]))
 }

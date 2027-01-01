@@ -16,6 +16,10 @@
 
 <!-- "Pass", or the blockers left. -->
 
+## Security officer result
+
+<!-- Only if the "Owner merges" warning shows. "PASS", "ASK" or "STOP", and the commit it read. Tell the owner the details privately: this repository is public. Otherwise "Not needed". -->
+
 ## Who merges
 
 <!-- "Claude", or "The owner", with what the "Owner merges" and "Numbers changed" warnings say. -->

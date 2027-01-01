@@ -2,7 +2,7 @@
 
 **Free jobs run the site. Agents build changes.** If a task has a right answer that code can check, it is a job. An agent is used only when something needs judgment, and never while a visitor waits.
 
-There are three agents: a **builder**, **QA** and a **reviewer**. The site keeps working without them. One thing still needs Claude: a scheduled task starts the daily job until [the timer](architecture.md#the-timer) has its key.
+There are four agents: a **builder**, **QA**, a **reviewer** and, for sensitive files, a **security officer**. The site keeps working without them. One thing still needs Claude: a scheduled task starts the daily job until [the timer](architecture.md#the-timer) has its key.
 
 ```mermaid
 flowchart LR
@@ -15,11 +15,13 @@ flowchart LR
     B[Builder] --> Q[QA]
     Q --> R[Reviewer]
     Q -->|bugs| B
+    R -->|sensitive files| S[Security officer]
   end
   D -->|breaks| I[Issue list]
   P[Ideas and mistakes] --> I
   I -->|owner adds the approved label| B
   R --> C
+  S --> C
   C --> O[Owner approves release]
   O --> L[Live site]
   D --> L
@@ -31,7 +33,7 @@ flowchart LR
 | --- | --- | --- |
 | Pull, clean and check city data, then deploy | Daily | Live site stays as it was. Opens an issue |
 | Types, unit tests, browser tests | Every change | The change cannot merge |
-| Owner merges: lists the files in a change that only the owner merges | Every change | Never stops a change. It puts a warning on the pull request |
+| Owner merges: lists the files in a change that the security officer reviews and only the owner merges | Every change | Never stops a change. It puts a warning on the pull request |
 | Numbers changed: works out the daily totals (`summary.json`) with the old code and the new, from the same clean reports | Every change | Never stops a change. It lists each total that differs as a warning on the pull request, and the owner merges that one. It can't compare changes to the rest of `pipeline/` or to `data/`, and says so. The reviewer checks any number a page works out itself |
 | Dependency updates (Dependabot) | Weekly, 7 days after release | The pull request waits. Nothing merges by itself |
 | Morning check, from Cloudflare | Daily | Emails the owner if the numbers aren't from today |
@@ -44,6 +46,7 @@ flowchart LR
 | Developer | **Builder** agent | Makes one change and proves it works |
 | QA | **QA** agent | Uses the site like Marcus, Denise and Renee, and tries to break it |
 | Code, data and security review | **Reviewer** agent | Reads the change for wrong numbers, leaked names and security holes |
+| Security review of sensitive files | **Security officer** agent | Attacks the change, and checks what really enforces each protection |
 | Scrum master | The build plan and issue list | Keeps the order and shows what is done. No agent needed |
 | UX designer | The spec and the approved mock-up | QA compares every screen with them |
 | DevOps | The free jobs | Update data, run tests, deploy |
@@ -51,12 +54,12 @@ flowchart LR
 
 ## Agents
 
-| | Builder | QA | Reviewer |
-| --- | --- | --- | --- |
-| Input | One build step or approved issue, CLAUDE.md, docs | The owner's request word for word, the running site, the "done when" list, personas and failure cases | The owner's request word for word, the change, the spec and the data guide |
-| Output | A pull request with test results and screenshots | Bugs with exact steps, or "Pass" | Blockers with file and line, or "Pass" |
-| Can't | Touch `main`, secrets, spending or the city's form | Edit files | Edit files |
-| Defined in | `CLAUDE.md` | `.claude/agents/qa.md` | `.claude/agents/reviewer.md` |
+| | Builder | QA | Reviewer | Security officer |
+| --- | --- | --- | --- | --- |
+| Input | One build step or approved issue, CLAUDE.md, docs | The owner's request word for word, the running site, the "done when" list, personas and failure cases | The owner's request word for word, the change, the spec and the data guide | The change, a list of every file, and the files themselves |
+| Output | A pull request with test results and screenshots | Bugs with exact steps, or "Pass" | Blockers with file and line, or "Pass" | STOP, ASK or PASS |
+| Can't | Touch `main`, secrets, spending or the city's form | Edit files | Edit files | Edit files, run commands, approve or merge. It can only read |
+| Defined in | `CLAUDE.md` | `.claude/agents/qa.md` | `.claude/agents/reviewer.md` | `.claude/agents/security-officer.md` |
 
 **The loop:** the builder finishes, QA uses it, the builder fixes the blockers and adds a test for each one. The reviewer then reads the final version. After three rounds on the same problem, stop and ask the owner.
 
@@ -64,7 +67,14 @@ When a change touches `pipeline/` or a public number, the builder also runs `/co
 
 **When QA is skipped:** only when a change can't alter the site or its data. That means every file it touches is a test, a doc, `CLAUDE.md`, the pull request template or in `.claude/`. All of GitHub's checks and the reviewer still run, and the pull request says "Not needed" under "QA result". If in doubt, run QA.
 
-QA and the reviewer start fresh. They get the owner's request, not the builder's explanation. People miss bugs in their own work, and so do agents.
+**When the security officer runs:** on every pull request with the "Owner merges" warning, after the reviewer passes. A free job decides that from the files, so no agent has to judge. Nothing on GitHub stops a merge that skipped it: the warning and this rule are all there is, so the owner looks for its result before merging.
+
+1. The builder saves two files outside the repository, straight from git: `git diff origin/main...HEAD` and `git ls-files`. It gives the officer both, the folder and the pull request's title, and nothing else. No summary and no opinion.
+2. **STOP:** the builder fixes it, then starts a fresh officer. **ASK:** the builder runs the test, or asks the owner, and gives a fresh officer the answer. If a STOP was there before this change, the owner decides whether it waits.
+3. The pull request shows only the result and the commit it read. Details go to the owner privately, because this repository is public.
+4. If the change is edited afterward, it runs again.
+
+QA, the reviewer and the security officer start fresh. QA and the reviewer get the owner's request. None of them gets the builder's explanation. People miss bugs in their own work, and so do agents.
 
 ## The Ready message
 
@@ -112,16 +122,17 @@ If there is nothing to do, it stops at once.
 | --- | --- |
 | Daily data | Automatic, if checks pass |
 | Anything not listed below, such as code, tests, wording and docs | Builder merges, after all checks, QA and reviewer pass |
-| `.github/workflows`, anything on the owner's attack path diagram, `CLAUDE.md`, `.claude/`, and the docs that say what Claude may do: this one, `security.md` and the weekly task | Owner merges |
-| The security headers, addresses and server settings (`public/_headers`, `public/_redirects`, `wrangler.jsonc`), the timer, the testers' note code (`beta/worker.ts`), the line limit, and the merge check itself | Owner merges |
+| `.github/workflows`, anything on the owner's attack path diagram, `CLAUDE.md` and `.claude/` in any folder, and the docs that say what Claude may do: this one, `security.md` and the weekly task | Owner merges |
+| The security headers, addresses and server settings (`public/_headers`, `public/_redirects`, `wrangler.jsonc`), the timer, the testers' note code (`beta/worker.ts`), everything in `scripts/`, which includes the line limit, and the merge check itself | Owner merges |
+| Build settings, and any other file at the top of the repository except `README.md`, `SECURITY.md`, `LICENSE` and `index.html` | Owner merges |
 | A new library or outside service, and dependency updates | Owner merges |
-| City counts, goals, or how a number is calculated, which includes all of `pipeline/`, `data/` and `src/data.ts` | Owner merges |
+| City counts, goals, or how a number is calculated, which includes all of `pipeline/`, `data/`, `src/data.ts` and `src/search.ts`, which matches misspelled streets | Owner merges |
 | Money, accounts, secrets, or making anything public | Owner |
 | Public releases | Owner approves each one |
 
 The "Owner merges" warning on a pull request lists the files it touches from this table. No warning doesn't settle it: anything else on the owner's attack path diagram, a new outside service, a count from the city typed into the page's words, or a number a page works out for itself, still goes to the owner.
 
-A change that mixes rows follows the strictest. One that skips QA needs the checks and the reviewer. Site code reaches visitors only with a release. The weekly run never merges.
+A change that mixes rows follows the strictest. One that skips QA needs the checks and the reviewer, and the security officer if the warning shows. Site code reaches visitors only with a release. The weekly run never merges.
 
 ## Safety
 
