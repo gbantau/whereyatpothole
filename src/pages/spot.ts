@@ -6,7 +6,7 @@ import { REPORT_URL, cityPage, daysWord, dot, isAncient, keyedMap, message, sear
 import { bandButton, mardiGrasSince } from '../eggs.ts'
 import type { Page } from '../main.ts'
 import { monthOf } from './score.ts'
-import { fold, text } from './about.ts'
+import { fold } from './about.ts'
 
 const WATER_BOARD = '504-529-2837'
 const OWNER = 'Referred to Property Owner'
@@ -66,10 +66,8 @@ function tracker(lead: Report, asOf: string, summary: Summary, project: Project)
   const who = agency && (open || closed) ? words.track.with[agency] : !sent ? words.track.waiting : detail === OWNER ? words.track.withOwner : words.track.withOther
   const ancient = isAncient(lead) && !(sent && closed)
   const label = ancient ? `${words.spot.since2019}, ${who}` : `${daysWord(days)} ${who}`
-  const stop = (kind: string, name: string, note: string) => el('li', {}, dot(kind), el('strong', {}, name), el('span', {}, note))
+  const stop = (kind: string, name: string | Node, note: string) => el('li', {}, dot(kind), el('strong', {}, name), el('span', {}, note))
   const step = nextStep(lead, days)
-  const partOf = project && words.track[project.late ? 'partOfLate' : project.phase === 'Planned' ? 'partOfPlanned' : 'partOf']
-  const [before, after] = (typeof step === 'string' || !(open || sent) ? '{link}' : open && lead.detail !== 'Scheduled' ? words.track.ask : `${words.track.about} {link}`).split('{link}')
   return el('div', { class: 'card track' },
     (open || sent) && el('div', { class: 'tally', role: 'img', 'aria-label': ancient ? label : `${number(days)} ${label}` },
       !ancient && tiles(number(days)), el('strong', {}, label)),
@@ -77,10 +75,9 @@ function tracker(lead: Report, asOf: string, summary: Summary, project: Project)
       stop('done', words.track.reported, madeOn(lead)),
       stop(open ? ageKind(days) : closedKind(status), detail, !open ? closing(lead) : updated ? fill(words.track.updated, { month: month(updated) }) : ''),
       sent && stop('next', words.track.resolved, words.track.stops),
-      open && (project ? stop('next', words.track.project, fill(project.late ? words.track.wasDue : words.track.due, { month: project.due }))
+      open && (project ? stop('next', out(new Map(Object.entries(projectPages)).get(project.name) ?? 'https://nola.gov/icc/', words.track.project), fill(project.late ? words.track.wasDue : words.track.due, { month: project.due }))
         : stop('next', words.track.resolved, usually(district, summary)))),
-    project && text(fill(partOf!, { month: project.due, url: new Map(Object.entries(projectPages)).get(project.name) ?? 'https://nola.gov/icc/' })),
-    el('div', { class: 'ask' }, step, el('span', {}, before!, cityPage(lead.id, shortId(lead)), after)),
+    el('div', { class: 'ask' }, step, el('span', {}, (open || sent) && typeof step !== 'string' && `${words.track.about} `, cityPage(lead.id, shortId(lead)))),
   )
 }
 
@@ -120,19 +117,22 @@ export function view(spot: Spot, city: City, summary: Summary, report?: Report) 
   const unsettled = ({ status }: Report) => status === 'open' || status === 'sent_elsewhere'
   const lead = report && unsettled(report) ? report : spot.lead
   const project = lead.status === 'open' ? projectHere(spot, city) : undefined
-  // The phone's own share menu, where there is one. What's sent is the place's oldest open report and its own address, never what was searched.
-  const send = spot.lead.status === 'open' && typeof navigator.share === 'function' && el('button', { class: 'btn line' }, words.track.send)
-  if (send) send.onclick = () => navigator.share({ text: fill(words.track.message, { place: spotName(spot), days: isAncient(spot.lead) ? words.spot.since2019.toLowerCase() : `${number(age(spot.lead.created, asOf))} ${daysWord(age(spot.lead.created, asOf))}` }), url: location.href.replace(/\/(spot|search|report)\b.*/, spot.path) }).catch(() => {})
+  // The share menu, or where there is none, a copy of the link. Always the place's own address, never what was searched.
+  const send = unsettled(spot.lead) && el('button', { class: 'btn line' }, el('img', { src: '/share.svg', alt: words.track.send }))
+  if (send) send.onclick = () => {
+    const url = location.href.replace(/\/(spot|search|report)\b.*/, spot.path)
+    if (typeof navigator.share === 'function') navigator.share({ title: spotName(spot), url }).catch(() => {})
+    else navigator.clipboard.writeText(url).then(() => send.replaceChildren(el('span', { role: 'status' }, words.track.copied)))
+  }
   const other = unsettled(lead) && reports.find((another) => unsettled(another) && another.status !== lead.status)
   return el('section', { class: 'in split' },
     el('div', { class: 'stack' },
       searchForm(),
-      el('h1', {}, spotName(spot)),
+      el('div', { class: 'name' }, el('h1', {}, spotName(spot)), send),
       report && report !== lead && el('p', { class: 'sm' },
         `${shortId(report)}: ${list(report.detail, closing(report))}. ${open.length ? words.spot.stillOpen : words.spot.noneOpen}`),
       report?.detail === 'Resolved' && bandButton(words.eggs.play).button,
       tracker(lead, asOf, summary, project),
-      send,
       lead.status === 'open' && !isAncient(lead) && age(lead.created, asOf) > 365 && mardiGrasSince(lead.created, asOf) > 0 && el('p', { class: 'sm' }, fill(words.eggs.mardi, { count: mardiGrasSince(lead.created, asOf) })),
       other && (other.status === 'open' || other.closed) && el('p', { class: 'sm' }, other.status === 'open' ? words.spot.alsoOpen : fill(other.agency ? words.spot.alsoWater : words.spot.alsoSent, { month: month(other.closed!) })),
       !isCounted(lead) && el('p', { class: 'sm' }, words.spot.older),

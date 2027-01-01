@@ -35,7 +35,7 @@
     "due": "dự kiến {month}", "wasDue": "trước đó dự kiến {month}", "overYear": "thường mất hơn một năm", "usualMonths": "thường mất {months} tháng", "usualDays": "thường mất {days} ngày", "stops": "311 ngừng theo dõi",
     "call": "Gọi 311", "askWho": "Gọi 311 để hỏi ai phụ trách", "callWater": "Gọi Sở Cấp Thoát Nước", "callCouncil": "Gọi {name}", "councilmember": "Nghị viên Địa hạt {district}, ",
     "council": ["Aimee McCarron", "Lesli Harris", "Freddie King III", "Eugene J. Green", "Jason Hughes"],
-    "again": "Vẫn còn hố? Báo lại", "partOf": "Con đường này thuộc một [dự án của Sở Công Chánh]({url}), dự kiến {month}.", "partOfPlanned": "Con đường này thuộc một [dự án của Sở Công Chánh]({url}) đã lên kế hoạch, dự kiến {month}.", "partOfLate": "Con đường này thuộc một [dự án của Sở Công Chánh]({url}) trước đó dự kiến {month}.", "ask": "Hỏi khi nào {link} được lên lịch.", "send": "Gửi cho hàng xóm", "message": "{place}: báo cáo ổ gà mở, {days}.", "noNews": "Đến {month} chưa có tin? Gọi 311.", "about": "về"
+    "again": "Vẫn còn hố? Báo lại", "send": "Gửi cho hàng xóm", "copied": "Đã chép liên kết", "noNews": "Đến {month} chưa có tin? Gọi 311.", "about": "về"
   },
   "push": { "title": "Cách khác để hối thúc", "update": "Hỏi tình hình", "worse": "Tệ hơn rồi", "photo": "Gửi ảnh", "water": "Được bảo gọi Sở Cấp Thoát Nước", "council": "Văn phòng nghị viên của bạn", "planned": "Công trình đường đã lên kế hoạch", "map": "Bản đồ của thành phố" },
   "report": {

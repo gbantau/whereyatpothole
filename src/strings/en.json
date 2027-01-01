@@ -126,12 +126,8 @@
     "councilmember": "District {district} councilmember, ",
     "council": ["Aimee McCarron", "Lesli Harris", "Freddie King III", "Eugene J. Green", "Jason Hughes"],
     "again": "Still a hole? Report it again",
-    "partOf": "This street is part of a [Public Works project]({url}), due {month}.",
-    "partOfPlanned": "This street is part of a planned [Public Works project]({url}), due {month}.",
-    "partOfLate": "This street is part of a [Public Works project]({url}) that was due {month}.",
-    "ask": "Ask when {link} is scheduled.",
     "send": "Send to a neighbor",
-    "message": "{place}: pothole report open {days}.",
+    "copied": "Link copied",
     "noNews": "No news by {month}? Call 311.",
     "about": "about"
   },

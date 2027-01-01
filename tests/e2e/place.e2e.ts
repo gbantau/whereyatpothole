@@ -17,7 +17,7 @@ for (const [path, days, now, next, step, phone] of [
   ['/spot/napoleon-ave-at-s-saratoga-st', '64 days with Public Works', 'Inspectedupdated Nov 2026', 'Resolvedusually over a year', 'No news by January? Call 311.', null],
   ['/spot/1500-block-of-elysian-fields-ave', '283 days with Public Works', 'Pendingupdated Mar 2026', 'Resolved', 'Call 311', '311'],
   ['/spot/800-block-of-teche-st', '993 days with Public Works', 'Reopenupdated Jun 2024', 'Resolvedusually over a year', 'Call Freddie King III District C councilmember, 504-658-1030', '504-658-1030'],
-  ['/spot/6000-block-of-bullard-ave', '52 days with Public Works', 'Reviewedupdated Dec 2026', 'Street projectdue Mar 2027', 'No news by January? Call 311.', null],
+  ['/spot/6000-block-of-bullard-ave', '52 days with Public Works', 'Reviewedupdated Dec 2026', 'Street project\u00a0↗\uFE0E\u00a0(opens in a new tab)due Mar 2027', 'No news by January? Call 311.', null],
   ['/spot/100-block-of-n-hennessey-st', '94 days since it was sent to the Sewerage & Water Board', 'Referred to External Agencyclosed Sep 2026', 'Resolved311 stops tracking', 'Call the water board 504-529-2837', '504-529-2837'],
   ['/spot/500-block-of-canal-st', '197 days with the property owner', 'Referred to Property Ownerclosed Jun 2026', 'Resolved311 stops tracking', 'Call 311', '311'],
 ] as const) {
@@ -75,14 +75,15 @@ test('a street project past its date says so, and is no reason to wait', async (
   const project = (name: string, end: string) => ({ name, phase: 'Construction', start: '2024-01-05', end, places: ['100 block of Canal St'] })
   await at(page, [{ id: '2025-1000001', created: '2025-01-01', agency: 'Public Works' }], [project('Old Smoothing', '2026-03-31')])
   await page.goto(CANAL)
-  await expect(stops(page).nth(2)).toHaveText('Street projectwas due Mar 2026')
+  await expect(stops(page).nth(2)).toHaveText('Street project\u00a0↗\uFE0E\u00a0(opens in a new tab)was due Mar 2026')
   await expect(page.locator('.ask .btn')).toContainText('504-658-1020')
-  await expect(page.locator('.card.track')).toContainText(/This street is part of a Public Works project.* that was due Mar\s2026\./)
   // Of two projects, the one still coming is the one to watch.
   await page.unroute('**/data/reports.json')
   await at(page, [{ id: '2025-1000001', created: '2025-01-01' }], [project('Old Smoothing', '2026-03-31'), project('New Smoothing', 'Apr-Jun 2027')])
   await page.reload()
-  await expect(page.locator('.card.track')).toContainText(/This street is part of a Public Works project.*, due Jun\s2027\./)
+  // A project still ahead never replaces the step.
+  await expect(stops(page).nth(2)).toHaveText('Street project\u00a0↗\uFE0E\u00a0(opens in a new tab)due Jun\u00a02027')
+  await expect(page.locator('.ask .btn')).toContainText('504-658-1020')
   await page.locator('summary', { hasText: 'Street project' }).click()
   await expect(page.locator('main')).toContainText('New Smoothing')
 })
@@ -96,81 +97,59 @@ test("a street project is in the city's words, and never said to cover this poth
   }
 })
 
-test("a street project links to the city's page for it, or to its project map, and the call button stays", async ({ page }) => {
-  for (const [name, phase, href, words] of [
+test("a street project's name in the timeline links to the city's page for it, or to its project map", async ({ page }) => {
+  for (const [name, href] of [
     // A page with brackets in its address, which must come through whole.
-    ['French Quarter ROW Improvements 2024', 'Construction', 'https://nola.gov/NEXT/Public-Works/Projects/2024-French-Quarter-Right-of-Way-%28ROW%29-Improvement', /part of a Public Works project.*, due Jun\s2027\./],
-    ['Milan Group A (PMOPI)', 'Construction', 'https://nola.gov/NEXT/Public-Works/Projects/Milan-Group-A', /part of a Public Works project.*, due Jun\s2027\./],
-    ['A Project With No Page', 'Planned', 'https://nola.gov/icc/', /part of a planned Public Works project.*, due Jun\s2027\./],
+    ['French Quarter ROW Improvements 2024', 'https://nola.gov/NEXT/Public-Works/Projects/2024-French-Quarter-Right-of-Way-%28ROW%29-Improvement'],
+    ['Milan Group A (PMOPI)', 'https://nola.gov/NEXT/Public-Works/Projects/Milan-Group-A'],
+    ['A Project With No Page', 'https://nola.gov/icc/'],
+    // Named like something built into the browser.
+    ['constructor', 'https://nola.gov/icc/'],
   ] as const) {
-    await at(page, [{ id: '2025-1000001', created: '2025-01-01' }], [{ name, phase, start: '2024-01-05', end: 'Apr-Jun 2027', places: ['100 block of Canal St'] }])
+    await at(page, [{ id: '2025-1000001', created: '2025-01-01' }], [{ name, phase: 'Construction', start: '2024-01-05', end: 'Apr-Jun 2027', places: ['100 block of Canal St'] }])
     await page.goto(CANAL)
-    await expect(page.locator('.card.track')).toContainText(words)
-    await expect(page.getByRole('link', { name: /^Public Works project/ })).toHaveAttribute('href', href)
-    await expect(page.locator('.ask .btn')).toContainText('504-658-1020')
-    await expect(page.locator('.ask')).toContainText(/Ask when #1000001.* is scheduled\./)
+    await expect(stops(page).nth(2).getByRole('link', { name: /^Street project/ })).toHaveAttribute('href', href)
     await page.unroute('**/data/reports.json')
   }
 })
 
-test("Send to a neighbor opens the phone's share menu with the place, the wait and the link", async ({ page }) => {
-  await page.addInitScript(() => {
-    Object.assign(window, { sent: [] })
-    Object.assign(navigator, { share: async (what: object) => void (window as unknown as { sent: object[] }).sent.push(what) })
-  })
-  for (const [id, created, text] of [
-    ['2025-1000001', '2025-01-01', '100 block of Canal St: pothole report open 721 days.'],
-    ['2026-1000001', '2026-12-22', '100 block of Canal St: pothole report open 1 day.'],
-    ['2019-900001', '2019-05-01', '100 block of Canal St: pothole report open since 2019 or earlier.'],
-  ] as const) {
-    await at(page, [{ id, created }])
-    await page.goto(CANAL)
-    // Plain, so the gold call button stays the one that stands out.
-    await expect(page.getByRole('button', { name: 'Send to a neighbor' })).toHaveClass('btn line')
-    await page.getByRole('button', { name: 'Send to a neighbor' }).press('Enter')
-    expect(await page.evaluate(() => (window as unknown as { sent: object[] }).sent)).toEqual([{ text, url: page.url() }])
-    // After a search, the neighbor gets the place's address, never the words that were typed.
-    const address = page.url()
-    await page.goto(`/search#q=311 request %23${id}`)
-    await page.getByRole('button', { name: 'Send to a neighbor' }).press('Enter')
-    expect(await page.evaluate(() => (window as unknown as { sent: object[] }).sent)).toEqual([{ text, url: address }])
-    await page.unroute('**/data/reports.json')
-  }
-  // Nothing open: nothing to say.
-  await page.unroute('**/data/reports.json')
-  await page.goto('/spot/2600-block-of-nashville-ave')
-  await expect(page.locator('.track')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Send to a neighbor' })).toHaveCount(0)
-})
+const fakeShare = () => {
+  Object.assign(window, { sent: [] })
+  Object.assign(navigator, { share: async (what: object) => void (window as unknown as { sent: object[] }).sent.push(what) })
+}
+const sent = (page: Page) => page.evaluate(() => (window as unknown as { sent: object[] }).sent)
 
-test("what's sent is the place, not the report someone looked up, and it keeps the page's language", async ({ page }) => {
-  await page.addInitScript(() => {
-    Object.assign(window, { sent: [] })
-    Object.assign(navigator, { share: async (what: object) => void (window as unknown as { sent: object[] }).sent.push(what) })
-  })
+test("the share button hands the phone's menu the place's own address, never what was searched, in the page's language", async ({ page }) => {
+  await page.addInitScript(fakeShare)
   await at(page, [{ id: '2025-1000001', created: '2025-01-01' }, { id: '2026-1000002', created: '2026-12-01' }])
   for (const [prefix, button] of [['', 'Send to a neighbor'], ['/es', 'Enviar a un vecino']] as const) {
     for (const from of ['/search#q=2026-1000002', '/report/2026-1000002', CANAL]) {
       await page.goto(prefix + from)
       await page.getByRole('button', { name: button }).press('Enter')
-      const [sent] = await page.evaluate(() => (window as unknown as { sent: { text: string; url: string }[] }).sent)
-      expect(sent!.url).toMatch(new RegExp(`^http://[^/]+${prefix}${CANAL}$`))
-      expect(sent!.text).toContain('721')
+      const url = new URL(prefix + CANAL, page.url()).href
+      expect(await sent(page)).toEqual([{ title: '100 block of Canal St', url }])
     }
   }
 })
 
-test('a project named like something built into the browser still gets the city map', async ({ page }) => {
-  await at(page, [{ id: '2025-1000001', created: '2025-01-01' }], [{ name: 'constructor', phase: 'Construction', start: '2024-01-05', end: 'Apr-Jun 2027', places: ['100 block of Canal St'] }])
-  await page.goto(CANAL)
-  await expect(page.getByRole('link', { name: /^Public Works project/ })).toHaveAttribute('href', 'https://nola.gov/icc/')
-})
-
-test('a browser with no share menu gets no button', async ({ page }) => {
-  await page.addInitScript(() => delete (Navigator.prototype as Partial<Navigator>).share)
-  await page.goto(SPOT)
+test('a report sent to another agency can be shared, and a place with nothing open has no button', async ({ page }) => {
+  await page.goto('/spot/100-block-of-n-hennessey-st')
+  await page.evaluate(() => Object.assign(navigator, { share: async () => {} }))
+  await expect(page.getByRole('button', { name: 'Send to a neighbor' })).toBeVisible()
+  await page.goto('/spot/2600-block-of-nashville-ave')
   await expect(page.locator('.track')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Send to a neighbor' })).toHaveCount(0)
+})
+
+test('with no share menu, the button copies the link and says so', async ({ page }) => {
+  await page.addInitScript(() => {
+    delete (Navigator.prototype as Partial<Navigator>).share
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (text: string) => void Object.assign(window, { copied: text }) } })
+  })
+  await page.goto(SPOT)
+  await page.getByRole('button', { name: 'Send to a neighbor' }).press('Enter')
+  await expect(page.getByRole('status')).toHaveText('Link copied')
+  expect(await page.evaluate(() => (window as unknown as { copied: string }).copied)).toBe(page.url())
 })
 
 test("a place page shows the site's name on top, on a phone too, and the bar stays one row", async ({ page }) => {
@@ -194,12 +173,6 @@ test('with large text the name steps aside, so nothing on top overlaps', async (
     // Still the link's name for a screen reader.
     await expect(page.getByRole('banner').getByRole('link', { name: "Where Y'at Pothole?" })).toBeVisible()
   }
-})
-
-test('a report already marked Scheduled is not told to ask when it is scheduled', async ({ page }) => {
-  await at(page, [{ id: '2025-1000001', created: '2025-01-01', detail: 'Scheduled' }])
-  await page.goto(CANAL)
-  await expect(page.locator('.ask')).toContainText('about #1000001')
 })
 
 test('a resolved place has two stops, and a way to disagree', async ({ page }) => {

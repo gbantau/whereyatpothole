@@ -47,10 +47,10 @@ Someone who reported a pothole, or keeps dodging one. They want to know where it
 | Sent to the property owner | In the row above | Call 311 |
 | Nothing open | 1,062 resolved, 296 closed another way | Still a hole? Report it again |
 
-- A street project never replaces the step. Above it, an open report on a project's street says "This street is part of a Public Works project, due Mar 2027", "a planned Public Works project", or "that was due Jun 2026". The month is when the city says the whole project ends. The link is the project's own city page, listed in `data/project-pages.json`, or the city's project map.
+- A street project never replaces the step. In the three stops, "Street project" links to the project's own city page, listed in `data/project-pages.json`, or to the city's project map.
 - After a year, an open report with no council district calls 311.
-- The 311 number sits beside the step, as "Ask when #1142597 is scheduled." for an open report and "about #1142597" for one sent elsewhere or already marked "Scheduled". Under 90 days there is no button, and the number stands alone.
-- "Send to a neighbor" sits under the card while a report at the place is open, if the browser has a share menu. It hands that menu the place, the oldest open report's wait and the place's own address, never the report someone searched for. Nothing is sent by us.
+- The 311 number sits beside the step, as "about #1142597". Under 90 days there is no button, and the number stands alone. A button only does what it says, so the number is never inside a call button.
+- A share button sits beside the place's name while a report there is open or with another agency. It hands the share menu the place's name and its own address, never the report someone searched for. With no share menu it copies that address. Nothing is sent by us.
 - The "Report a pothole" button at the top is hidden here, because the next step covers it. The address says so before the data arrives, so the bar never moves. A place or number we can't find hides it too, and its own buttons lead to 311.
 
 ## The usual wait

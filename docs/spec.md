@@ -159,7 +159,7 @@ With large text, a wide screen gets the phone's one column, so nothing covers th
 
 ### Street page
 
-Works like tracking a package: how many days, who has it, three stops (reported, now, next) and one next step. One line gives every status here, open and closed, and opens to each report. An open report on a city project's street says so, with a link to the city's page, and "Send to a neighbor" opens the phone's own share menu. The project's details and other ways to push are folded. A search box sits on top, to look for the next place. The full design is in [place-page.md](place-page.md). The map is centered on the place, which is ringed.
+Works like tracking a package: how many days, who has it, three stops (reported, now, next) and one next step. One line gives every status here, open and closed, and opens to each report. On a city project's street, "Street project" links to the city's page, and a share button beside the name sends the place to a neighbor. The project's details and other ways to push are folded. A search box sits on top, to look for the next place. The full design is in [place-page.md](place-page.md). The map is centered on the place, which is ringed.
 
 A report that names only a street counts as one location with others on that street that name no block.
 
