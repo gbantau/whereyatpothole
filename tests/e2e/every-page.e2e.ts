@@ -192,3 +192,13 @@ test("a phone's top bar is one row even before our font arrives", async ({ page,
   expect((await page.locator('.top').boundingBox())!.height).toBeLessThan(60)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport!.width)
 })
+
+test('with wider text spacing, nothing in the top bar runs into anything else', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('body').evaluate((body) => {
+    body.style.letterSpacing = '0.12em'
+    body.style.wordSpacing = '0.16em'
+    for (const node of body.querySelectorAll<HTMLElement>('.top *')) node.style.letterSpacing = '0.12em'
+  })
+  expect(await page.locator('.top nav a').evaluateAll((links) => links.filter((link) => link.scrollWidth > link.clientWidth + 1).length)).toBe(0)
+})
