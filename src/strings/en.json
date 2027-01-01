@@ -168,7 +168,7 @@
     "up": "Last 90 days, up from {count}",
     "down": "Last 90 days, down from {count}",
     "same": "Last 90 days, same as before",
-    "waitNote": "Half these places have waited longer",
+    "waitNote": "Half these locations have waited longer",
     "noWait": "Nothing is waiting",
     "longest": "Waiting longest",
     "all": "See all {count}",

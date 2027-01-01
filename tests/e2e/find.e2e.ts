@@ -650,7 +650,7 @@ test('an area with nothing waiting has no typical wait', async ({ page }) => {
   await page.goto('/area/d')
   await expect(page.locator('.stat').last()).toHaveText('–days, typical waitNothing is waiting')
   await page.goto('/area/b')
-  await expect(page.locator('.stat').last()).toHaveText(/^\d+days, typical waitHalf these places have waited longer$/)
+  await expect(page.locator('.stat').last()).toHaveText(/^\d+days, typical waitHalf these locations have waited longer$/)
 })
 
 test('a search address with no words asks for a street', async ({ page }) => {

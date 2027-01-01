@@ -96,8 +96,8 @@ dialog .head { position: sticky; top: 0; padding-block: 16px; background: inheri
 .causes { display: grid; grid-template-columns: repeat(auto-fit, minmax(clamp(22%, (18.4em - 100%) * 999, 40%), 1fr)); gap: 4px; font-size: clamp(0.8rem, 2.6cqw, 1rem); }
 .causes li { justify-items: center; padding: 10px 4px; font-weight: 800; line-height: 1.15; text-align: center; }
 a[href^='tel:'] { white-space: nowrap; }
-a[href*='quickbase'], main a[href='/scoreboard']:not(.btn), summary { position: relative; }
-a[href*='quickbase']::after, main a[href='/scoreboard']:not(.btn)::after, summary::after { content: ''; position: absolute; inset: 100% 0 -13px; }
+a[href*='quickbase'], main a[href='/scoreboard']:not(.btn), summary:not([class]) { position: relative; }
+a[href*='quickbase']::after, main a[href='/scoreboard']:not(.btn)::after, summary:not([class])::after { content: ''; position: absolute; inset: 100% 0 -13px; }
 .big { font-size: 1.6rem; line-height: 1.05; font-weight: 800; }
 .dk, .navy, .dot.done, .areas [aria-current] { background: var(--navy); color: #fff; }
 .lt { padding: 0; background: none; color: #fff; }
