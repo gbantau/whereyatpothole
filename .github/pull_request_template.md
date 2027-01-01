@@ -16,6 +16,14 @@
 
 <!-- "Pass", or the blockers left. -->
 
+## Who merges
+
+<!-- "Claude", or "The owner", with what the "Owner merges" and "Numbers changed" warnings say. -->
+
+## Undo
+
+<!-- Usually "Revert this pull request". Say what else it takes, such as a setting. -->
+
 ## Not tested
 
 <!-- What nobody checked, and why. Write "Nothing" only if that is true. -->

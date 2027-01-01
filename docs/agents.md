@@ -66,6 +66,25 @@ When a change touches `pipeline/` or a public number, the builder also runs `/co
 
 QA and the reviewer start fresh. They get the owner's request, not the builder's explanation. People miss bugs in their own work, and so do agents.
 
+## The Ready message
+
+One message when a change is on dev, short enough for a phone. List every change the release would carry, because a release is everything on `main`.
+
+```
+Ready: "Near me" button moved onto the map
+Changed: the button sits on the map now. Nothing else.
+Try it: <link to that page on dev>. Dev shows 1e88400.
+Screens: phone before and after, attached
+QA: Pass. Reviewer: Pass. Numbers changed: none
+Not tested: a real iPhone
+Undo: revert pull request 79
+Release now: <link to the release>
+```
+
+- **The commit** is the short number on the release's own page. If the two differ, don't send the message: dev and the release are not the same code yet.
+- **Numbers changed** is copied from the warning on the pull request, number by number.
+- **If the owner wants only some of it,** revert the rest, wait for dev, and send a new Ready message.
+
 ## Agents we chose not to have
 
 | Idea | Use instead |
