@@ -5,7 +5,7 @@
   "trouble": "Hiện không tải được các báo cáo.",
   "tryAgain": "Thử lại",
   "need311": "Cần 311? Gọi 311 hoặc 504-539-3266.",
-  "stale": "Báo cáo mới nhất của thành phố là từ ngày {date}.",
+  "stale": "Dữ liệu mới nhất của thành phố mà chúng tôi có là từ ngày {date}.",
   "newTab": " (mở trong tab mới)",
   "footer": { "data": "Nguồn: dữ liệu 311 của thành phố", "independent": "Không liên kết với chính quyền Thành phố New Orleans.", "follow": "Instagram" },
   "nav": { "map": "Bản đồ", "scoreboard": "Số liệu", "about": "Giới thiệu", "report": "Báo ổ gà" },
@@ -50,7 +50,7 @@
     "waitNote": "Một nửa số địa điểm này đã chờ lâu hơn", "noWait": "Không có gì đang chờ", "longest": "Chờ lâu nhất", "all": "Xem tất cả {count}", "allMixed": "Xem tất cả {count} (đã giải quyết: {fixed})", "none": "Không có trên bản đồ này", "city": "Tìm trong cả thành phố"
   },
   "score": {
-    "places": "địa điểm đã giải quyết trong 90 ngày qua", "up": "Tăng từ {count} của 90 ngày trước đó.", "down": "Giảm từ {count} của 90 ngày trước đó.", "same": "Bằng 90 ngày trước đó.",
+    "places": "địa điểm có báo cáo được ghi Resolved trong 90 ngày qua", "up": "Tăng từ {count} của 90 ngày trước đó.", "down": "Giảm từ {count} của 90 ngày trước đó.", "same": "Bằng 90 ngày trước đó.",
     "through": "Dữ liệu 311 của thành phố, đến ngày {date}.", "asOf": " tính đến {date}. ", "see": "Xem số liệu", "open": "báo cáo đang mở", "made": "mới trong {month}", "fixed": "giải quyết trong {month}", "wait": "ngày, thời gian chờ thường gặp", "oneIn": "1 trên {count}", "in90": "giải quyết trong 90 ngày",
     "chart": "Từ {month} năm {year}: {fixed} đã giải quyết, {made} mới",
     "legend": [["made", "Đã báo"], ["fixed", "Resolved"], ["sent", "Đóng theo cách khác"]],
@@ -66,7 +66,7 @@
     "marks": ["{first} đang mở", "đỉnh {most}", "{last} hiện nay", "0 vào {year}?"],
     "machines": "Công bố máy mới",
     "backlogNote": "Mọi báo cáo đang mở, kể cả {older} báo cáo lập trước năm 2023 mà các con số khác ở đây không tính. Đóng nghĩa là đã giải quyết hoặc đóng theo cách khác. Theo nhịp từ ngày {since}, số báo cáo đang mở sẽ về 0 {goalWhen}. Công bố máy mới: [Fox 8, ngày 22 tháng 12 năm 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)",
-    "waiting": "Thời gian chờ", "ages": [["new", "30 ngày trở xuống"], ["mid", "Hơn 30 ngày"], ["old", "Hơn 1 năm"]],
+    "waiting": "Thời gian chờ", "ages": [["new", "Chờ đến 30 ngày"], ["mid", "Hơn 30 ngày"], ["old", "Hơn 1 năm"]],
     "stage": "Tình trạng do thành phố ghi", "stages": [["pending", "Pending"], ["inspected", "Inspected"], ["other", "Khác"]],
     "byDistrict": "Theo địa hạt", "columns": ["Địa hạt", "Đang mở", "Mới trong {month}", "Giải quyết trong {month}", "Số ngày chờ, báo cáo thường gặp"],
     "how": "Cách tính các con số này",
@@ -102,7 +102,7 @@
       ["flamingo", "Một con hồng hạc nhựa và một cái xô trong ổ gà ngập nước", "Hồng hạc dọn đến. Broadmoor, 2006", "Ảnh: [Infrogmation of New Orleans](https://commons.wikimedia.org/wiki/File:BroadmoorFlamingoForLandrieuPothole2.jpg), [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/), đã cắt"],
       ["ladder", "Một cái thang với hai con gấu kim tuyến đứng trong ổ gà đầy vỏ hàu", "Nhớ mang theo thang. Lakeview, 2008", "Ảnh: [Infrogmation of New Orleans](https://www.flickr.com/photos/29350288@N06/3044258135), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), đã cắt"]
     ],
-    "party": ["Năm 2016 chúng tôi mở tiệc cho một cái.", "Canal Street sụp. Thế là ngày 5 tháng 5, người ta ăn mừng Sinkhole de Mayo."],
+    "party": ["Năm 2016 chúng tôi mở tiệc cho một cái.", "Canal Street sụp. Thế là ngày 5 tháng 5, người ta ăn mừng Sinkhole de Mayo. [OffBeat, May 6, 2016](https://www.offbeat.com/news/photos-sinkhole-de-mayo-new-celebration/)"],
     "made": "Ổ gà hình thành thế nào",
     "causes": [["sinks", "Đất lún"], ["leaks", "Nước lọt vào"], ["drives", "Xe chạy qua"], ["waited", "Chờ sửa. Hàng chục năm."]],
     "sources": "Nguồn: [WWNO](https://www.wwno.org/coastal-desk/2016-08-01/sinkholes-a-part-of-daily-life-in-new-orleans), [cơ quan đường bộ Maryland](https://www.roads.maryland.gov/OC/Potholes.pdf)",
@@ -112,8 +112,8 @@
     "how": [
       ["Địa điểm và báo cáo", "Lấy từ dữ liệu 311 của thành phố, mỗi ngày một lần. Nhiều báo cáo tại một chỗ tính là một địa điểm. Tổng số tính từ báo cáo năm 2023. Đây chưa phải là tất cả ổ gà."],
       ["Tình trạng", "Pending, Inspected, Resolved và các chữ khác là lời của thành phố, lấy thẳng từ dữ liệu 311. Chúng tôi không ra đường kiểm tra."],
-      ["Quyền riêng tư", "Chúng tôi bỏ tên và số nhà. Bản đồ lấy từ OpenFreeMap, nơi có thể thấy địa chỉ internet và khu vực bạn đang xem. Video của thị trưởng chỉ tải từ Instagram khi bạn bấm phát. Lúc đó Instagram có thể thấy lượt ghé của bạn và có thể dùng cookie."],
-      ["Có gì nguy hiểm?", "Có người gặp nguy: gọi 911. Đường đang sụp: gọi 311 ngay. Nước rỉ lên từ mặt đường: gọi Sở Cấp Thoát Nước theo số [504-52-WATER](tel:504-529-2837)."],
+      ["Quyền riêng tư", "Chúng tôi bỏ tên và số nhà. Cloudflare, nơi lưu trữ trang web, đếm lượt truy cập. Không dùng cookie. Bản đồ lấy từ OpenFreeMap, nơi có thể thấy địa chỉ internet và khu vực bạn đang xem. Video của thị trưởng chỉ tải từ Instagram khi bạn bấm phát. Lúc đó Instagram có thể thấy lượt ghé của bạn và có thể dùng cookie."],
+      ["Có gì nguy hiểm?", "Có người gặp nguy: gọi 911. Đường đang sụp: gọi 311, thứ Hai đến thứ Sáu, 8 giờ sáng đến 5 giờ chiều. Ngoài giờ đó, gọi 911. Nước rỉ lên từ mặt đường: gọi Sở Cấp Thoát Nước theo số [504-52-WATER](tel:504-529-2837)."],
       ["Ai trả tiền?", "Tôi. Không quảng cáo, không quyên góp, không tiền của thành phố."]
     ],
     "hello": ["Chào một tiếng", "Thấy lỗi? Có ý kiến? Làm việc cho thành phố? Gửi email cho tôi.", "hello@whereyatpothole.org"],

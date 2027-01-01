@@ -12,7 +12,7 @@ for (const [before, words] of [[309, 'Up from 309 in the 90 days before.'], [150
     await show(page, { city: { ...summary.city, fixed: 414, fixedBefore: before } })
     await page.goto('/')
     await expect(tally(page)).toHaveCount(1)
-    await expect(tally(page)).toContainText('414 locations resolved in the last 90 days')
+    await expect(tally(page)).toContainText('414 locations had a report marked Resolved in the last 90 days')
     await expect(page.locator('.card.navy')).toContainText(`${words} The city's 311 data, through December 23.`)
     await expect(page.locator('main')).not.toContainText(/1,500 potholes|filled/)
     const gap = await tally(page).evaluate((row) =>
@@ -143,7 +143,7 @@ test('the closings sit beside the chart, and the waits beside the districts', as
   const [chart, ring, , districts, waits] = await page.locator('.panel').evaluateAll((panels) => panels.map((panel) => panel.getBoundingClientRect().toJSON() as DOMRect))
   expect([ring!.top, waits!.top]).toEqual([chart!.top, districts!.top])
   expect(ring!.left).toBeGreaterThan(chart!.right)
-  await expect(page.locator('.panel', { has: page.locator('table') }).locator('.legend li')).toHaveText(['30 days or less', '30+ days', '1+ year'])
+  await expect(page.locator('.panel', { has: page.locator('table') }).locator('.legend li')).toHaveText(['Waiting up to 30 days', '30+ days', '1+ year'])
 })
 
 test('every district has its numbers and a way to its page', async ({ page }) => {
@@ -219,7 +219,7 @@ test('the weekly number is the last 90 days, and an exact half rounds up', async
   const half = { ...summary, city: { ...summary.city, fixed: 225 } }
   await page.route('**/data/summary.json', (route) => route.fulfill({ json: half }))
   await page.goto('/scoreboard')
-  await expect(page.locator('details')).toContainText('18 places resolved a week (last 90 days).')
+  await expect(page.locator('details')).toContainText('18 locations resolved a week (last 90 days).')
 })
 
 for (const day of ['2026-12-31', '2027-01-01', '2027-01-05']) {
@@ -260,7 +260,7 @@ test('the About page has the owner, every photo credit, and how to reach us', as
   await expect(page.locator('.card.gold')).toContainText('No city count of blocks done yet.')
   await expect(page.locator('.card.gold').getByRole('link', { name: "See what's planned near you" })).toHaveAttribute('href', 'https://nola.gov/icc/')
   // Water leaks go to the water board, which 311 doesn't reach. Only a road caving in goes to 311.
-  await expect(page.locator('details', { hasText: 'Something dangerous?' })).toContainText('Road caving in: call 311 now. Water leaking out of the street: call the water board at 504-52-WATER.')
+  await expect(page.locator('details', { hasText: 'Something dangerous?' })).toContainText('Road caving in: call 311, weekdays 8 to 5. Any other time, call 911. Water leaking out of the street: call the water board at 504-52-WATER.')
   const water = page.locator('a', { hasText: '504-52-WATER' })
   await expect(water).toHaveCount(2)
   for (const call of await water.all()) await expect(call).toHaveAttribute('href', 'tel:504-529-2837')
@@ -277,12 +277,20 @@ test('the About page has the owner, every photo credit, and how to reach us', as
 test('a photo credit moves fully into view when a keyboard reaches it', async ({ page }) => {
   await page.goto('/about')
   const credits = page.locator('.photos a')
-  await expect(credits).toHaveCount(6)
+  await expect(credits).toHaveCount(7) // six credits, and the source for the party
   for (const credit of await credits.all()) {
     // Not the Tab key, because Safari skips links with it.
     await credit.focus()
     await expect(credit).toBeInViewport({ ratio: 1 })
   }
+})
+
+test("the focus ring shows on the purple card's source link", async ({ page }) => {
+  await page.goto('/about')
+  await page.keyboard.press('Tab') // so the browser shows focus rings
+  const source = page.locator('.purple a')
+  await source.focus()
+  await expect(source).toHaveCSS('outline-color', 'rgb(245, 184, 46)')
 })
 
 test("the owner's photo loads, says who it is, and is round", async ({ page }) => {

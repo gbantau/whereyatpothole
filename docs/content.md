@@ -14,7 +14,7 @@ The page around it is "About". The owner's photo and "Gabriela, New Orleans" sit
 
 > **The post that got me going.** In December, the mayor showed off two new street machines. Was our long, weird history with potholes about to change? It comes from Instagram, which can see your visit if you play it. Won't play? Open it there. Play the video.
 
-The card's picture is a still frame from the video with a play button. Instagram's player takes its place only after a tap. Below are "Other cities have potholes. We decorate ours." with three photos, and "In 2016 we threw one a party."
+The card's picture is a still frame from the video with a play button. Instagram's player takes its place only after a tap. Below are "Other cities have potholes. We decorate ours." with three photos, and "In 2016 we threw one a party.", which cites [OffBeat, May 6, 2016](https://www.offbeat.com/news/photos-sinkhole-de-mayo-new-celebration/).
 
 ## How a pothole happens
 
@@ -36,9 +36,9 @@ The water board's number is 504-529-2837, any hour ([its contact page](https://s
 >
 > **Status.** Pending, Inspected, Resolved and the rest are the city's own words, straight from its 311 data. We don't check the street.
 >
-> **Your privacy.** We leave out names and house numbers. The map comes from OpenFreeMap, which can see your internet address and the area you're viewing. The mayor's video loads from Instagram only if you press play. Then Instagram can see your visit, and may use cookies.
+> **Your privacy.** We leave out names and house numbers. Cloudflare, which hosts the site, counts visits. No cookies. The map comes from OpenFreeMap, which can see your internet address and the area you're viewing. The mayor's video loads from Instagram only if you press play. Then Instagram can see your visit, and may use cookies.
 >
-> **Something dangerous?** Someone in danger: call 911. Road caving in: call 311 now. Water leaking out of the street: call the water board at 504-52-WATER.
+> **Something dangerous?** Someone in danger: call 911. Road caving in: call 311, weekdays 8 to 5. Any other time, call 911. Water leaking out of the street: call the water board at 504-52-WATER.
 >
 > **Who pays for this?** I do. No ads, no donations, no city money.
 
@@ -71,13 +71,13 @@ Always write the full name, **Where Y'at Pothole?** No comma. Never shorten it t
 
 ## The score
 
-- **414 locations resolved in the last 90 days.** Then "Up from 309 in the 90 days before. The city's 311 data, through December 23."
-- Scoreboard says "reports", and "places" only where it explains the difference. Closed with any status but Resolved is "closed another way".
+- **414 locations had a report marked Resolved in the last 90 days.** Then "Up from 309 in the 90 days before. The city's 311 data, through December 23."
+- Scoreboard says "reports", and "locations" only where it explains the difference. Closed with any status but Resolved is "closed another way".
 - The backlog is **growing**, **steady** or **shrinking**, with the reports closed and made each week. It reaches 0 "in 2029", or "no time soon". Always say which pace a year comes from, because it moves a lot.
 
 ## When something goes wrong
 
-- Old data: "The city's newest report is from December 23."
+- Old data: "Our newest city data is from December 23."
 - Reports won't load: **We can't load the reports right now.** Need 311? Call 311 or 504-539-3266.
 - Map won't load: "The map didn't load. Everything else works."
 - Location refused: "No problem. Type your street."

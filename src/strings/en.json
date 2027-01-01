@@ -5,7 +5,7 @@
   "trouble": "We can't load the reports right now.",
   "tryAgain": "Try again",
   "need311": "Need 311? Call 311 or 504-539-3266.",
-  "stale": "The city's newest report is from {date}.",
+  "stale": "Our newest city data is from {date}.",
   "newTab": " (opens in a new tab)",
   "footer": {
     "data": "Source: the city's 311 data",
@@ -168,7 +168,7 @@
     "up": "Last 90 days, up from {count}",
     "down": "Last 90 days, down from {count}",
     "same": "Last 90 days, same as before",
-    "waitNote": "Half these places have waited longer",
+    "waitNote": "Half these locations have waited longer",
     "noWait": "Nothing is waiting",
     "longest": "Waiting longest",
     "all": "See all {count}",
@@ -177,7 +177,7 @@
     "city": "Search the whole city"
   },
   "score": {
-    "places": "locations resolved in the last 90 days",
+    "places": "locations had a report marked Resolved in the last 90 days",
     "up": "Up from {count} in the 90 days before.",
     "down": "Down from {count} in the 90 days before.",
     "same": "Same as the 90 days before.",
@@ -208,15 +208,15 @@
     "machines": "New machines announced",
     "backlogNote": "Every open report, including {older} made before 2023 that the other numbers here leave out. Closed means Resolved or closed another way. At the pace since {since}, open reports reach 0 {goalWhen}. New machines announced: [Fox 8, December 22, 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)",
     "waiting": "Time waiting",
-    "ages": [["new", "30 days or less"], ["mid", "30+ days"], ["old", "1+ year"]],
+    "ages": [["new", "Waiting up to 30 days"], ["mid", "30+ days"], ["old", "1+ year"]],
     "stage": "City status",
     "stages": [["pending", "Pending"], ["inspected", "Inspected"], ["other", "Other"]],
     "byDistrict": "By district",
     "columns": ["District", "Open", "New in {month}", "Resolved in {month}", "Days waiting, typical report"],
     "how": "How we got these numbers",
     "math": [
-      ["{perWeek} places resolved a week", "(last 90 days). These are places with a report marked Resolved, not potholes filled."],
-      ["Reports, not places:", "several neighbors can report one pothole, so the map, which counts places, shows fewer."],
+      ["{perWeek} locations resolved a week", "(last 90 days). These are locations with a report marked Resolved, not potholes filled."],
+      ["Reports, not locations:", "several neighbors can report one pothole, so the map, which counts locations, shows fewer."],
       ["{month}:", "counted through {through}. Of the reports made since 2023, {closed} were closed, {fixed} of them as Resolved."],
       ["Open reports:", "{open} now, and {atGoal} on {from}."],
       ["Before 2023:", "older reports aren't in these numbers. Still open: {older}. Resolved since {from}: {olderFixed}. Search still finds them, back to 2020."],
@@ -246,7 +246,7 @@
       ["flamingo", "A plastic flamingo and a bucket standing in a flooded pothole", "A flamingo moves in. Broadmoor, 2006", "Photo: [Infrogmation of New Orleans](https://commons.wikimedia.org/wiki/File:BroadmoorFlamingoForLandrieuPothole2.jpg), [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/), cropped"],
       ["ladder", "A ladder with two tinsel teddy bears standing in a pothole filled with oyster shells", "Bring your own ladder. Lakeview, 2008", "Photo: [Infrogmation of New Orleans](https://www.flickr.com/photos/29350288@N06/3044258135), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped"]
     ],
-    "party": ["In 2016 we threw one a party.", "Canal Street caved in. So on May 5, people celebrated Sinkhole de Mayo."],
+    "party": ["In 2016 we threw one a party.", "Canal Street caved in. So on May 5, people celebrated Sinkhole de Mayo. [OffBeat, May 6, 2016](https://www.offbeat.com/news/photos-sinkhole-de-mayo-new-celebration/)"],
     "made": "How a pothole happens",
     "causes": [
       ["sinks", "The ground sinks"],
@@ -261,8 +261,8 @@
     "how": [
       ["Locations and reports", "They come from the city's 311 data, once a day. Several reports at one place count as one location. Totals start with reports made in 2023. They're not every pothole."],
       ["Status", "Pending, Inspected, Resolved and the rest are the city's own words, straight from its 311 data. We don't check the street."],
-      ["Your privacy", "We leave out names and house numbers. The map comes from OpenFreeMap, which can see your internet address and the area you're viewing. The mayor's video loads from Instagram only if you press play. Then Instagram can see your visit, and may use cookies."],
-      ["Something dangerous?", "Someone in danger: call 911. Road caving in: call 311 now. Water leaking out of the street: call the water board at [504-52-WATER](tel:504-529-2837)."],
+      ["Your privacy", "We leave out names and house numbers. Cloudflare, which hosts the site, counts visits. No cookies. The map comes from OpenFreeMap, which can see your internet address and the area you're viewing. The mayor's video loads from Instagram only if you press play. Then Instagram can see your visit, and may use cookies."],
+      ["Something dangerous?", "Someone in danger: call 911. Road caving in: call 311, weekdays 8 to 5. Any other time, call 911. Water leaking out of the street: call the water board at [504-52-WATER](tel:504-529-2837)."],
       ["Who pays for this?", "I do. No ads, no donations, no city money."]
     ],
     "hello": ["Say hello", "See a mistake? Have an idea? Work for the city? Email me.", "hello@whereyatpothole.org"],
@@ -276,7 +276,7 @@
     "cake": "You're buying the next king cake.",
     "tomorrow": "A new dot hides it tomorrow.",
     "second": "♪ Second line",
-    "resolved": "Resolved places: {count}, {from} to {to}.",
+    "resolved": "Resolved locations: {count}, {from} to {to}.",
     "play": "♪ Play the band",
     "stop": "■ Stop the band",
     "mardi": "This one has seen {count} Mardi Gras.",
