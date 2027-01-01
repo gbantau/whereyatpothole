@@ -15,7 +15,7 @@ test('lists every number that is new, gone or different, and nothing else', () =
 })
 
 test('says which files it can\'t compare', () => {
-  expect(notCompared(['pipeline/clean.ts', 'pipeline/run.ts', 'pipeline/summarize.ts', 'src/map.ts', ''])).toEqual(['pipeline/clean.ts', 'pipeline/run.ts'])
+  expect(notCompared(['pipeline/clean.ts', 'pipeline/run.ts', 'pipeline/summarize.ts', 'data/places.json', 'data/streets.json', 'data/city-counts.json', 'src/map.ts', ''])).toEqual(['pipeline/clean.ts', 'pipeline/run.ts', 'data/places.json', 'data/streets.json'])
 })
 
 test('a change to how a number is counted shows up, and the same code shows none', async () => {

@@ -27,7 +27,7 @@ const warn = (title: string, lines: string[]) =>
   console.log(`::warning title=${title}::${lines.join('\n').replaceAll('%', '%25').replaceAll('\n', '%0A')}`)
 
 /** Files that decide which reports are counted, and how each one reads. Comparing those takes the city's raw data, which never comes here. */
-export const notCompared = (files: string[]) => files.filter((file) => /^pipeline\/(?!summarize\.ts$)/.test(file))
+export const notCompared = (files: string[]) => files.filter((file) => /^(pipeline\/(?!summarize\.ts$)|data\/(places|streets)\.json$)/.test(file))
 
 async function numbersChanged(files: string[]) {
   const skipped = notCompared(files)
