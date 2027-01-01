@@ -1,4 +1,4 @@
-# The owner runs this by hand and approves it. It marks main as released, then has the daily job deploy it.
+# dev.yml starts this after a merge, or the owner does by hand. Either way it waits for the owner's approval. It marks main as released, then has the daily job deploy it.
 name: release
 on:
   workflow_dispatch:
@@ -25,6 +25,8 @@ jobs:
           [ "$rules" -gt 0 ] || { echo 'The release environment has no required reviewer'; exit 1; }
           tried=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/dev.yml/runs?branch=main&head_sha=$GITHUB_SHA&status=success" --jq .total_count)
           [ "$tried" -gt 0 ] || { echo 'Dev has not published this commit, so nobody could try it. Run dev.yml again, then release'; exit 1; }
+          newest=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          [ "$newest" = "$GITHUB_SHA" ] || { echo 'Main has changed since this release was started. Approve the newer one'; exit 1; }
       - name: Move the live tag to the approved commit
         run: |
           # The first release has no tag to move, so it makes one. If the tag is there, making it again fails and stops the release.
