@@ -95,7 +95,7 @@ It also holds the counts the next run compares against: rows by status and by di
   - Dots are drawn by the map itself, because the home page has more than 1,000. The text in a popup is set with `textContent`.
   - The list is how keyboard and screen reader users get the same information, so dots are not tab stops.
 - **Addresses** are shareable: `/spot/…`, `/report/2026-1342799`, `/area/e`, `/scoreboard`. Cloudflare sends every unknown path to the app (`not_found_handling: "single-page-application"`), and the app shows a clear "not found" page. This also means a missing data file comes back as a web page, not an error, so treat anything that isn't valid data as "failed to load". Link previews are the same for every address, because previews don't run our code. Their tags are in `index.html` and point at whereyatpothole.org, so the picture shows once that domain is connected. Each page sets its own tab title.
-- **Printed codes:** stickers open `/S` and yard signs open `/Y`. `public/_redirects` sends both to the front page, so Cloudflare's own request totals show how often each is opened. No cookies and no code in the visitor's browser. Codes already printed can't be changed, so never remove either address.
+- **Printed codes:** stickers open `/S` and yard signs open `/Y`. `public/_redirects` sends `/S` to Near me, because a sticker is scanned on foot, and `/Y` to the front page, because a sign is seen from a car. Each stays a forward, so Cloudflare's own request totals show how often each is opened. No cookies and no code in the visitor's browser. Codes already printed can't be changed, so never remove either address.
 - **Old data:** if `asOf` is more than 5 days old, every page shows a dated notice.
 
 ## Block locations
@@ -114,22 +114,22 @@ Rounding a house's coordinates can put the pin on the wrong street, because Upto
 1. A Claude scheduled task starts one run at about 6:43 AM New Orleans time. There is no backup run: if it doesn't start, the morning check emails the owner. GitHub's own schedule never started the job in our tests, so [the timer](#the-timer) is meant to take over.
 2. Fetch, clean and check in memory. Print counts only, never rows. Catch errors and print our own message: Node's own "not valid JSON" error quotes the data.
 3. Commit clean files to the `data` branch. Git history then becomes the record of what changed.
-4. Run everything, the data steps included, with the code at the `live` tag, not `main`. Otherwise an unapproved change to the cleaning rules could publish a name overnight. Until the first release there is no tag, so use `main` and don't deploy. If the tag points at anything not on `main`, or at a commit the owner never approved for release, stop.
+4. Run everything, the data steps included, with the code at the `live` tag, not `main`. Otherwise an unapproved change to the cleaning rules could publish a name overnight. If there is no tag, or it points at anything not on `main`, or at a commit whose release the owner didn't approve in GitHub, stop. GitHub deletes a run and its approvals after 90 days, so from day 80 the release's own record counts instead. Without that, the numbers would freeze 90 days after a release.
    A missing prod secret fails the job and opens an issue.
 5. Build the site away from the Cloudflare key, deploy it to prod, load the live site and confirm two things: its `checkedAt` is today, and `/commit.txt` names the approved commit, so the new code is really up. A release starts this same job, so new code never goes out with data the old code cleaned.
 6. If any step fails, open a GitHub issue, every time, and leave the live site alone.
 
-Only one deploy runs at a time, so a daily run and a release cannot overwrite each other. The limit goes on the deploy, not on the wait for approval, or a waiting release would block the daily job. Nothing needs checking before a release. If a daily run is in progress, the release's run waits for it. If a later run takes its place in line, that one deploys the same approved code.
+Only one deploy runs at a time, so a daily run and a release cannot overwrite each other. A release waiting for approval doesn't block the daily job. A run with "accept these numbers" ticked does, until the owner approves or rejects it. Nothing needs checking before a release. If a daily run is in progress, the release's run waits for it. If a later run takes its place in line, that one deploys the same approved code.
 
 **Hold the update if:**
 
 - any row is not a pothole, the row limit is reached, or a row lacks its request number, open or closed state, or creation date. Missing districts, labels, addresses and closing dates are normal. A report dated in the future is left out and counted, so one typo can't freeze the site or move every total
 - the total drops by 2% or more. Compare every report since 2022, never `reports.json`, which shrinks every January 1 and would freeze the site on launch day
-- any status or district count, or the number of map points or closing dates, moves by more than 15% and more than 50 reports since the last saved run
+- any status or district count, or the number of map points or closing dates, moves by more than 15% and more than 50 reports since the numbers last published, read from the live site. If they can't be read, stop
 - "Location not listed" rises by more than 5 points
 - anything in the output is not a street, or a block or corner on one, from the city's file or `data/streets.json`, or "Location not listed"
 
-**Releasing a hold:** the owner runs the job by hand, ticks "accept these numbers" and types a reason. The very first run has nothing to compare with, so the owner looks at its totals. Without this, one real change at City Hall would freeze the site for good. The owner can accept only changes in the counts. A row that isn't a pothole, a cut-off or empty reply, or anything that might be private always stops the run.
+**Releasing a hold:** the owner runs the job by hand, ticks "accept these numbers", types a reason, then approves the run in GitHub. Without this, one real change at City Hall would freeze the site for good. The owner can accept only changes in the counts. If that run saves but never reaches the live site, the next run is held again. An accepted run also works while the live site is down: it compares with the last saved numbers instead. A row that isn't a pothole, a cut-off or empty reply, or anything that might be private always stops the run.
 
 Warn, but still publish, if `asOf` has not moved for 5 days.
 

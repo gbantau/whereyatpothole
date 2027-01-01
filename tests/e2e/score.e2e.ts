@@ -12,7 +12,7 @@ for (const [before, words] of [[309, 'Up from 309 in the 90 days before.'], [150
     await show(page, { city: { ...summary.city, fixed: 414, fixedBefore: before } })
     await page.goto('/')
     await expect(tally(page)).toHaveCount(1)
-    await expect(tally(page)).toContainText('414 locations resolved in the last 90 days')
+    await expect(tally(page)).toContainText('414 locations had a report marked Resolved in the last 90 days')
     await expect(page.locator('.card.navy')).toContainText(`${words} The city's 311 data, through December 23.`)
     await expect(page.locator('main')).not.toContainText(/1,500 potholes|filled/)
     const gap = await tally(page).evaluate((row) =>
@@ -189,6 +189,21 @@ test('the words on the backlog never touch, however soon or late it reaches 0', 
   }
 })
 
+test('the years under the backlog keep a gap, when there are the most of them', async ({ page }) => {
+  for (const zero of ['2030-03-01', '2030-12-20', '2031-02-01']) {
+    await showBig(page, { pace: { recent: { ...BIG.pace.recent, zero }, sinceGoal: BIG.pace.sinceGoal } })
+    for (const [width, size] of [[320, '16px'], [390, '16px'], [390, '32px'], [1280, '32px']] as const) {
+      await page.setViewportSize({ width, height: 844 })
+      await page.evaluate((text) => (document.documentElement.style.fontSize = text), size)
+      await page.evaluate(() => document.fonts.ready)
+      const years = await page.locator('.trend > span:not(.dot)').evaluateAll((labels) => labels.map((label) => label.getBoundingClientRect().toJSON() as DOMRect))
+      const gaps = years.slice(1).map(({ left }, i) => left - years[i]!.right)
+      expect(Math.min(...gaps), `${zero} at ${width}: ${gaps}`).toBeGreaterThan(4)
+      expect(years[0]!.left).toBeGreaterThan(4)
+    }
+  }
+})
+
 test('numbers as big as the real ones fit, with no two on top of each other, and with text at 200%', async ({ page }) => {
   const byReport = structuredClone(BIG)
   Object.assign(byReport.city, { open: 3007, made: 156, fixed: 140, typicalWait: 791 })
@@ -257,10 +272,12 @@ test('the About page has the owner, every photo credit, and how to reach us', as
     await expect(figure.getByRole('link', { name: /CC BY 2/ })).toHaveAttribute('href', /creativecommons\.org/)
   }
   await expect(page.locator('.card.gold')).toContainText("a new top can't fix a leaky pipe.")
-  await expect(page.locator('.card.gold')).toContainText('No city count of blocks done yet.')
+  await expect(page.locator('.card.gold')).toContainText("The city says they can finish full blocks in a week. No city count of blocks done that we've found.")
   await expect(page.locator('.card.gold').getByRole('link', { name: "See what's planned near you" })).toHaveAttribute('href', 'https://nola.gov/icc/')
   // Water leaks go to the water board, which 311 doesn't reach. Only a road caving in goes to 311.
-  await expect(page.locator('details', { hasText: 'Something dangerous?' })).toContainText('Road caving in: call 311 now. Water leaking out of the street: call the water board at 504-52-WATER.')
+  await expect(page.locator('details', { hasText: 'Something dangerous?' })).toContainText('Road caving in: call 311, weekdays 8 to 5. Any other time, call 911. Water leaking out of the street: call the water board at 504-52-WATER.')
+  // The owner asked for no words about counting visits.
+  await expect(page.locator('details', { hasText: 'Your privacy' })).not.toContainText('Cloudflare')
   const water = page.locator('a', { hasText: '504-52-WATER' })
   await expect(water).toHaveCount(2)
   for (const call of await water.all()) await expect(call).toHaveAttribute('href', 'tel:504-529-2837')

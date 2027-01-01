@@ -20,7 +20,7 @@
     "alsoWater": "Otro reporte pasó a la junta de agua en {month}.", "alsoOpen": "Hay otro reporte abierto aquí.", "alsoSent": "Otro reporte se envió a otra parte en {month}.",
     "all": "Los {count} reportes de aquí", "made": "reportado en {month}", "closed": "cerrado en {month}", "undated": "cerrado", "noReason": "sin motivo indicado", "openNow": "Abiertos: {list}. ", "closedAs": "Cerrados: {list}."
   },
-  "results": { "count": "{query}: {count} lugares", "one": "{query}: 1 lugar", "hidden": "Nada en los colores visibles", "none": "No hay reportes aquí", "noneFor": "Nada para \"{query}\".", "suggest": "Quizás quiso decir:" },
+  "results": { "count": "{query}: {count} lugares", "one": "{query}: 1 lugar", "hidden": "Nada en los colores visibles", "none": "No hay reportes aquí. ¿Qué suerte? Si hay un hoyo, avise al 311.", "noneFor": "Nada para \"{query}\".", "suggest": "Quizás quiso decir:" },
   "near": {
     "title": "Baches cerca de usted", "you": "Usted está aquí", "privacy": "Usamos su ubicación para mostrar lo que está cerca. Nunca la guardamos.", "finding": "Buscando su ubicación…", "far": "Nada en espera ni reciente a menos de media milla.",
     "inView": "{count} en este mapa, primero los más cercanos", "empty": "Nada en espera ni reciente aquí. Aleje el mapa para ver más.", "refused": "No hay problema. Escriba su calle.", "why": "No podemos saber dónde está en Nueva Orleans, mejor díganoslo."
@@ -50,7 +50,7 @@
     "waitNote": "La mitad de estos lugares ha esperado más", "noWait": "No hay nada en espera", "longest": "Los que más esperan", "all": "Ver los {count}", "allMixed": "Ver los {count} (resueltos: {fixed})", "none": "No está en este mapa", "city": "Buscar en toda la ciudad"
   },
   "score": {
-    "places": "lugares resueltos en los últimos 90 días", "up": "Más que los {count} de los 90 días anteriores.", "down": "Menos que los {count} de los 90 días anteriores.", "same": "Igual que en los 90 días anteriores.",
+    "places": "lugares tuvieron un reporte marcado Resolved en los últimos 90 días", "up": "Más que los {count} de los 90 días anteriores.", "down": "Menos que los {count} de los 90 días anteriores.", "same": "Igual que en los 90 días anteriores.",
     "through": "Datos del 311 de la ciudad, hasta el {date}.", "asOf": " al {date}. ", "see": "Ver el marcador", "open": "reportes abiertos", "made": "nuevos en {month}", "fixed": "resueltos en {month}", "wait": "días de espera típica", "oneIn": "1 de cada {count}", "in90": "resueltos en 90 días",
     "chart": "Desde {month} de {year}: {fixed} resueltos, {made} nuevos",
     "legend": [["made", "Reportados"], ["fixed", "Resolved"], ["sent", "Cerrados de otra forma"]],
@@ -106,14 +106,14 @@
     "made": "Cómo nace un bache",
     "causes": [["sinks", "El suelo se hunde"], ["leaks", "Entra el agua"], ["drives", "Le pasamos por encima"], ["waited", "Y ahí se queda. Décadas."]],
     "sources": "Fuentes: [WWNO](https://www.wwno.org/coastal-desk/2016-08-01/sinkholes-a-part-of-daily-life-in-new-orleans), [la agencia de carreteras de Maryland](https://www.roads.maryland.gov/OC/Potholes.pdf)",
-    "machines": ["Las máquinas nuevas: raspan la capa de arriba y ponen asfalto nuevo.", "Como una semana por cuadra. La ciudad todavía no publica cuántas cuadras van. [Fox 8, 22 de diciembre de 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)"],
+    "machines": ["Las máquinas nuevas: raspan la capa de arriba y ponen asfalto nuevo.", "La ciudad dice que pueden terminar cuadras completas en una semana. No hemos encontrado ningún conteo de la ciudad de cuadras terminadas. [Fox 8, 22 de diciembre de 2026](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/)"],
     "catch": ["El detalle: una capa nueva no arregla un tubo que gotea.", "¿Sale agua de la calle? Llame al [504-52-WATER](tel:504-529-2837).", "Algunas obras más grandes sí cambian los tubos. [Vea lo que está planeado cerca de usted](https://nola.gov/icc/)"],
     "questions": "Buenas preguntas",
     "how": [
       ["Lugares y reportes", "Salen de los datos del 311 de la ciudad, una vez al día. Varios reportes en un mismo sitio cuentan como un lugar. Los totales empiezan con los reportes de 2023. No son todos los baches."],
       ["Estado", "Pending, Inspected, Resolved y los demás son las palabras de la ciudad, tal como vienen de sus datos del 311. No revisamos la calle."],
       ["Su privacidad", "Quitamos nombres y números de casa. El mapa viene de OpenFreeMap, que puede ver su dirección de internet y la zona que está mirando. El video de la alcaldesa se carga desde Instagram solo si usted lo reproduce. Entonces Instagram puede ver su visita y quizá use cookies."],
-      ["¿Algo peligroso?", "Si alguien corre peligro: llame al 911. Si la calle se está hundiendo: llame al 311 ya. Si sale agua de la calle: llame a la junta de agua al [504-52-WATER](tel:504-529-2837)."],
+      ["¿Algo peligroso?", "Si alguien corre peligro: llame al 911. Si la calle se está hundiendo: llame al 311, de lunes a viernes, de 8 a 5. En cualquier otro momento, llame al 911. Si sale agua de la calle: llame a la junta de agua al [504-52-WATER](tel:504-529-2837)."],
       ["¿Quién paga esto?", "Yo. Sin anuncios, sin donaciones, sin dinero de la ciudad."]
     ],
     "hello": ["Salúdeme", "¿Vio un error? ¿Tiene una idea? ¿Trabaja para la ciudad? Escríbame.", "hello@whereyatpothole.org"],

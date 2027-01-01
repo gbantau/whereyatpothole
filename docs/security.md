@@ -7,7 +7,7 @@ The public site has no logins, no forms and no database, so there is little to b
 | Risk | What stops it | How we'd know |
 | --- | --- | --- |
 | A person's name or house number gets published | Only a block or corner built from the city's street file gets out, never the city's text. The one exception is a street project's official name, from a table with no reports in it. A filter drops any name that looks like an email or a house number. Raw data never leaves memory | Every run scans the places in its own output for anything that isn't a block or a corner, and stops |
-| A wrong number goes live | Checks compare each run with the last saved one. Odd changes are held | The run stops and emails the owner |
+| A wrong number goes live | Checks compare each run with the numbers on the live site. Odd changes are held | The run stops and emails the owner |
 | Someone takes over GitHub, Cloudflare or the domain | Two-factor sign-in, recovery codes kept offline, personal accounts only | Sign-in alerts from each service |
 | A bad change goes live | Tests, QA, reviewer, then the owner approves the release | The release waits for approval |
 | A code library is compromised | One runtime library, exact versions locked, a 7-day wait before updates, nothing ships without approval | Dependabot alerts |
@@ -68,17 +68,17 @@ There are two copies of the site. **Dev** is behind a sign-in and shows whatever
 
 - `dev` holds a Cloudflare token that can publish only dev.
 - `prod` holds a different token that can publish only prod. It uses the last **approved** version of the code.
-- `release` holds no secret. It needs the owner's approval in GitHub, then marks the code as approved with the `live` tag and starts the daily deploy.
+- `release` holds no secret, and waits for the owner's approval in GitHub. A release then marks the code as approved with the `live` tag and starts the daily deploy. A daily run with "accept these numbers" ticked waits for the same approval.
 
 Both `dev` and `prod` need `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Until dev's are set, dev isn't deployed and nothing fails. Set prod's before the first release: without them nothing is published, and the job opens an issue. Set up `release`, with the owner as required reviewer, before the first release. GitHub creates a missing environment with no rules, so `release.yml` stops unless that reviewer is there. It also stops unless dev has published the same commit, so what goes live is what could be tried. If dev failed, for example because the city's data was down, run `dev.yml` again first. Only one release waits at a time: a newer one cancels it. Turn off the setting that lets administrators skip that approval. Limit all three environments to `main`, and do that before adding the secrets, or a workflow on any branch could read them.
 
 **The timer's key.** To start the daily job, the timer's Cloudflare Worker needs one GitHub key, `GITHUB_KEY`, which it doesn't have yet. The owner makes it as a fine-grained token for this repository only, with one permission: Actions, read and write. It can't change code, the `data` branch or the `live` tag, and it can't approve a release. Give it an end date within a year, and put that date in a calendar. It is stored as a secret in Cloudflare and nowhere else.
 
-If it leaked, someone could start, stop or turn off our jobs, or run the daily job with "accept these numbers" ticked and so publish counts the checks had held. Private details would still stop the run. Delete the key in GitHub, look at the recent runs, and make a new one.
+If it leaked, someone could start, stop or turn off our jobs. Accepting held numbers still waits for the owner's approval, and counts only in a run of `main`. Delete the key in GitHub, look at the recent runs, and make a new one.
 
-This matters because agents work under the owner's GitHub identity, so a rule that says "never merge" is only a request. Merged code doesn't reach visitors without a release approval. Do not give any agent a token that can approve deployments. A hook, `.claude/hooks/guard.ts`, also stops Claude from pushing to `main`, moving the `live` tag, starting a release or accepting held numbers. It catches slips, not someone set on getting around it.
+This matters because agents work under the owner's GitHub identity, so a rule that says "never merge" is only a request. Merged code doesn't reach visitors without a release approval. Do not give any agent a token that can approve deployments. A hook, `.claude/hooks/guard.ts`, also stops Claude from pushing to `main`, moving the `live` tag, starting a release or accepting held numbers. It is an extra for Claude Code on a computer, or in a cloud session opened on this repository alone. Claude's project threads don't run a repository's hooks. Even where it runs, it catches slips, not someone set on getting around it. The stronger protections are GitHub's: the rules for `main` and the owner's approval.
 
-**What this doesn't stop:** the files in `.github/workflows` run from `main`, not from `live`, so a merged change there takes effect at once. The daily job deploys the `live` tag only if the owner approved a release of that commit, so moving the tag alone publishes nothing. But anyone holding the owner's full GitHub sign-in can approve a release, or forge the record of one. So the approval catches mistakes, not a stolen account. After launch the owner reads every workflow change before merging it. A workflow change that needs new code fails until that code is released, so release it the same day, then run the daily job.
+**What this doesn't stop:** the files in `.github/workflows` run from `main`, not from `live`, so a merged change there takes effect at once. The daily job deploys the `live` tag only if GitHub's list of approvals, or its record of a release over 80 days old, shows an approved release of that commit, so moving the tag can't publish code the owner never approved. But anyone signed in to GitHub as the owner can approve a release. So the approval catches mistakes, not a stolen account. After launch the owner reads every workflow change before merging it. A workflow change that needs new code fails until that code is released, so release it the same day, then run the daily job.
 
 ## Testers' feedback
 
@@ -129,8 +129,8 @@ Everything below is free and comes to the owner by email.
 
 1. Stop the daily job by turning off `daily` in GitHub Actions, or it will publish the same thing again.
 2. In Cloudflare, roll back to the last good version. If unsure which is good, take the site down.
-3. Remove it from the `data` branch history, not just the latest file. Pause the rule that protects `data` first, and turn it back on after. Ask GitHub support to clear cached copies.
-4. Fix the pattern, add a test, then restart.
+3. Remove it from the `data` branch history, not just the latest file. Pause the rule that protects `data` first, and turn it back on after. Ask GitHub support to clear cached copies. Delete every `daily` run from the last day in GitHub Actions too, because their files stay there for a day.
+4. Fix the pattern, add a test, turn `daily` back on, then release. Start new runs, never re-run an old one. If the site is down, the release's own run stops, because it can't read the live site. Run `daily` with "accept these numbers" ticked and a reason, and approve it. That run still shows as failed, at its last check of the live site. If its Deploy step is green, the fix is in place, so put the site back.
 5. Log a correction without repeating the private detail.
 
 **A number is wrong:** stop the daily job first, or it will publish the same mistake again the next day. Then roll back, fix, and add it to the public corrections list with the dates it was wrong.
