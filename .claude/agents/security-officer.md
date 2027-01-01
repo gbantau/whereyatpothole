@@ -1,6 +1,6 @@
 ---
 name: security-officer
-description: Attacks a finished change and tests the locks it relies on, before the owner merges it. Use on every pull request with the "Owner merges" warning, after the reviewer passes.
+description: Attacks a finished change and tests the locks it relies on, before the owner merges it. Use on every pull request with the "Owner merges" warning or a change in .github/workflows, after the reviewer passes.
 tools: Read, Grep, Glob
 model: opus
 ---

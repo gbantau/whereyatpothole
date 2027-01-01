@@ -69,7 +69,7 @@ When a change touches `pipeline/` or a public number, the builder also runs `/co
 
 **When the security officer runs:** on every pull request with the "Owner merges" warning, after the reviewer passes, or that changes anything in `.github/workflows/`. A free job decides that from the files, using the list on `main`, so no agent has to judge. Workflows are named apart because one of them runs that job. This includes Dependabot's pull requests: whoever asks the owner to merge runs it first. Nothing on GitHub stops a merge that skipped it. The warning and this rule are all there is, and agents write the result, so the owner looks for it before merging.
 
-1. The builder saves two files outside the repository, straight from git: `git diff origin/main...HEAD` and `git ls-files`. It gives the officer both, the folder and the pull request's title, and nothing else. No summary and no opinion. The officer starts from a clean copy of `main`, with the change in a separate folder, so the change can't give it instructions.
+1. The builder saves two files outside the repository, straight from git: `git diff origin/main...HEAD` and `git ls-files`. It gives the officer both, the folder and the pull request's title, and nothing else. No summary and no opinion. First it puts its own folder back on `main`, with the change in a separate folder, so the change is less able to give the officer instructions. That is a rule, not a lock.
 2. **STOP:** the builder fixes it, then starts a fresh officer. **ASK:** the builder runs the test, or asks the owner, and gives a fresh officer the answer. If a STOP was there before this change, the owner decides whether it waits.
 3. The pull request says only "Done" or "Not finished", and the commit it read. What it found goes to the owner privately, because this repository is public.
 4. If the change is edited afterward, it runs again.
@@ -132,7 +132,7 @@ If there is nothing to do, it stops at once.
 
 The "Owner merges" warning on a pull request lists the files it touches from this table. No warning doesn't settle it: anything else on the owner's attack path diagram, a new outside service, a count from the city typed into the page's words, or a number a page works out for itself, still goes to the owner.
 
-A change that mixes rows follows the strictest. One that skips QA needs the checks and the reviewer, and the security officer if the warning shows. Site code reaches visitors only with a release. The weekly run never merges.
+A change that mixes rows follows the strictest. One that skips QA needs the checks and the reviewer, and the security officer if the warning shows or a workflow changed. Site code reaches visitors only with a release. The weekly run never merges.
 
 ## Safety
 
