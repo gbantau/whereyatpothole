@@ -10,7 +10,7 @@ const ALIASES: [RegExp, string][] = [
   [/\b1st\b/, 'first'], [/\b2nd\b/, 'second'], [/\b3rd\b/, 'third'], [/\b4th\b/, 'fourth'], [/\b5th\b/, 'fifth'],
   [/\b6th\b/, 'sixth'], [/\b7th\b/, 'seventh'], [/\b8th\b/, 'eighth'],
   [/\bmlk\b/, 'martin luther king'], [/\bdr (?=martin)/, ''],
-  [/\bgen\b/, 'general'], [/\bdegaulle\b/, 'de gaulle'], [/\bi[- ]?(?=\d)/, 'interstate '],
+  [/\bgen\b/, 'general'], [/\bdegaulle\b/, 'de gaulle'], [/\b(?:i|interstate)[ -]*(\d+)(?: (?:[nsew]|north|south|east|west)(?:bound)?\b)?/, 'interstate $1'],
   [/\bw(est)? robert e lee( blvd| boulevard)?\b/, 'zephyr ct'], [/\b(e(ast)? )?robert e lee\b/, 'allen toussaint'], [/\bjeff(erson)? davis\b/, 'norman c francis'], [/\bcaffin\b/, 'fats domino'], [/\bhaynes?\b/, 'lincoln beach'],
 ]
 
