@@ -209,3 +209,4 @@ When something is unclear, the builder asks the owner first. If the choice is ea
 | 2027-01-01 | Owner: nothing on About about counting visits, as on December 30 | They asked for the line to come out, with nothing in its place |
 | 2027-01-01 | Owner: the machines box on About says "The city says they can finish full blocks in a week. No city count of blocks done that we've found." | "About a week a block" read as something measured. It is the city's claim, as Fox 8 paraphrased it |
 | 2027-01-01 | A sticker's code opens Near me. A yard sign's still opens the front page (issue 80) | Someone scanning by a pothole wants the ones around them. With location refused, the page asks for a street |
+| 2027-01-01 | The page always keeps its scrollbar (`overflow-y: scroll`), not `scrollbar-gutter: stable` (issue 74) | Both stop the top bar jumping when the data arrives. The second leaves a bare strip beside the colored bars on a short page |
