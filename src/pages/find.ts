@@ -18,7 +18,7 @@ export const home: Page = {
   reports: 'recent',
   body: ({ counted, asOf }, summary) => {
     const spots = current(counted, asOf)
-    const { map, title, list, chips, show, note } = board(spots, current(counted, asOf, false), 5)
+    const { map, title, list, chips, show, note } = board(spots, current(counted, asOf, false), summary.byReport.older)
     const band = secondLine(spots, asOf, map, chips, show)
     const baby = babySpot(spots, eggDay())
     // The map is loaded after this runs, so it finds the baby's place here.
