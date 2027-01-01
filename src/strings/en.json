@@ -221,7 +221,7 @@
       ["Open reports:", "{open} now, and {atGoal} on {from}."],
       ["Before 2023:", "older reports aren't in these numbers. Still open: {older}. Resolved since {from}: {olderFixed}. Search still finds them, back to 2020."],
       ["Backlog:", "every open report at the end of each month, whatever year it was made. The peak is the highest of those. Some closed reports, nearly all from 2020 and 2021, have no closing date, so the early months could run a little low."],
-      ["Typical days open:", "half of the open reports have been open longer, half less."],
+      ["Typical days open:", "half of the open reports have been open longer, half less. By location, each one's oldest open report counts."],
       ["Usually over a year:", "on a place's page, how long it takes until half of its district's reports are resolved. It covers reports made in the past two years, leaving out duplicates."],
       ["90 days:", "{due} reports were made 90 to 179 days ago, leaving out duplicates. {in90} were resolved within 90 days."],
       ["Districts:", "their open reports add up to {inAreas}. Another {noArea} list no district. More reports can just mean more people reporting."],

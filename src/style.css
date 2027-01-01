@@ -172,9 +172,11 @@ i.pending, i.inspected, i.other { background: var(--soft); }
 .rows i { grid-column: 1 / -1; height: 7px; border-radius: 0 4px 4px 0; }
 .by div { display: flex; border-radius: 10px; }
 .by label { position: relative; padding: 11px 12px; border-radius: inherit; cursor: pointer; }
+/* High contrast drops background colors, and shows this outline instead. */
+.by label:has(:checked) { outline: 2px solid transparent; outline-offset: -6px; }
 .panel:has(label:first-child > :checked) > table:last-child, .panel:has(label:last-child > :checked) > .legend + table { display: none; }
 table { width: 100%; border-collapse: collapse; }
-th, td { padding: 7px 0 7px 10px; border-bottom: 1px solid var(--gray); font-weight: 700; line-height: 1.2; text-align: right; vertical-align: top; overflow-wrap: normal; }
+th, td { padding: 7px 0 7px clamp(6px, 10vw - 26px, 10px); border-bottom: 1px solid var(--gray); font-weight: 700; line-height: 1.2; text-align: right; vertical-align: top; overflow-wrap: normal; }
 th:first-child { position: sticky; left: 0; width: 42%; padding-left: 0; background: #fff; text-align: left; }
 thead th { color: var(--soft); font-size: 0.9rem; font-weight: 500; vertical-align: bottom; }
 :is(section, .stack) > details { max-width: 760px; padding: 10px 18px; border-radius: 12px; background: #fff; }

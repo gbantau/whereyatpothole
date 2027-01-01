@@ -78,7 +78,7 @@
       ["Báo cáo đang mở:", "{open} hiện nay, và {atGoal} vào ngày {from}."],
       ["Trước 2023:", "báo cáo cũ hơn không nằm trong các con số này. Còn mở: {older}. Giải quyết từ {from}: {olderFixed}. Tìm kiếm vẫn ra các báo cáo này, ngược về đến năm 2020."],
       ["Tồn đọng:", "mọi báo cáo đang mở vào cuối mỗi tháng, bất kể lập năm nào. Đỉnh là con số cao nhất trong đó. Một số báo cáo đã đóng, gần như đều từ 2020 và 2021, không có ngày đóng, nên các tháng đầu có thể hơi thấp."],
-      ["Số ngày mở, mức thường gặp:", "một nửa báo cáo đang mở đã mở lâu hơn, một nửa ít hơn."],
+      ["Số ngày mở, mức thường gặp:", "một nửa báo cáo đang mở đã mở lâu hơn, một nửa ít hơn. Theo địa điểm, chỉ tính báo cáo đang mở cũ nhất của mỗi nơi."],
       ["Thường mất hơn một năm:", "trên trang của một địa điểm, là thời gian cho đến khi một nửa báo cáo của địa hạt đó được giải quyết. Tính các báo cáo trong hai năm qua, không tính bản trùng."],
       ["90 ngày:", "{due} báo cáo được lập cách đây 90 đến 179 ngày, không tính bản trùng. {in90} được giải quyết trong 90 ngày."],
       ["Các địa hạt:", "báo cáo đang mở của các địa hạt cộng lại là {inAreas}. Còn {noArea} báo cáo không ghi địa hạt. Nhiều báo cáo hơn có thể chỉ là nhiều người báo hơn."],

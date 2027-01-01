@@ -78,7 +78,7 @@
       ["Reportes abiertos:", "{open} ahora, y {atGoal} el {from}."],
       ["Antes de 2023:", "los reportes más viejos no están en estas cifras. Aún abiertos: {older}. Resueltos desde el {from}: {olderFixed}. La búsqueda todavía los encuentra, desde 2020."],
       ["Pendientes:", "todos los reportes abiertos al final de cada mes, sin importar el año. El máximo es el más alto de ellos. Algunos reportes cerrados, casi todos de 2020 y 2021, no tienen fecha de cierre, así que los primeros meses pueden quedar un poco bajos."],
-      ["Días abiertos, caso típico:", "la mitad de los reportes abiertos lleva más tiempo así, la otra mitad menos."],
+      ["Días abiertos, caso típico:", "la mitad de los reportes abiertos lleva más tiempo así, la otra mitad menos. Por lugar, cuenta el reporte abierto más viejo de cada uno."],
       ["Suele tardar más de un año:", "en la página de un lugar, es el tiempo hasta que se resuelve la mitad de los reportes de su distrito. Cubre los reportes de los últimos dos años, sin los duplicados."],
       ["90 días:", "{due} reportes se hicieron hace entre 90 y 179 días, sin contar duplicados. {in90} se resolvieron en 90 días."],
       ["Distritos:", "sus reportes abiertos suman {inAreas}. Otros {noArea} no indican distrito. Tener más reportes puede querer decir solo que más gente reporta."],

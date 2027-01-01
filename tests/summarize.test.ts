@@ -69,6 +69,9 @@ test("by location, a place counts once for the month and waits as long as its ol
   ], '2026-12-25', GOAL)
   expect(byLocation.B).toEqual({ open: 1, ages: { new: 0, mid: 0, old: 1 }, typicalWait: 1084, made: 1, fixed: 1, closed: 1 })
   expect(byReport.areas.B).toMatchObject({ open: 4, made: 3, fixed: 2 })
+  for (const area of 'ABCDE') expect(summary.byLocation[area]!.open).toBe(summary.areas[area]!.waiting)
+  const waits = ['2026-12-20', '2026-12-10', '2026-11-20'].map((created, i) => report({ created, district: 'E', place: `${i + 1}00 block of Canal St` }))
+  expect(summarize([...waits, report({ created: '2026-12-20', district: 'A' })], '2026-12-25', GOAL).byLocation.E).toMatchObject({ open: 3, ages: { new: 3 }, typicalWait: 10 })
   expect(byLocation.C).toEqual({ open: 0, ages: { new: 0, mid: 0, old: 0 }, typicalWait: 0, made: 0, fixed: 0, closed: 0 })
 })
 

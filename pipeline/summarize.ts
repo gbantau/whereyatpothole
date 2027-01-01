@@ -76,7 +76,7 @@ function backlog(reports: Report[], asOf: string) {
 
 const WAYS = ['Resolved', 'Duplicate Request', 'Referred to External Agency']
 
-/** Every 311 number on Scoreboard. It counts reports. Everywhere else counts places. */
+/** Every 311 number on Scoreboard but the district table's locations. It counts reports. Everywhere else counts places. */
 function byReport(reports: Report[], asOf: string, goalFrom: string) {
   const fixes = reports.filter(({ status, closed }) => status === 'city_fixed' && closed)
   const recent = fixes.filter(({ closed }) => quarter(closed!) === quarter(asOf))

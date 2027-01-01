@@ -162,6 +162,13 @@ test('every district has its numbers and a way to its page', async ({ page }) =>
   await page.keyboard.press('ArrowLeft')
   await shows('Reports', summary.byReport.areas, reports)
   await expect(page.locator('.by div')).toHaveCSS('outline-style', 'solid')
+  // A district's page says what the table says by location.
+  const { open, typicalWait } = summary.byLocation.B
+  expect(typicalWait).not.toBe(summary.byReport.areas.B.typicalWait)
+  await page.goto('/area/b')
+  await expect(page.locator('.stat .big').first()).toHaveText(`${open}`)
+  await expect(page.locator('.stat .big').last()).toHaveText(`${typicalWait}`)
+  await page.goBack()
   await page.locator('tbody a:visible').first().click()
   await expect(page).toHaveURL(/\/area\/[a-e]$/)
 })
@@ -369,6 +376,17 @@ test('the numbers on tiles grow with the text, whole and on the screen', async (
       expect(right).toBeLessThanOrEqual(width)
     }
   }
+})
+
+test('by location, every number shows on the smallest phone, and high contrast marks the side picked', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 })
+  const big = { open: 514, ages: { new: 27, mid: 162, old: 325 }, typicalWait: 720, made: 44, fixed: 24 }
+  await show(page, { byLocation: Object.fromEntries([...'ABCDE'].map((area) => [area, big])) })
+  await page.goto('/scoreboard')
+  await page.getByText('Locations', { exact: true }).click()
+  expect(await page.locator('.panel', { has: page.locator('table') }).evaluate((node) => node.scrollWidth - node.clientWidth)).toBe(0)
+  await expect(page.locator('.by label').last()).toHaveCSS('outline-style', 'solid')
+  await expect(page.locator('.by label').first()).toHaveCSS('outline-style', 'none')
 })
 
 test('scrolling the district table sideways keeps the district names in view', async ({ page }) => {
