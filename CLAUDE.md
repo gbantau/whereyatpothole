@@ -68,6 +68,7 @@ Always stop and ask for:
 - money, accounts, secrets or a new outside service
 - making anything public
 - changing how a public number is calculated, or a goal
+- running the daily job with "accept these numbers" ticked. Only the owner does that
 - breaking one of the rules above
 - city data that does not match `docs/data.md` in a way that changes a number
 - the same check failing after three different fixes
