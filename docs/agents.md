@@ -66,6 +66,26 @@ When a change touches `pipeline/` or a public number, the builder also runs `/co
 
 QA and the reviewer start fresh. They get the owner's request, not the builder's explanation. People miss bugs in their own work, and so do agents.
 
+## The Ready message
+
+One message when a change is on dev, short enough for a phone. List every change the release would carry, because a release is everything on `main`.
+
+```
+Ready: "Near me" button moved onto the map
+Changed: the button sits on the map now. Nothing else.
+Try it: <link to that page on dev>. Dev shows 1e88400.
+Screens: phone before and after, attached
+QA: Pass. Reviewer: Pass. Numbers changed: none
+Not tested: a real iPhone
+Undo: revert pull request 79
+Release now: <link to the release>
+```
+
+- **The commit** is the one dev shows, and it must be the newest on `main`. If a release is already waiting, its page must show the same one. If any of them differ, wait: they are not the same code yet.
+- **Release now** links to the release that is waiting. If none is, it links to the [release page](https://github.com/gbantau/whereyatpothole/actions/workflows/release.yml) and says "press Run workflow, then approve it".
+- **Numbers changed** is copied from the warning on the pull request, number by number.
+- **If the owner wants only some of it,** revert the rest, wait for dev, and send a new Ready message.
+
 ## Agents we chose not to have
 
 | Idea | Use instead |
