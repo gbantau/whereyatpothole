@@ -96,7 +96,7 @@ If there is nothing to do, it stops at once.
 | Money, accounts, secrets, or making anything public | Owner |
 | Public releases | Owner approves each one |
 
-A change that mixes rows follows the strictest. One that skips QA needs the checks and the reviewer. Merges reach dev at once and visitors only with a release. The weekly run never merges.
+A change that mixes rows follows the strictest. One that skips QA needs the checks and the reviewer. Site code reaches visitors only with a release. The weekly run never merges.
 
 ## Safety
 
