@@ -92,7 +92,7 @@ The owner approved it on December 25, 2026. Looks and rules are in [spec.md](spe
 - [x] A test sets the date to December 31, January 1 and January 5, and every number still makes sense. January 1 says "No 2027 count yet".
 - [x] A weekly count under 15 days old replaces the average. One over 1,500 turns the score gold. An older one never says behind, met or beat.
 - [x] Each photo shows its credit and license.
-- [x] No request goes anywhere but our site and OpenFreeMap, except Instagram's player for the mayor's video, after a tap. Fonts and photos are on our site.
+- [x] No request goes anywhere but our site and OpenFreeMap, except Cloudflare's visit counter and Instagram's player for the mayor's video, after a tap. Fonts and photos are on our site.
 - [x] Every page at 390px and 1280px, by keyboard, with the map blocked, and with text at 200%.
 - [x] No test opens or submits the city's form.
 

@@ -51,7 +51,7 @@ Someone who reported a pothole, or keeps dodging one. They want to know where it
 - A project past its date is no reason to wait, so the step goes back to the wait.
 - After a year, an open report with no council district calls 311.
 - The 311 number to mention sits beside the step.
-- The "Report a pothole" button at the top is hidden here, because the next step covers it.
+- The "Report a pothole" button at the top is hidden here, because the next step covers it. The address says so before the data arrives, so the bar never moves. A place or number we can't find hides it too, and its own buttons lead to 311.
 
 ## The usual wait
 
