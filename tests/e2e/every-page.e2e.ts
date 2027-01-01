@@ -149,13 +149,26 @@ test('going backward by keyboard never leaves a link under the top bar, even a t
 })
 
 test('small links and fold headings leave room for a finger', async ({ page }) => {
-  const tall = async (target: Locator) => expect((await target.boundingBox())!.height).toBeGreaterThanOrEqual(40)
+  // A tap just under the words still lands on them.
+  const roomy = async (target: Locator) => {
+    await target.scrollIntoViewIfNeeded()
+    expect(await target.evaluate((node) => {
+      const { x, bottom } = node.getBoundingClientRect()
+      return node.contains(document.elementFromPoint(x + 5, bottom + 9))
+    })).toBe(true)
+  }
   await page.goto('/')
-  await tall(page.getByRole('link', { name: 'See the scoreboard' }))
+  await roomy(page.getByRole('link', { name: 'See the scoreboard' }))
   await page.goto('/scoreboard')
-  await tall(page.locator('summary').first())
+  await roomy(page.locator('summary').first())
   await page.goto(SPOT)
-  await tall(page.locator('.track a[href*="quickbase"]'))
+  await roomy(page.locator('.track a[href*="quickbase"]'))
+})
+
+test('how reports were closed stays a list, one way under another', async ({ page }) => {
+  await page.goto('/scoreboard')
+  const tops = await page.locator('.ways li').evaluateAll((rows) => rows.map((row) => row.getBoundingClientRect().top))
+  expect(new Set(tops).size).toBe(4)
 })
 
 test("the front page doesn't fetch the About page's pictures", async ({ page }) => {

@@ -42,7 +42,7 @@ section.one > * { max-width: 560px; }
 .top a { display: inline-flex; align-items: center; min-height: 44px; color: var(--navy); font-size: 0.97rem; font-weight: 500; text-decoration: none; }
 .top nav a[aria-current] { text-decoration: underline 3px var(--orange); text-underline-offset: 7px; }
 .top nav .btn { padding: 0 clamp(4px, 100vw - 368px, 8px); color: #fff; font-size: 0.94rem; font-weight: 700; }
-.top .btn [aria-hidden] { display: none; }
+.top .btn [aria-hidden], .drawings { display: none; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 4px 16px; border: 0; border-radius: 10px; background: var(--gold); color: var(--navy); font-weight: 700; text-decoration: none; }
 .line { background: none; box-shadow: inset 0 0 0 2px var(--navy); }
@@ -78,7 +78,6 @@ dialog .head { position: sticky; top: 0; padding-block: 16px; background: inheri
 .split > .map.off { height: auto; border-radius: 16px; padding: 24px; background: #fff; }
 .areas a { display: grid; flex: 1 1 auto; align-content: center; min-height: 44px; padding: 4px 8px; border-radius: 8px; background: #fff; box-shadow: 0 1px 4px #14213d33; color: inherit; font-size: 0.875rem; line-height: 1.15; text-align: center; text-decoration: none; }
 .split:has(> .off) > ul.key { display: none; }
-.over, .ways { display: grid; }
 /* No height of its own, so the buttons hang down over the map that follows. */
 .tools { position: relative; z-index: 1; top: 24px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; height: 0; margin: 0 52px 0 10px; }
 .over, .tools, .tools > span { pointer-events: none; }
@@ -98,8 +97,8 @@ dialog .head { position: sticky; top: 0; padding-block: 16px; background: inheri
 .causes { display: grid; grid-template-columns: repeat(auto-fit, minmax(clamp(22%, (18.4em - 100%) * 999, 40%), 1fr)); gap: 4px; font-size: clamp(0.8rem, 2.6cqw, 1rem); }
 .causes li { justify-items: center; padding: 10px 4px; font-weight: 800; line-height: 1.15; text-align: center; }
 a[href^='tel:'] { white-space: nowrap; }
-a[href*='quickbase'], main a[href='/scoreboard']:not(.btn) { margin-block: -12px; padding-block: 12px; }
-.drawings { display: none; }
+a[href*='quickbase'], main a[href='/scoreboard']:not(.btn), summary { position: relative; }
+a[href*='quickbase']::after, main a[href='/scoreboard']:not(.btn)::after, summary::after { content: ''; position: absolute; inset: 100% 0 -13px; }
 .big { font-size: 1.6rem; line-height: 1.05; font-weight: 800; }
 .dk, .navy, .dot.done, .areas [aria-current] { background: var(--navy); color: #fff; }
 .lt { padding: 0; background: none; color: #fff; }
@@ -153,6 +152,7 @@ i.pending, i.inspected, i.other { background: var(--soft); }
 .ring span { display: block; width: 6em; font-size: min(0.875rem, 8.2cqw); font-weight: 500; }
 .ring b, .ring strong, .trend > :not(i) { position: absolute; transform: translate(-50%, -50%); }
 .ring b { white-space: nowrap; color: #fff; font-size: min(0.875rem, 8.2cqw); }
+.over, .ways { display: grid; }
 .ways strong { margin-left: auto; white-space: nowrap; }
 .trend { position: relative; height: 13em; margin-bottom: 1.6em; border-bottom: 2px solid var(--navy); font-size: min(0.94rem, 5vw); line-height: 1; white-space: nowrap; }
 .trend i { position: absolute; inset: 0; background: var(--navy); }
@@ -174,7 +174,7 @@ th, td { padding: 7px 0 7px 10px; border-bottom: 1px solid var(--gray); font-wei
 th:first-child { position: sticky; left: 0; width: 42%; padding-left: 0; background: #fff; text-align: left; }
 thead th { color: var(--soft); font-size: 0.9rem; font-weight: 500; vertical-align: bottom; }
 :is(section, .stack) > details { max-width: 760px; padding: 10px 18px; border-radius: 12px; background: #fff; }
-:is(section, .stack) > details summary { margin-block: -7px; padding: 11px 0; font-weight: 700; cursor: pointer; }
+:is(section, .stack) > details summary { padding: 4px 0; font-weight: 700; cursor: pointer; }
 summary .sm { font-weight: 400; }
 :is(section, .stack) > details p { margin-top: 10px; }
 :is(section, .stack) > details li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; border-top: 1px solid var(--gray); }
