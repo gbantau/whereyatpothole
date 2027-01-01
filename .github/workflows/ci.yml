@@ -1,6 +1,6 @@
 name: ci
 on:
-  pull_request:
+  pull_request: { branches: [main] } # one aimed elsewhere gets no checks, so it can't merge here until they run
   push:
     branches: [main]
 permissions:

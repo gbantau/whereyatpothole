@@ -18,7 +18,7 @@
 
 ## Security officer result
 
-<!-- "Done" or "Not finished", and the commit it read. Tell the owner what it found privately, because this repository is public. "Not needed" only if the "Owner merges" warning doesn't show. -->
+<!-- "Done" or "Not finished", and the commit it read. Tell the owner what it found privately, because this repository is public. "Not needed" only if the "Owner merges" warning doesn't show and `ci.yml` is unchanged. -->
 
 ## Who merges
 

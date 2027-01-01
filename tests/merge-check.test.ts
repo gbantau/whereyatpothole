@@ -13,7 +13,7 @@ test('names the files only the owner merges, and no others', () => {
   const claudes = ['src/map.ts', 'src/pages/score.ts', 'src/strings/en.json', 'src/style.css', 'docs/data.md', 'tests/clean.test.ts', 'beta/es.json', '.github/pull_request_template.md', '.github/ISSUE_TEMPLATE/idea.yml', 'README.md', 'index.html', '']
   expect(ownersFiles([...owners, ...claudes])).toEqual(owners)
   // These don't exist yet, but a tool would pick them up if they did.
-  const unexpected = ['src/CLAUDE.md', 'src/CLAUDE.local.md', 'src/.claude/settings.json', '.mcp.json', '.env', '.github/actions/setup/action.yml', 'wrangler.json', 'npm-shrinkwrap.json', 'vite.config.js', '.github/workflows/two\nlines.yml']
+  const unexpected = ['src/CLAUDE.md', 'src/CLAUDE.local.md', 'src/claude.md', 'src/.claude/settings.json', '.mcp.json', '.env', '.github/actions/setup/action.yml', 'wrangler.json', 'npm-shrinkwrap.json', 'vite.config.js', '.github/workflows/two\nlines.yml']
   expect(ownersFiles(unexpected)).toEqual(unexpected)
   // A file that moved would otherwise drop off the list without a word.
   for (const file of owners) expect(existsSync(file), file).toBe(true)

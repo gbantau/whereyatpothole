@@ -67,9 +67,9 @@ When a change touches `pipeline/` or a public number, the builder also runs `/co
 
 **When QA is skipped:** only when a change can't alter the site or its data. That means every file it touches is a test, a doc, `CLAUDE.md`, the pull request template or in `.claude/`. All of GitHub's checks and the reviewer still run, and the pull request says "Not needed" under "QA result". If in doubt, run QA.
 
-**When the security officer runs:** on every pull request with the "Owner merges" warning, after the reviewer passes. A free job decides that from the files, using the list on `main`, so no agent has to judge. A change to `ci.yml` always needs it, warning or not, because the job runs from there. That includes Dependabot's pull requests: whoever asks the owner to merge runs it first. Nothing on GitHub stops a merge that skipped it. The warning and this rule are all there is, and agents write the result, so the owner looks for it before merging.
+**When the security officer runs:** on every pull request with the "Owner merges" warning, after the reviewer passes, or that changes `ci.yml`. A free job decides that from the files, using the list on `main`, so no agent has to judge. `ci.yml` is there because it runs that job. This includes Dependabot's pull requests: whoever asks the owner to merge runs it first. Nothing on GitHub stops a merge that skipped it. The warning and this rule are all there is, and agents write the result, so the owner looks for it before merging.
 
-1. The builder saves two files outside the repository, straight from git: `git diff origin/main...HEAD` and `git ls-files`. It gives the officer both, the folder and the pull request's title, and nothing else. No summary and no opinion. If the change edits the officer's own file, it uses the copy on `main`.
+1. The builder saves two files outside the repository, straight from git: `git diff origin/main...HEAD` and `git ls-files`. It gives the officer both, the folder and the pull request's title, and nothing else. No summary and no opinion. The officer starts from a clean copy of `main`, with the change in a separate folder, so the change can't give it instructions.
 2. **STOP:** the builder fixes it, then starts a fresh officer. **ASK:** the builder runs the test, or asks the owner, and gives a fresh officer the answer. If a STOP was there before this change, the owner decides whether it waits.
 3. The pull request says only "Done" or "Not finished", and the commit it read. What it found goes to the owner privately, because this repository is public.
 4. If the change is edited afterward, it runs again.
@@ -124,7 +124,7 @@ If there is nothing to do, it stops at once.
 | Anything not listed below, such as code, tests, wording and docs | Builder merges, after all checks, QA and reviewer pass |
 | `.github/workflows`, anything on the owner's attack path diagram, `CLAUDE.md` and `.claude/` in any folder, and the docs that say what Claude may do: this one, `security.md` and the weekly task | Owner merges |
 | The security headers, addresses and server settings (`public/_headers`, `public/_redirects`, `wrangler.jsonc`), the timer, the testers' note code (`beta/worker.ts`), everything in `scripts/`, which includes the line limit, and the merge check itself | Owner merges |
-| Build settings, and any other file at the top of the repository except `README.md`, `SECURITY.md`, `LICENSE` and `index.html` | Owner merges |
+| Build settings, hidden files and folders anywhere (except the issue and pull request templates), and any other file at the top of the repository except `README.md`, `SECURITY.md`, `LICENSE` and `index.html` | Owner merges |
 | A new library or outside service, and dependency updates | Owner merges |
 | City counts, goals, or how a number is calculated, which includes all of `pipeline/`, `data/`, `src/data.ts` and `src/search.ts`, which matches misspelled streets | Owner merges |
 | Money, accounts, secrets, or making anything public | Owner |

@@ -27,7 +27,7 @@ export function differences(before: object, after: object) {
 const OWNERS = new RegExp(`^(${[
   '(?!(README|SECURITY)\\.md$|LICENSE$|index\\.html$)[^/]+', '(?!\\.github/(ISSUE_TEMPLATE/|pull_request_template\\.md$))(.*/)?\\.[^/]+(/.*)?', '(.*/)?CLAUDE[^/]*\\.md',
   'docs/(agents|security|weekly-task)\\.md', 'pipeline/.*', 'data/.*', 'src/(data|search)\\.ts', 'public/_(headers|redirects)', 'beta/(worker|vite\\.config)\\.ts', 'scripts/.*', 'tests/merge-check\\.ts',
-].join('|')})$`, 's')
+].join('|')})$`, 'is')
 export const ownersFiles = (files: string[]) => files.filter((file) => OWNERS.test(file))
 
 const warn = (title: string, lines: string[]) =>
