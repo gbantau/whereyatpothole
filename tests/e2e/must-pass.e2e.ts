@@ -56,4 +56,13 @@ test('a sticker\'s code opens Near me and a yard sign\'s opens the front page', 
   await page.goto('/S')
   await expect(page.getByRole('heading', { level: 1, name: words.near.refused })).toBeVisible()
   await expect(page.getByRole('search')).toBeVisible()
+  // A prompt nobody answers must not leave them stuck, and what they typed stays when location gives up.
+  await page.addInitScript(() => {
+    navigator.geolocation.getCurrentPosition = (_, refuse) => addEventListener('refuse', () => refuse!({} as GeolocationPositionError))
+  })
+  await page.goto('/S')
+  await page.getByRole('search').locator('input').fill('Magazine')
+  await page.evaluate(() => dispatchEvent(new Event('refuse')))
+  await expect(page.getByRole('heading', { level: 1, name: words.near.refused })).toBeVisible()
+  await expect(page.getByRole('search').locator('input')).toHaveValue('Magazine')
 })

@@ -73,9 +73,9 @@ export const near: Page = {
   title: words.near.title,
   reports: 'recent',
   body: ({ counted, asOf }) => {
-    const section = message(words.near.title, el('p', {}, words.near.privacy), el('p', { role: 'status' }, words.near.finding))
+    const section = message(words.near.title, el('p', {}, words.near.privacy), el('p', { role: 'status' }, words.near.finding), searchForm())
     const show = (here: [number, number] | null) => {
-      if (!here) return section.replaceWith(message(words.near.refused, el('p', {}, words.near.why), searchForm()))
+      if (!here) return section.replaceWith(message(words.near.refused, el('p', {}, words.near.why), section.querySelector('form')!))
       const away = ({ point }: Spot) => meters(here, point!)
       const sorted = current(counted, asOf).filter(({ point }) => point).sort((a, b) => away(a) - away(b))
       const close = sorted.slice(0, 10).filter((spot) => away(spot) <= 805)
