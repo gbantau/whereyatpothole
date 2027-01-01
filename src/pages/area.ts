@@ -1,6 +1,6 @@
 import { current, niceDate } from '../data.ts'
 import { el, fill, link, words } from '../dom.ts'
-import { areaButtons, board, goSearch, listTitle, searchForm, suggestions } from '../parts.ts'
+import { areaButtons, board, goSearch, searchForm, suggestions } from '../parts.ts'
 import { search } from '../search.ts'
 import type { Page } from '../main.ts'
 import { findNumber } from './spot.ts'
@@ -24,13 +24,13 @@ export function areaPage(letter: string): Page | undefined {
       const here = counted.filter(({ lead }) => lead.district === district)
       const spots = current(here, asOf)
       const { waiting, atGoal, fixed, fixedBefore, made, madeBefore, typicalWait } = areas[district]!
-      const title = el('h2', { 'aria-live': 'polite' })
       let query = ''
-      const { map, list, chips, show, note } = board(spots, current(here, asOf, false), 5, (shown, found, list) => {
-        title.textContent = !query ? listTitle(shown)
-          : shown.length ? fill(shown.length === 1 ? words.results.one : words.results.count, { query, count: shown.length })
-          : found.length ? words.results.hidden : words.areas.none
-        if (query && !found.length) list.append(...suggestions(query, spots), link(`/search#q=${encodeURIComponent(query)}`, words.areas.city, 'btn line'))
+      const { map, title, list, chips, show, note } = board(spots, current(here, asOf, false), 5, (shown, found, list) => {
+        if (!query) return
+        if (shown.length) return fill(shown.length === 1 ? words.results.one : words.results.count, { query, count: shown.length })
+        if (found.length) return words.results.hidden
+        list.append(...suggestions(query, spots), link(`/search#q=${encodeURIComponent(query)}`, words.areas.city, 'btn line'))
+        return words.areas.none
       })
       const find = (typed: string) => {
         // A 311 number can be from anywhere in the city.
