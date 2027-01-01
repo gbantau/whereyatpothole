@@ -147,7 +147,7 @@ Warn, but still publish, if `asOf` has not moved for 5 days.
 
 ## Dev
 
-`dev.yml` publishes `main` to a copy behind a sign-in, after every merge. It fetches and cleans its own data with `main`'s code and saves nothing. It is a separate workflow, so code nobody has approved never runs beside a release.
+`dev.yml` publishes `main` to a copy behind a sign-in, after every merge. It fetches and cleans its own data with `main`'s code and saves nothing. It is a separate workflow, so code nobody has approved never runs beside a release. When a merge changes something visitors would get, its last job starts `release.yml`, which waits for the owner.
 
 The beta alone has a Feedback button, in `beta/`. `box.ts` is the box, and is built in only when `VITE_BETA` holds the commit being published. `worker.ts` files each note as a private issue. How it is kept safe is in [security.md](security.md#testers-feedback).
 

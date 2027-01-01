@@ -41,3 +41,20 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: '[ -z "$CLOUDFLARE_API_TOKEN" ] || npx --no-install wrangler deploy --env dev'
+  # Starts the release, which then waits for the owner. It can't approve one.
+  queue:
+    if: github.event_name == 'push'
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write # starts release.yml
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Queue the release, if visitors would get something new
+        run: |
+          files=$(gh api "repos/$GITHUB_REPOSITORY/compare/live...$GITHUB_SHA" --jq '.files[].filename')
+          ! grep -qE '^(src|public|pipeline|data|design)/|^(index\.html|vite\.config\.ts|wrangler\.jsonc|package-lock\.json)$' <<< "$files" ||
+            gh workflow run release.yml -R "$GITHUB_REPOSITORY" --ref main

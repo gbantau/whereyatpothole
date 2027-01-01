@@ -1,4 +1,4 @@
-# The owner runs this by hand and approves it. It marks main as released, then has the daily job deploy it.
+# dev.yml starts this after a merge, or the owner does by hand. Either way it waits for the owner's approval. It marks main as released, then has the daily job deploy it.
 name: release
 on:
   workflow_dispatch:
