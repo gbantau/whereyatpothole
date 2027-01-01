@@ -1,11 +1,9 @@
-import { current, niceDate } from '../data.ts'
+import { current, isCounted, niceDate } from '../data.ts'
 import { el, fill, link, words } from '../dom.ts'
 import { areaButtons, board, goSearch, searchForm, suggestions } from '../parts.ts'
 import { search } from '../search.ts'
 import type { Page } from '../main.ts'
 import { findNumber } from './spot.ts'
-
-type District = keyof typeof words.areas.names
 
 const stat = (value: number | string, label: string, note: string) =>
   el('div', { class: 'card stat' }, el('strong', { class: 'big' }, value.toLocaleString('en-US')), el('strong', {}, label), el('span', { class: 'sm' }, note))
@@ -14,18 +12,19 @@ const trend = (now: number, before: number) =>
   fill(words.areas[now > before ? 'up' : now < before ? 'down' : 'same'], { count: before })
 
 export function areaPage(letter: string): Page | undefined {
-  const district = letter.toUpperCase() as District
+  const district = letter.toUpperCase() as keyof typeof words.areas.names
   const name = words.areas.names[district]
   if (!name) return undefined
   return {
     title: name,
     reports: 'recent',
-    body: ({ counted, asOf }, { areas, sinceGoal }) => {
+    body: ({ reports, counted, asOf }, { areas, sinceGoal }) => {
+      const older = reports.filter((report) => report.status === 'open' && report.district === district && !isCounted(report)).length
       const here = counted.filter(({ lead }) => lead.district === district)
       const spots = current(here, asOf)
       const { waiting, atGoal, fixed, fixedBefore, made, madeBefore, typicalWait } = areas[district]!
       let query = ''
-      const { map, title, list, chips, show, note } = board(spots, current(here, asOf, false), 5, (shown, found, list) => {
+      const { map, title, list, chips, show, note } = board(spots, current(here, asOf, false), older, (shown, found, list) => {
         if (!query) return
         if (shown.length) return fill(shown.length === 1 ? words.results.one : words.results.count, { query, count: shown.length })
         if (found.length) return words.results.hidden
