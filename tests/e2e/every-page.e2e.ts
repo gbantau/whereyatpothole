@@ -133,7 +133,9 @@ test('going backward by keyboard never leaves a link under the top bar, even a t
   await page.locator('footer a').focus()
   for (let step = 0; step < 30; step++) {
     await page.keyboard.press('Shift+Tab')
-    const hidden = await page.evaluate(() => {
+    const hidden = await page.evaluate(async () => {
+      // Safari moves the page to a focused link on the next frame it draws, so nobody sees it before then.
+      for (let frame = 0; frame < 2; frame++) await new Promise(requestAnimationFrame)
       const on = document.activeElement!
       const under = document.querySelector('.top')!.getBoundingClientRect().bottom - on.getBoundingClientRect().top
       return on !== document.body && !on.closest('.top') && under > 0 ? `${on.tagName} ${on.textContent} by ${under}` : ''
