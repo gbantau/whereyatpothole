@@ -18,11 +18,6 @@ export type Page = {
   body?: (data: City, summary: Summary) => Node[]
 }
 
-export const notFound: Page = {
-  title: words.notFound,
-  top: [fellIn(searchForm())],
-}
-
 const [, first = '', second = ''] = (import.meta.env.VITE_BETA ? location.pathname.replace(/^\/(en|es|vi)(?=\/|$)/, '') : location.pathname).split('/')
 
 const pages: Record<string, Page | undefined> = {
@@ -39,7 +34,7 @@ const header = el('header', { class: 'top' }, el('div', { class: 'in' },
     out(REPORT_URL, words.nav.report, 'btn dk'),
   ),
 ))
-const { title, place, top = [], reports, body } = (Object.hasOwn(pages, first) && pages[first]) || notFound
+const { title, place, top = [], reports, body }: Page = (Object.hasOwn(pages, first) && pages[first]) || { title: words.notFound, top: [fellIn(searchForm())] }
 setTitle(title)
 const loading = el('p', { class: 'in', role: 'status' }, words.loading)
 const main = el('main', { class: place ? 'place' : '' }, ...top, loading)
