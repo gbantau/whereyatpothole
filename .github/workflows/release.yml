@@ -24,7 +24,7 @@ jobs:
           rules=$(gh api "repos/$GITHUB_REPOSITORY/environments/release" --jq '[.protection_rules[] | select(.type == "required_reviewers")] | length')
           [ "$rules" != 0 ] || { echo 'The release environment has no required reviewer'; exit 1; }
           tried=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/dev.yml/runs?branch=main&head_sha=$GITHUB_SHA&status=success" --jq .total_count)
-          [ "$tried" != 0 ] || { echo 'Dev has not published this commit, so nobody could try it'; exit 1; }
+          [ "$tried" -gt 0 ] || { echo 'Dev has not published this commit, so nobody could try it. Run dev.yml again, then release'; exit 1; }
       - name: Move the live tag to the approved commit
         run: |
           # The first release has no tag to move, so it makes one. If the tag is there, making it again fails and stops the release.
