@@ -79,7 +79,6 @@ const WAYS = ['Resolved', 'Duplicate Request', 'Referred to External Agency']
 /** Every 311 number on Scoreboard but the district table's locations. It counts reports. Everywhere else counts places. */
 function byReport(reports: Report[], asOf: string, goalFrom: string) {
   const fixes = reports.filter(({ status, closed }) => status === 'city_fixed' && closed)
-  const recent = fixes.filter(({ closed }) => quarter(closed!) === quarter(asOf))
   const due = reports.filter(({ status, created }) =>
     status !== 'duplicate' && created > addDays(asOf, -180) && created <= addDays(asOf, -90))
   return {
@@ -89,16 +88,15 @@ function byReport(reports: Report[], asOf: string, goalFrom: string) {
     stages: { pending: 0, inspected: 0, other: 0, ...tally(reports.flatMap(({ status, detail }) =>
       (status !== 'open' ? [] : detail === 'Pending' ? 'pending' : detail === 'Inspected' ? 'inspected' : 'other'))) },
     in90: { due: due.length, fixed: count(due, ({ status, created, closed }) => status === 'city_fixed' && !!closed && age(created, closed) <= 90) },
-    oldFixes: count(recent, ({ created, closed }) => age(created, closed!) > 365),
+    oldFixes: count(fixes, ({ created, closed }) => quarter(closed!) === quarter(asOf) && age(created, closed!) > 365),
     // How reports were closed in the eight quarters below.
     closings: tally(reports.filter(({ status, closed }) => status !== 'open' && !!closed && quarter(closed) > quarter(asOf) - 8)
       .map(({ detail }) => (WAYS.includes(detail) ? detail : 'other'))),
     quarters: Array.from({ length: 8 }, (_, i) => {
       const at = quarter(asOf) - 7 + i
-      const closed = count(reports, (report) => report.status !== 'open' && !!report.closed && quarter(report.closed) === at)
-      const fixed = count(fixes, (report) => quarter(report.closed!) === at)
+      const closed = (list: Report[]) => count(list, (report) => report.status !== 'open' && !!report.closed && quarter(report.closed) === at)
       const start = `${Math.floor(at / 4)}-${String((at % 4) * 3 + 1).padStart(2, '0')}-01`
-      return { start, made: count(reports, ({ created }) => quarter(created) === at), fixed, other: closed - fixed }
+      return { start, made: count(reports, ({ created }) => quarter(created) === at), fixed: closed(fixes), other: closed(reports) - closed(fixes) }
     }),
   }
 }

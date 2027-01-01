@@ -13,13 +13,12 @@ const row = (value: string, label: string) =>
 export const trendFrom = (said: Record<'up' | 'down' | 'same', string>, now: number, before: number) =>
   fill(said[now > before ? 'up' : now < before ? 'down' : 'same'], { count: before })
 
-export function scoreCard({ city: { fixed, fixedBefore }, asOf }: Summary) {
-  return el('div', { class: 'card navy' },
+export const scoreCard = ({ city: { fixed, fixedBefore }, asOf }: Summary) =>
+  el('div', { class: 'card navy' },
     row(number(fixed), said.places),
     el('p', {}, trendFrom(said, fixed, fixedBefore), ' ', fill(said.through, { date: niceDate(asOf) })),
     link('/scoreboard', said.see),
   )
-}
 
 export const monthOf = (date: string, month: 'short' | 'long' = 'short') =>
   dates(date, { month }).replace('Tháng', 'tháng')
@@ -59,8 +58,7 @@ function chart({ byReport: { quarters, oldFixes } }: Summary) {
 }
 
 function at<T extends HTMLElement>(left: number, top: number, node: T) {
-  node.style.left = `${left}%`
-  node.style.top = `${top}%`
+  node.style.inset = `${top}% auto auto ${left}%`
   return node
 }
 
@@ -148,16 +146,13 @@ function how(summary: Summary) {
 
 export const scoreboard: Page = {
   title: words.nav.scoreboard,
-  body: (_, summary) => {
-    const { city, stages } = summary.byReport
-    return [
-      el('section', { class: 'board navy' },
-        el('h1', { class: 'hid' }, words.nav.scoreboard), five(summary),
-        el('p', { class: 'sm' }, out(DATA_URL, words.footer.data), fill(said.asOf, { date: niceDate(summary.asOf) }), words.home.since)),
-      el('div', { class: 'panels' },
-        chart(summary), closings(summary), trend(summary), districts(summary),
-        el('div', { class: 'panel side lists' }, rows(said.waiting, said.ages, city.ages), rows(said.stage, said.stages, stages))),
-      el('section', { class: 'in' }, how(summary)),
-    ]
-  },
+  body: (_, summary) => [
+    el('section', { class: 'board navy' },
+      el('h1', { class: 'hid' }, words.nav.scoreboard), five(summary),
+      el('p', { class: 'sm' }, out(DATA_URL, words.footer.data), fill(said.asOf, { date: niceDate(summary.asOf) }), words.home.since)),
+    el('div', { class: 'panels' },
+      chart(summary), closings(summary), trend(summary), districts(summary),
+      el('div', { class: 'panel side lists' }, rows(said.waiting, said.ages, summary.byReport.city.ages), rows(said.stage, said.stages, summary.byReport.stages))),
+    el('section', { class: 'in' }, how(summary)),
+  ],
 }

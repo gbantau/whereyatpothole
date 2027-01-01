@@ -72,7 +72,7 @@ Always write the full name, **Where Y'at Pothole?** No comma. Never shorten it t
 ## The score
 
 - **414 locations with a report Resolved, last 90 days.** Then "Up from 309 in the 90 days before. The city's 311 data, through December 23."
-- Scoreboard says "reports", and "locations" only where it explains the difference. Closed with any status but Resolved is "closed another way".
+- Scoreboard says "reports", and "locations" only where it explains the difference and on the district table's switch. Closed with any status but Resolved is "closed another way".
 - The backlog is **growing**, **steady** or **shrinking**, with the reports closed and made each week. It never guesses a year for reaching 0, because the year moves a lot with the pace.
 
 ## When something goes wrong
