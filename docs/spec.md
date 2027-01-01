@@ -144,12 +144,12 @@ Search first. Then the number of locations waiting, the color buttons, and the m
 | Orange | Waiting more than 30 days, up to a year |
 | Purple | Waiting more than a year |
 | Green ring | Nothing open, and the city's newest closing there is Resolved |
-| Blue | Nothing open, and the city sent it to another agency or the owner |
+| Light blue | Nothing open, and the city sent it to another agency or the owner |
 | Gray | Nothing open, and the city's newest closing there is anything else |
 
-Blue and gray places, and places resolved more than a year ago, show in search and on their own pages, not on the home or area maps. Words always say the same thing as the color.
+Light blue and gray places, and places resolved more than a year ago, show in search and on their own pages, not on the home or area maps. Words always say the same thing as the color.
 
-Every map has a key to its colors, always in view with it: on the map on a wide screen, and right above it on a phone. On the home, area and "Near me" pages the key is the color buttons. Blue and gray are in the key only when the map has them.
+Every map has a key to its colors, always in view with it: on the map on a wide screen, and right above it on a phone. On the home, area and "Near me" pages the key is the color buttons. Light blue and gray are in the key only when the map has them.
 
 ### District buttons
 
@@ -269,7 +269,8 @@ The [first mock-up](https://claude.ai/artifact/DWEuVmQ4UT3XwQPxNrKTL8) set the l
 | Color | Use |
 | --- | --- |
 | `#14213D` navy | Text, dark cards, the report button |
-| `#17408B` blue | Links, tiles, "sent elsewhere" |
+| `#17408B` blue | Links, tiles, "closed another way" on Scoreboard |
+| `#3D8FD1` light blue | "Sent elsewhere" on maps and lists |
 | `#F5B82E` gold | Main buttons, new dots |
 | `#EE5A1C` orange | Cone, dots over 30 days |
 | `#6A3590` purple | Dots over a year |
