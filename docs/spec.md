@@ -116,7 +116,7 @@ The [layout mock-up](https://claude.ai/artifact/2gz68vr1jZcunZZ27q9ok3) shows ev
 - The top bar stays in view: the name in street tiles, Map, Scoreboard, About and a "Report a pothole" button. A place's page, and looking up a 311 number, hide that button, because the page has its own next step or ways to reach 311. It is hidden from the start, so the links beside it never move under a tap. On a phone, the cone alone is the way home.
 - **Pages with a map share one layout.** Wide: the details are a panel on the left, and the map fills the rest of the window and stays put. Phone: the answer first, then the map, then the list. By keyboard, the list always comes before the map's own buttons.
 - Links to other sites open a new tab, show ↗ and say so to screen readers.
-- The bottom line links to the city's 311 data, gives its date and says the site is not connected to the city.
+- The bottom line links to the city's 311 data, gives its date, says the site is not connected to the city and links to our Instagram. It is a plain link, so nothing loads from Instagram.
 
 ### Which reports count
 

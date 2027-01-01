@@ -9,8 +9,8 @@
   "newTab": " (opens in a new tab)",
   "footer": {
     "data": "Source: the city's 311 data",
-    "date": ", {date}. ",
-    "independent": "Not connected to the City of New Orleans."
+    "independent": "Not connected to the City of New Orleans.",
+    "follow": "Instagram"
   },
   "nav": {
     "map": "Map",

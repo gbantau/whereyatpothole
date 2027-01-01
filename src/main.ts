@@ -43,7 +43,7 @@ setTitle(title)
 const loading = el('p', { class: 'in', role: 'status' }, words.loading)
 const main = el('main', { class: place ? 'place' : '' }, ...top, loading)
 const dated = el('span')
-document.body.append(header, main, el('footer', { class: 'in sm' }, dated, words.footer.independent))
+document.body.append(header, main, el('footer', { class: 'in sm' }, dated, words.footer.independent, ' ', out('https://www.instagram.com/whereyatpothole/', words.footer.follow)))
 // Only the part after # changes when searching from the results page.
 addEventListener('hashchange', () => location.reload())
 
@@ -57,7 +57,7 @@ Promise.all([
   const city = data && { ...data, reports: all, spots: toSpots(all, data.asOf), counted: toSpots(data.reports.filter(isCounted), data.asOf) }
   loading.replaceWith(...(body?.(city!, summary) ?? []))
   const date = niceDate(summary.asOf)
-  dated.append(out(DATA_URL, words.footer.data), fill(words.footer.date, { date }))
+  dated.append(out(DATA_URL, words.footer.data), `, ${date}. `)
   if (age(summary.asOf, today()) > 5) main.prepend(el('p', { class: 'notice' }, fill(words.stale, { date })))
 }).catch(() => {
   // A page that needs no numbers has said it all already.
