@@ -1,0 +1,43 @@
+// Runs on every pull request and puts a warning on it for what the owner should see before it merges. It never fails the check.
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, readFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import type { Report } from '../pipeline/clean.ts'
+
+const git = (...command: string[]) => execFileSync('git', command, { encoding: 'utf8', maxBuffer: 1e9 })
+
+/** Every number the daily job would publish from these reports, with the code in a folder. */
+export async function totals(folder: string, reports: Report[], checkedAt: string): Promise<object> {
+  const { summarize } = await import(`${folder}/pipeline/summarize.ts`) as typeof import('../pipeline/summarize.ts')
+  const { weeklyGoals } = JSON.parse(readFileSync(`${folder}/data/city-counts.json`, 'utf8')) as { weeklyGoals: { from: string }[] }
+  return summarize(reports, checkedAt, weeklyGoals[0]!.from)
+}
+
+const flat = (value: unknown, name = ''): [string, unknown][] =>
+  value !== null && typeof value === 'object' ? Object.entries(value).flatMap(([key, inner]) => flat(inner, name ? `${name}.${key}` : key)) : [[name, value]]
+
+/** Each number that is new, gone or different, like "city.fixed: 380, now 381". */
+export function differences(before: object, after: object) {
+  const [old, now] = [new Map(flat(before)), new Map(flat(after))]
+  return [...new Set([...old.keys(), ...now.keys()])].filter((name) => old.get(name) !== now.get(name))
+    .map((name) => `${name}: ${old.has(name) ? old.get(name) : 'not there'}, now ${now.has(name) ? now.get(name) : 'gone'}`)
+}
+
+const warn = (title: string, lines: string[]) =>
+  console.log(`::warning title=${title}::${lines.join('\n').replaceAll('%', '%25').replaceAll('\n', '%0A')}`)
+
+async function numbersChanged() {
+  const old = mkdtempSync(`${tmpdir()}/main-`)
+  execFileSync('tar', ['-x', '-C', old], { input: execFileSync('git', ['archive', 'HEAD^1', 'pipeline', 'src', 'data'], { maxBuffer: 1e9 }) })
+  git('fetch', '-q', '--depth', '1', 'origin', 'data')
+  const [history, recent] = ['history', 'reports'].map((name) => JSON.parse(git('show', `FETCH_HEAD:${name}.json`)) as { checkedAt: string; reports: Report[] })
+  // The same reports the daily job counts: every one open, or made or closed since 2022.
+  const reports = [...history!.reports, ...recent!.reports]
+    .filter(({ status, created, closed }) => status === 'open' || created >= '2022-01-01' || (closed ?? '') >= '2022-01-01')
+  const [before, after] = [await totals(old, reports, recent!.checkedAt), await totals(process.cwd(), reports, recent!.checkedAt)]
+  const changed = differences(before, after)
+  console.log(`Numbers changed: ${changed.length || 'none'}, from ${reports.length} saved reports`)
+  if (changed.length) warn('Numbers changed', [`${changed.length} published numbers differ with this change. The owner merges it.`, ...changed])
+}
+
+if (import.meta.main) await numbersChanged().catch((error: Error) => warn('Numbers changed', [`Could not compare them, so the owner merges this. ${error.message}`]))
