@@ -63,7 +63,7 @@ function tracker(lead: Report, asOf: string, summary: Summary, project: Project)
   const { status, detail, agency, closed, updated, created, district } = lead
   const [open, sent] = [status === 'open', status === 'sent_elsewhere']
   const days = age((sent && closed) || created, asOf)
-  const who = agency ? words.track.with[agency] : !sent ? words.track.waiting : detail === OWNER ? words.track.withOwner : words.track.withOther
+  const who = agency && (open || closed) ? words.track.with[agency] : !sent ? words.track.waiting : detail === OWNER ? words.track.withOwner : words.track.withOther
   const ancient = isAncient(lead) && !(sent && closed)
   const label = ancient ? `${words.spot.since2019}, ${who}` : `${daysWord(days)} ${who}`
   const stop = (kind: string, name: string, note: string) => el('li', {}, dot(kind), el('strong', {}, name), el('span', {}, note))
