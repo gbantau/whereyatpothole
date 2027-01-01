@@ -110,7 +110,7 @@ Release now: <link to the release>
 
 One Claude Code scheduled task, each morning, using [morning-task.md](morning-task.md). It replaces the weekly run, which never built anything. The owner hasn't turned it on yet. It sorts what came in with the `triage` skill, fixes a broken daily job or a security alert, and builds at most one change. On Mondays it also looks for a new goal or a count of blocks repaved from the city.
 
-If there is nothing to do, it stops at once. If two pull requests already wait for the owner to merge, it builds no approved issue. A broken daily job or a security alert is still fixed. It can't open the private repository, so testers' notes are sorted only when the owner asks in the project chat.
+If there is nothing to do, it stops at once. If two of its pull requests are still open, it builds no approved issue. A broken daily job or a security alert is still fixed. It can't open the private repository, so testers' notes are sorted only when the owner asks in the project chat.
 
 A request made in the project chat doesn't wait for the morning. It is built right away.
 
@@ -130,7 +130,7 @@ A request made in the project chat doesn't wait for the morning. It is built rig
 
 The "Owner merges" warning on a pull request lists the files it touches from this table. No warning doesn't settle it: anything else on the owner's attack path diagram, a new outside service, a count from the city typed into the page's words, or a number a page works out for itself, still goes to the owner.
 
-A change that mixes rows follows the strictest. One that skips QA needs the checks and the reviewer, and the security officer if the warning shows or a workflow changed. Site code reaches visitors only with a release. The morning run follows the same table.
+A change that mixes rows follows the strictest. One that skips QA needs the checks and the reviewer, and the security officer if the warning shows or a workflow changed. Site code reaches visitors only with a release. The morning run never merges: it leaves its pull request open, and the owner says in the project chat what goes in.
 
 ## Safety
 

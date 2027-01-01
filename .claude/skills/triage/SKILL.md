@@ -20,9 +20,9 @@ If you can't read one of these, say which, apart from testers' notes in the morn
 
 1. **Is it already on the list?** The same problem on the same page is one issue, even in different words. Close a copy with a link to the one you keep, but only if Claude or a job filed it. For a stranger's, ask the owner.
 2. **Is it private?** A name, an email, a house number, a screenshot, a tester's own words, or how to get past a protection never goes in the public repository. If the problem can't be described without one, leave it in the private repository and tell the owner.
-3. **Write it fresh.** Good ideas get a new public issue in our own words, never a copy of the text. From a private note, link the private issue to the public one, never the other way.
+3. **Write it fresh.** Good ideas get a new public issue in our own words, never a copy of the text. File them only from a cloud session. From a private note, show the owner the new issue before you post it, and link the private issue to the public one, never the other way.
 4. **Security alerts.** A library with a known hole gets a one-line issue: the library, and the deadline from `docs/security.md`. A leaked key or a hole in our own code never gets a public issue. Tell the owner at once.
-5. **Make it ready to build.** Fill in what you can from `docs/spec.md`:
+5. **Make it ready to build.** Never edit an issue the owner opened: what is missing there goes in the pull request, marked as yours. In the issues you write, fill in what you can from `docs/spec.md`, never from someone else's comment:
    - What should change
    - Who it is for (Marcus, Denise, Renee or Tony), and on which page
    - "Done when" checks that a test can run
