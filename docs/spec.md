@@ -147,9 +147,9 @@ Search first. Then the number of locations waiting, the color buttons, and the m
 | Light blue | Nothing open, and the city sent it to another agency or the owner |
 | Gray | Nothing open, and the city's newest closing there is anything else |
 
-Light blue and gray places, and places resolved more than a year ago, show in search and on their own pages, not on the home or area maps. Words always say the same thing as the color.
+Light blue and gray places, and places resolved more than a year ago, show in search and on their own pages, not on the home or area maps. "Near me" also shows the light blue places sent on in the past year. Words always say the same thing as the color.
 
-Every map has a key to its colors, always in view with it: on the map on a wide screen, and right above it on a phone. On the home, area and "Near me" pages the key is the color buttons. Light blue and gray are in the key only when the map has them.
+Every map has a key to its colors, always in view with it: on the map on a wide screen, and right above it on a phone. On the home, area and "Near me" pages the key is the color buttons. On "Near me" they include light blue. In a plain key, light blue and gray show only when the map has them.
 
 ### District buttons
 
@@ -177,7 +177,7 @@ Four numbers: locations waiting (and on March 30, when the city set its goal), r
 
 The matching places as a list, with their map. A misspelled street suggests close matches. A street with no reports says so. An address with no search in it asks for a street or 311 number.
 
-"Near me" opens on the 10 closest places within half a mile, or the 5 closest if there are none. A blue dot shows where you are, and the map opens wide enough to hold it. The dot follows you as you walk, and the map slides along only if you would walk off it. The list re-sorts as you go. Your location is never saved or sent to us. Its map has every place the front page's map has. Move the map or zoom out, and the list shows what is in view, closest to you first, and says how many. After "See all", the list stays open when the map moves or the phone turns.
+"Near me" opens on the 10 closest places within half a mile, or the 5 closest if there are none. A navy dot with a soft ring shows where you are, and the map opens wide enough to hold it. The dot follows you as you walk, and the map slides along only if you would walk off it. The list re-sorts as you go. Your location is never saved or sent to us. Its map has every place the front page's map has, plus the places the city sent elsewhere in the past year. Those say "Sent to the water board" when we know that is where, or else the city's own status, and the date. Move the map or zoom out, and the list shows what is in view, closest to you first, and says how many. After "See all", the list stays open when the map moves or the phone turns.
 
 Going back to a page shows its map as it was left. The browser keeps that view with the page in its own history, and nothing is sent. "Near me" keeps nothing, because its map says where someone is.
 
