@@ -259,3 +259,11 @@ test('a place page asks for one thing: the top bar has no second report button, 
   await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
 })
+
+// Without U+FE0E after it, an iPhone draws the arrow as a blue emoji box.
+test('the arrow on links that leave the site asks to be drawn as text', async ({ page }) => {
+  await page.goto('/spot/napoleon-ave-at-s-saratoga-st')
+  const arrows = page.locator('a[target="_blank"] span[aria-hidden]')
+  await expect(page.locator('.track a[target="_blank"]').first()).toBeVisible()
+  expect(new Set(await arrows.allTextContents())).toEqual(new Set(['\u2197\uFE0E']))
+})
