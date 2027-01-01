@@ -30,7 +30,7 @@
     "locale": { "Map.Title": "Mapa de calles", "Popup.Close": "Cerrar", "NavigationControl.ZoomIn": "Acercar", "NavigationControl.ZoomOut": "Alejar", "AttributionControl.ToggleAttribution": "Créditos del mapa", "CooperativeGesturesHandler.WindowsHelpText": "Mantenga presionada Ctrl y use la rueda para acercar o alejar", "CooperativeGesturesHandler.MacHelpText": "Mantenga presionada ⌘ y use la rueda para acercar o alejar", "CooperativeGesturesHandler.MobileHelpText": "Use dos dedos para mover el mapa" }
   },
   "track": {
-    "with": { "Public Works": "con Obras Públicas", "Sewerage & Water Board": "con la Junta de Agua y Alcantarillado" },
+    "with": { "Public Works": "con Obras Públicas", "Sewerage & Water Board": "desde que se envió a la Junta de Agua y Alcantarillado" },
     "withOther": "con otra agencia", "withOwner": "con el dueño de la propiedad", "waiting": "en espera", "reported": "Reportado", "resolved": "Resolved", "project": "Proyecto de calle", "updated": "actualizado en {month}",
     "due": "previsto para {month}", "wasDue": "estaba previsto para {month}", "overYear": "suele tardar más de un año", "usualMonths": "suele tardar {months} meses", "usualDays": "suele tardar {days} días", "stops": "el 311 deja de seguirlo",
     "call": "Llame al 311", "askWho": "Llame al 311 y pregunte quién lo tiene", "callWater": "Llame a la junta de agua", "callCouncil": "Llame a {name}", "councilmember": "Concejal del distrito {district}, ",

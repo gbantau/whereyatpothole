@@ -30,7 +30,7 @@
     "locale": { "Map.Title": "Bản đồ đường phố", "Popup.Close": "Đóng", "NavigationControl.ZoomIn": "Phóng to", "NavigationControl.ZoomOut": "Thu nhỏ", "AttributionControl.ToggleAttribution": "Nguồn bản đồ", "CooperativeGesturesHandler.WindowsHelpText": "Giữ Ctrl và cuộn để phóng to", "CooperativeGesturesHandler.MacHelpText": "Giữ ⌘ và cuộn để phóng to", "CooperativeGesturesHandler.MobileHelpText": "Dùng hai ngón tay để di chuyển bản đồ" }
   },
   "track": {
-    "with": { "Public Works": "ở Sở Công Chánh", "Sewerage & Water Board": "ở Sở Cấp Thoát Nước" },
+    "with": { "Public Works": "ở Sở Công Chánh", "Sewerage & Water Board": "kể từ khi chuyển đến Sở Cấp Thoát Nước" },
     "withOther": "ở cơ quan khác", "withOwner": "chờ chủ nhà đất", "waiting": "đang chờ", "reported": "Đã báo", "resolved": "Resolved", "project": "Dự án đường", "updated": "cập nhật {month}",
     "due": "dự kiến {month}", "wasDue": "trước đó dự kiến {month}", "overYear": "thường mất hơn một năm", "usualMonths": "thường mất {months} tháng", "usualDays": "thường mất {days} ngày", "stops": "311 ngừng theo dõi",
     "call": "Gọi 311", "askWho": "Gọi 311 để hỏi ai phụ trách", "callWater": "Gọi Sở Cấp Thoát Nước", "callCouncil": "Gọi {name}", "councilmember": "Nghị viên Địa hạt {district}, ",

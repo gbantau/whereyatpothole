@@ -207,3 +207,4 @@ When something is unclear, the builder asks the owner first. If the choice is ea
 | 2027-01-01 | Owner: nothing on About about counting visits, as on December 30 | They asked for the line to come out, with nothing in its place |
 | 2027-01-01 | Owner: the machines box on About says "The city says they can finish full blocks in a week. No city count of blocks done that we've found." | "About a week a block" read as something measured. It is the city's claim, as Fox 8 paraphrased it |
 | 2027-01-01 | A sticker's code opens Near me. A yard sign's still opens the front page (issue 80) | Someone scanning by a pothole wants the ones around them. With location refused, the page asks for a street |
+| 2027-01-01 | Owner: a place sent to the water board counts days "since it was sent to the Sewerage & Water Board" (issue 102) | The city's data shows when it was sent, not that it is still there |

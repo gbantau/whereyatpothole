@@ -18,7 +18,7 @@ for (const [path, days, now, next, step, phone] of [
   ['/spot/1500-block-of-elysian-fields-ave', '283 days with Public Works', 'Pendingupdated Mar 2026', 'Resolved', 'Call 311', '311'],
   ['/spot/800-block-of-teche-st', '993 days with Public Works', 'Reopenupdated Jun 2024', 'Resolvedusually over a year', 'Call Freddie King III District C councilmember, 504-658-1030', '504-658-1030'],
   ['/spot/6000-block-of-bullard-ave', '52 days with Public Works', 'Reviewedupdated Dec 2026', 'Street projectdue Mar 2027', 'Check back in Mar 2027.', null],
-  ['/spot/100-block-of-n-hennessey-st', '94 days with the Sewerage & Water Board', 'Referred to External Agencyclosed Sep 2026', 'Resolved311 stops tracking', 'Call the water board 504-529-2837', '504-529-2837'],
+  ['/spot/100-block-of-n-hennessey-st', '94 days since it was sent to the Sewerage & Water Board', 'Referred to External Agencyclosed Sep 2026', 'Resolved311 stops tracking', 'Call the water board 504-529-2837', '504-529-2837'],
   ['/spot/500-block-of-canal-st', '197 days with the property owner', 'Referred to Property Ownerclosed Jun 2026', 'Resolved311 stops tracking', 'Call 311', '311'],
 ] as const) {
   test(`${path} shows who has it, three stops and one next step`, async ({ page }) => {
@@ -124,7 +124,7 @@ test('looking up a report that is open, or was sent on, follows that one', async
     { id: '2026-1000002', status: 'sent_elsewhere', detail: 'Referred to External Agency', agency: 'Sewerage & Water Board', created: '2026-02-01', closed: '2026-12-13' },
   ])
   await page.goto('/report/2026-1000002')
-  await expect(page.getByRole('img', { name: '10 days with the Sewerage & Water Board' })).toBeVisible()
+  await expect(page.getByRole('img', { name: '10 days since it was sent to the Sewerage & Water Board' })).toBeVisible()
   await expect(page.locator('main')).toContainText('Another report here is still open.')
   await page.goto(CANAL)
   await expect(page.locator('main')).toContainText('Another report went to the water board in Dec 2026.')
