@@ -157,7 +157,13 @@ test("a place page shows the site's name on top, on a phone too, and the bar sta
     await page.setViewportSize({ width, height: 800 })
     await page.goto(SPOT)
     await expect(page.locator('.track')).toBeVisible()
-    await expect(page.locator(width > 800 ? '.logo .tiles' : '.logo .hid')).toBeVisible()
+    // A clipped box still counts as visible, so measure the name and try the share button under the pointer.
+    if (width > 800) await expect(page.locator('.logo .tiles')).toBeVisible()
+    else expect((await page.locator('.logo .hid').boundingBox())!.width).toBeGreaterThan(40)
+    expect((await page.locator('h1').boundingBox())!.width).toBeGreaterThan(100)
+    const share = page.getByRole('button', { name: 'Send to a neighbor' })
+    await share.click({ trial: true })
+    expect((await share.boundingBox())!.width).toBeGreaterThanOrEqual(44)
     expect((await page.getByRole('banner').boundingBox())!.height).toBeLessThanOrEqual(53)
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
   }

@@ -118,17 +118,17 @@ export function view(spot: Spot, city: City, summary: Summary, report?: Report) 
   const lead = report && unsettled(report) ? report : spot.lead
   const project = lead.status === 'open' ? projectHere(spot, city) : undefined
   // The share menu, or where there is none, a copy of the link. Always the place's own address, never what was searched.
-  const send = unsettled(spot.lead) && el('button', { class: 'btn line' }, el('img', { src: '/share.svg', alt: words.track.send }))
+  const send = reports.some(unsettled) && el('button', { class: 'btn line' }, el('img', { src: '/share.svg', alt: words.track.send }))
   if (send) send.onclick = () => {
     const url = location.href.replace(/\/(spot|search|report)\b.*/, spot.path)
     if (typeof navigator.share === 'function') navigator.share({ title: spotName(spot), url }).catch(() => {})
-    else navigator.clipboard.writeText(url).then(() => send.replaceChildren(el('span', { role: 'status' }, words.track.copied)))
+    else navigator.clipboard?.writeText(url).then(() => send.replaceChildren(el('span', { role: 'status' }, words.track.copied)), () => {})
   }
   const other = unsettled(lead) && reports.find((another) => unsettled(another) && another.status !== lead.status)
   return el('section', { class: 'in split' },
     el('div', { class: 'stack' },
       searchForm(),
-      el('div', { class: 'name' }, el('h1', {}, spotName(spot)), send),
+      el('div', { class: 'who' }, el('h1', {}, spotName(spot)), send),
       report && report !== lead && el('p', { class: 'sm' },
         `${shortId(report)}: ${list(report.detail, closing(report))}. ${open.length ? words.spot.stillOpen : words.spot.noneOpen}`),
       report?.detail === 'Resolved' && bandButton(words.eggs.play).button,
