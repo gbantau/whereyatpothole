@@ -158,9 +158,13 @@ test('every district has its numbers and a way to its page', async ({ page }) =>
   expect(await page.locator('.by div').evaluate((node) => node.scrollTop)).toBe(0)
   await shows('Locations', summary.byLocation, ['District', 'Waiting', 'New report in Dec', 'Resolved in Dec', 'Typical days open'])
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
-  // By keyboard, with a ring that shows where you are.
-  await page.keyboard.press('ArrowLeft')
-  await shows('Reports', summary.byReport.areas, reports)
+  // By keyboard, with a ring that shows where you are. Safari draws none when a tap came first.
+  await page.reload()
+  await page.keyboard.press('Tab')
+  await page.getByRole('radio', { name: 'Reports' }).focus()
+  await expect(page.locator('.by div')).toHaveCSS('outline-style', 'solid')
+  await page.keyboard.press('ArrowRight')
+  await shows('Locations', summary.byLocation, ['District', 'Waiting', 'New report in Dec', 'Resolved in Dec', 'Typical days open'])
   await expect(page.locator('.by div')).toHaveCSS('outline-style', 'solid')
   // A district's page says what the table says by location.
   const { open, typicalWait } = summary.byLocation.B
