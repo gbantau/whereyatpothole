@@ -6,13 +6,11 @@ import type { Page } from '../main.ts'
 import { trendFrom } from './score.ts'
 import { findNumber } from './spot.ts'
 
-type District = keyof typeof words.areas.names
-
 const stat = (value: number | string, label: string, note: string) =>
   el('div', { class: 'card stat' }, el('strong', { class: 'big' }, value.toLocaleString('en-US')), el('strong', {}, label), el('span', { class: 'sm' }, note))
 
 export function areaPage(letter: string): Page | undefined {
-  const district = letter.toUpperCase() as District
+  const district = letter.toUpperCase() as keyof typeof words.areas.names
   const name = words.areas.names[district]
   if (!name) return undefined
   return {

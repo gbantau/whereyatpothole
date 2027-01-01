@@ -1,4 +1,3 @@
-import './style.css'
 import { age, isCounted, load, niceDate, toSpots, today, type City, type Reports, type Summary } from './data.ts'
 import { el, fill, icon, out, setTitle, tiles, words } from './dom.ts'
 import { areaPage } from './pages/area.ts'
