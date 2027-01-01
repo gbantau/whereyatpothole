@@ -20,7 +20,7 @@
     "alsoWater": "Otro reporte pasó a la junta de agua en {month}.", "alsoOpen": "Hay otro reporte abierto aquí.", "alsoSent": "Otro reporte se envió a otra parte en {month}.",
     "all": "Los {count} reportes de aquí", "made": "reportado en {month}", "closed": "cerrado en {month}", "undated": "cerrado", "noReason": "sin motivo indicado", "openNow": "Abiertos: {list}. ", "closedAs": "Cerrados: {list}."
   },
-  "results": { "count": "{query}: {count} lugares", "one": "{query}: 1 lugar", "hidden": "Nada en los colores visibles", "none": "No hay reportes aquí", "noneFor": "Nada para \"{query}\".", "suggest": "Quizás quiso decir:" },
+  "results": { "count": "{query}: {count} lugares", "one": "{query}: 1 lugar", "hidden": "Nada en los colores visibles", "none": "No hay reportes aquí. ¿Qué suerte? Si hay un hoyo, avise al 311.", "noneFor": "Nada para \"{query}\".", "suggest": "Quizás quiso decir:" },
   "near": {
     "title": "Baches cerca de usted", "you": "Usted está aquí", "privacy": "Usamos su ubicación para mostrar lo que está cerca. Nunca la guardamos.", "finding": "Buscando su ubicación…", "far": "Nada en espera ni reciente a menos de media milla.",
     "inView": "{count} en este mapa, primero los más cercanos", "empty": "Nada en espera ni reciente aquí. Aleje el mapa para ver más.", "refused": "No hay problema. Escriba su calle.", "why": "No podemos saber dónde está en Nueva Orleans, mejor díganoslo."

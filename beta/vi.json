@@ -20,7 +20,7 @@
     "alsoWater": "Một báo cáo khác đã chuyển cho Sở Cấp Thoát Nước vào {month}.", "alsoOpen": "Ở đây còn một báo cáo khác đang mở.", "alsoSent": "Một báo cáo khác đã được chuyển đi vào {month}.",
     "all": "Tất cả {count} báo cáo ở đây", "made": "đã báo {month}", "closed": "đã đóng {month}", "undated": "đã đóng", "noReason": "không ghi lý do", "openNow": "Đang mở: {list}. ", "closedAs": "Đã đóng: {list}."
   },
-  "results": { "count": "{query}: {count} địa điểm", "one": "{query}: 1 địa điểm", "hidden": "Không có gì ở các màu đang hiện", "none": "Không có báo cáo ở đây", "noneFor": "Không tìm thấy gì cho \"{query}\".", "suggest": "Có phải bạn muốn tìm:" },
+  "results": { "count": "{query}: {count} địa điểm", "one": "{query}: 1 địa điểm", "hidden": "Không có gì ở các màu đang hiện", "none": "Không có báo cáo ở đây. May mắn chăng? Nếu có ổ gà, hãy báo cho 311.", "noneFor": "Không tìm thấy gì cho \"{query}\".", "suggest": "Có phải bạn muốn tìm:" },
   "near": {
     "title": "Ổ gà gần bạn", "you": "Bạn đang ở đây", "privacy": "Chúng tôi dùng vị trí của bạn để hiển thị những gì ở gần bạn. Chúng tôi không bao giờ lưu vị trí này.", "finding": "Đang tìm bạn…", "far": "Trong vòng nửa dặm không có báo cáo nào đang chờ hoặc mới gần đây.",
     "inView": "{count} địa điểm trên bản đồ này, gần bạn nhất xếp trước", "empty": "Ở đây không có báo cáo nào đang chờ hoặc mới gần đây. Thu nhỏ để xem thêm.", "refused": "Không sao. Hãy gõ tên đường.", "why": "Chúng tôi không biết bạn đang ở đâu tại New Orleans, nên hãy cho chúng tôi biết."
