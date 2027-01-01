@@ -104,7 +104,7 @@ a[href^='tel:'] { white-space: nowrap; }
 .lt { padding: 0; background: none; color: #fff; }
 .purple, .dot.old, i.old { background: var(--purple); color: #fff; }
 .gold, .dot.new, i.new { background: var(--gold); }
-.sm a, .navy .sm, .gold .sm, .navy a:not(.btn), .gold a:not(.btn) { color: inherit; }
+.sm a, .navy .sm, .gold .sm, .navy a:not(.btn), .gold a:not(.btn), .purple a { color: inherit; }
 .gold a { display: inline-block; }
 
 .track ol { display: flex; flex-wrap: wrap; row-gap: 12px; }

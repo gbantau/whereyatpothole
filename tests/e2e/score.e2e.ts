@@ -277,7 +277,7 @@ test('the About page has the owner, every photo credit, and how to reach us', as
 test('a photo credit moves fully into view when a keyboard reaches it', async ({ page }) => {
   await page.goto('/about')
   const credits = page.locator('.photos a')
-  await expect(credits).toHaveCount(6)
+  await expect(credits).toHaveCount(7) // six credits, and the source for the party
   for (const credit of await credits.all()) {
     // Not the Tab key, because Safari skips links with it.
     await credit.focus()
