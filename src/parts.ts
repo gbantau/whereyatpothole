@@ -1,6 +1,7 @@
 import { dates, load, niceDate, type Report, type Spot } from './data.ts'
 import { el, fill, link, number, out, words } from './dom.ts'
 import { suggest } from './search.ts'
+import { vroom } from './eggs.ts'
 
 export const REPORT_URL = 'https://nola311.org/service-request'
 export const DATA_URL = 'https://data.nola.gov/d/2jgv-pqrq'
@@ -23,7 +24,8 @@ export function searchForm(find = goSearch, label = words.search.label, value = 
   input.addEventListener('input', () => input.value || find(''))
   form.addEventListener('submit', (event) => {
     event.preventDefault()
-    find(input.value.trim())
+    if (/^vroom$/i.test(input.value.trim())) vroom()
+    else find(input.value.trim())
   })
   return form
 }

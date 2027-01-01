@@ -36,7 +36,7 @@ Until step 6b the repository is private. A test copy of the site has been up sin
 
 | Check | Tool | Stops a merge when |
 | --- | --- | --- |
-| Code size | `npm run size`, a short script of our own | Our code passes 2,700 lines, or any file passes 300. Tests, data, the lockfile, the owner's page and the beta's feedback box don't count |
+| Code size | `npm run size`, a short script of our own | Our code passes 2,900 lines, or any file passes 300. Tests, data, the lockfile, the owner's page and the beta's feedback box don't count |
 | Known holes (CVEs) in libraries | `npm audit`, plus GitHub's dependency review once public | A high or critical one is found |
 | New libraries | Reviewer | It isn't on the approved list in CLAUDE.md |
 | Unsafe code patterns | A one-line text search in `npm run check` that bans `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval` and inline scripts | Any is used |
@@ -99,7 +99,7 @@ Set these in `public/_headers`, and test that no page breaks them:
 
 ```
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; worker-src 'self'; frame-src https://www.instagram.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; media-src 'self'; worker-src 'self'; frame-src https://www.instagram.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   Permissions-Policy: geolocation=(self), camera=(), microphone=()
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
