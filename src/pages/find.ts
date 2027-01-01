@@ -38,6 +38,7 @@ export function results(query = new URLSearchParams(location.hash.slice(1)).get(
   if (!query.trim()) return { title: words.search.label, top: [message(words.search.label, form)] }
   return {
     title: query,
+    place: findNumber(query, []) === null,
     reports: 'all',
     body: (data, summary) => {
       const report = findNumber(query, data.reports)
