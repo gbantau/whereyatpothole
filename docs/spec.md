@@ -74,7 +74,7 @@ The site never changes a number to please or to criticize anyone.
 
 Every waiting place's page also links to the city's map of planned street work. If a place our totals count as waiting is on a city street project that has dates, the page also shows the project's name, phase and dates in the city's own words. It says the dates are for the whole project and may not include this pothole. Projects with no dates, plans whose end has passed, and completed projects are left out. See "Street projects" in [data.md](data.md).
 
-*If it goes wrong:* a street with no reports says “No reports here. Lucky you, or nobody has told 311.” and offers the report button. A misspelled street suggests close matches.
+*If it goes wrong:* a street with no reports says “No reports here. Lucky you? If there's a hole, tell 311.” and offers the report button. A misspelled street suggests close matches.
 
 **2. Find my report (Denise)**
 
