@@ -36,9 +36,9 @@ The water board's number is 504-529-2837, any hour ([its contact page](https://s
 >
 > **Status.** Pending, Inspected, Resolved and the rest are the city's own words, straight from its 311 data. We don't check the street.
 >
-> **Your privacy.** We leave out names and house numbers. The map comes from OpenFreeMap, which can see your internet address and the area you're viewing. The mayor's video loads from Instagram only if you press play. Then Instagram can see your visit, and may use cookies.
+> **Your privacy.** We leave out names and house numbers. Cloudflare, which hosts the site, counts visits. No cookies. The map comes from OpenFreeMap, which can see your internet address and the area you're viewing. The mayor's video loads from Instagram only if you press play. Then Instagram can see your visit, and may use cookies.
 >
-> **Something dangerous?** Someone in danger: call 911. Road caving in: call 311 now. Water leaking out of the street: call the water board at 504-52-WATER.
+> **Something dangerous?** Someone in danger: call 911. Road caving in: call 311, weekdays 8 to 5. Any other time, call 911. Water leaking out of the street: call the water board at 504-52-WATER.
 >
 > **Who pays for this?** I do. No ads, no donations, no city money.
 
@@ -71,7 +71,7 @@ Always write the full name, **Where Y'at Pothole?** No comma. Never shorten it t
 
 ## The score
 
-- **414 locations resolved in the last 90 days.** Then "Up from 309 in the 90 days before. The city's 311 data, through December 23."
+- **414 locations had a report marked Resolved in the last 90 days.** Then "Up from 309 in the 90 days before. The city's 311 data, through December 23."
 - Scoreboard says "reports", and "places" only where it explains the difference. Closed with any status but Resolved is "closed another way".
 - The backlog is **growing**, **steady** or **shrinking**, with the reports closed and made each week. It reaches 0 "in 2029", or "no time soon". Always say which pace a year comes from, because it moves a lot.
 

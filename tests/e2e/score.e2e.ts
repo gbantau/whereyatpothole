@@ -12,7 +12,7 @@ for (const [before, words] of [[309, 'Up from 309 in the 90 days before.'], [150
     await show(page, { city: { ...summary.city, fixed: 414, fixedBefore: before } })
     await page.goto('/')
     await expect(tally(page)).toHaveCount(1)
-    await expect(tally(page)).toContainText('414 locations resolved in the last 90 days')
+    await expect(tally(page)).toContainText('414 locations had a report marked Resolved in the last 90 days')
     await expect(page.locator('.card.navy')).toContainText(`${words} The city's 311 data, through December 23.`)
     await expect(page.locator('main')).not.toContainText(/1,500 potholes|filled/)
     const gap = await tally(page).evaluate((row) =>
@@ -260,7 +260,7 @@ test('the About page has the owner, every photo credit, and how to reach us', as
   await expect(page.locator('.card.gold')).toContainText('No city count of blocks done yet.')
   await expect(page.locator('.card.gold').getByRole('link', { name: "See what's planned near you" })).toHaveAttribute('href', 'https://nola.gov/icc/')
   // Water leaks go to the water board, which 311 doesn't reach. Only a road caving in goes to 311.
-  await expect(page.locator('details', { hasText: 'Something dangerous?' })).toContainText('Road caving in: call 311 now. Water leaking out of the street: call the water board at 504-52-WATER.')
+  await expect(page.locator('details', { hasText: 'Something dangerous?' })).toContainText('Road caving in: call 311, weekdays 8 to 5. Any other time, call 911. Water leaking out of the street: call the water board at 504-52-WATER.')
   const water = page.locator('a', { hasText: '504-52-WATER' })
   await expect(water).toHaveCount(2)
   for (const call of await water.all()) await expect(call).toHaveAttribute('href', 'tel:504-529-2837')
