@@ -36,8 +36,8 @@ test('one refused start fails loudly in Cloudflare, without showing the key, and
 })
 
 // 9 in the morning in New Orleans.
-const morning = async (reply: () => Promise<Response>) => {
-  vi.useFakeTimers({ now: new Date('2026-12-28T15:00:00Z') })
+const morning = async (reply: () => Promise<Response>, now = '2026-12-28T15:00:00Z') => {
+  vi.useFakeTimers({ now: new Date(now) })
   const calls = vi.fn(reply)
   vi.stubGlobal('fetch', calls)
   const send = vi.fn(async (_message: Record<string, string>) => {})
@@ -48,6 +48,10 @@ const morning = async (reply: () => Promise<Response>) => {
 
 test('no email when the numbers were checked today', async () => {
   expect(await morning(async () => Response.json({ checkedAt: '2026-12-28' }))).not.toHaveBeenCalled()
+})
+
+test('today is the date in New Orleans, even when it is already tomorrow in UTC', async () => {
+  expect(await morning(async () => Response.json({ checkedAt: '2026-12-28' }), '2026-12-29T03:00:00Z')).not.toHaveBeenCalled()
 })
 
 test('one email to the owner when the numbers are old, unreadable or out of reach', async () => {

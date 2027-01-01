@@ -1,4 +1,5 @@
-import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
@@ -37,6 +38,33 @@ test('writes its files in the documented shape, one report per line', async () =
   expect(readFileSync(join(folder, 'reports.json'), 'utf8').split('\n').filter((line) => line.includes('"id"'))).toHaveLength(200)
   expect(read('summary.json').check.total).toBe(200)
 })
+
+test('the city is asked for open reports and for ones made or closed since 2020', async () => {
+  reply(city(200))
+  const asked = vi.spyOn(globalThis, 'fetch')
+  await day('2026-12-25')
+  const url = asked.mock.calls.map(([sent]) => sent as URL).find(({ pathname }) => pathname.includes('2jgv'))!
+  expect(url.searchParams.get('$where')).toBe(
+    "request_reason='Pothole' AND (request_status='Pending' OR date_created>='2020-01-01' OR case_close_date>='2020-01-01')")
+})
+
+// The real script in its own process, with a made-up city, because only there is the reason read.
+test('the daily job accepts held numbers only when a reason is given', () => {
+  const put = (name: string, value: unknown) => writeFileSync(join(folder, name), JSON.stringify(value))
+  put('streets.json', many)
+  writeFileSync(join(folder, 'city.mjs'), `import { readFileSync } from 'node:fs'
+const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8')
+globalThis.fetch = async (url) => new Response(url.pathname.includes('fdkj') ? read('streets.json')
+  : url.pathname.includes('2jgv') ? read('rows.json') : '[]')`)
+  mkdirSync(join(folder, 'public'))
+  const job = (count: number, reason?: string) => {
+    put('rows.json', city(count))
+    const { ACCEPT_REASON: _, ...env } = process.env
+    return spawnSync(process.execPath, ['--import', './city.mjs', join(process.cwd(), 'pipeline/run.ts')],
+      { cwd: folder, env: { ...env, ...(reason && { ACCEPT_REASON: reason }) } }).status
+  }
+  expect([job(200), job(150), job(150, 'City removed test rows')]).toEqual([0, 1, 0])
+}, 30_000)
 
 test('older closed reports go in their own file, and count in nothing', async () => {
   const closed = { request_status: 'Closed', status: 'Resolved' }
