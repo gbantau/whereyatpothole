@@ -112,7 +112,7 @@
     "how": [
       ["Địa điểm và báo cáo", "Lấy từ dữ liệu 311 của thành phố, mỗi ngày một lần. Nhiều báo cáo tại một chỗ tính là một địa điểm. Tổng số tính từ báo cáo năm 2023. Đây chưa phải là tất cả ổ gà."],
       ["Tình trạng", "Pending, Inspected, Resolved và các chữ khác là lời của thành phố, lấy thẳng từ dữ liệu 311. Chúng tôi không ra đường kiểm tra."],
-      ["Quyền riêng tư", "Chúng tôi bỏ tên và số nhà. Chúng tôi không theo dõi bạn. Bản đồ lấy từ OpenFreeMap, nơi có thể thấy địa chỉ internet và khu vực bạn đang xem. Video của thị trưởng chỉ tải từ Instagram khi bạn bấm phát. Lúc đó Instagram có thể thấy lượt ghé của bạn và có thể dùng cookie."],
+      ["Quyền riêng tư", "Chúng tôi bỏ tên và số nhà. Bản đồ lấy từ OpenFreeMap, nơi có thể thấy địa chỉ internet và khu vực bạn đang xem. Video của thị trưởng chỉ tải từ Instagram khi bạn bấm phát. Lúc đó Instagram có thể thấy lượt ghé của bạn và có thể dùng cookie."],
       ["Có gì nguy hiểm?", "Có người gặp nguy: gọi 911. Đường đang sụp: gọi 311 ngay. Nước rỉ lên từ mặt đường: gọi Sở Cấp Thoát Nước theo số [504-52-WATER](tel:504-529-2837)."],
       ["Ai trả tiền?", "Tôi. Không quảng cáo, không quyên góp, không tiền của thành phố."]
     ],

@@ -10,6 +10,7 @@ import { DATA_URL, REPORT_URL, message, searchForm } from './parts.ts'
 
 export type Page = {
   title?: string
+  place?: boolean
   top?: Node[]
   /** The reports the page needs, if the totals aren't enough. "all" adds the older closed ones, back to 2020. */
   reports?: 'recent' | 'all'
@@ -37,28 +38,28 @@ const header = el('header', { class: 'top' }, el('div', { class: 'in' },
     out(REPORT_URL, words.nav.report, 'btn dk'),
   ),
 ))
-const { title, top = [], reports, body } = (Object.hasOwn(pages, first) && pages[first]) || notFound
+const { title, place, top = [], reports, body } = (Object.hasOwn(pages, first) && pages[first]) || notFound
 setTitle(title)
 const loading = el('p', { class: 'in', role: 'status' }, words.loading)
-const main = el('main', {}, ...top, loading)
+const main = el('main', { class: place ? 'place' : '' }, ...top, loading)
 const dated = el('span')
 document.body.append(header, main, el('footer', { class: 'in sm' }, dated, words.footer.independent))
 // Only the part after # changes when searching from the results page.
 addEventListener('hashchange', () => location.reload())
 
-try {
-  const [summary, older, data] = await Promise.all([
-    load<Summary>('summary'),
-    reports === 'all' ? load<Reports>('history') : null,
-    reports ? load<Reports>('reports') : null,
-  ])
+// Not awaited, so the beta adds its language button right away. Added once the data arrived, it moved the links under a tap.
+Promise.all([
+  load<Summary>('summary'),
+  reports === 'all' ? load<Reports>('history') : null,
+  reports ? load<Reports>('reports') : null,
+]).then(([summary, older, data]) => {
   const all = [...(older?.reports ?? []), ...(data?.reports ?? [])]
   const city = data && { ...data, reports: all, spots: toSpots(all, data.asOf), counted: toSpots(data.reports.filter(isCounted), data.asOf) }
   loading.replaceWith(...(body?.(city!, summary) ?? []))
   const date = niceDate(summary.asOf)
   dated.append(out(DATA_URL, words.footer.data), fill(words.footer.date, { date }))
   if (age(summary.asOf, today()) > 5) main.prepend(el('p', { class: 'notice' }, fill(words.stale, { date })))
-} catch {
+}).catch(() => {
   // A page that needs no numbers has said it all already.
   if (top.length && !reports) loading.remove()
   else {
@@ -66,4 +67,4 @@ try {
     again.addEventListener('click', () => location.reload())
     loading.replaceWith(el('section', { class: 'in one' }, el('h2', {}, words.trouble), el('p', {}, words.need311), again))
   }
-}
+})
