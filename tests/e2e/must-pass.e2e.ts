@@ -52,14 +52,11 @@ test('a sticker\'s code opens Near me and a yard sign\'s opens the front page', 
     await page.goto(code!)
     await expect(page).toHaveURL(path!)
   }
-  // With location refused, a scanner is asked for a street.
-  await page.goto('/S')
-  await expect(page.getByRole('heading', { level: 1, name: words.near.refused })).toBeVisible()
-  await expect(page.getByRole('search')).toBeVisible()
-  // A prompt nobody answers must not leave them stuck, and what they typed stays when location gives up.
+  // Firefox leaves a real prompt unanswered, so the test answers for the scanner.
   await page.addInitScript(() => {
     navigator.geolocation.getCurrentPosition = (_, refuse) => addEventListener('refuse', () => refuse!({} as GeolocationPositionError))
   })
+  // A prompt nobody answers must not leave them stuck, and what they typed stays when location is refused.
   await page.goto('/S')
   await page.getByRole('search').locator('input').fill('Magazine')
   await page.evaluate(() => dispatchEvent(new Event('refuse')))
