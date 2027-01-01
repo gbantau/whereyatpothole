@@ -1,7 +1,7 @@
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import type { Report } from '../pipeline/clean.ts'
 import { oddChanges, published, summarize } from '../pipeline/summarize.ts'
-import { current, toSpots } from '../src/data.ts'
+import { current, today, toSpots } from '../src/data.ts'
 
 let next = 0
 const report = (over: Partial<Report>): Report => ({
@@ -247,6 +247,14 @@ test('the usual wait is when half were resolved, counting open ones only as long
   expect(usual(newest, ...slow, report({ created: '2026-01-01' }))).toBeNull()
   // Closed another way on day 20: it counts until then, and never as resolved.
   expect(usual(newest, slow[0]!, slow[1]!, report({ created: '2026-01-01', status: 'closed_other', closed: '2026-01-21' }), report({ created: '2026-01-01' }))).toBe(100)
+  // A duplicate open most of the year doesn't stretch the wait.
+  expect(usual(newest, ...slow, report({ created: '2026-01-01', status: 'duplicate', closed: '2026-12-01' }))).toBe(100)
   // Duplicates, reports made over two years ago, and closings with no date count for nothing.
   expect(usual(newest, ...slow, report({ created: '2026-01-01', status: 'duplicate', closed: '2026-01-02' }), fixed('2024-12-01', '2024-12-02'), report({ created: '2026-01-01', status: 'city_fixed' }))).toBe(100)
+})
+
+test('today is the date in New Orleans, which is still yesterday in the evening there', () => {
+  vi.useFakeTimers({ now: new Date('2027-01-02T03:00:00Z') })
+  expect(today()).toBe('2027-01-01')
+  vi.useRealTimers()
 })
