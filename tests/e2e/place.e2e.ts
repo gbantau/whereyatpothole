@@ -141,6 +141,29 @@ test("Send to a neighbor opens the phone's share menu with the place, the wait a
   await expect(page.getByRole('button', { name: 'Send to a neighbor' })).toHaveCount(0)
 })
 
+test("what's sent is the place, not the report someone looked up, and it keeps the page's language", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.assign(window, { sent: [] })
+    Object.assign(navigator, { share: async (what: object) => void (window as unknown as { sent: object[] }).sent.push(what) })
+  })
+  await at(page, [{ id: '2025-1000001', created: '2025-01-01' }, { id: '2026-1000002', created: '2026-12-01' }])
+  for (const [prefix, button] of [['', 'Send to a neighbor'], ['/es', 'Enviar a un vecino']] as const) {
+    for (const from of ['/search#q=2026-1000002', '/report/2026-1000002', CANAL]) {
+      await page.goto(prefix + from)
+      await page.getByRole('button', { name: button }).press('Enter')
+      const [sent] = await page.evaluate(() => (window as unknown as { sent: { text: string; url: string }[] }).sent)
+      expect(sent!.url).toMatch(new RegExp(`^http://[^/]+${prefix}${CANAL}$`))
+      expect(sent!.text).toContain('721')
+    }
+  }
+})
+
+test('a project named like something built into the browser still gets the city map', async ({ page }) => {
+  await at(page, [{ id: '2025-1000001', created: '2025-01-01' }], [{ name: 'constructor', phase: 'Construction', start: '2024-01-05', end: 'Apr-Jun 2027', places: ['100 block of Canal St'] }])
+  await page.goto(CANAL)
+  await expect(page.getByRole('link', { name: /^Public Works project/ })).toHaveAttribute('href', 'https://nola.gov/icc/')
+})
+
 test('a browser with no share menu gets no button', async ({ page }) => {
   await page.addInitScript(() => delete (Navigator.prototype as Partial<Navigator>).share)
   await page.goto(SPOT)

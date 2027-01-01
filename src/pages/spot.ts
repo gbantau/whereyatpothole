@@ -79,7 +79,7 @@ function tracker(lead: Report, asOf: string, summary: Summary, project: Project)
       sent && stop('next', words.track.resolved, words.track.stops),
       open && (project ? stop('next', words.track.project, fill(project.late ? words.track.wasDue : words.track.due, { month: project.due }))
         : stop('next', words.track.resolved, usually(district, summary)))),
-    project && text(fill(partOf!, { month: project.due, url: (projectPages as Record<string, string>)[project.name] ?? 'https://nola.gov/icc/' })),
+    project && text(fill(partOf!, { month: project.due, url: new Map(Object.entries(projectPages)).get(project.name) ?? 'https://nola.gov/icc/' })),
     el('div', { class: 'ask' }, step, el('span', {}, before!, cityPage(lead.id, shortId(lead)), after)),
   )
 }
@@ -120,9 +120,9 @@ export function view(spot: Spot, city: City, summary: Summary, report?: Report) 
   const unsettled = ({ status }: Report) => status === 'open' || status === 'sent_elsewhere'
   const lead = report && unsettled(report) ? report : spot.lead
   const project = lead.status === 'open' ? projectHere(spot, city) : undefined
-  // The phone's own share menu, where there is one. Closing it without sending is fine.
-  const send = lead.status === 'open' && typeof navigator.share === 'function' && el('button', { class: 'btn' }, words.track.send)
-  if (send) send.onclick = () => navigator.share({ text: fill(words.track.message, { place: spotName(spot), days: isAncient(lead) ? words.spot.since2019.toLowerCase() : `${number(age(lead.created, asOf))} ${daysWord(age(lead.created, asOf))}` }), url: location.origin + (lead === spot.lead ? spot.path : `/report/${lead.id}`) }).catch(() => {})
+  // The phone's own share menu, where there is one. What's sent is the place's oldest open report and its own address, never what was searched.
+  const send = spot.lead.status === 'open' && typeof navigator.share === 'function' && el('button', { class: 'btn' }, words.track.send)
+  if (send) send.onclick = () => navigator.share({ text: fill(words.track.message, { place: spotName(spot), days: isAncient(spot.lead) ? words.spot.since2019.toLowerCase() : `${number(age(spot.lead.created, asOf))} ${daysWord(age(spot.lead.created, asOf))}` }), url: location.href.replace(/\/(spot|search|report)\b.*/, spot.path) }).catch(() => {})
   const other = unsettled(lead) && reports.find((another) => unsettled(another) && another.status !== lead.status)
   return el('section', { class: 'in split' },
     el('div', { class: 'stack' },

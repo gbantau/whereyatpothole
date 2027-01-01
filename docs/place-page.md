@@ -50,7 +50,7 @@ Someone who reported a pothole, or keeps dodging one. They want to know where it
 - A street project never replaces the step. Above it, an open report on a project's street says "This street is part of a Public Works project, due Mar 2027", "a planned Public Works project", or "that was due Jun 2026". The month is when the city says the whole project ends. The link is the project's own city page, listed in `data/project-pages.json`, or the city's project map.
 - After a year, an open report with no council district calls 311.
 - The 311 number sits beside the step, as "Ask when #1142597 is scheduled." for an open report and "about #1142597" for one sent elsewhere or already marked "Scheduled". Under 90 days there is no button, and the number stands alone.
-- "Send to a neighbor" sits under the card while the leading report is open, if the browser has a share menu. It hands that menu the place, how long the report has been open and the place's address, never the search that found it. Nothing is sent by us.
+- "Send to a neighbor" sits under the card while a report at the place is open, if the browser has a share menu. It hands that menu the place, the oldest open report's wait and the place's own address, never the report someone searched for. Nothing is sent by us.
 - The "Report a pothole" button at the top is hidden here, because the next step covers it. The address says so before the data arrives, so the bar never moves. A place or number we can't find hides it too, and its own buttons lead to 311.
 
 ## The usual wait
