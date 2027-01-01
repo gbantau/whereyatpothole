@@ -115,9 +115,6 @@ function offMap(spots: Spot[]) {
   return el('div', {}, open, box)
 }
 
-export const listTitle = ([first]: Spot[]) =>
-  !first ? words.results.hidden : first.kind === 'fix' ? words.kinds.fix : words.areas.longest
-
 export function colorKey(hidden: Set<string>, changed: () => void, name: (kind: (typeof CHIPS)[number], i: number) => Node | string) {
   return el('div', { class: 'legend key chips', role: 'group', 'aria-label': words.kinds.label }, ...CHIPS.map((kind, i) => {
     const button = el('button', { 'aria-pressed': 'true' }, dot(kind), name(kind, i))
@@ -130,9 +127,10 @@ export function colorKey(hidden: Set<string>, changed: () => void, name: (kind: 
   }))
 }
 
-export function board(spots: Spot[], unnamed: Spot[], first: number, after?: (shown: Spot[], found: Spot[], list: HTMLElement) => void) {
+export function board(spots: Spot[], unnamed: Spot[], first: number, searched?: (shown: Spot[], found: Spot[], list: HTMLElement) => string | undefined) {
   const hidden = new Set<string>()
   const map = mapBox(spots)
+  const title = el('h2', { 'aria-live': 'polite' })
   const list = el('div', { class: 'stack' })
   const totals = CHIPS.map(() => el('span'))
   let found = spots
@@ -145,10 +143,10 @@ export function board(spots: Spot[], unnamed: Spot[], first: number, after?: (sh
     const shown = found.filter(({ kind }) => !hidden.has(kind))
     list.replaceChildren(...spotList(shown, first))
     CHIPS.forEach((chip, i) => { totals[i]!.textContent = ` (${number(found.filter(({ kind }) => kind === chip).length)})` })
-    after?.(shown, found, list)
+    title.textContent = searched?.(shown, found, list) ?? (!shown[0] ? words.results.hidden : shown[0].kind === 'fix' ? words.kinds.fix : words.areas.longest)
     showPins(map, shown)
   }
   const chips = colorKey(hidden, () => show(), (kind, i) => el('span', {}, words.kinds[kind], totals[i]!))
   show()
-  return { map, list, chips, show, note: offMap([...unnamed, ...spots.filter(({ point }) => !point)]) }
+  return { map, title, list, chips, show, note: offMap([...unnamed, ...spots.filter(({ point }) => !point)]) }
 }
