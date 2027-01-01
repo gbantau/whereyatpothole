@@ -11,7 +11,7 @@ Written before the build, so "done" is decided before anyone is tempted to call 
 | Browser tests | Builder writes, GitHub runs | Every change | The four journeys, failure cases, accessibility |
 | Exploratory | QA agent | Every step or approved issue that can change the site or its data | Doing the job as each persona, then trying to break it |
 | Code and security | Reviewer agent | Every step or approved issue | [security.md](security.md) and data rules |
-| Security of sensitive files | Security officer agent | Every change with the "Owner merges" warning | Ways in, and what really enforces each protection |
+| Security of sensitive files | Security officer agent | Every change with the "Owner merges" warning or to a workflow | Ways in, and what really enforces each protection |
 | Real people | Five neighbors | December 30 | Whether they can find a pothole without help |
 | Launch check | Owner, with the builder | Evening of December 30 | The list at the end |
 
