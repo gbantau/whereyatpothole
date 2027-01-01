@@ -144,7 +144,7 @@ export function board(spots: Spot[], unnamed: Spot[], older: number, searched?: 
     list.replaceChildren(...spotList(shown, 5))
     CHIPS.forEach((chip, i) => { totals[i]!.textContent = ` (${number(found.filter(({ kind }) => kind === chip).length)})` })
     title.textContent = searched?.(shown, found, list) ?? (!shown[0] ? words.results.hidden : shown[0].kind === 'fix' ? words.kinds.fix : words.areas.longest)
-    if (title.textContent === words.areas.longest) list.prepend(el('p', { class: 'sm' }, fill(words.areas.older, { count: older })))
+    if (older && title.textContent === words.areas.longest) list.prepend(el('p', { class: 'sm' }, fill(words.areas.older, { count: older })))
     showPins(map, shown)
   }
   const chips = colorKey(hidden, () => show(), (kind, i) => el('span', {}, words.kinds[kind], totals[i]!))

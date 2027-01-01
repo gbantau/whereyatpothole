@@ -1,4 +1,4 @@
-import { current, niceDate } from '../data.ts'
+import { current, isCounted, niceDate } from '../data.ts'
 import { el, fill, link, words } from '../dom.ts'
 import { areaButtons, board, goSearch, searchForm, suggestions } from '../parts.ts'
 import { search } from '../search.ts'
@@ -20,12 +20,13 @@ export function areaPage(letter: string): Page | undefined {
   return {
     title: name,
     reports: 'recent',
-    body: ({ counted, asOf }, { areas, sinceGoal, byReport }) => {
+    body: ({ reports, counted, asOf }, { areas, sinceGoal }) => {
+      const older = reports.filter((report) => report.status === 'open' && report.district === district && !isCounted(report)).length
       const here = counted.filter(({ lead }) => lead.district === district)
       const spots = current(here, asOf)
       const { waiting, atGoal, fixed, fixedBefore, made, madeBefore, typicalWait } = areas[district]!
       let query = ''
-      const { map, title, list, chips, show, note } = board(spots, current(here, asOf, false), byReport.older, (shown, found, list) => {
+      const { map, title, list, chips, show, note } = board(spots, current(here, asOf, false), older, (shown, found, list) => {
         if (!query) return
         if (shown.length) return fill(shown.length === 1 ? words.results.one : words.results.count, { query, count: shown.length })
         if (found.length) return words.results.hidden

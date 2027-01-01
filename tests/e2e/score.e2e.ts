@@ -101,6 +101,11 @@ test('the backlog is drawn: every month, the peak at its place, and the machines
   expect(await page.locator('.shown').evaluate((node) => parseFloat((node as HTMLElement).style.left))).toBeCloseTo(across('2026-12-22'), 1)
 })
 
+test('the district table says what its last column is', async ({ page }) => {
+  await showBig(page)
+  await expect(page.getByRole('columnheader').last()).toHaveText('Typical days open')
+})
+
 test('a growing or steady backlog says so', async ({ page }) => {
   for (const [closed, words] of [[30, 'Backlog growing: 44 new a week, 30 closed'], [44, 'Backlog steady: 44 new a week, 44 closed'], [45, 'Backlog shrinking: 45 closed a week, 44 new']] as const) {
     await showBig(page, { pace: { recent: { made: 44, closed } } })
@@ -262,6 +267,8 @@ test('the About page has the owner, every photo credit, and how to reach us', as
     await expect(figure.getByRole('link', { name: /CC BY 2/ })).toHaveAttribute('href', /creativecommons\.org/)
   }
   await expect(page.locator('.card.gold')).toContainText("a new top can't fix a leaky pipe.")
+  await page.getByText('Status', { exact: true }).click()
+  await expect(page.getByText("We don't check the street. The city's page may just say Closed.")).toBeVisible()
   await expect(page.locator('.card.gold')).toContainText("City says: full blocks in a week. No city count of blocks done that we've found.")
   await expect(page.locator('.card.gold').getByRole('link', { name: "See what's planned near you" })).toHaveAttribute('href', 'https://nola.gov/icc/')
   // Water leaks go to the water board, which 311 doesn't reach. Only a road caving in goes to 311.

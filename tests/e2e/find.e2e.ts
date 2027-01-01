@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 
-const { older } = JSON.parse(readFileSync('tests/fixtures/summary.json', 'utf8')).byReport
+const sample = (name: string) => JSON.parse(readFileSync(`tests/fixtures/${name}.json`, 'utf8'))
 const box = async (page: Page, selector: string) => (await page.locator(selector).first().boundingBox())!
 type Box = { x: number; y: number; width: number; height: number }
 const pins = async (page: Page) => {
@@ -186,7 +186,6 @@ test('home counts the places waiting, and its list shows the same ones', async (
   await expect(page.getByRole('button', { name: '2 not on the map' })).toBeVisible()
   expect((await pins(page)).sort()).toEqual([...HOME.filter((place) => place !== '4000 block of Napoleon Ave'), FIXED].sort())
   await expect(page.getByRole('heading', { name: 'Waiting longest' })).toBeVisible()
-  await expect(page.getByText(`Older reports aren't in this list. The city still lists ${older} as open.`)).toBeVisible()
   expect(await rows(page)).toEqual(HOME.slice(0, 5))
   // The heading counts only places waiting, so the button says why its number is bigger.
   await page.getByRole('button', { name: 'See all 7 (resolved: 1)' }).click()
@@ -649,11 +648,36 @@ test('P2: an area search suggests close spellings too', async ({ page }) => {
   await expect(page.getByText('Did you mean:')).toHaveCount(0)
 })
 
+test('"Waiting longest" says how many older reports it leaves out: the city\'s on the front page, its own on an area', async ({ page }) => {
+  const [summary, data] = [sample('summary'), sample('reports')]
+  const made = (id: string, district: string, created: string, status = 'open') => ({ ...data.reports[0], id, district, created, status })
+  const old = [made('2022-1', 'B', '2022-12-31'), made('2021-2', 'B', '2021-05-01'), made('2021-3', 'E', '2021-05-01'), made('2021-4', 'B', '2021-05-01', 'city_fixed')]
+  await page.route('**/data/summary.json', (route) => route.fulfill({ json: { ...summary, byReport: { ...summary.byReport, older: 761 } } }))
+  await page.route('**/data/reports.json', (route) => route.fulfill({ json: { ...data, reports: [...data.reports, ...old] } }))
+  const note = page.getByText("Older reports aren't in this list.")
+  await page.goto('/')
+  await expect(note).toHaveText("Older reports aren't in this list. The city still lists 761 as open.")
+  // Only Resolved places showing is a different list.
+  for (const color of ['Waiting up to 30 days', '30+ days', '1+ year']) await page.getByRole('button', { name: color }).click()
+  await expect(note).toHaveCount(0)
+  await page.goto('/area/b')
+  await expect(note).toHaveText("Older reports aren't in this list. The city still lists 2 as open.")
+  await searchHere(page, 'Louisiana')
+  await expect(page.getByRole('heading', { name: 'Louisiana: 1 location' })).toBeVisible()
+  await expect(note).toHaveCount(0)
+  await page.goto('/es/area/b')
+  await expect(page.getByText('La ciudad todavía tiene 2 abiertos.')).toBeVisible()
+  // With none left out, it says nothing.
+  await page.unroute('**/data/reports.json')
+  await page.goto('/en/area/b')
+  await expect(page.getByRole('heading', { name: 'Waiting longest' })).toBeVisible()
+  await expect(note).toHaveCount(0)
+})
+
 test('an area with nothing waiting has no typical wait', async ({ page }) => {
   await page.goto('/area/d')
   await expect(page.locator('.stat').last()).toHaveText('–typical days openNothing is waiting')
   await page.goto('/area/b')
-  await expect(page.getByText("Older reports aren't in this list.")).toBeVisible()
   await expect(page.locator('.stat').last()).toHaveText(/^\d+typical days openHalf these locations have waited longer$/)
 })
 

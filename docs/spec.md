@@ -169,7 +169,7 @@ Reports dated 2019 look like older records that were all given one date. The sit
 
 ### Area page
 
-Four numbers: locations waiting (and on March 30, when the city set its goal), resolved in the last 90 days, reported in the last 90 days, and the typical days open. Then a street search for this area, the five longest waits, "See all", the color buttons with counts, and the map. Areas are never ranked. With nothing waiting, the typical days open is a dash and "Nothing is waiting". A new search starts with every color, an empty box brings the whole list back, and a misspelled street gets the same suggestions as on the front page.
+Four numbers: locations waiting (and on March 30, when the city set its goal), resolved in the last 90 days, reported in the last 90 days, and the typical days open. Then a street search for this area, the five longest waits, how many open reports from before 2023 in this area the list leaves out, "See all", the color buttons with counts, and the map. Areas are never ranked. With nothing waiting, the typical days open is a dash and "Nothing is waiting". A new search starts with every color, an empty box brings the whole list back, and a misspelled street gets the same suggestions as on the front page.
 
 - **Phone:** numbers, search, color buttons, map, then the list. **Wide:** the same, with the map on the right.
 

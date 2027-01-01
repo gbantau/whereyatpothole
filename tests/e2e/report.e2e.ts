@@ -61,7 +61,6 @@ test('searching an area shows only its own streets, and says when there are none
   await find('Louisiana')
   await expect(page.getByRole('heading', { name: 'Louisiana: 1 location' })).toBeVisible()
   await expect(page.locator('a.row')).toHaveCount(1)
-  await expect(page.getByText("Older reports aren't in this list.")).toHaveCount(0)
   // The totals follow the search.
   await expect(page.locator('.chips button')).toHaveText(['Waiting up to 30 days (1)', '30+ days (0)', '1+ year (0)', 'Resolved, past year (0)'])
   // So do the map and, on a phone, the screen: the answer sits below the map.
