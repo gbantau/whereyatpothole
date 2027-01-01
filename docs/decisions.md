@@ -191,3 +191,4 @@ When something is unclear, the builder asks the owner first. If the choice is ea
 | 2026-12-28 | Owner: the limit for the public site's code is 2,900 lines, up from 2,700, to make room for the Easter eggs | The code was at its limit |
 | 2026-12-29 | Owner: count how often the codes on stickers and yard signs are opened, from Cloudflare's own totals. About says nothing new | It's free, sets no cookies and records nothing about who scanned. It can't be added once stickers are printed |
 | 2026-12-31 | On dev only, `?day=2027-01-06` on the front page shows that day's eggs | Two eggs show only on certain days and need testing first. The public build drops the switch |
+| 2026-12-31 | The page no longer waits for the city data before running what comes after it, so the beta adds its language button right away | Adding the language button once the data arrived moved the links up to 65 pixels, and a tap at that moment did nothing. The public site has no language button |
