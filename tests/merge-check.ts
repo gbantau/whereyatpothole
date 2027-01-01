@@ -26,7 +26,7 @@ export function differences(before: object, after: object) {
 /** Files only the owner merges, after the security officer reads them. Keep it the same as "Who decides" in docs/agents.md. Anything new at the top of the repository or in a hidden folder counts. */
 const OWNERS = new RegExp(`^(${[
   '(?!(README|SECURITY)\\.md$|LICENSE$|index\\.html$)[^/]+', '(?!\\.github/(ISSUE_TEMPLATE/|pull_request_template\\.md$))(.*/)?\\.[^/]+(/.*)?', '(.*/)?CLAUDE[^/]*\\.md',
-  'docs/(agents|security|weekly-task)\\.md', 'pipeline/.*', 'data/.*', 'src/(data|search)\\.ts', 'public/_(headers|redirects)', 'beta/(worker|vite\\.config)\\.ts', 'scripts/.*', 'tests/merge-check\\.ts',
+  'docs/(agents|security|morning-task)\\.md', 'pipeline/.*', 'data/.*', 'src/(data|search)\\.ts', 'public/_(headers|redirects)', 'beta/(worker|vite\\.config)\\.ts', 'scripts/.*', 'tests/merge-check\\.ts',
 ].join('|')})$`, 'is')
 export const ownersFiles = (files: string[]) => files.filter((file) => OWNERS.test(file))
 

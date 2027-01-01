@@ -18,7 +18,7 @@ Independent. Not affiliated with the City of New Orleans.
 | [docs/data.md](docs/data.md) | The city data: fields, statuses, cleaning rules, known traps |
 | [docs/agents.md](docs/agents.md) | Which jobs and agents run the project, and who decides |
 | [docs/content.md](docs/content.md) | The words on the site |
-| [docs/weekly-task.md](docs/weekly-task.md) | The weekly check for a new city goal |
+| [docs/morning-task.md](docs/morning-task.md) | The morning run: list what came in, fix what broke, and build at most one approved issue |
 | [docs/decisions.md](docs/decisions.md) | Choices made, so nobody asks twice |
 | [docs/build-plan.md](docs/build-plan.md) | Build steps, each with "done when" checks |
 | [data/city-counts.json](data/city-counts.json) | The city's weekly goal, entered by hand |

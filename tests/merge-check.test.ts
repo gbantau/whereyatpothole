@@ -8,7 +8,7 @@ import type { Reports } from '../src/data.ts'
 const { reports, checkedAt } = JSON.parse(readFileSync('tests/fixtures/reports.json', 'utf8')) as Reports
 
 test('names the files only the owner merges, and no others', () => {
-  const owners = ['.github/workflows/ci.yml', '.github/dependabot.yml', '.claude/agents/qa.md', '.claude/hooks/guard.ts', 'CLAUDE.md', 'docs/agents.md', 'docs/security.md', 'docs/weekly-task.md', 'package.json', 'package-lock.json', '.npmrc',
+  const owners = ['.github/workflows/ci.yml', '.github/dependabot.yml', '.claude/agents/qa.md', '.claude/hooks/guard.ts', 'CLAUDE.md', 'docs/agents.md', 'docs/security.md', 'docs/morning-task.md', 'package.json', 'package-lock.json', '.npmrc',
     'pipeline/clean.ts', 'data/city-counts.json', 'src/data.ts', 'src/search.ts', 'vite.config.ts', 'tsconfig.json', 'beta/vite.config.ts', 'scripts/owner/serve.ts', 'public/_headers', 'public/_redirects', 'wrangler.jsonc', 'beta/worker.ts', 'scripts/timer.js', 'scripts/size.ts', 'tests/merge-check.ts']
   const claudes = ['src/map.ts', 'src/pages/score.ts', 'src/strings/en.json', 'src/style.css', 'docs/data.md', 'tests/clean.test.ts', 'beta/es.json', '.github/pull_request_template.md', '.github/ISSUE_TEMPLATE/idea.yml', 'README.md', 'index.html', '']
   expect(ownersFiles([...owners, ...claudes])).toEqual(owners)

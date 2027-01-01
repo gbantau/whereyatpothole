@@ -2,6 +2,10 @@
 
 <!-- The owner's own words, copied exactly. Leave out anything private: this repository is public. -->
 
+## Who it is for, and done when
+
+<!-- Marcus, Denise, Renee or Tony, and the page. Then the checks a test can run, what must not change, and whether the owner approved a mock-up. -->
+
 ## What changed
 
 ## Who can see this

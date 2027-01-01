@@ -7,10 +7,10 @@ body:
   - type: textarea
     id: what
     attributes:
-      label: What should change, or what's wrong?
+      label: What should change, or what's wrong? On which page?
     validations:
       required: true
   - type: textarea
     id: done
     attributes:
-      label: How would you know it's fixed?
+      label: How would you know it's fixed? What should stay as it is?
