@@ -210,3 +210,4 @@ When something is unclear, the builder asks the owner first. If the choice is ea
 | 2027-01-01 | Owner: a place sent to the water board counts days "since it was sent to the Sewerage & Water Board" (issue 102) | The city's data shows when it was sent, not that it is still there |
 | 2027-01-01 | Owner: the last line of "How a pothole happens" is "It waits. For years." (issue 103) | Neither linked source says potholes wait for decades |
 | 2027-01-01 | Owner: the spec opens with whether the pile of open potholes is shrinking and how reports are closed, and has a persona for someone sent a link (issue 106) | The 1,500 scorecard it described came off the site on December 28 |
+| 2027-01-01 | The page always keeps its scrollbar (`overflow-y: scroll`), not `scrollbar-gutter: stable` (issue 74) | Both stop the top bar jumping when the data arrives. The second leaves a bare strip beside the colored bars on a short page |
