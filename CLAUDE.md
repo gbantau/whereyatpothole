@@ -37,7 +37,7 @@ If two files disagree, `docs/security.md` wins on privacy and security, and the 
 6. **Old data beats bad data.** If a check fails, keep the last good file and show its date.
 7. Text from city data is untrusted. Set it with `textContent`, never `innerHTML`.
 8. No tracking, cookies, ads or new third-party requests. Visitors' browsers may contact only our site and OpenFreeMap. The owner allowed two exceptions: Cloudflare's visit counter, which sets no cookies (see `docs/security.md`), and Instagram's player for the mayor's video on the About page, and only after a tap. The daily job may also use the city's data site and Public Works' request list at maps.nola.gov (report numbers only).
-9. **This repository becomes public.** Write every file, commit message and issue as if a neighbor, a reporter and the mayor will read it.
+9. **This repository is public.** Write every file, commit message and issue as if a neighbor, a reporter and the mayor will read it.
 
 ## Stack
 
@@ -77,7 +77,7 @@ Do not stop between build steps when nothing is unclear.
 ## Working style
 
 - One build step per branch and pull request. Never push to `main`. Fill in every part of `.github/pull_request_template.md`.
-- Before a merge, bring the branch up to date with `main`, because the browser tests don't run again afterward. Then tests pass, then the `qa` agent passes, then the `reviewer` agent. Skip `qa` only when "When QA is skipped" in `docs/agents.md` allows it. Fix blockers and add a test for each bug. Before launch you may then merge it yourself, but once testers are invited, ask the owner first, because merging updates dev. After launch you may merge only changes that touch nothing but tests or wording. The owner merges everything else. "Who decides" in `docs/agents.md` has the full list. The weekly run never merges. The owner approves every public release: never approve one or move the `live` tag. After the first public release, never publish from the owner's computer.
+- Before a merge, bring the branch up to date with `main`, because the browser tests don't run again afterward. Then tests pass, then the `qa` agent passes, then the `reviewer` agent. Skip `qa` only when "When QA is skipped" in `docs/agents.md` allows it. Fix blockers and add a test for each bug. Then merge it yourself, unless "Who decides" in `docs/agents.md` gives it to the owner: workflows, anything on the attack path diagram, this file, `.claude/`, how a number is calculated, libraries, dependency updates and outside services. The weekly run never merges. The owner approves every public release: never approve one or move the `live` tag. Never publish from the owner's computer.
 - Do not start other agents unless a step needs it. They use up the plan.
 - Write the "done when" checks as tests first.
 - All visible words live in `src/strings/en.json`. Spanish and Vietnamese are on the beta, in `beta/es.json` and `beta/vi.json`: change all three together. The beta's short phone words and its sentence about remembering the language are in `beta/short.json`. The testers' box in `beta/` keeps its own words.
