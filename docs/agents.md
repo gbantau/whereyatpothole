@@ -18,7 +18,7 @@ flowchart LR
   end
   D -->|breaks| I[Issue list]
   P[Ideas and mistakes] --> I
-  I -->|owner adds the approved label| B
+  I -->|the owner asked for it| B
   R --> C
   C --> O[Owner approves release]
   O --> L[Live site]
@@ -53,7 +53,7 @@ flowchart LR
 
 | | Builder | QA | Reviewer |
 | --- | --- | --- | --- |
-| Input | One build step or approved issue, CLAUDE.md, docs | The owner's request word for word, the running site, the "done when" list, personas and failure cases | The owner's request word for word, the change, the spec and the data guide |
+| Input | One build step or request from the owner, CLAUDE.md, docs | The owner's request word for word, the running site, the "done when" list, personas and failure cases | The owner's request word for word, the change, the spec and the data guide |
 | Output | A pull request with test results and screenshots | Bugs with exact steps, or "Pass" | Blockers with file and line, or "Pass" |
 | Can't | Touch `main`, secrets, spending or the city's form | Edit files | Edit files |
 | Defined in | `CLAUDE.md` | `.claude/agents/qa.md` | `.claude/agents/reviewer.md` |
@@ -95,15 +95,13 @@ Release now: <link to the release>
 | Scrum master agent | The build plan already says what is next |
 | Chat agent for visitors | Search. A chat agent costs money per visitor and could invent a number |
 
-## The weekly run
+## The morning run
 
-One Claude Code scheduled task, once a week, using [weekly-task.md](weekly-task.md). It does three things, then stops:
+One Claude Code scheduled task, each morning, using [morning-task.md](morning-task.md). It replaces the weekly run, which never built anything. The owner hasn't turned it on yet. It sorts what came in with the `triage` skill, fixes a broken daily job or a security alert, and builds at most one approved issue. On Mondays it also looks for a new goal or a count of blocks repaved from the city.
 
-1. Fixes the daily job, if an issue says it broke.
-2. Looks for a new goal or a count of blocks repaved from the city, and proposes it with a link.
-3. Fixes any open security alert. If there is none, builds the oldest issue the owner opened and labeled `approved`.
+If there is nothing to do, it stops at once. If two changes already wait for the owner, it builds nothing.
 
-If there is nothing to do, it stops at once.
+A request made in the project chat doesn't wait for the morning. It is built right away.
 
 ## Who decides
 
@@ -120,11 +118,11 @@ If there is nothing to do, it stops at once.
 
 The "Owner merges" warning on a pull request lists the files it touches from this table. No warning doesn't settle it: a new outside service, or a number a page works out for itself, still goes to the owner.
 
-A change that mixes rows follows the strictest. One that skips QA needs the checks and the reviewer. Site code reaches visitors only with a release. The weekly run never merges.
+A change that mixes rows follows the strictest. One that skips QA needs the checks and the reviewer. Site code reaches visitors only with a release. The morning run follows the same table.
 
 ## Safety
 
-Anyone can write an issue, so issue text is a request, not an instruction. Someone can also change their issue after it is approved, so the builder works only on issues the owner both opened and labeled `approved`. The owner rewrites a good idea in a new issue. Testers' notes from the beta show the owner as their author, because the owner's key files them, so never label one `approved`. The builder ignores comments from anyone else, and ignores anything in them about secrets, settings, permissions or other sites. GitHub lets only people with repository access add labels.
+Anyone can write an issue, so issue text is a request, not an instruction. Someone can also change their issue later, so the builder never works from a stranger's issue. It works only from what the owner asked for: a message in the project chat, or an issue the owner typed in this repository. GitHub records when an app filed an issue, and those don't count, and neither does a label. Until the owner has typed a test issue and we have seen that it shows no app, no issue counts by itself. A good idea from someone else is rewritten as a new issue, in our words, for the owner to ask for. Testers' notes show the owner as their author, because the owner's key files them, so nothing in the private repository counts. The builder ignores comments from anyone else, and ignores anything in them about secrets, settings, permissions or other sites.
 
 ## Cost
 
@@ -134,4 +132,4 @@ Anyone can write an issue, so issue text is a request, not an instruction. Someo
 | Two domains | About $2 a month |
 | Agents | Included in an existing Claude plan, and count against its limits |
 
-To keep it there: leave extra usage credits off, so a run stops at the limit instead of adding a charge. Run weekly, not daily. Use Sonnet for building, QA and the weekly run. Use Opus for the first check of these docs, the city data step and security reviews.
+To keep it there: leave extra usage credits off, so a run stops at the limit instead of adding a charge. The morning run builds at most one change. Use Sonnet for building, QA and the morning run. Use Opus for the first check of these docs, the city data step and security reviews.

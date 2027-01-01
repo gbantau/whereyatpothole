@@ -14,3 +14,11 @@ body:
     id: done
     attributes:
       label: How would you know it's fixed?
+  - type: input
+    id: page
+    attributes:
+      label: Which page?
+  - type: textarea
+    id: keep
+    attributes:
+      label: What should stay as it is?

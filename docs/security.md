@@ -11,7 +11,7 @@ The public site has no logins, no forms and no database, so there is little to b
 | Someone takes over GitHub, Cloudflare or the domain | Two-factor sign-in, recovery codes kept offline, personal accounts only | Sign-in alerts from each service |
 | A bad change goes live | Tests, QA, reviewer, then the owner approves the release | The release waits for approval |
 | A code library is compromised | One runtime library, exact versions locked, a 7-day wait before updates, nothing ships without approval | Dependabot alerts |
-| An agent is tricked by text in an issue or city data | Works only on `approved` issues the owner opened, has no secrets, can't release | The owner sees every change |
+| An agent is tricked by text in an issue or city data | Works only on what the owner asked for, in the chat or in an issue they typed. Has no secrets, can't release | The owner sees every change |
 | A password or key lands in the code | Keys live only in GitHub environments, and the timer's in Cloudflare. Push protection turns on once the repository is public | Secret scanning alert |
 | The daily job stops without a word | A small program on Cloudflare checks every morning that the numbers are from today | It emails the owner when they aren't |
 | Someone thinks this is a city site | "Independent" on every page, no city seal | Someone tells us |
