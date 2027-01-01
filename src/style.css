@@ -29,7 +29,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 img { max-width: 100%; height: auto; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .navy :focus-visible, .purple :focus-visible { outline-color: var(--gold); }
-.logo .tiles, .top .btn [aria-hidden], .drawings, .split:has(> .off) :is(.hint, ul.key) { display: none; }
+/* A place's next step already covers the report button. Known from the address, so the links beside it never move under a tap. */
+.logo .tiles, .top .btn [aria-hidden], .drawings, body:has(.place) .top .btn, .split:has(> .off) :is(.hint, ul.key) { display: none; }
 .hid { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .sm { font-size: 0.9rem; color: var(--soft); }
 .in { max-width: 1216px; margin: 0 auto; padding-inline: 18px; }
@@ -121,8 +122,6 @@ a[href*='quickbase']::after, main a[href='/scoreboard']:not(.btn)::after, summar
 .ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
 .ask .btn:has(small) { display: grid; gap: 0; line-height: 1.2; text-align: center; }
 .ask small { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.25em; }
-/* The next step already covers it. Known from the address, so the links beside it never move under a tap. */
-body:has(.place) .top .btn { display: none; }
 
 .tally { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 1.05rem; line-height: 1.2; }
 .tally strong { flex: 1 1 6em; max-width: 13em; text-wrap: balance; }
