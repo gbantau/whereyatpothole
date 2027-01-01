@@ -149,8 +149,8 @@ Warn, but still publish, if `asOf` has not moved for 5 days.
 `scripts/owner/visits.js` is another Cloudflare Worker, named `whereyatpothole-visits`. It has no web address and is no part of the site. It is kept apart from the timer so that neither holds the other's key. It is pasted in by hand, so after changing the file, paste it again.
 
 - Its Cron Trigger, in UTC, is `30 12,20 * * *`: 6:30 AM and 2:30 PM in New Orleans in winter, an hour later in summer. Each email has all of yesterday and today so far. Days start at midnight in New Orleans.
-- **Visits** and where they came from are Cloudflare Web Analytics' counts, without the bots it spots. They miss people who block ads or scripts, and visitors in the European Union. The owner's own visits count. With nothing counted, the email says so, never 0.
-- **Scans** are requests for `/S` and `/Y` from phones. A scan is usually a visit too, so the two are never added.
+- **Visits** and where they came from are Cloudflare Web Analytics' counts, without the bots it spots. They miss people who block ads or scripts, and visitors in the European Union. The owner's own visits count. With nothing counted, the email says so, never 0. Sources come from a short list in the code, and the rest are "other sites", because a visitor can fake them and an AI reads the email.
+- **Scans** are requests for `/S` and `/Y` that say they are from a phone, which a bot can fake. A scan is usually a visit too, so the two are never added.
 - On a busy day Cloudflare may estimate from a sample.
 - `ACCOUNT` and `ZONE` are Cloudflare's ids. `OWNER` is the owner's email, and `EMAIL` is a Cloudflare email binding, as for the timer. Its one secret, `ANALYTICS_KEY`, is described in [security.md](security.md).
 - If Cloudflare refuses, the email says why.
