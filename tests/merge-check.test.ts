@@ -1,7 +1,7 @@
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { expect, test } from 'vitest'
-import { differences, totals } from './merge-check.ts'
+import { differences, notCompared, totals } from './merge-check.ts'
 import type { Reports } from '../src/data.ts'
 
 const { reports, checkedAt } = JSON.parse(readFileSync('tests/fixtures/reports.json', 'utf8')) as Reports
@@ -12,6 +12,10 @@ test('lists every number that is new, gone or different, and nothing else', () =
   expect(differences(before, { city: { open: 6 }, zero: '2030-01-01', list: [1, 2, 3] })).toEqual([
     'city.open: 5, now 6', 'city.fixed: 2, now gone', 'zero: null, now 2030-01-01', 'list.2: not there, now 3',
   ])
+})
+
+test('says which files it can\'t compare', () => {
+  expect(notCompared(['pipeline/clean.ts', 'pipeline/run.ts', 'pipeline/summarize.ts', 'src/map.ts', ''])).toEqual(['pipeline/clean.ts', 'pipeline/run.ts'])
 })
 
 test('a change to how a number is counted shows up, and the same code shows none', async () => {
