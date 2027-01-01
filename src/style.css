@@ -164,7 +164,7 @@ i.pending, i.inspected, i.other { background: var(--soft); }
 .trend > b { background: #fff; transform: translate(-50%, -160%); }
 .trend > span:not(.dot) { font-size: min(0.875rem, 3.6vw); transform: translate(-50%, 90%); }
 .trend .start { transform: translateY(90%); }
-.trend > span:first-of-type { transform: translate(max(-33%, -11px), 90%); }
+.trend > span:first-of-type { transform: translate(-11px, 90%); }
 .trend .now { transform: translate(calc(-100% - 5px), 90%); }
 .trend .ahead { transform: translate(12px, 120%); }
 .trend .shown { background: none; white-space: normal; height: 100%; padding-left: 8px; border-left: 2px dashed var(--soft); transform: none; }
