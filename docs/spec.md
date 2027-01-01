@@ -74,7 +74,7 @@ The site never changes a number to please or to criticize anyone.
 
 Every waiting place's page also links to the city's map of planned street work. If a place our totals count as waiting is on a city street project that has dates, the page also shows the project's name, phase and dates in the city's own words. It says the dates are for the whole project and may not include this pothole. Projects with no dates, plans whose end has passed, and completed projects are left out. See "Street projects" in [data.md](data.md).
 
-*If it goes wrong:* a street with no reports says “No reports here” and offers the report button. A misspelled street suggests close matches.
+*If it goes wrong:* a street with no reports says “No reports here. Lucky you? If there's a hole, tell 311.” and offers the report button. A misspelled street suggests close matches.
 
 **2. Find my report (Denise)**
 
@@ -194,7 +194,7 @@ Five numbers from 311, then the quarters with a ring of how reports were closed 
 | The year open reports reach 0 | Open reports, divided by how many more were closed than made a day in the last 90 days, counted on from the newest data. A second one uses the days since March 30. "No time soon" if the backlog isn't shrinking or it would take over ten years | 311 |
 | New machines announced | A line at December 22, 2026. It moves to the day they start work once the city gives one | [Fox 8](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/) |
 | By district | Open, new, resolved and typical wait for each council district, in the usual order, never ranked. A few reports list no district | 311 |
-| Blocks repaved (on About) | "No city count yet" until the city publishes one | City |
+| Blocks repaved (on About) | "No city count of blocks done that we've found" until the city publishes one | City |
 
 - **The city's goal of 1,500 a week is not on the site.** 311 counts reports, not potholes filled, and the owner doesn't want the city's own claimed totals there. "How we got these numbers" on Scoreboard gives locations resolved a week over the last 90 days instead.
 - "How we got these numbers" is folded, in plain words.
