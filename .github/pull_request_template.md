@@ -1,6 +1,6 @@
 ## What the owner asked for
 
-<!-- The owner's own words, copied exactly. Leave out anything private: this repository becomes public. -->
+<!-- The owner's own words, copied exactly. Leave out anything private: this repository is public. -->
 
 ## What changed
 
@@ -15,6 +15,14 @@
 ## Reviewer result
 
 <!-- "Pass", or the blockers left. -->
+
+## Who merges
+
+<!-- "Claude", or "The owner", with what the "Owner merges" and "Numbers changed" warnings say. -->
+
+## Undo
+
+<!-- Usually "Revert this pull request". Say what else it takes, such as a setting. -->
 
 ## Not tested
 

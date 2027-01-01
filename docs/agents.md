@@ -31,6 +31,8 @@ flowchart LR
 | --- | --- | --- |
 | Pull, clean and check city data, then deploy | Daily | Live site stays as it was. Opens an issue |
 | Types, unit tests, browser tests | Every change | The change cannot merge |
+| Owner merges: lists the files in a change that only the owner merges | Every change | Never stops a change. It puts a warning on the pull request |
+| Numbers changed: works out the daily totals (`summary.json`) with the old code and the new, from the same clean reports | Every change | Never stops a change. It lists each total that differs as a warning on the pull request, and the owner merges that one. It can't compare changes to the rest of `pipeline/` or to `data/`, and says so. The reviewer checks any number a page works out itself |
 | Dependency updates (Dependabot) | Weekly, 7 days after release | The pull request waits. Nothing merges by itself |
 | Morning check, from Cloudflare | Daily | Emails the owner if the numbers aren't from today |
 
@@ -64,6 +66,26 @@ When a change touches `pipeline/` or a public number, the builder also runs `/co
 
 QA and the reviewer start fresh. They get the owner's request, not the builder's explanation. People miss bugs in their own work, and so do agents.
 
+## The Ready message
+
+One message when a change is on dev, short enough for a phone. List every change the release would carry, because a release is everything on `main`.
+
+```
+Ready: "Near me" button moved onto the map
+Changed: the button sits on the map now. Nothing else.
+Try it: <link to that page on dev>. Dev shows 1e88400.
+Screens: phone before and after, attached
+QA: Pass. Reviewer: Pass. Numbers changed: none
+Not tested: a real iPhone
+Undo: revert pull request 79
+Release now: <link to the release>
+```
+
+- **The commit** is the one dev shows, and it must be the newest on `main`. If a release is already waiting, its page must show the same one. If any of them differ, wait: they are not the same code yet.
+- **Release now** links to the release that is waiting. If none is, it links to the [release page](https://github.com/gbantau/whereyatpothole/actions/workflows/release.yml) and says "press Run workflow, then approve it".
+- **Numbers changed** is copied from the warning on the pull request, number by number.
+- **If the owner wants only some of it,** revert the rest, wait for dev, and send a new Ready message.
+
 ## Agents we chose not to have
 
 | Idea | Use instead |
@@ -90,11 +112,14 @@ If there is nothing to do, it stops at once.
 | --- | --- |
 | Daily data | Automatic, if checks pass |
 | Anything not listed below, such as code, tests, wording and docs | Builder merges, after all checks, QA and reviewer pass |
-| `.github/workflows`, anything on the owner's attack path diagram, `CLAUDE.md` or `.claude/` | Owner merges |
+| `.github/workflows`, anything on the owner's attack path diagram, `CLAUDE.md`, `.claude/`, and the docs that say what Claude may do: this one, `security.md` and the weekly task | Owner merges |
+| The security headers, addresses and server settings (`public/_headers`, `public/_redirects`, `wrangler.jsonc`), the timer, the testers' note code (`beta/worker.ts`), the line limit, and the merge check itself | Owner merges |
 | A new library or outside service, and dependency updates | Owner merges |
-| City counts, goals, or how a number is calculated | Owner |
+| City counts, goals, or how a number is calculated, which includes all of `pipeline/`, `data/` and `src/data.ts` | Owner merges |
 | Money, accounts, secrets, or making anything public | Owner |
 | Public releases | Owner approves each one |
+
+The "Owner merges" warning on a pull request lists the files it touches from this table. No warning doesn't settle it: anything else on the owner's attack path diagram, a new outside service, a count from the city typed into the page's words, or a number a page works out for itself, still goes to the owner.
 
 A change that mixes rows follows the strictest. One that skips QA needs the checks and the reviewer. Site code reaches visitors only with a release. The weekly run never merges.
 

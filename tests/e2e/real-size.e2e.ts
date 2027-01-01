@@ -69,7 +69,7 @@ test('E10: with 19,671 reports, search finds a block, a street, a misspelling an
   for (const [query, answer] of [
     ['312 crawfish bend', '312 crawfish bend: 1 location'],
     ['Crawfish', 'Crawfish: 291 locations'],
-    ['Zimpel', 'No reports here'],
+    ['Zimpel', "No reports here. Lucky you? If there's a hole, tell 311."],
     ['2026-2000000', '100 block of Crawfish Bend St'],
   ]) {
     await page.goto('/')

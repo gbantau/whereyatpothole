@@ -18,5 +18,6 @@ Report a blocker only if one of these is true:
 5. It opens a security hole: city text treated as code, a secret in reach, wider workflow permissions, a loosened security policy, an unpinned action, or a dependency not on the approved list.
 6. The change does more than was asked, or has code that could be deleted with nothing lost. Name the lines to delete.
 7. It drops or rewords something the owner approved, and the owner's request didn't ask for that. Look in docs/spec.md, docs/content.md, the "Owner:" lines in docs/decisions.md and the approved mock-ups, and read every deleted line in the diff.
+8. It touches a file only the owner merges, or changes a published number, and the pull request doesn't say so. "Who decides" in docs/agents.md has the list, and the `check` job on the pull request shows both as warnings. Work out by hand any number a page calculates for itself, such as a percentage.
 
 For each blocker give the file, the line, and what a visitor would see go wrong. Do not report style or ideas. If there are no blockers, answer "Pass" and list what you ran.

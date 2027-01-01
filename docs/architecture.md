@@ -95,7 +95,7 @@ It also holds the counts the next run compares against: rows by status and by di
   - Dots are drawn by the map itself, because the home page has more than 1,000. The text in a popup is set with `textContent`.
   - The list is how keyboard and screen reader users get the same information, so dots are not tab stops.
 - **Addresses** are shareable: `/spot/…`, `/report/2026-1342799`, `/area/e`, `/scoreboard`. Cloudflare sends every unknown path to the app (`not_found_handling: "single-page-application"`), and the app shows a clear "not found" page. This also means a missing data file comes back as a web page, not an error, so treat anything that isn't valid data as "failed to load". Link previews are the same for every address, because previews don't run our code. Their tags are in `index.html` and point at whereyatpothole.org, so the picture shows once that domain is connected. Each page sets its own tab title.
-- **Printed codes:** stickers open `/S` and yard signs open `/Y`. `public/_redirects` sends both to the front page, so Cloudflare's own request totals show how often each is opened. No cookies and no code in the visitor's browser. Codes already printed can't be changed, so never remove either address.
+- **Printed codes:** stickers open `/S` and yard signs open `/Y`. `public/_redirects` sends `/S` to Near me, because a sticker is scanned on foot, and `/Y` to the front page, because a sign is seen from a car. Each stays a forward, so Cloudflare's own request totals show how often each is opened. No cookies and no code in the visitor's browser. Codes already printed can't be changed, so never remove either address.
 - **Old data:** if `asOf` is more than 5 days old, every page shows a dated notice.
 
 ## Block locations
@@ -116,10 +116,10 @@ Rounding a house's coordinates can put the pin on the wrong street, because Upto
 3. Commit clean files to the `data` branch. Git history then becomes the record of what changed.
 4. Run everything, the data steps included, with the code at the `live` tag, not `main`. Otherwise an unapproved change to the cleaning rules could publish a name overnight. Until the first release there is no tag, so use `main` and don't deploy. If the tag points at anything not on `main`, or at a commit the owner never approved for release, stop.
    A missing prod secret fails the job and opens an issue.
-5. Build the site away from the Cloudflare key, deploy it to prod, load the live site and confirm its `checkedAt` is today. A release starts this same job, so new code never goes out with data the old code cleaned.
-6. If any step fails, open a GitHub issue, unless the job already has one open, and leave the live site alone. An issue somebody else opens with the same title does not count.
+5. Build the site away from the Cloudflare key, deploy it to prod, load the live site and confirm two things: its `checkedAt` is today, and `/commit.txt` names the approved commit, so the new code is really up. A release starts this same job, so new code never goes out with data the old code cleaned.
+6. If any step fails, open a GitHub issue, every time, and leave the live site alone.
 
-Only one deploy runs at a time, so a daily run and a release cannot overwrite each other. The limit goes on the deploy, not on the wait for approval, or a waiting release would block the daily job. GitHub keeps only one run waiting, so check that no daily run is in progress before releasing.
+Only one deploy runs at a time, so a daily run and a release cannot overwrite each other. The limit goes on the deploy, not on the wait for approval, or a waiting release would block the daily job. Nothing needs checking before a release. If a daily run is in progress, the release's run waits for it. If a later run takes its place in line, that one deploys the same approved code.
 
 **Hold the update if:**
 
