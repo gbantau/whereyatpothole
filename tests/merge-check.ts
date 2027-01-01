@@ -6,7 +6,7 @@ import type { Report } from '../pipeline/clean.ts'
 
 const git = (...command: string[]) => execFileSync('git', command, { encoding: 'utf8', maxBuffer: 1e9 })
 
-/** Every number the daily job would publish from these reports, with the code in a folder. */
+/** Every total the daily job would publish from these clean reports, with the code in a folder. */
 export async function totals(folder: string, reports: Report[], checkedAt: string): Promise<object> {
   const { summarize } = await import(`${folder}/pipeline/summarize.ts`) as typeof import('../pipeline/summarize.ts')
   const { weeklyGoals } = JSON.parse(readFileSync(`${folder}/data/city-counts.json`, 'utf8')) as { weeklyGoals: { from: string }[] }
@@ -25,7 +25,7 @@ export function differences(before: object, after: object) {
 
 /** Files only the owner merges. Keep it the same as "Who decides" in docs/agents.md. */
 const OWNERS = new RegExp(`^(${[
-  '\\.github/(workflows/.*|dependabot\\.yml)', '\\.claude/.*', 'CLAUDE\\.md', 'package(-lock)?\\.json', '\\.npmrc', 'pipeline/.*', 'data/.*', 'src/data\\.ts',
+  '\\.github/(workflows/.*|dependabot\\.yml)', '\\.claude/.*', '(.*/)?CLAUDE\\.md', 'docs/(agents|security|morning-task)\\.md', 'package(-lock)?\\.json', '\\.npmrc', 'pipeline/.*', 'data/.*', 'src/data\\.ts',
   'public/_(headers|redirects)', 'wrangler\\.jsonc', 'beta/worker\\.ts', 'scripts/(timer\\.js|size\\.ts)', 'tests/merge-check\\.ts',
 ].join('|')})$`)
 export const ownersFiles = (files: string[]) => files.filter((file) => OWNERS.test(file))
@@ -33,7 +33,12 @@ export const ownersFiles = (files: string[]) => files.filter((file) => OWNERS.te
 const warn = (title: string, lines: string[]) =>
   console.log(`::warning title=${title}::${lines.join('\n').replaceAll('%', '%25').replaceAll('\n', '%0A')}`)
 
-async function numbersChanged() {
+/** Files that decide which reports are counted, and how each one reads. Comparing those takes the city's raw data, which never comes here. */
+export const notCompared = (files: string[]) => files.filter((file) => /^pipeline\/(?!summarize\.ts$)/.test(file))
+
+async function numbersChanged(files: string[]) {
+  const skipped = notCompared(files)
+  if (skipped.length) warn('Numbers changed', ['Not compared, because it takes the raw city data, so the owner merges this:', ...skipped])
   const old = mkdtempSync(`${tmpdir()}/main-`)
   execFileSync('tar', ['-x', '-C', old], { input: execFileSync('git', ['archive', 'HEAD^1', 'pipeline', 'src', 'data'], { maxBuffer: 1e9 }) })
   git('fetch', '-q', '--depth', '1', 'origin', 'data')
@@ -43,14 +48,15 @@ async function numbersChanged() {
     .filter(({ status, created, closed }) => status === 'open' || created >= '2022-01-01' || (closed ?? '') >= '2022-01-01')
   const [before, after] = [await totals(old, reports, recent!.checkedAt), await totals(process.cwd(), reports, recent!.checkedAt)]
   const changed = differences(before, after)
-  console.log(`Numbers changed: ${changed.length || 'none'}, from ${reports.length} saved reports`)
+  console.log(`Numbers changed: ${changed.length || 'none'} of the daily totals, from ${reports.length} saved reports${skipped.length ? '. Not everything was compared' : ''}`)
   if (changed.length) warn('Numbers changed', [`${changed.length} published numbers differ with this change. The owner merges it.`, ...changed])
 }
 
 if (import.meta.main) {
-  // A file moved away counts under its old name too.
-  const touched = ownersFiles(git('diff', '--name-only', '--no-renames', 'HEAD^1', 'HEAD').split('\n'))
-  console.log(`Owner merges: ${touched.length || 'none'} of the files`)
-  if (touched.length) warn('Owner merges', ['The owner merges this, because it touches:', ...touched])
-  await numbersChanged().catch((error: Error) => warn('Numbers changed', [`Could not compare them, so the owner merges this. ${error.message}`]))
+  // A file moved away counts under its old name too. With -z, names with accents come as they are.
+  const files = git('diff', '-z', '--name-only', '--no-renames', 'HEAD^1', 'HEAD').split('\0')
+  const owners = ownersFiles(files)
+  console.log(`Owner merges: ${owners.length || 'none'} of the files`)
+  if (owners.length) warn('Owner merges', ['The owner merges this, because it touches:', ...owners])
+  await numbersChanged(files).catch((error: Error) => warn('Numbers changed', [`Could not compare them, so the owner merges this. ${error.message}`]))
 }

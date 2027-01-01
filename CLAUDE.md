@@ -79,7 +79,7 @@ Do not stop between build steps when nothing is unclear.
 
 - One build step per branch and pull request. Never push to `main`. Fill in every part of `.github/pull_request_template.md`.
 - Before a merge, bring the branch up to date with `main`, because the browser tests don't run again afterward. Then tests pass, then the `qa` agent passes, then the `reviewer` agent. Skip `qa` only when "When QA is skipped" in `docs/agents.md` allows it. Fix blockers and add a test for each bug. Then merge it yourself, unless the "Owner merges" or "Numbers changed" warning on the pull request, or "Who decides" in `docs/agents.md`, gives it to the owner. Never accept held numbers, approve a release or move the `live` tag. Never publish from the owner's computer.
-- When a change is on dev, send the owner one "Ready" message, in the shape in `docs/agents.md`. Nothing else, unless something broke or needs their answer.
+- When a change is on dev, send the owner one "Ready" message, in the shape in `docs/agents.md`. Small choices you made go in it. Send nothing else, unless something broke or needs their answer.
 - Do not start other agents unless a step needs it. They use up the plan.
 - Start a pull request with who the change is for, the "done when" checks, what must not change, and whether it needs a mock-up. Fill them in from the docs. Ask only if two readings would build different things. Write the "done when" checks as tests first.
 - All visible words live in `src/strings/en.json`. Spanish and Vietnamese are on the beta, in `beta/es.json` and `beta/vi.json`: change all three together. The beta's short phone words and its sentence about remembering the language are in `beta/short.json`. The testers' box in `beta/` keeps its own words.
