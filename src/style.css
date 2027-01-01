@@ -77,10 +77,13 @@ dialog::backdrop { background: #14213d99; }
 dialog .head { position: sticky; top: 0; padding-block: 16px; background: inherit; }
 .split > .map.off { height: auto; border-radius: 16px; padding: 24px; background: #fff; }
 .areas a { display: grid; flex: 1 1 auto; align-content: center; min-height: 44px; padding: 4px 8px; border-radius: 8px; background: #fff; box-shadow: 0 1px 4px #14213d33; color: inherit; font-size: 0.875rem; line-height: 1.15; text-align: center; text-decoration: none; }
-.split:has(> .off) ul.key { display: none; }
+.split:has(> .off) > ul.key { display: none; }
 .over { display: grid; }
 /* No height of its own, so the buttons hang down over the map that follows. */
 .tools { position: relative; z-index: 1; top: 24px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; height: 0; margin: 0 52px 0 10px; }
+.over, .tools, .tools > span { pointer-events: none; }
+/* Only what shows takes a tap. The rest of the map stays a map. */
+.over > .key, .tools .btn { pointer-events: auto; }
 .tools .btn { min-height: 44px; border-radius: 22px; background: #fff; box-shadow: 0 1px 6px #14213d66; }
 .split:has(> .off) .tools { top: 0; height: auto; margin: 8px 0 0; }
 

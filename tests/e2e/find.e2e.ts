@@ -987,6 +987,10 @@ test('"Near me" and "Second line" sit on the map, clear of its key and zoom butt
         for (const other of ['.key', '.maplibregl-ctrl-group']) expect(apart(on, await box(page, other))).toBe(true)
       }
     }).toPass()
+    // The map right beside the last button still takes a tap or a drag.
+    const [map, last] = [await box(page, '.map'), (await names[1]!.boundingBox())!]
+    const beside = { x: last.x + last.width + 12, y: last.y + last.height / 2 }
+    if (beside.x < map.x + map.width - 60) expect(await page.evaluate(({ x, y }) => !!document.elementFromPoint(x, y)!.closest('.map'), beside)).toBe(true)
     // Nothing lies over them, so a tap lands.
     for (const name of names) await name.click({ trial: true })
   }
