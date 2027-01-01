@@ -15,6 +15,8 @@ const rows = (page: Page) => page.locator('a.row strong').allTextContents()
 /** In the made-up data: six places waiting since 2023 or later, longest first, and one resolved. */
 const HOME = ['800 block of Teche St', '1500 block of Elysian Fields Ave', 'Napoleon Ave at S Saratoga St', '6000 block of Bullard Ave', '4000 block of Napoleon Ave', 'Louisiana Ave at St Charles Ave']
 const FIXED = '2600 block of Nashville Ave'
+/** Nothing open, and the city sent them on in the past year. The first went to the water board. */
+const SENT = ['100 block of N Hennessey St', '500 block of Canal St']
 const find = async (page: Page, query: string) => {
   await page.goto('/')
   await page.getByRole('searchbox').fill(query)
@@ -115,22 +117,22 @@ test('"Near me": zooming out adds places to the map and its list, closest first'
   await expect(page.getByText('on this map, closest to you first')).toBeVisible({ timeout: 20_000 })
   const before = await rows(page)
   expect(before.length).toBeLessThan(6)
-  // The map holds every place the front page's map does, not only the closest few.
-  expect((await pins(page)).sort()).toEqual([...HOME.filter((place) => place !== '4000 block of Napoleon Ave'), FIXED].sort())
+  // The map holds every place the front page's map does, not only the closest few, and the ones sent elsewhere.
+  expect((await pins(page)).sort()).toEqual([...HOME.filter((place) => place !== '4000 block of Napoleon Ave'), FIXED, ...SENT].sort())
   for (let i = 0; i < 6; i++) {
     await page.getByRole('button', { name: 'Zoom out' }).click()
     await page.waitForTimeout(500)
   }
-  await expect(list).toHaveCount(6)
+  await expect(list).toHaveCount(8)
   expect((await rows(page)).slice(0, before.length)).toEqual(before)
-  await expect(page.getByText('6 on this map, closest to you first')).toBeVisible()
+  await expect(page.getByText('8 on this map, closest to you first')).toBeVisible()
   const same = () => expect(async () => {
     expect((await page.locator('.map').getAttribute('data-drawn'))!.split('|').sort()).toEqual((await rows(page)).sort())
   }).toPass()
   await same()
   // The map stays north up, by keyboard too. Turned, its corners would count places nobody can see.
   await page.getByRole('button', { name: 'Zoom in' }).click()
-  await expect(list).toHaveCount(5)
+  await expect(list).toHaveCount(7)
   await page.locator('.map canvas').focus()
   const flat = await rows(page)
   for (const key of ['Shift+ArrowRight', 'Shift+ArrowRight', 'Shift+ArrowRight', 'Shift+ArrowUp', 'Shift+ArrowUp']) {
@@ -365,7 +367,7 @@ test('every map has a key to its colors, in view with it, and it stays when the 
   await context.setGeolocation({ latitude: 29.9286, longitude: -90.0995 })
   const waits = ['Waiting up to 30 days', '30+ days', '1+ year']
   await page.goto('/near')
-  await expect(page.getByRole('group', { name: 'Show or hide by color' }).getByRole('button')).toHaveText([...waits, 'Resolved, past year'])
+  await expect(page.getByRole('group', { name: 'Show or hide by color' }).getByRole('button')).toHaveText([...waits, 'Resolved, past year', 'Sent elsewhere'])
   for (const path of [SPOT, '/search#q=Napoleon']) {
     await page.goto(path)
     await expect(page.getByRole('list', { name: 'What the colors mean' }).getByRole('listitem')).toHaveText([...waits, 'Resolved'])
@@ -823,7 +825,7 @@ test('tapping a dot near the top of the screen moves only the map, and "Near me"
   if (viewport!.width < 800) await canvas.evaluate((map) => scrollBy(0, map.getBoundingClientRect().top - 70))
   const size = (await canvas.boundingBox())!
   const middle = [size.x + size.width / 2, size.y + size.height / 2] as const
-  const to = [size.x + size.width * 0.6, size.y + 30] as const
+  const to = [size.x + size.width * 0.8, size.y + 30] as const // clear of the color key
   await page.mouse.move(...middle)
   await page.mouse.down()
   await page.mouse.move(...to, { steps: 10 })
@@ -877,6 +879,37 @@ test('"Near me": a tap on a color hides it from the map and the list, also after
   await expect(page.locator('a.row')).toHaveCount(0)
   await expect(page.getByText('Nothing in the colors showing')).toBeVisible()
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+})
+
+test('"Near me" shows places the city sent elsewhere in the past year, with a button to hide them', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 29.97421, longitude: -90.09763 })
+  await page.route('**/data/reports.json', async (route) => {
+    const data = await (await route.fetch()).json()
+    const sent = data.reports.find(({ id }: { id: string }) => id === '2026-1000007')
+    // Too long ago, no closing date, and no place we can name.
+    data.reports.push({ ...sent, id: '2025-1900001', place: '200 block of N Hennessey St', created: '2025-01-02', closed: '2025-12-23' },
+      { ...sent, id: '2026-1900002', place: '300 block of N Hennessey St', closed: null }, { ...sent, id: '2026-1900003', place: null })
+    await route.fulfill({ json: data })
+  })
+  await page.goto('/near')
+  const sent = page.getByRole('button', { name: 'Sent elsewhere' })
+  const row = page.locator('a.row').first()
+  await expect(row).toHaveText('100 block of N Hennessey StSent to the water board September 20')
+  await expect(row.locator('.dot')).toHaveCSS('background-color', 'rgb(61, 143, 209)')
+  expect((await pins(page)).filter((place) => /Hennessey|Canal|1900003/.test(place)).sort()).toEqual(SENT)
+  const map = page.locator('.map')
+  await expect(map).toHaveAttribute('data-drawn', /Hennessey/)
+  await sent.press('Enter')
+  await expect(sent).toHaveAttribute('aria-pressed', 'false')
+  await expect(page.locator('a.row .dot.sent')).toHaveCount(0)
+  await expect(map).not.toHaveAttribute('data-drawn', /Hennessey/)
+  await sent.press('Enter')
+  await expect(row).toContainText('Hennessey')
+  await expect(map).toHaveAttribute('data-drawn', /Hennessey/)
+  // Any other agency keeps the city's own words.
+  await page.goto('/search#q=Canal')
+  await expect(page.locator('a.row').first()).toHaveText('500 block of Canal StReferred to Property Owner June 9')
 })
 
 test('"Near me" with the map blocked: the list still sorts from where you have walked to', async ({ page, context }) => {

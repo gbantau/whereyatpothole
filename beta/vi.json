@@ -13,7 +13,7 @@
   "home": { "near": "Gần tôi", "waiting": "{count} địa điểm đang chờ", "since": "Báo cáo từ năm 2023.", "areas": "Khu vực", "meet": "Không phải dân ở đây? Làm quen với ổ gà của chúng tôi." },
   "kinds": { "label": "Hiện hoặc ẩn theo màu", "new": "Chờ đến 30 ngày", "mid": "Hơn 30 ngày", "old": "Hơn 1 năm", "fix": "Resolved, năm qua", "sent": "Chuyển nơi khác", "other": "Đóng theo cách khác" },
   "spot": {
-    "waitingDays": "Đã chờ {days}", "waitingSince": "Chờ từ {month}", "since2019": "Từ năm 2019 hoặc trước đó", "earlier": "2019 hoặc trước đó", "days": "ngày", "day": "ngày", "fixedOn": "Resolved {date}",
+    "waitingDays": "Đã chờ {days}", "waitingSince": "Chờ từ {month}", "since2019": "Từ năm 2019 hoặc trước đó", "earlier": "2019 hoặc trước đó", "days": "ngày", "day": "ngày", "water": "Đã chuyển cho Sở Cấp Thoát Nước",
     "block": "Các báo cáo trong cùng một dãy nhà có thể là các ổ gà khác nhau.", "older": "Tổng số của chúng tôi tính từ các báo cáo năm 2023.",
     "projectDates": "{phase}, từ {start} đến {end}", "projectNote": "Giai đoạn và ngày tháng của thành phố, kiểm tra ngày {date}, là cho cả dự án. Dự án có thể không gồm ổ gà này, hoặc không sửa sớm hơn.",
     "offMap": "Không có trên bản đồ", "unlisted": "Không ghi vị trí", "stillOpen": "Báo cáo này vẫn còn mở.", "noneOpen": "Ở đây không còn báo cáo nào đang mở.",

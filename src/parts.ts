@@ -1,4 +1,4 @@
-import { dates, load, niceDate, type Report, type Spot } from './data.ts'
+import { dates, load, niceDate, type Kind, type Report, type Spot } from './data.ts'
 import { el, fill, link, number, out, words } from './dom.ts'
 import { suggest } from './search.ts'
 import { vroom } from './eggs.ts'
@@ -44,7 +44,7 @@ export const spotName = ({ place }: Spot) => place ?? words.spot.unlisted
 
 export function spotLine({ open, lead, kind, days, point }: Spot, onMap = !!point) {
   const line = !open.length
-    ? kind === 'fix' && lead.closed ? fill(words.spot.fixedOn, { date: niceDate(lead.closed) }) : lead.detail
+    ? (kind === 'fix' || kind === 'sent') && lead.closed ? `${lead.agency ? words.spot.water : lead.detail} ${niceDate(lead.closed)}` : lead.detail
     : isAncient(lead) ? words.spot.since2019
     : kind === 'old' ? fill(words.spot.waitingSince, { month: dates(lead.created, { month: 'long', year: 'numeric' }) })
     : fill(words.spot.waitingDays, { days: `${number(days)} ${daysWord(days)}` })
@@ -115,8 +115,8 @@ function offMap(spots: Spot[]) {
   return el('div', {}, open, box)
 }
 
-export function colorKey(hidden: Set<string>, changed: () => void, name: (kind: (typeof CHIPS)[number], i: number) => Node | string) {
-  return el('div', { class: 'legend key chips', role: 'group', 'aria-label': words.kinds.label }, ...CHIPS.map((kind, i) => {
+export function colorKey(hidden: Set<string>, changed: () => void, name: (kind: Kind, i: number) => Node | string, kinds: readonly Kind[] = CHIPS) {
+  return el('div', { class: 'legend key chips', role: 'group', 'aria-label': words.kinds.label }, ...kinds.map((kind, i) => {
     const button = el('button', { 'aria-pressed': 'true' }, dot(kind), name(kind, i))
     button.addEventListener('click', () => {
       if (!hidden.delete(kind)) hidden.add(kind)
