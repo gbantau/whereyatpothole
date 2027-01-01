@@ -23,6 +23,13 @@ export function differences(before: object, after: object) {
     .map((name) => `${name}: ${old.has(name) ? old.get(name) : 'not there'}, now ${now.has(name) ? now.get(name) : 'gone'}`)
 }
 
+/** Files only the owner merges. Keep it the same as "Who decides" in docs/agents.md. */
+const OWNERS = new RegExp(`^(${[
+  '\\.github/(workflows/.*|dependabot\\.yml)', '\\.claude/.*', '(.*/)?CLAUDE\\.md', 'docs/(agents|security|weekly-task)\\.md', 'package(-lock)?\\.json', '\\.npmrc', 'pipeline/.*', 'data/.*', 'src/data\\.ts',
+  'public/_(headers|redirects)', 'wrangler\\.jsonc', 'beta/worker\\.ts', 'scripts/(timer\\.js|size\\.ts)', 'tests/merge-check\\.ts',
+].join('|')})$`)
+export const ownersFiles = (files: string[]) => files.filter((file) => OWNERS.test(file))
+
 const warn = (title: string, lines: string[]) =>
   console.log(`::warning title=${title}::${lines.join('\n').replaceAll('%', '%25').replaceAll('\n', '%0A')}`)
 
@@ -48,5 +55,8 @@ async function numbersChanged(files: string[]) {
 if (import.meta.main) {
   // A file moved away counts under its old name too. With -z, names with accents come as they are.
   const files = git('diff', '-z', '--name-only', '--no-renames', 'HEAD^1', 'HEAD').split('\0')
+  const owners = ownersFiles(files)
+  console.log(`Owner merges: ${owners.length || 'none'} of the files`)
+  if (owners.length) warn('Owner merges', ['The owner merges this, because it touches:', ...owners])
   await numbersChanged(files).catch((error: Error) => warn('Numbers changed', [`Could not compare them, so the owner merges this. ${error.message}`]))
 }
