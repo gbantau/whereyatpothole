@@ -1,10 +1,19 @@
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { expect, test } from 'vitest'
-import { differences, totals } from './merge-check.ts'
+import { differences, ownersFiles, totals } from './merge-check.ts'
 import type { Reports } from '../src/data.ts'
 
 const { reports, checkedAt } = JSON.parse(readFileSync('tests/fixtures/reports.json', 'utf8')) as Reports
+
+test('names the files only the owner merges, and no others', () => {
+  const owners = ['.github/workflows/ci.yml', '.github/dependabot.yml', '.claude/agents/qa.md', '.claude/hooks/guard.ts', 'CLAUDE.md', 'package.json', 'package-lock.json', '.npmrc',
+    'pipeline/clean.ts', 'data/city-counts.json', 'src/data.ts', 'public/_headers', 'public/_redirects', 'wrangler.jsonc', 'beta/worker.ts', 'scripts/timer.js', 'scripts/size.ts', 'tests/merge-check.ts']
+  const claudes = ['src/map.ts', 'src/pages/score.ts', 'src/strings/en.json', 'src/style.css', 'docs/data.md', 'docs/CLAUDE.md', 'tests/clean.test.ts', 'beta/es.json', '.github/pull_request_template.md', 'README.md', '']
+  expect(ownersFiles([...owners, ...claudes])).toEqual(owners)
+  // A file that moved would otherwise drop off the list without a word.
+  for (const file of owners) expect(existsSync(file), file).toBe(true)
+})
 
 test('lists every number that is new, gone or different, and nothing else', () => {
   const before = { city: { open: 5, fixed: 2 }, zero: null, list: [1, 2] }

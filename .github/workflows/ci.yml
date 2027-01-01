@@ -20,7 +20,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm audit --audit-level=high
       - run: npm run check
-      - if: github.event_name == 'pull_request' # warns when a published number changes, and never fails
+      - if: github.event_name == 'pull_request' # warns when the owner has to merge, or a published number changes, and never fails
         run: node tests/merge-check.ts
   browsers:
     if: github.event_name == 'pull_request' # the same code just passed there, so not again after a merge

@@ -23,6 +23,13 @@ export function differences(before: object, after: object) {
     .map((name) => `${name}: ${old.has(name) ? old.get(name) : 'not there'}, now ${now.has(name) ? now.get(name) : 'gone'}`)
 }
 
+/** Files only the owner merges. Keep it the same as "Who decides" in docs/agents.md. */
+const OWNERS = new RegExp(`^(${[
+  '\\.github/(workflows/.*|dependabot\\.yml)', '\\.claude/.*', 'CLAUDE\\.md', 'package(-lock)?\\.json', '\\.npmrc', 'pipeline/.*', 'data/.*', 'src/data\\.ts',
+  'public/_(headers|redirects)', 'wrangler\\.jsonc', 'beta/worker\\.ts', 'scripts/(timer\\.js|size\\.ts)', 'tests/merge-check\\.ts',
+].join('|')})$`)
+export const ownersFiles = (files: string[]) => files.filter((file) => OWNERS.test(file))
+
 const warn = (title: string, lines: string[]) =>
   console.log(`::warning title=${title}::${lines.join('\n').replaceAll('%', '%25').replaceAll('\n', '%0A')}`)
 
@@ -40,4 +47,10 @@ async function numbersChanged() {
   if (changed.length) warn('Numbers changed', [`${changed.length} published numbers differ with this change. The owner merges it.`, ...changed])
 }
 
-if (import.meta.main) await numbersChanged().catch((error: Error) => warn('Numbers changed', [`Could not compare them, so the owner merges this. ${error.message}`]))
+if (import.meta.main) {
+  // A file moved away counts under its old name too.
+  const touched = ownersFiles(git('diff', '--name-only', '--no-renames', 'HEAD^1', 'HEAD').split('\n'))
+  console.log(`Owner merges: ${touched.length || 'none'} of the files`)
+  if (touched.length) warn('Owner merges', ['The owner merges this, because it touches:', ...touched])
+  await numbersChanged().catch((error: Error) => warn('Numbers changed', [`Could not compare them, so the owner merges this. ${error.message}`]))
+}
