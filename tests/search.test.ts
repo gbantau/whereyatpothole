@@ -36,6 +36,13 @@ test('everyday spellings find the city\'s spelling', () => {
   expect(normalize('New Orleans St')).toBe('new orleans')
 })
 
+test('the short way of saying an interstate finds it', () => {
+  const interstates = ['Canal Blvd at Interstate 610', '8500 block of Interstate 10 Service Rd N'].map((place) => ({ ...spots[0]!, place }))
+  const places = (query: string) => search(query, interstates).map(({ place }) => place)
+  for (const query of ['I-10', 'I10', 'i 10', '8500 I-10 Service Rd']) expect(places(query)).toEqual([interstates[1]!.place])
+  for (const query of ['I-610', 'I610', 'i 610', 'canal and I-610']) expect(places(query)).toEqual([interstates[0]!.place])
+})
+
 test('corners match in either order, and a house number picks its block', () => {
   for (const query of ['St Charles and Louisiana', 'louisiana ave & st. charles'])
     expect(found(query)).toEqual(['Louisiana Ave at St Charles Ave'])
