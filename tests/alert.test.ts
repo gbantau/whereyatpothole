@@ -26,7 +26,8 @@ test('the Cloudflare key is never on the machine that builds the site', () => {
 // The replies go through the real jq filters in the workflow, as gh would do it.
 const days = (ago: number) => new Date(Date.now() - ago * 86_400_000).toISOString().replace(/\.\d+/, '')
 const by = (login: string, state = 'approved') => [{ state, user: { login } }]
-const record = (ago: number, ...states: string[]) => ({ ago, states: states.map((state) => ({ state })) })
+const record = (ago: number, ...states: string[]) => ({ ago, states: states.map((state) => ({ state, creator: { login: 'owner' } })) })
+const byJob = { ago: 100, states: [{ state: 'in_progress', creator: { login: 'github-actions[bot]' } }] }
 const NONE = record(200)
 test.each([
   ['approved, and already in main', 'abc', 'behind', by('owner'), NONE, 0],
@@ -43,6 +44,10 @@ test.each([
   ['a record not yet 80 days old', 'abc', 'behind', [], record(79, 'in_progress'), 1],
   ['asked for long ago, not approved', 'abc', 'behind', null, record(100, 'waiting'), 1],
   ['turned down long ago', 'abc', 'behind', null, record(100, 'failure', 'waiting'), 1],
+  ['an old record the owner did not make', 'abc', 'behind', null, byJob, 1],
+  ['GitHub fails on who approved it', 'abc', 'behind', 'error', NONE, 1],
+  ['GitHub fails on the list of releases', 'abc', 'behind', 'no list', NONE, 1],
+  ['GitHub fails on the old record', 'abc', 'behind', [], { ago: 100, states: null }, 1],
 ])('the daily job runs the live tag only if the owner approved it, and it is on main: %s', (_, tag, compare, approvals, { ago, states }, code) => {
   const workflow = readFileSync('.github/workflows/daily.yml', 'utf8')
   const step = workflow.slice(workflow.indexOf('live=$(gh api'), workflow.indexOf('\n  data:\n'))
@@ -52,20 +57,21 @@ test.each([
     'deployments?environment=release&sha=abc&per_page=100': [{ id: 7, created_at: days(ago) }],
     'deployments/7/statuses': states,
     // Only a run of release.yml on main, for the tag's own commit, has approvals to show.
-    'actions/workflows/release.yml/runs?branch=main&head_sha=abc&per_page=100': { workflow_runs: approvals ? [{ id: 1 }] : [] },
-    'actions/runs/1/approvals': approvals,
+    'actions/workflows/release.yml/runs?branch=main&head_sha=abc&per_page=100': approvals !== 'no list' && { workflow_runs: approvals ? [{ id: 1 }] : [] },
+    'actions/runs/1/approvals': Array.isArray(approvals) && approvals,
   }
   const cases = Object.entries(replies).filter(([, reply]) => reply).map(([path, reply]) => `'repos/owner/b/${path}') echo '${JSON.stringify(reply)}' ;;`)
-  const gh = `gh() { case "$2" in ${cases.join('\n')} *) return 1 ;; esac | jq -r "$4"; }`
+  // When GitHub fails, gh prints the error where the answer would be.
+  const gh = `gh() { local reply; reply=$(case "$2" in ${cases.join('\n')} *) exit 1 ;; esac) || { echo '{"message":"Server Error in_progress approved"}'; return 1; }; jq -r "$4" <<< "$reply"; }`
   const env = { ...process.env, GITHUB_OUTPUT: '/dev/null', GITHUB_REPOSITORY: 'owner/b', GITHUB_REPOSITORY_OWNER: 'owner' }
-  expect(spawnSync('bash', ['-eo', 'pipefail', '-c', `${gh}\n${step}`], { env }).status).toBe(code)
+  expect(spawnSync('bash', ['-ec', `${gh}\n${step}`], { env }).status).toBe(code)
 })
 
 test('accepting held numbers waits for the owner\'s approval, and an ordinary run does not', () => {
   const jobs = readFileSync('.github/workflows/daily.yml', 'utf8').split('\njobs:\n')[1]!.split(/\n(?=  [a-z]+:\n)/)
   const accepting = jobs.filter((job) => job.includes('inputs.'))
   expect(accepting).toHaveLength(1)
-  expect(accepting[0]).toContain("\n    environment: ${{ inputs.accept && 'release' || '' }}")
+  expect(accepting[0]).toContain("\n    environment: { name: \"${{ inputs.accept && 'release' || '' }}\", deployment: false }")
   expect(accepting[0]).toContain("ACCEPT_REASON: ${{ inputs.accept && inputs.reason || '' }}\n")
 })
 

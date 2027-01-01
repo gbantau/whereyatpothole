@@ -31,12 +31,12 @@ jobs:
           [ "$status" = identical ] || [ "$status" = behind ] || { echo 'The live tag is not on main'; exit 1; }
           old=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=release&sha=$live&per_page=100" --jq '.[] | select(.created_at < (now - 80 * 86400 | todate)) | "deployments/\(.id)/statuses"')
           for path in $old $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?branch=main&head_sha=$live&per_page=100" --jq '.workflow_runs[] | "actions/runs/\(.id)/approvals"'); do
-            gh api "repos/$GITHUB_REPOSITORY/$path" --jq '.[] | select(.state == "in_progress" or (.state == "approved" and .user.login == env.GITHUB_REPOSITORY_OWNER)) | .state'
-          done | grep -q . || { echo 'The owner did not approve a release of the live tag'; exit 1; }
+            gh api "repos/$GITHUB_REPOSITORY/$path" --jq '.[] | select((.state == "in_progress" or .state == "approved") and (.creator // .user).login == env.GITHUB_REPOSITORY_OWNER) | .state'
+          done | grep -qxE 'in_progress|approved' || { echo 'The owner did not approve a release of the live tag'; exit 1; }
           echo "live=$live" >> "$GITHUB_OUTPUT"
   data:
     needs: code
-    environment: ${{ inputs.accept && 'release' || '' }} # accepting held numbers waits for the owner's approval
+    environment: { name: "${{ inputs.accept && 'release' || '' }}", deployment: false } # accepting held numbers waits for the owner's approval, and leaves no record of a release
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
