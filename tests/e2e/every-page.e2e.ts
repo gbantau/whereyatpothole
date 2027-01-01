@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
+import type { Locator } from '@playwright/test'
 import { globSync, readFileSync } from 'node:fs'
 import { SPOT, expect, test } from './site.ts'
 
@@ -145,4 +146,23 @@ test('going backward by keyboard never leaves a link under the top bar, even a t
     })
     expect(hidden).toBe('')
   }
+})
+
+test('small links and fold headings leave room for a finger', async ({ page }) => {
+  const tall = async (target: Locator) => expect((await target.boundingBox())!.height).toBeGreaterThanOrEqual(40)
+  await page.goto('/')
+  await tall(page.getByRole('link', { name: 'See the scoreboard' }))
+  await page.goto('/scoreboard')
+  await tall(page.locator('summary').first())
+  await page.goto(SPOT)
+  await tall(page.locator('.track a[href*="quickbase"]'))
+})
+
+test("the front page doesn't fetch the About page's pictures", async ({ page }) => {
+  const asked: string[] = []
+  page.on('request', (request) => asked.push(request.url()))
+  await page.goto('/', { waitUntil: 'networkidle' })
+  expect(asked.filter((url) => /gabriela|post[^/]*\.webp/.test(url))).toEqual([])
+  await page.goto('/about')
+  await expect(page.locator('img[src*="gabriela"]')).toHaveJSProperty('complete', true)
 })

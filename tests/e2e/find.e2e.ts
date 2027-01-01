@@ -947,7 +947,7 @@ test('with the old-data notice up, the front page map opens with no dot under th
   test.skip(viewport!.width < 800, 'On a phone the buttons sit under the map, not on it.')
   await page.clock.setFixedTime('2027-01-05T18:00:00Z')
   await page.goto('/')
-  await expect(page.getByText("The city's newest report is from")).toBeVisible()
+  await expect(page.getByText('Our newest city data is from')).toBeVisible()
   await pins(page)
   const under = await page.locator('.areas').evaluate((bar: HTMLElement) => {
     bar.style.visibility = 'hidden'

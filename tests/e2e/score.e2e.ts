@@ -143,7 +143,7 @@ test('the closings sit beside the chart, and the waits beside the districts', as
   const [chart, ring, , districts, waits] = await page.locator('.panel').evaluateAll((panels) => panels.map((panel) => panel.getBoundingClientRect().toJSON() as DOMRect))
   expect([ring!.top, waits!.top]).toEqual([chart!.top, districts!.top])
   expect(ring!.left).toBeGreaterThan(chart!.right)
-  await expect(page.locator('.panel', { has: page.locator('table') }).locator('.legend li')).toHaveText(['30 days or less', '30+ days', '1+ year'])
+  await expect(page.locator('.panel', { has: page.locator('table') }).locator('.legend li')).toHaveText(['Waiting up to 30 days', '30+ days', '1+ year'])
 })
 
 test('every district has its numbers and a way to its page', async ({ page }) => {
@@ -219,7 +219,7 @@ test('the weekly number is the last 90 days, and an exact half rounds up', async
   const half = { ...summary, city: { ...summary.city, fixed: 225 } }
   await page.route('**/data/summary.json', (route) => route.fulfill({ json: half }))
   await page.goto('/scoreboard')
-  await expect(page.locator('details')).toContainText('18 places resolved a week (last 90 days).')
+  await expect(page.locator('details')).toContainText('18 locations resolved a week (last 90 days).')
 })
 
 for (const day of ['2026-12-31', '2027-01-01', '2027-01-05']) {
