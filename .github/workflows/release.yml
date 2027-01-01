@@ -22,7 +22,7 @@ jobs:
         # GitHub creates a missing environment with no rules, which would release without asking.
         run: |
           rules=$(gh api "repos/$GITHUB_REPOSITORY/environments/release" --jq '[.protection_rules[] | select(.type == "required_reviewers")] | length')
-          [ "$rules" != 0 ] || { echo 'The release environment has no required reviewer'; exit 1; }
+          [ "$rules" -gt 0 ] || { echo 'The release environment has no required reviewer'; exit 1; }
           tried=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/dev.yml/runs?branch=main&head_sha=$GITHUB_SHA&status=success" --jq .total_count)
           [ "$tried" -gt 0 ] || { echo 'Dev has not published this commit, so nobody could try it. Run dev.yml again, then release'; exit 1; }
           newest=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)

@@ -5,6 +5,7 @@ import { expect, test } from 'vitest'
 const workflow = readFileSync('.github/workflows/release.yml', 'utf8')
 
 test.each([
+  ['the answer about approval is empty', 'true', 'echo 1', 'echo abc', 1],
   ['approval is on and dev published this commit', 'echo 1', 'echo 1', 'echo abc', 0],
   ['nobody has to approve', 'echo 0', 'echo 1', 'echo abc', 1],
   ['dev never published this commit', 'echo 1', 'echo 0', 'echo abc', 1],
