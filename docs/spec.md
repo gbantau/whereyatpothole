@@ -198,7 +198,7 @@ Five numbers from 311, then the quarters with a ring of how reports were closed 
 | Backlog | Every open report of any age, at the end of each month from December 2022, and now. A report counts from the day it was made until the day it was closed | 311 |
 | Growing, steady or shrinking | Reports of any age made and closed, however they were closed, in the last 90 days, as whole numbers a week | 311 |
 | New machines announced | A line at December 22, 2026. It moves to the day they start work once the city gives one | [Fox 8](https://www.fox8live.com/2026/12/22/moreno-unveils-new-equipment-block-by-block-new-orleans-street-repairs/) |
-| By district | Open, new, resolved and typical days open for each council district, in the usual order, never ranked. A few reports list no district | 311 |
+| By district | Open, new, resolved and typical days open for each council district, in the usual order, never ranked. A few reports list no district. A switch counts locations instead: waiting, with a new report this month, with a report Resolved this month, and typical days open, as on the area pages. It opens on reports, like the rest of Scoreboard | 311 |
 | Blocks repaved (on About) | "No city count of blocks done that we've found" until the city publishes one | City |
 
 - **The city's goal of 1,500 a week is not on the site.** 311 counts reports, not potholes filled, and the owner doesn't want the city's own claimed totals there. "How we got these numbers" on Scoreboard gives locations resolved a week over the last 90 days instead.

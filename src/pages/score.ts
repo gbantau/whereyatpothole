@@ -10,14 +10,15 @@ const said = words.score
 const row = (value: string, label: string) =>
   el('p', { class: 'tally' }, tiles(value), el('span', { class: 'hid' }, value), ' ', el('strong', {}, label))
 
-export function scoreCard({ city: { fixed, fixedBefore }, asOf }: Summary) {
-  const trend = said[fixed > fixedBefore ? 'up' : fixed < fixedBefore ? 'down' : 'same']
-  return el('div', { class: 'card navy' },
+export const trendFrom = (said: Record<'up' | 'down' | 'same', string>, now: number, before: number) =>
+  fill(said[now > before ? 'up' : now < before ? 'down' : 'same'], { count: before })
+
+export const scoreCard = ({ city: { fixed, fixedBefore }, asOf }: Summary) =>
+  el('div', { class: 'card navy' },
     row(number(fixed), said.places),
-    el('p', {}, fill(trend, { count: fixedBefore }), ' ', fill(said.through, { date: niceDate(asOf) })),
+    el('p', {}, trendFrom(said, fixed, fixedBefore), ' ', fill(said.through, { date: niceDate(asOf) })),
     link('/scoreboard', said.see),
   )
-}
 
 export const monthOf = (date: string, month: 'short' | 'long' = 'short') =>
   dates(date, { month }).replace('Tháng', 'tháng')
@@ -57,8 +58,7 @@ function chart({ byReport: { quarters, oldFixes } }: Summary) {
 }
 
 function at<T extends HTMLElement>(left: number, top: number, node: T) {
-  node.style.left = `${left}%`
-  node.style.top = `${top}%`
+  node.style.inset = `${top}% auto auto ${left}%`
   return node
 }
 
@@ -112,20 +112,25 @@ function rows(title: string, names: string[][], values: Record<string, number>) 
       el('li', {}, label, ' ', el('strong', {}, number(values[key!]!)), bar(key!, (values[key!]! / most) * 100)))))
 }
 
-function districts({ byReport: { areas }, asOf }: Summary) {
-  const most = Math.max(1, ...Object.values(areas).map(({ open }) => open))
-  return el('div', { class: 'panel' }, el('h2', {}, said.byDistrict),
-    el('ul', { class: 'legend' }, ...said.ages.map(([kind, label]) => el('li', {}, dot(kind!), label))),
-    el('table', {},
-      el('thead', {}, el('tr', {}, ...said.columns.map((name) => el('th', { scope: 'col' }, fill(name, { month: monthOf(asOf) }))))),
+/** Both tables are on the page, and the switch shows one of them. */
+function districts({ byReport, byLocation, asOf }: Summary) {
+  const table = (areas: Summary['byLocation'], by: number) => {
+    const most = Math.max(1, ...Object.values(areas).map(({ open }) => open))
+    return el('table', {},
+      el('thead', {}, el('tr', {}, ...said.columns[by]!.map((name) => el('th', { scope: 'col' }, fill(name, { month: monthOf(asOf) }))))),
       el('tbody', {}, ...Object.entries(words.areas.names).map(([area, name]) => {
         const { open, ages, made, fixed, typicalWait } = areas[area]!
         return el('tr', {},
           el('th', { scope: 'row' }, link(`/area/${area.toLowerCase()}`, name),
             el('div', { class: 'ages', 'aria-hidden': 'true' }, ...Object.entries(ages).map(([kind, value]) => bar(kind, (value / most) * 100)))),
           ...[open, made, fixed, typicalWait].map((value, i) => el('td', {}, i === 3 && !open ? '–' : number(value))))
-      }))),
-  )
+      })))
+  }
+  return el('div', { class: 'panel' },
+    el('div', { class: 'head by', role: 'radiogroup', 'aria-label': said.byDistrict }, el('h2', {}, said.byDistrict), el('div', { class: 'line' }, ...said.by.map((name, by) =>
+      el('label', {}, el('input', { class: 'hid', type: 'radio', name: 'by', ...(!by && { checked: '' }) }), name)))),
+    el('ul', { class: 'legend' }, ...said.ages.map(([kind, label]) => el('li', {}, dot(kind!), label))),
+    ...[byReport.areas, byLocation].map(table))
 }
 
 function how(summary: Summary) {
@@ -141,16 +146,13 @@ function how(summary: Summary) {
 
 export const scoreboard: Page = {
   title: words.nav.scoreboard,
-  body: (_, summary) => {
-    const { city, stages } = summary.byReport
-    return [
-      el('section', { class: 'board navy' },
-        el('h1', { class: 'hid' }, words.nav.scoreboard), five(summary),
-        el('p', { class: 'sm' }, out(DATA_URL, words.footer.data), fill(said.asOf, { date: niceDate(summary.asOf) }), words.home.since)),
-      el('div', { class: 'panels' },
-        chart(summary), closings(summary), trend(summary), districts(summary),
-        el('div', { class: 'panel side lists' }, rows(said.waiting, said.ages, city.ages), rows(said.stage, said.stages, stages))),
-      el('section', { class: 'in' }, how(summary)),
-    ]
-  },
+  body: (_, summary) => [
+    el('section', { class: 'board navy' },
+      el('h1', { class: 'hid' }, words.nav.scoreboard), five(summary),
+      el('p', { class: 'sm' }, out(DATA_URL, words.footer.data), fill(said.asOf, { date: niceDate(summary.asOf) }), words.home.since)),
+    el('div', { class: 'panels' },
+      chart(summary), closings(summary), trend(summary), districts(summary),
+      el('div', { class: 'panel side lists' }, rows(said.waiting, said.ages, summary.byReport.city.ages), rows(said.stage, said.stages, summary.byReport.stages))),
+    el('section', { class: 'in' }, how(summary)),
+  ],
 }

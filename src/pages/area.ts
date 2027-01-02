@@ -3,13 +3,11 @@ import { el, fill, link, words } from '../dom.ts'
 import { areaButtons, board, goSearch, searchForm, suggestions } from '../parts.ts'
 import { search } from '../search.ts'
 import type { Page } from '../main.ts'
+import { trendFrom } from './score.ts'
 import { findNumber } from './spot.ts'
 
 const stat = (value: number | string, label: string, note: string) =>
   el('div', { class: 'card stat' }, el('strong', { class: 'big' }, value.toLocaleString('en-US')), el('strong', {}, label), el('span', { class: 'sm' }, note))
-
-const trend = (now: number, before: number) =>
-  fill(words.areas[now > before ? 'up' : now < before ? 'down' : 'same'], { count: before })
 
 export function areaPage(letter: string): Page | undefined {
   const district = letter.toUpperCase() as keyof typeof words.areas.names
@@ -18,11 +16,11 @@ export function areaPage(letter: string): Page | undefined {
   return {
     title: name,
     reports: 'recent',
-    body: ({ reports, counted, asOf }, { areas, sinceGoal }) => {
+    body: ({ reports, counted, asOf }, { areas, byLocation, sinceGoal }) => {
       const older = reports.filter((report) => report.status === 'open' && report.district === district && !isCounted(report)).length
       const here = counted.filter(({ lead }) => lead.district === district)
       const spots = current(here, asOf)
-      const { waiting, atGoal, fixed, fixedBefore, made, madeBefore, typicalWait } = areas[district]!
+      const { waiting, atGoal, fixed, fixedBefore, made, madeBefore } = areas[district]!
       let query = ''
       const { map, title, list, chips, show, note } = board(spots, current(here, asOf, false), older, (shown, found, list) => {
         if (!query) return
@@ -46,9 +44,9 @@ export function areaPage(letter: string): Page | undefined {
             el('p', { class: 'sm' }, words.home.since),
             el('div', { class: 'four' },
               stat(waiting, words.track.waiting, fill(words.areas.atGoal, { count: atGoal, date: niceDate(sinceGoal.from) })),
-              stat(fixed, words.areas.fixed, trend(fixed, fixedBefore)),
-              stat(made, words.areas.reported, trend(made, madeBefore)),
-              stat(waiting ? typicalWait : '–', words.score.wait, words.areas[waiting ? 'waitNote' : 'noWait']),
+              stat(fixed, words.areas.fixed, trendFrom(words.areas, fixed, fixedBefore)),
+              stat(made, words.areas.reported, trendFrom(words.areas, made, madeBefore)),
+              stat(waiting ? byLocation[district]!.typicalWait : '–', words.score.wait, words.areas[waiting ? 'waitNote' : 'noWait']),
             ),
             searchForm(find, words.search.area),
           ),

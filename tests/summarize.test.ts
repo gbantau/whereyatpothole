@@ -53,10 +53,26 @@ test('dates say how new the data is and when we looked', () => {
 })
 
 test('places are counted once, however many reports they have', () => {
-  expect(summary.city).toMatchObject({ waiting: 3, typicalWait: 31 })
+  expect(summary.city).toMatchObject({ waiting: 3 })
   expect(summary.areas.A!.waiting).toBe(1)
   expect(summary.areas.B).toMatchObject({ waiting: 2, made: 2, madeBefore: 0, fixed: 0 })
-  expect(summary.areas.C).toMatchObject({ waiting: 0, atGoal: 0, typicalWait: 0 })
+  expect(summary.areas.C).toMatchObject({ waiting: 0, atGoal: 0 })
+})
+
+test("by location, a place counts once for the month and waits as long as its oldest open report", () => {
+  const same = { place: '100 block of Canal St', district: 'B' as const }
+  const { byLocation, byReport } = summarize([
+    report({ ...same, created: '2024-01-01' }), report({ ...same, created: '2026-12-02' }), report({ ...same, created: '2026-12-20' }),
+    report({ ...same, created: '2025-03-01', status: 'city_fixed', closed: '2026-12-01' }), report({ ...same, created: '2025-03-01', status: 'city_fixed', closed: '2026-12-03' }),
+    report({ created: '2026-11-30', district: 'B', place: '200 block of Canal St', status: 'city_fixed', closed: '2026-11-30' }),
+    report({ created: '2026-12-20', district: 'B', place: null }),
+  ], '2026-12-25', GOAL)
+  expect(byLocation.B).toEqual({ open: 1, ages: { new: 0, mid: 0, old: 1 }, typicalWait: 1084, made: 1, fixed: 1, closed: 1 })
+  expect(byReport.areas.B).toMatchObject({ open: 4, made: 3, fixed: 2 })
+  for (const area of 'ABCDE') expect(summary.byLocation[area]!.open).toBe(summary.areas[area]!.waiting)
+  const waits = ['2026-12-20', '2026-12-10', '2026-11-20'].map((created, i) => report({ created, district: 'E', place: `${i + 1}00 block of Canal St` }))
+  expect(summarize([...waits, report({ created: '2026-12-20', district: 'A' })], '2026-12-25', GOAL).byLocation.E).toMatchObject({ open: 3, ages: { new: 3 }, typicalWait: 10 })
+  expect(byLocation.C).toEqual({ open: 0, ages: { new: 0, mid: 0, old: 0 }, typicalWait: 0, made: 0, fixed: 0, closed: 0 })
 })
 
 test('waiting when the goal began looks at that day, not at today', () => {
