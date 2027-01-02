@@ -1,4 +1,5 @@
 // One place and its story. Looking up a 311 number opens the same page, with one line on what happened to that report.
+import projectPages from '../../data/project-pages.json'
 import { addDays, age, ageKind, closedKind, current, fullDate, isCounted, dates, lastDay, niceDate, type City, type Report, type Spot, type Summary } from '../data.ts'
 import { el, fill, link, number, out, setTitle, tiles, words } from '../dom.ts'
 import { REPORT_URL, cityPage, daysWord, dot, isAncient, keyedMap, message, searchForm, spotName } from '../parts.ts'
@@ -47,12 +48,11 @@ function usually(district: string | null, { usualWait }: Summary) {
 const callButton = (text: string, phone: string, job = '') => el('a', { href: `tel:${phone}`, class: 'btn' }, text, ' ', el('small', {}, job, el('span', {}, phone)))
 const councilPhone = (district: string) => `504-658-10${'ABCDE'.indexOf(district) + 1}0`
 
-function nextStep(lead: Report, days: number, project: Project) {
+function nextStep(lead: Report, days: number) {
   const { status, detail, agency, district, created } = lead
   if (status === 'sent_elsewhere')
     return agency ? callButton(words.track.callWater, WATER_BOARD) : link('tel:311', detail === OWNER ? words.track.call : words.track.askWho, 'btn')
   if (status !== 'open') return out(REPORT_URL, words.track.again, 'btn')
-  if (project && !project.late) return fill(words.track.checkBack, { month: project.due })
   if (days > 365 && district)
     return callButton(fill(words.track.callCouncil, { name: words.track.council['ABCDE'.indexOf(district)]! }), councilPhone(district), fill(words.track.councilmember, { district }))
   if (days >= 90) return link('tel:311', words.track.call, 'btn')
@@ -66,8 +66,8 @@ function tracker(lead: Report, asOf: string, summary: Summary, project: Project)
   const who = agency && (open || closed) ? words.track.with[agency] : !sent ? words.track.waiting : detail === OWNER ? words.track.withOwner : words.track.withOther
   const ancient = isAncient(lead) && !(sent && closed)
   const label = ancient ? `${words.spot.since2019}, ${who}` : `${daysWord(days)} ${who}`
-  const stop = (kind: string, name: string, note: string) => el('li', {}, dot(kind), el('strong', {}, name), el('span', {}, note))
-  const step = nextStep(lead, days, project)
+  const stop = (kind: string, name: string | Node, note: string) => el('li', {}, dot(kind), el('strong', {}, name), el('span', {}, note))
+  const step = nextStep(lead, days)
   return el('div', { class: 'card track' },
     (open || sent) && el('div', { class: 'tally', role: 'img', 'aria-label': ancient ? label : `${number(days)} ${label}` },
       !ancient && tiles(number(days)), el('strong', {}, label)),
@@ -75,7 +75,7 @@ function tracker(lead: Report, asOf: string, summary: Summary, project: Project)
       stop('done', words.track.reported, madeOn(lead)),
       stop(open ? ageKind(days) : closedKind(status), detail, !open ? closing(lead) : updated ? fill(words.track.updated, { month: month(updated) }) : ''),
       sent && stop('next', words.track.resolved, words.track.stops),
-      open && (project ? stop('next', words.track.project, fill(project.late ? words.track.wasDue : words.track.due, { month: project.due }))
+      open && (project ? stop('next', out(new Map(Object.entries(projectPages)).get(project.name) ?? 'https://nola.gov/icc/', words.track.project), fill(project.late ? words.track.wasDue : words.track.due, { month: project.due }))
         : stop('next', words.track.resolved, usually(district, summary)))),
     el('div', { class: 'ask' }, step, el('span', {}, (open || sent) && typeof step !== 'string' && `${words.track.about} `, cityPage(lead.id, shortId(lead)))),
   )
@@ -117,11 +117,18 @@ export function view(spot: Spot, city: City, summary: Summary, report?: Report) 
   const unsettled = ({ status }: Report) => status === 'open' || status === 'sent_elsewhere'
   const lead = report && unsettled(report) ? report : spot.lead
   const project = lead.status === 'open' ? projectHere(spot, city) : undefined
+  // The share menu, or where there is none, a copy of the link. Always the place's own address, never what was searched.
+  const send = unsettled(lead) && el('button', { class: 'btn' }, el('img', { src: '/share.svg', alt: words.track.send }))
+  if (send) send.onclick = () => {
+    const url = location.href.replace(/\/(spot|search|report)\b.*/, spot.path)
+    if (typeof navigator.share === 'function') navigator.share({ title: spotName(spot), url }).catch(() => {})
+    else navigator.clipboard?.writeText(url).then(() => send.replaceChildren(el('span', { role: 'status' }, words.track.copied)), () => {})
+  }
   const other = unsettled(lead) && reports.find((another) => unsettled(another) && another.status !== lead.status)
   return el('section', { class: 'in split' },
     el('div', { class: 'stack' },
       searchForm(),
-      el('h1', {}, spotName(spot)),
+      el('div', { class: 'who' }, el('h1', {}, spotName(spot)), send),
       report && report !== lead && el('p', { class: 'sm' },
         `${shortId(report)}: ${list(report.detail, closing(report))}. ${open.length ? words.spot.stillOpen : words.spot.noneOpen}`),
       report?.detail === 'Resolved' && bandButton(words.eggs.play).button,

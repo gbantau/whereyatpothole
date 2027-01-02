@@ -119,7 +119,7 @@ The [layout mock-up](https://claude.ai/artifact/2gz68vr1jZcunZZ27q9ok3) shows ev
 
 ### Every page
 
-- The top bar stays in view: the name in street tiles, Map, Scoreboard, About and a "Report a pothole" button. A place's page, and looking up a 311 number, hide that button, because the page has its own next step or ways to reach 311. It is hidden from the start, so the links beside it never move under a tap. On a phone, the cone alone is the way home.
+- The top bar stays in view: the name in street tiles, Map, Scoreboard, About and a "Report a pothole" button. A place's page, and looking up a 311 number, hide that button, because the page has its own next step or ways to reach 311. It is hidden from the start, so the links beside it never move under a tap. On a phone, the cone alone is the way home, except on a place's page, which says the site's name beside it in two short lines when the text size leaves room.
 - **Pages with a map share one layout.** Wide: the details are a panel on the left, and the map fills the rest of the window and stays put. Phone: the answer first, then the map, then the list. By keyboard, the list always comes before the map's own buttons.
 - Links to other sites open a new tab, show ↗ and say so to screen readers.
 - The bottom line links to the city's 311 data, gives its date, says the site is not connected to the city and links to our Instagram. It is a plain link, so nothing loads from Instagram.
@@ -159,7 +159,7 @@ With large text, a wide screen gets the phone's one column, so nothing covers th
 
 ### Street page
 
-Works like tracking a package: how many days, who has it, three stops (reported, now, next) and one next step. One line gives every status here, open and closed, and opens to each report. The street project and other ways to push are folded. A search box sits on top, to look for the next place. The full design is in [place-page.md](place-page.md). The map is centered on the place, which is ringed.
+Works like tracking a package: how many days, who has it, three stops (reported, now, next) and one next step. One line gives every status here, open and closed, and opens to each report. On a city project's street, "Street project" links to the city's page, and a share button beside the name sends the place to a neighbor. The project's details and other ways to push are folded. A search box sits on top, to look for the next place. The full design is in [place-page.md](place-page.md). The map is centered on the place, which is ringed.
 
 A report that names only a street counts as one location with others on that street that name no block.
 

@@ -42,15 +42,15 @@ Someone who reported a pothole, or keeps dodging one. They want to know where it
 | Open, under 90 days | 267 | "No news by March? Call 311." |
 | Open, 90 days to a year | 442 | Call 311 |
 | Open, over a year | 1,053 | Call the district's councilmember, by name |
-| Open, on a street project still to end | In the rows above | "Check back in Mar 2027." |
 | Sent to the water board | In the row below | Call the water board |
 | Sent to another agency, not named | 456 | Call 311 to ask who |
 | Sent to the property owner | In the row above | Call 311 |
 | Nothing open | 1,062 resolved, 296 closed another way | Still a hole? Report it again |
 
-- A project past its date is no reason to wait, so the step goes back to the wait.
+- A street project never replaces the step. In the three stops, "Street project" links to the project's own city page, listed in `data/project-pages.json`, or to the city's project map.
 - After a year, an open report with no council district calls 311.
-- The 311 number to mention sits beside the step.
+- The 311 number sits beside the step, as "about #1142597". Under 90 days there is no button, and the number stands alone. A button only does what it says, so the number is never inside a call button.
+- A share button sits beside the place's name while the card shows a report that is open or with another agency. It hands the share menu the place's name and its own address, never the report someone searched for. With no share menu it copies that address. Nothing is sent by us.
 - The "Report a pothole" button at the top is hidden here, because the next step covers it. The address says so before the data arrives, so the bar never moves. A place or number we can't find hides it too, and its own buttons lead to 311.
 
 ## The usual wait

@@ -126,7 +126,8 @@
     "councilmember": "District {district} councilmember, ",
     "council": ["Aimee McCarron", "Lesli Harris", "Freddie King III", "Eugene J. Green", "Jason Hughes"],
     "again": "Still a hole? Report it again",
-    "checkBack": "Check back in {month}.",
+    "send": "Send to a neighbor",
+    "copied": "Link copied",
     "noNews": "No news by {month}? Call 311.",
     "about": "about"
   },
