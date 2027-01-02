@@ -24,10 +24,9 @@ for (const [before, words] of [[309, 'Up from 309 in the 90 days before.'], [150
 
 test('the Scoreboard shows five numbers from 311, with their date and source', async ({ page }) => {
   await page.goto('/scoreboard')
-  await expect(page.getByRole('heading', { level: 1, name: 'Scoreboard' })).toBeAttached()
   const { city } = summary.byReport
   // Two reports are old enough to judge, and neither was fixed.
-  for (const [i, text] of [`${city.open} open reports`, `${city.made} new in Dec`, `${city.fixed} resolved in Dec`,
+  for (const [i, text] of [`${city.open} open, made since 2023`, `${city.made} new in Dec`, `${city.fixed} resolved in Dec`,
     `${city.typicalWait} typical days open`, '0 resolved in 90 days'].entries())
     await expect(tally(page).nth(i)).toContainText(text)
   await expect(page.getByRole('link', { name: "Source: the city's 311 data" }).first()).toHaveAttribute('href', 'https://data.nola.gov/d/2jgv-pqrq')
@@ -75,8 +74,9 @@ const showBig = async (page: Page, over = {}, asOf = summary.asOf) => {
 
 test('the backlog says if it is shrinking and where that comes from, and guesses no year for reaching 0', async ({ page }) => {
   await showBig(page)
-  const panel = page.locator('.panel', { has: page.locator('.trend') })
-  await expect(panel.getByRole('heading')).toHaveText('Backlog shrinking: 69 closed a week, 44 new')
+  const panel = page.locator('.panel').first()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Backlog shrinking: 69 reports closed a week, 44 new')
+  await expect(panel.locator('h1 + p')).toHaveText(/^Resolved or closed another way, in the 90 days through December 23/)
   await expect(panel.getByRole('img')).toHaveAccessibleName('Open reports: 2,701 when 2023 began, 3,619 at the highest month\'s end, July 31, 2024, 3,007 now.')
   await expect(panel.locator('.trend b')).toHaveText(['New machines announced', '2,701 open', '3,619 peak', '3,007 now'])
   await expect(panel).toContainText('including 761 made before 2023')
@@ -103,7 +103,7 @@ test('the backlog is drawn: every month, the peak at its place, and the machines
 })
 
 test('a growing or steady backlog says so', async ({ page }) => {
-  for (const [closed, words] of [[30, 'Backlog growing: 44 new a week, 30 closed'], [44, 'Backlog steady: 44 new a week, 44 closed'], [45, 'Backlog shrinking: 45 closed a week, 44 new']] as const) {
+  for (const [closed, words] of [[30, 'Backlog growing: 44 new reports a week, 30 closed'], [44, 'Backlog steady: 44 new reports a week, 44 closed'], [45, 'Backlog shrinking: 45 reports closed a week, 44 new']] as const) {
     await showBig(page, { pace: { recent: { made: 44, closed } } })
     const panel = page.locator('.panel', { has: page.locator('.trend') })
     await expect(panel.getByRole('heading')).toHaveText(words)
@@ -128,13 +128,21 @@ test('the ring shows how reports were closed, in the city\'s words and the chart
   for (const [i, chart] of [GREEN, BLUE, BLUE, BLUE].entries()) expect(await color(`.ways li:nth-child(${i + 1}) .dot`)).toBe(chart)
 })
 
-test('the closings sit beside the chart, and the waits beside the districts', async ({ page }) => {
+test('the quarters count every closing, and say how many were Resolved', async ({ page }) => {
+  await showBig(page, { quarters: [...BIG.quarters.slice(0, 7), { start: '2026-10-01', made: 570, fixed: 450, other: 234 }] })
+  await expect(page.locator('.panel h2').first()).toHaveText('Since October 2026: 684 closed (450 Resolved), 570 new')
+})
+
+test('the backlog comes first with the quarters beside it, then the five numbers, then the closings beside the districts', async ({ page }) => {
   await page.setViewportSize({ width: 813, height: 597 })
   await showBig(page)
-  await expect(page.locator('.panel h2')).toHaveText([/^Since October 2026: /, 'How reports were closed', /^Backlog/, 'By district', 'Time waiting', 'City status'])
-  const [chart, ring, , districts, waits] = await page.locator('.panel').evaluateAll((panels) => panels.map((panel) => panel.getBoundingClientRect().toJSON() as DOMRect))
-  expect([ring!.top, waits!.top]).toEqual([chart!.top, districts!.top])
-  expect(ring!.left).toBeGreaterThan(chart!.right)
+  await expect(page.locator('main :is(h1, h2)')).toHaveText([/^Backlog/, /^Since October 2026: /, 'By district', 'How reports were closed', 'Time waiting', 'City status'])
+  const [backlog, chart, districts, ring, waits] = await page.locator('.panel').evaluateAll((panels) => panels.map((panel) => panel.getBoundingClientRect().toJSON() as DOMRect))
+  expect([chart!.top, ring!.top]).toEqual([backlog!.top, districts!.top])
+  expect(chart!.left).toBeGreaterThan(backlog!.right)
+  expect(ring!.left).toBeGreaterThan(districts!.right)
+  const board = (await page.locator('.board').boundingBox())!
+  expect([board.y >= chart!.bottom, districts!.top >= board.y + board.height, waits!.top > ring!.bottom]).toEqual([true, true, true])
   await expect(page.locator('.panel', { has: page.locator('table') }).locator('.legend li')).toHaveText(['Waiting up to 30 days', '30+ days', '1+ year'])
 })
 
@@ -239,11 +247,18 @@ test('numbers as big as the real ones fit, with no two on top of each other, and
   }
 })
 
-test('the chart shows before scrolling in a small laptop window', async ({ page }) => {
-  await page.setViewportSize({ width: 813, height: 597 })
-  await page.goto('/scoreboard')
-  const plot = (await page.locator('.plot').boundingBox())!
-  expect(plot.y + plot.height).toBeLessThan(597)
+test('both charts show before scrolling in a small laptop window, with the quarters in even rows', async ({ page }) => {
+  // The second is 1,000 wide, less a scrollbar.
+  for (const [width, rows] of [[813, 2], [985, 1]] as const) {
+    await page.setViewportSize({ width, height: 597 })
+    await showBig(page)
+    for (const chart of ['.plot', '.trend']) {
+      const { y, height } = (await page.locator(chart).boundingBox())!
+      expect(y + height).toBeLessThan(597)
+    }
+    const tops = await page.locator('.plot li').evaluateAll((all) => all.map((one) => one.getBoundingClientRect().top))
+    expect(new Set(tops).size).toBe(rows)
+  }
 })
 
 test('the weekly number is the last 90 days, and an exact half rounds up', async ({ page }) => {

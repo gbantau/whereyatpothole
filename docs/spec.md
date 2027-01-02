@@ -183,7 +183,7 @@ Going back to a page shows its map as it was left. The browser keeps that view w
 
 ### Scoreboard
 
-Five numbers from 311, then the quarters with a ring of how reports were closed beside them, the backlog, and the districts with the waits and the city's status beside them. The quarterly chart shows before scrolling on a laptop. A color means one thing across all of them: green is Resolved, blue is closed another way, and gold, orange and purple are how long a report has waited. Potholes filled, reports or places resolved, and blocks repaved are never added together.
+It opens with whether the backlog is shrinking: one sentence with the reports closed and made a week, its dates, and the chart. The quarters sit beside it on a laptop, where both charts show before scrolling, and below it on a phone. Then the five numbers, the districts with a ring of how reports were closed beside them, and the waits and the city's status. The title over the quarters counts every closing and says how many were Resolved. A color means one thing across all of them: green is Resolved, blue is closed another way, and gold, orange and purple are how long a report has waited. Potholes filled, reports or places resolved, and blocks repaved are never added together.
 
 | Number | How it is worked out | Source |
 | --- | --- | --- |
