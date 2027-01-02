@@ -17,7 +17,7 @@ for (const [path, days, now, next, step, phone] of [
   ['/spot/napoleon-ave-at-s-saratoga-st', '64 days with Public Works', 'Inspectedupdated Nov 2026', 'Resolvedusually over a year', 'No news by January? Call 311.', null],
   ['/spot/1500-block-of-elysian-fields-ave', '283 days with Public Works', 'Pendingupdated Mar 2026', 'Resolved', 'Call 311', '311'],
   ['/spot/800-block-of-teche-st', '993 days with Public Works', 'Reopenupdated Jun 2024', 'Resolvedusually over a year', 'Call Freddie King III District C councilmember, 504-658-1030', '504-658-1030'],
-  ['/spot/6000-block-of-bullard-ave', '52 days with Public Works', 'Reviewedupdated Dec 2026', 'Street projectdue Mar 2027', 'Check back in Mar 2027.', null],
+  ['/spot/6000-block-of-bullard-ave', '52 days with Public Works', 'Reviewedupdated Dec 2026', 'Street project\u00a0↗\uFE0E\u00a0(opens in a new tab)due Mar 2027', 'No news by January? Call 311.', null],
   ['/spot/100-block-of-n-hennessey-st', '94 days since it was sent to the Sewerage & Water Board', 'Referred to External Agencyclosed Sep 2026', 'Resolved311 stops tracking', 'Call the water board 504-529-2837', '504-529-2837'],
   ['/spot/500-block-of-canal-st', '197 days with the property owner', 'Referred to Property Ownerclosed Jun 2026', 'Resolved311 stops tracking', 'Call 311', '311'],
 ] as const) {
@@ -75,13 +75,15 @@ test('a street project past its date says so, and is no reason to wait', async (
   const project = (name: string, end: string) => ({ name, phase: 'Construction', start: '2024-01-05', end, places: ['100 block of Canal St'] })
   await at(page, [{ id: '2025-1000001', created: '2025-01-01', agency: 'Public Works' }], [project('Old Smoothing', '2026-03-31')])
   await page.goto(CANAL)
-  await expect(stops(page).nth(2)).toHaveText('Street projectwas due Mar 2026')
+  await expect(stops(page).nth(2)).toHaveText('Street project\u00a0↗\uFE0E\u00a0(opens in a new tab)was due Mar 2026')
   await expect(page.locator('.ask .btn')).toContainText('504-658-1020')
   // Of two projects, the one still coming is the one to watch.
   await page.unroute('**/data/reports.json')
   await at(page, [{ id: '2025-1000001', created: '2025-01-01' }], [project('Old Smoothing', '2026-03-31'), project('New Smoothing', 'Apr-Jun 2027')])
   await page.reload()
-  await expect(page.locator('.ask')).toContainText('Check back in Jun 2027.')
+  // A project still ahead never replaces the step.
+  await expect(stops(page).nth(2)).toHaveText('Street project\u00a0↗\uFE0E\u00a0(opens in a new tab)due Jun\u00a02027')
+  await expect(page.locator('.ask .btn')).toContainText('504-658-1020')
   await page.locator('summary', { hasText: 'Street project' }).click()
   await expect(page.locator('main')).toContainText('New Smoothing')
 })
@@ -92,6 +94,95 @@ test("a street project is in the city's words, and never said to cover this poth
     await page.locator('summary', { hasText: 'Street project' }).click()
     await expect(page.getByText('Bullard Smoothing (Made Up)').locator('..')).toContainText('Construction, June 5, 2025 to Jan-Mar 2027')
     await expect(page.locator('main')).toContainText('checked December 25, are for the whole project. It may not include this pothole')
+  }
+})
+
+test("a street project's name in the timeline links to the city's page for it, or to its project map", async ({ page }) => {
+  for (const [name, href] of [
+    // A page with brackets in its address, which must come through whole.
+    ['French Quarter ROW Improvements 2024', 'https://nola.gov/NEXT/Public-Works/Projects/2024-French-Quarter-Right-of-Way-%28ROW%29-Improvement'],
+    ['Milan Group A (PMOPI)', 'https://nola.gov/NEXT/Public-Works/Projects/Milan-Group-A'],
+    ['A Project With No Page', 'https://nola.gov/icc/'],
+    // Named like something built into the browser.
+    ['constructor', 'https://nola.gov/icc/'],
+  ] as const) {
+    await at(page, [{ id: '2025-1000001', created: '2025-01-01' }], [{ name, phase: 'Construction', start: '2024-01-05', end: 'Apr-Jun 2027', places: ['100 block of Canal St'] }])
+    await page.goto(CANAL)
+    await expect(stops(page).nth(2).getByRole('link', { name: /^Street project/ })).toHaveAttribute('href', href)
+    await page.unroute('**/data/reports.json')
+  }
+})
+
+const fakeShare = () => {
+  Object.assign(window, { sent: [] })
+  Object.assign(navigator, { share: async (what: object) => void (window as unknown as { sent: object[] }).sent.push(what) })
+}
+const sent = (page: Page) => page.evaluate(() => (window as unknown as { sent: object[] }).sent)
+
+test("the share button hands the phone's menu the place's own address, never what was searched, in the page's language", async ({ page }) => {
+  await page.addInitScript(fakeShare)
+  await at(page, [{ id: '2025-1000001', created: '2025-01-01' }, { id: '2026-1000002', created: '2026-12-01' }])
+  for (const [prefix, button] of [['', 'Send to a neighbor'], ['/es', 'Enviar a un vecino']] as const) {
+    for (const from of ['/search#q=2026-1000002', '/report/2026-1000002', CANAL]) {
+      await page.goto(prefix + from)
+      await page.getByRole('button', { name: button }).press('Enter')
+      const url = new URL(prefix + CANAL, page.url()).href
+      expect(await sent(page)).toEqual([{ title: '100 block of Canal St', url }])
+    }
+  }
+})
+
+test('a report sent to another agency can be shared, and a place with nothing open has no button', async ({ page }) => {
+  await page.goto('/spot/100-block-of-n-hennessey-st')
+  await page.evaluate(() => Object.assign(navigator, { share: async () => {} }))
+  await expect(page.getByRole('button', { name: 'Send to a neighbor' })).toBeVisible()
+  await page.goto('/spot/2600-block-of-nashville-ave')
+  await expect(page.locator('.track')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Send to a neighbor' })).toHaveCount(0)
+  // The card says Resolved, so an older report sent elsewhere doesn't bring the button back.
+  await at(page, [{ id: '2024-1000001', created: '2024-01-01', status: 'sent_elsewhere', detail: 'Referred to External Agency', closed: '2024-02-01' }, { id: '2026-1000002', created: '2026-12-01', status: 'city_fixed', detail: 'Resolved', closed: '2026-12-10' }])
+  await page.goto(CANAL)
+  await expect(page.locator('.track')).toContainText('Resolved')
+  await expect(page.getByRole('button', { name: 'Send to a neighbor' })).toHaveCount(0)
+})
+
+test('with no share menu, the button copies the link and says so', async ({ page }) => {
+  await page.addInitScript(() => {
+    delete (Navigator.prototype as Partial<Navigator>).share
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (text: string) => void Object.assign(window, { copied: text }) } })
+  })
+  await page.goto(SPOT)
+  await page.getByRole('button', { name: 'Send to a neighbor' }).press('Enter')
+  await expect(page.getByRole('status')).toHaveText('Link copied')
+  expect(await page.evaluate(() => (window as unknown as { copied: string }).copied)).toBe(page.url())
+})
+
+test("a place page shows the site's name on top, on a phone too, and the bar stays one row", async ({ page }) => {
+  for (const width of [1280, 390, 360]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto(SPOT)
+    await expect(page.locator('.track')).toBeVisible()
+    // A clipped box still counts as visible, so measure the name and try the share button under the pointer.
+    if (width > 800) await expect(page.locator('.logo .tiles')).toBeVisible()
+    else expect((await page.locator('.logo .hid').boundingBox())!.width).toBeGreaterThan(40)
+    expect((await page.locator('h1').boundingBox())!.width).toBeGreaterThan(100)
+    const share = page.getByRole('button', { name: 'Send to a neighbor' })
+    await share.click({ trial: true })
+    expect((await share.boundingBox())!.width).toBeGreaterThanOrEqual(44)
+    expect((await page.getByRole('banner').boundingBox())!.height).toBeLessThanOrEqual(53)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+  }
+})
+
+test('with large text the name steps aside, so nothing on top overlaps', async ({ page }) => {
+  await page.goto(SPOT)
+  await expect(page.locator('.track')).toBeVisible()
+  for (const [width, size] of [[390, '32px'], [320, '32px'], [390, '24px']] as const) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.evaluate((size) => (document.documentElement.style.fontSize = size), size)
+    expect((await page.locator('.logo .hid').boundingBox())!.width, `${width} ${size}`).toBeLessThanOrEqual(1)
+    // Still the link's name for a screen reader.
+    await expect(page.getByRole('banner').getByRole('link', { name: "Where Y'at Pothole?" })).toBeVisible()
   }
 })
 

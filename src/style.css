@@ -104,8 +104,8 @@ dialog .head { position: sticky; top: 0; padding-block: 16px; background: inheri
 .causes { display: grid; grid-template-columns: repeat(auto-fit, minmax(clamp(22%, (18.4em - 100%) * 999, 40%), 1fr)); gap: 4px; font-size: clamp(0.8rem, 2.6cqw, 1rem); }
 .causes li { justify-items: center; padding: 10px 4px; font-weight: 800; line-height: 1.15; text-align: center; }
 a[href^='tel:'] { white-space: nowrap; }
-a[href*='quickbase'], main a[href='/scoreboard']:not(.btn), summary:not([class]) { position: relative; }
-a[href*='quickbase']::after, main a[href='/scoreboard']:not(.btn)::after, summary:not([class])::after { content: ''; position: absolute; inset: 100% 0 -13px; }
+a[href*='quickbase'], .track li a, main a[href='/scoreboard']:not(.btn), summary:not([class]) { position: relative; }
+a[href*='quickbase']::after, .track li a::after, main a[href='/scoreboard']:not(.btn)::after, summary:not([class])::after { content: ''; position: absolute; inset: 100% 0 -13px; }
 .big { font-size: 1.6rem; line-height: 1.05; font-weight: 800; }
 .dk, .navy, .dot.done, .areas [aria-current] { background: var(--navy); color: #fff; }
 .lt { padding: 0; background: none; color: #fff; }
@@ -203,6 +203,12 @@ footer { padding-block: 36px 28px; }
 .maplibregl-popup-content { padding: 14px 34px 14px 14px; border-radius: 12px; font: 1rem/1.3 Outfit, Arial, sans-serif; }
 .maplibregl-popup-close-button { min-width: 32px; min-height: 32px; font-size: 1.3rem; }
 @container (max-width: 19.99rem) { .nums { grid-template-columns: 1fr; } }
+.who { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.who > .btn { flex: none; padding: 0 10px; background: #fff; }
+/* A phone has no room for the name in street tiles, so a place page says it in two short lines. Large text leaves no room at all. */
+@container (min-width: 20rem) and (max-width: 48.99rem) {
+  body:has(.place) .logo .hid { position: static; width: auto; height: auto; max-width: 5.5em; clip-path: none; font-size: 0.85rem; line-height: 1.05; overflow-wrap: normal; }
+}
 @container (min-width: 38.75rem) {
   .plot { --high: 14.5em; --least: 12.5%; }
   .nums { grid-template-columns: 1.3fr 1fr 1.1fr 1fr 1.1fr; }

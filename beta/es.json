@@ -35,7 +35,7 @@
     "due": "previsto para {month}", "wasDue": "estaba previsto para {month}", "overYear": "suele tardar más de un año", "usualMonths": "suele tardar {months} meses", "usualDays": "suele tardar {days} días", "stops": "el 311 deja de seguirlo",
     "call": "Llame al 311", "askWho": "Llame al 311 y pregunte quién lo tiene", "callWater": "Llame a la junta de agua", "callCouncil": "Llame a {name}", "councilmember": "Concejal del distrito {district}, ",
     "council": ["Aimee McCarron", "Lesli Harris", "Freddie King III", "Eugene J. Green", "Jason Hughes"],
-    "again": "¿Sigue el hoyo? Repórtelo otra vez", "checkBack": "Vuelva a mirar en {month}.", "noNews": "¿Sin noticias para {month}? Llame al 311.", "about": "sobre el reporte"
+    "again": "¿Sigue el hoyo? Repórtelo otra vez", "send": "Enviar a un vecino", "copied": "Enlace copiado", "noNews": "¿Sin noticias para {month}? Llame al 311.", "about": "sobre el reporte"
   },
   "push": { "title": "Otras formas de insistir", "update": "Pedir novedades", "worse": "Ha empeorado", "photo": "Enviar una foto", "water": "Le dijeron que llame a la junta de agua", "council": "La oficina de su concejal", "planned": "Obras de calle planeadas", "map": "Mapa de la ciudad" },
   "report": {
