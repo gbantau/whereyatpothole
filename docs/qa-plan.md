@@ -60,7 +60,7 @@ Written before the build, so "done" is decided before anyone is tempted to call 
 | **Score** | | |
 | S1 | Places resolved, more, fewer or the same as the 90 days before | "Up from", "Down from" or "Same as", with the data's date |
 | S4 | December 31, January 1 and January 5 | Every number still makes sense |
-| S5 | Scoreboard in an 813 by 597 window | The quarterly chart shows before scrolling |
+| S5 | Scoreboard in an 813 by 597 window | The backlog and quarterly charts both show before scrolling |
 | S6 | Any count of locations | Equals the number of places in its list |
 | S7 | Open reports on Scoreboard | The waits add up to it, and so do the city statuses. Districts fall short only by reports with no district |
 | S8 | A backlog that shrinks, holds steady or grows | The heading says shrinking, steady or growing. None gives a year for reaching 0 or draws a line to it |

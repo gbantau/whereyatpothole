@@ -23,16 +23,14 @@ export const scoreCard = ({ city: { fixed, fixedBefore }, asOf }: Summary) =>
 export const monthOf = (date: string, month: 'short' | 'long' = 'short') =>
   dates(date, { month }).replace('Tháng', 'tháng')
 
-function five({ byReport: { city, in90 }, asOf }: Summary) {
-  const month = monthOf(asOf)
-  return el('div', { class: 'nums' },
+const five = ({ byReport: { city, in90 }, asOf }: Summary) =>
+  el('div', { class: 'nums' },
     row(number(city.open), said.open),
-    row(number(city.made), fill(said.made, { month })),
-    row(number(city.fixed), fill(said.fixed, { month })),
+    row(number(city.made), fill(said.made, { month: monthOf(asOf) })),
+    row(number(city.fixed), fill(said.fixed, { month: monthOf(asOf) })),
     row(number(city.typicalWait), said.wait),
     row(in90.fixed ? fill(said.oneIn, { count: Math.round(in90.due / in90.fixed) }) : '0', said.in90),
   )
-}
 
 function chart({ byReport: { quarters, oldFixes } }: Summary) {
   const most = Math.max(1, ...quarters.map(({ made, fixed, other }) => Math.max(made, fixed + other)))
@@ -41,9 +39,9 @@ function chart({ byReport: { quarters, oldFixes } }: Summary) {
     node.append(el('b', { class: value / most < 0.14 ? 'out' : '' }, number(value)))
     return node
   }
-  const { start, fixed, made } = quarters.at(-1)!
+  const { start, fixed, made, other } = quarters.at(-1)!
   return el('div', { class: 'panel' },
-    el('h2', {}, fill(said.chart, { month: monthOf(start, 'long'), year: start.slice(0, 4), fixed, made })),
+    el('h2', {}, fill(said.chart, { month: monthOf(start, 'long'), year: start.slice(0, 4), fixed, made, closed: fixed + other })),
     el('ul', { class: 'legend' }, ...said.legend.map(([kind, label]) => el('li', {}, dot(kind!), label))),
     el('ul', { class: most > 999 ? 'plot long' : 'plot' }, ...quarters.map(({ start, made, fixed, other }, i) =>
       el('li', {},
@@ -92,8 +90,9 @@ function trend({ byReport: { backlog, pace: { recent: { made, closed } }, older 
   line.style.clipPath = `polygon(${[...edge('-'), ...edge('+').reverse()].join()})`
   const values = { made, closed, older, first: first.open, most: most.open, last: last.open, peak: niceDate(most.date) }
   const [start, peak, now] = said.marks.map((text) => fill(text, values))
-  return el('div', { class: 'panel wide' },
-    el('h2', {}, fill(said.backlog[1 + Math.sign(closed - made)]!, values)),
+  return el('div', { class: 'panel half' },
+    el('h1', {}, fill(said.backlog[1 + Math.sign(closed - made)]!, values)),
+    el('p', {}, fill(said.pace, { date: niceDate(asOf) })),
     el('div', { class: 'trend', role: 'img', 'aria-label': fill(said.line, values) },
       line,
       at(x('2026-12-22'), 0, el('b', { class: 'shown' }, said.machines)),
@@ -147,12 +146,12 @@ function how(summary: Summary) {
 export const scoreboard: Page = {
   title: words.nav.scoreboard,
   body: (_, summary) => [
-    el('section', { class: 'board navy' },
-      el('h1', { class: 'hid' }, words.nav.scoreboard), five(summary),
+    el('div', { class: 'panels' }, trend(summary), chart(summary)),
+    el('section', { class: 'board navy' }, five(summary),
       el('p', { class: 'sm' }, out(DATA_URL, words.footer.data), fill(said.asOf, { date: niceDate(summary.asOf) }), words.home.since)),
     el('div', { class: 'panels' },
-      chart(summary), closings(summary), trend(summary), districts(summary),
-      el('div', { class: 'panel side lists' }, rows(said.waiting, said.ages, summary.byReport.city.ages), rows(said.stage, said.stages, summary.byReport.stages))),
+      districts(summary), closings(summary),
+      el('div', { class: 'panel lists' }, rows(said.waiting, said.ages, summary.byReport.city.ages), rows(said.stage, said.stages, summary.byReport.stages))),
     el('section', { class: 'in' }, how(summary)),
   ],
 }
